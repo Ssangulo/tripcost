@@ -1,0 +1,269 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://api.kartverket.no/stedsnavn/v1/navn?sok=%C3%85l*&treffPerSide=10&utkoordsys=4258",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "side": 1,
+      "sokeStreng": "sok=%C3%85l*&treffPerSide=10&utkoordsys=4258",
+      "totaltAntallTreff": 10,
+      "treffPerSide": 10,
+      "viserFra": 1,
+      "viserTil": 10
+    },
+    "navn": [
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kristiansand",
+            "kommunenummer": "4204"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.04135,
+          "øst": 7.69524
+        },
+        "skrivemåte": "Åløya",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 61960,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kinn",
+            "kommunenummer": "4602"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.57937,
+          "øst": 5.13395
+        },
+        "skrivemåte": "Ålvora",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 312507,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Grimstad",
+            "kommunenummer": "4202"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.25072,
+          "øst": 8.48589
+        },
+        "skrivemåte": "Ålesøya",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 789952,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kristiansand",
+            "kommunenummer": "4204"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.04153,
+          "øst": 7.69563
+        },
+        "skrivemåte": "Åloøya",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 176461,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Fitjar",
+            "kommunenummer": "4615"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 59.87462,
+          "øst": 5.24729
+        },
+        "skrivemåte": "Ålforo",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 914926,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": null,
+        "kommuner": null,
+        "navneobjekttype": "By",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 57.03333,
+          "øst": 9.93333
+        },
+        "skrivemåte": "Ålborg",
+        "skrivemåtestatus": "internasjonal og prioritert",
+        "språk": "Dansk",
+        "stedsnummer": 424834,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Bremanger",
+            "kommunenummer": "4648"
+          }
+        ],
+        "navneobjekttype": "Fjord",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.83742,
+          "øst": 5.70443
+        },
+        "skrivemåte": "Ålfoten",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 495314,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Møre og Romsdal",
+            "fylkesnummer": "15"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ålesund",
+            "kommunenummer": "1508"
+          }
+        ],
+        "navneobjekttype": "By",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.47226,
+          "øst": 6.1549
+        },
+        "skrivemåte": "Ålesund",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 192945,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          },
+          {
+            "fylkesnavn": "Rogaland",
+            "fylkesnummer": "11"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Tysvær",
+            "kommunenummer": "1146"
+          },
+          {
+            "kommunenavn": "Vindafjord",
+            "kommunenummer": "1160"
+          },
+          {
+            "kommunenavn": "Sveio",
+            "kommunenummer": "4612"
+          }
+        ],
+        "navneobjekttype": "Fjord",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 59.52012,
+          "øst": 5.50273
+        },
+        "skrivemåte": "Ålfjorden",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 428005,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kinn",
+            "kommunenummer": "4602"
+          }
+        ],
+        "navneobjekttype": "Fjord",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.56955,
+          "øst": 5.12561
+        },
+        "skrivemåte": "Ålvorsfjorden",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 211044,
+        "stedstatus": "aktiv"
+      }
+    ]
+  }
+}

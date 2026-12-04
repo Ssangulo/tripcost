@@ -151,11 +151,16 @@ export function pointToSegment(p, a, b) {
 
 /**
  * Every segment of the route that passes within maxDistM of point p, in route order.
- * route = { coords, cumM, index? } (index from segmentIndex; built on demand if missing).
+ * route = { coords, cumM }. The segment index is built on demand and kept in a WeakMap keyed on
+ * route.coords, not on the route object: routes that share a line (applyTrace) share the index, and
+ * a route survives a JSON round-trip (cache, worker) without carrying a stale index.
  * Each hit: { idx (segment start vertex), t, distM, alongM, bearing (direction of travel, degrees) }.
  */
+const INDEXES = new WeakMap();
+
 export function segmentsNear(route, p, maxDistM) {
-  const index = route.index || (route.index = segmentIndex(route.coords));
+  let index = INDEXES.get(route.coords);
+  if (!index) INDEXES.set(route.coords, (index = segmentIndex(route.coords)));
   const pad = maxDistM / 55000 + 1e-9; // degrees; generous in longitude at Norwegian latitudes
   const ix0 = Math.floor((p[0] - pad * 2) / CELL);
   const ix1 = Math.floor((p[0] + pad * 2) / CELL);

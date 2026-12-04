@@ -1,0 +1,89 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Kongens+gate+1+Trondheim*&treffPerSide=10&utkoordsys=4258",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "treffPerSide": 10,
+      "side": 0,
+      "totaltAntallTreff": 2,
+      "viserFra": 0,
+      "viserTil": 10,
+      "sokeStreng": "sok=Kongens+gate+1+Trondheim*&treffPerSide=10&utkoordsys=4258",
+      "asciiKompatibel": true
+    },
+    "adresser": [
+      {
+        "adressenavn": "Kongens gate",
+        "adressetekst": "Kongens gate 1",
+        "adressetilleggsnavn": null,
+        "adressekode": 3860,
+        "nummer": 1,
+        "bokstav": "",
+        "kommunenummer": "5001",
+        "kommunenavn": "TRONDHEIM",
+        "gardsnummer": 400,
+        "bruksnummer": 164,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "TRONDHEIM",
+        "postnummer": "7011",
+        "adressetekstutenadressetilleggsnavn": "Kongens gate 1",
+        "stedfestingverifisert": false,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 63.43013147101376,
+          "lon": 10.40080129235284
+        },
+        "oppdateringsdato": "2025-04-07T18:40:02",
+        "adresseid": "276383913",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      },
+      {
+        "adressenavn": "Kong Inges gate",
+        "adressetekst": "Kong Inges gate 1",
+        "adressetilleggsnavn": null,
+        "adressekode": 3870,
+        "nummer": 1,
+        "bokstav": "",
+        "kommunenummer": "5001",
+        "kommunenavn": "TRONDHEIM",
+        "gardsnummer": 59,
+        "bruksnummer": 36,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [
+          "H0101",
+          "H0201"
+        ],
+        "objtype": "Vegadresse",
+        "poststed": "TRONDHEIM",
+        "postnummer": "7052",
+        "adressetekstutenadressetilleggsnavn": "Kong Inges gate 1",
+        "stedfestingverifisert": false,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 63.417465762862655,
+          "lon": 10.419915162111506
+        },
+        "oppdateringsdato": "2025-04-07T23:35:02",
+        "adresseid": "276384239",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      }
+    ]
+  }
+}

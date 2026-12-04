@@ -1,0 +1,196 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://ws.geonorge.no/adresser/v1/punktsok?lat=63.4301&lon=10.4008&radius=200&koordsys=4258&utkoordsys=4258&treffPerSide=5",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "treffPerSide": 5,
+      "side": 0,
+      "totaltAntallTreff": 152,
+      "viserFra": 0,
+      "viserTil": 5,
+      "sokeStreng": "lat=63.4301&lon=10.4008&radius=200&koordsys=4258&utkoordsys=4258&treffPerSide=5",
+      "asciiKompatibel": true
+    },
+    "adresser": [
+      {
+        "adressenavn": "Kongens gate",
+        "adressetekst": "Kongens gate 1",
+        "adressetilleggsnavn": null,
+        "adressekode": 3860,
+        "nummer": 1,
+        "bokstav": "",
+        "kommunenummer": "5001",
+        "kommunenavn": "TRONDHEIM",
+        "gardsnummer": 400,
+        "bruksnummer": 164,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "TRONDHEIM",
+        "postnummer": "7011",
+        "adressetekstutenadressetilleggsnavn": "Kongens gate 1",
+        "stedfestingverifisert": false,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 63.43013147101376,
+          "lon": 10.40080129235284
+        },
+        "oppdateringsdato": "2025-04-07T18:40:02",
+        "adresseid": "276383913",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        },
+        "meterDistanseTilPunkt": 3.498985749942362
+      },
+      {
+        "adressenavn": "Kongens gate",
+        "adressetekst": "Kongens gate 3",
+        "adressetilleggsnavn": null,
+        "adressekode": 3860,
+        "nummer": 3,
+        "bokstav": "",
+        "kommunenummer": "5001",
+        "kommunenavn": "TRONDHEIM",
+        "gardsnummer": 400,
+        "bruksnummer": 165,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [
+          "H0101",
+          "H0102"
+        ],
+        "objtype": "Vegadresse",
+        "poststed": "TRONDHEIM",
+        "postnummer": "7011",
+        "adressetekstutenadressetilleggsnavn": "Kongens gate 3",
+        "stedfestingverifisert": false,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 63.43015849990172,
+          "lon": 10.400048656955041
+        },
+        "oppdateringsdato": "2025-04-10T13:06:21",
+        "adresseid": "276383915",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        },
+        "meterDistanseTilPunkt": 37.93277183702757
+      },
+      {
+        "adressenavn": "Kongens gate",
+        "adressetekst": "Kongens gate 2",
+        "adressetilleggsnavn": null,
+        "adressekode": 3860,
+        "nummer": 2,
+        "bokstav": "",
+        "kommunenummer": "5001",
+        "kommunenavn": "TRONDHEIM",
+        "gardsnummer": 401,
+        "bruksnummer": 383,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "TRONDHEIM",
+        "postnummer": "7011",
+        "adressetekstutenadressetilleggsnavn": "Kongens gate 2",
+        "stedfestingverifisert": false,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 63.430462301400375,
+          "lon": 10.400557708738203
+        },
+        "oppdateringsdato": "2025-04-10T10:26:43",
+        "adresseid": "276383914",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        },
+        "meterDistanseTilPunkt": 42.049799447117515
+      },
+      {
+        "adressenavn": "Kjøpmannsgata",
+        "adressetekst": "Kjøpmannsgata 25",
+        "adressetilleggsnavn": null,
+        "adressekode": 3720,
+        "nummer": 25,
+        "bokstav": "",
+        "kommunenummer": "5001",
+        "kommunenavn": "TRONDHEIM",
+        "gardsnummer": 400,
+        "bruksnummer": 121,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "TRONDHEIM",
+        "postnummer": "7013",
+        "adressetekstutenadressetilleggsnavn": "Kjøpmannsgata 25",
+        "stedfestingverifisert": false,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 63.43001301150727,
+          "lon": 10.40187011939908
+        },
+        "oppdateringsdato": "2025-12-16T09:06:10",
+        "adresseid": "276382698",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        },
+        "meterDistanseTilPunkt": 54.09471340088952
+      },
+      {
+        "adressenavn": "Kjøpmannsgata",
+        "adressetekst": "Kjøpmannsgata 23",
+        "adressetilleggsnavn": null,
+        "adressekode": 3720,
+        "nummer": 23,
+        "bokstav": "",
+        "kommunenummer": "5001",
+        "kommunenavn": "TRONDHEIM",
+        "gardsnummer": 400,
+        "bruksnummer": 120,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "TRONDHEIM",
+        "postnummer": "7013",
+        "adressetekstutenadressetilleggsnavn": "Kjøpmannsgata 23",
+        "stedfestingverifisert": false,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 63.42988059405303,
+          "lon": 10.401771058346444
+        },
+        "oppdateringsdato": "2025-12-16T09:06:27",
+        "adresseid": "276382697",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        },
+        "meterDistanseTilPunkt": 54.10756119021668
+      }
+    ]
+  }
+}

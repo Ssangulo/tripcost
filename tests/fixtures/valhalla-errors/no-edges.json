@@ -1,0 +1,23 @@
+{
+  "recorded": "2026-12-04",
+  "request": {
+    "locations": [
+      {
+        "lat": 66,
+        "lon": 2
+      },
+      {
+        "lat": 59.9139,
+        "lon": 10.7522
+      }
+    ],
+    "costing": "auto"
+  },
+  "status": 400,
+  "body": {
+    "error_code": 171,
+    "error": "No suitable edges near location",
+    "status_code": 400,
+    "status": "Bad Request"
+  }
+}

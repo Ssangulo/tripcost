@@ -1,0 +1,267 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://api.kartverket.no/stedsnavn/v1/navn?sok=Steinkj*&treffPerSide=10&utkoordsys=4258",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "side": 1,
+      "sokeStreng": "sok=Steinkj*&treffPerSide=10&utkoordsys=4258",
+      "totaltAntallTreff": 101,
+      "treffPerSide": 10,
+      "viserFra": 1,
+      "viserTil": 10
+    },
+    "navn": [
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Steinkjer",
+            "kommunenummer": "5006"
+          }
+        ],
+        "navneobjekttype": "By",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 64.01484,
+          "øst": 11.49538
+        },
+        "skrivemåte": "Steinkjer",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 147082,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Steinkjer",
+            "kommunenummer": "5006"
+          }
+        ],
+        "navneobjekttype": "Fjord",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 64.00554,
+          "øst": 11.33662
+        },
+        "skrivemåte": "Steinkjerfjorden",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 627560,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Nordland",
+            "fylkesnummer": "18"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Steigen",
+            "kommunenummer": "1848"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 67.81458,
+          "øst": 14.74638
+        },
+        "skrivemåte": "Store Steinkjerringa",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 198757,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Alver",
+            "kommunenummer": "4631"
+          }
+        ],
+        "navneobjekttype": "Ås",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.65263,
+          "øst": 5.39733
+        },
+        "skrivemåte": "Steinkjeleitet",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 529488,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Steinkjer",
+            "kommunenummer": "5006"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 64.01641,
+          "øst": 11.4876
+        },
+        "skrivemåte": "Steinkjerelva",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 392952,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Steinkjer",
+            "kommunenummer": "5006"
+          }
+        ],
+        "navneobjekttype": "Kommune",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 64.01291,
+          "øst": 11.4967
+        },
+        "skrivemåte": "Steinkjer kommune",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 25261,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Nordland",
+            "fylkesnummer": "18"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Rana",
+            "kommunenummer": "1833"
+          }
+        ],
+        "navneobjekttype": "Fjell",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 66.45285,
+          "øst": 14.8644
+        },
+        "skrivemåte": "Steinkjerringa",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 39314,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Rindal",
+            "kommunenummer": "5061"
+          }
+        ],
+        "navneobjekttype": "Dal",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 63.06462,
+          "øst": 9.36229
+        },
+        "skrivemåte": "Steinkjerkdalen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 402092,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Evje og Hornnes",
+            "kommunenummer": "4219"
+          }
+        ],
+        "navneobjekttype": "Dal",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.49147,
+          "øst": 7.7596
+        },
+        "skrivemåte": "Steinkjelldalen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 699044,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Snåase - Snåsa",
+            "kommunenummer": "5041"
+          }
+        ],
+        "navneobjekttype": "Fjell",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 64.13746,
+          "øst": 12.58118
+        },
+        "skrivemåte": "Steinkjerfjellet",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 438567,
+        "stedstatus": "aktiv"
+      }
+    ]
+  }
+}

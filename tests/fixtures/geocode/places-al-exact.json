@@ -1,0 +1,67 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://api.kartverket.no/stedsnavn/v1/navn?sok=%C3%85l&treffPerSide=10&utkoordsys=4258",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "side": 1,
+      "sokeStreng": "sok=%C3%85l&treffPerSide=10&utkoordsys=4258",
+      "totaltAntallTreff": 2,
+      "treffPerSide": 10,
+      "viserFra": 1,
+      "viserTil": 10
+    },
+    "navn": [
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Buskerud",
+            "fylkesnummer": "33"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ål",
+            "kommunenummer": "3328"
+          }
+        ],
+        "navneobjekttype": "Tettsted",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.63024,
+          "øst": 8.56071
+        },
+        "skrivemåte": "Ål",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 552132,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Buskerud",
+            "fylkesnummer": "33"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ål",
+            "kommunenummer": "3328"
+          }
+        ],
+        "navneobjekttype": "Kirke",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.62926,
+          "øst": 8.55829
+        },
+        "skrivemåte": "Ål kyrkje",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 173681,
+        "stedstatus": "aktiv"
+      }
+    ]
+  }
+}

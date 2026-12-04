@@ -1,0 +1,267 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://api.kartverket.no/stedsnavn/v1/navn?sok=Bergen*&treffPerSide=10&utkoordsys=4258",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "side": 1,
+      "sokeStreng": "sok=Bergen*&treffPerSide=10&utkoordsys=4258",
+      "totaltAntallTreff": 166,
+      "treffPerSide": 10,
+      "viserFra": 1,
+      "viserTil": 10
+    },
+    "navn": [
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Bergen",
+            "kommunenummer": "4601"
+          }
+        ],
+        "navneobjekttype": "By",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.39323,
+          "øst": 5.3245
+        },
+        "skrivemåte": "Bergen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 551660,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Bergen",
+            "kommunenummer": "4601"
+          }
+        ],
+        "navneobjekttype": "Kommune",
+        "navnestatus": "undernavn",
+        "representasjonspunkt": {
+          "nord": 60.392,
+          "øst": 5.32802
+        },
+        "skrivemåte": "Bergen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 146988,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Innlandet",
+            "fylkesnummer": "34"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Lom",
+            "kommunenummer": "3434"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.66908,
+          "øst": 8.66774
+        },
+        "skrivemåte": "Bergenussa",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 313907,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Bergen",
+            "kommunenummer": "4601"
+          }
+        ],
+        "navneobjekttype": "Kommune",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.392,
+          "øst": 5.32802
+        },
+        "skrivemåte": "Bergen kommune",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 146988,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Møre og Romsdal",
+            "fylkesnummer": "15"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ørsta",
+            "kommunenummer": "1520"
+          }
+        ],
+        "navneobjekttype": "Fjell",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.2772,
+          "øst": 6.05753
+        },
+        "skrivemåte": "Bergehornet",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 192188,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Troms - Romsa - Tromssa",
+            "fylkesnummer": "55"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ibestad",
+            "kommunenummer": "5514"
+          }
+        ],
+        "navneobjekttype": "Fjell",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 68.84917,
+          "øst": 16.99523
+        },
+        "skrivemåte": "Bergenden",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 170475,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Bykle",
+            "kommunenummer": "4222"
+          }
+        ],
+        "navneobjekttype": "Fjell",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 59.37179,
+          "øst": 7.02748
+        },
+        "skrivemåte": "Bergenuten",
+        "skrivemåtestatus": "uvurdert og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 235136,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Voss",
+            "kommunenummer": "4621"
+          }
+        ],
+        "navneobjekttype": "Banestrekning",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.64262,
+          "øst": 6.48849
+        },
+        "skrivemåte": "Bergensbana",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 713476,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Buskerud",
+            "fylkesnummer": "33"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ringerike",
+            "kommunenummer": "3305"
+          }
+        ],
+        "navneobjekttype": "Banestrekning",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.16972,
+          "øst": 10.21683
+        },
+        "skrivemåte": "Bergensbanen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 815010,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Akershus",
+            "fylkesnummer": "32"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Jevnaker",
+            "kommunenummer": "3236"
+          }
+        ],
+        "navneobjekttype": "Banestrekning",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.29301,
+          "øst": 10.42433
+        },
+        "skrivemåte": "Bergensbanen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 337160,
+        "stedstatus": "aktiv"
+      }
+    ]
+  }
+}

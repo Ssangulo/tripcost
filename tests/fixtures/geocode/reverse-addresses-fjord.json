@@ -1,0 +1,17 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://ws.geonorge.no/adresser/v1/punktsok?lat=63.55&lon=10.55&radius=200&koordsys=4258&utkoordsys=4258&treffPerSide=5",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "treffPerSide": 5,
+      "side": 0,
+      "totaltAntallTreff": 0,
+      "viserFra": 0,
+      "viserTil": 5,
+      "sokeStreng": "lat=63.55&lon=10.55&radius=200&koordsys=4258&utkoordsys=4258&treffPerSide=5",
+      "asciiKompatibel": true
+    },
+    "adresser": []
+  }
+}

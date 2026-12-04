@@ -17,10 +17,10 @@ import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { utm33ToWgs84, haversineM } from '../src/model/route/geo.js';
+import { createPoliteFetch } from './lib/polite-fetch.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'tests', 'fixtures', 'routes');
-const UA = 'tripcost-reference-recorder (github.com/Ssangulo/tripcost)';
 const VALHALLA = 'https://valhalla1.openstreetmap.de/route';
 const VEGVESEN = 'https://www.vegvesen.no/ws/no/vegvesen/ruteplan/routingservice_v2_0/open/routingService';
 const MIN_GAP_MS = 1500;
@@ -104,27 +104,10 @@ function utmChecked(pt) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Polite fetch: serial, ≥ 1.5 s per host, hard cap per run.
+// Polite fetch: serial, ≥ 1.5 s per host, hard cap per run (scripts/lib/polite-fetch.mjs).
 // ---------------------------------------------------------------------------------------------
-let requests = 0;
-const lastByHost = new Map();
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-async function politeFetch(url, init = {}) {
-  if (requests >= MAX_REQUESTS) throw new Error(`request cap (${MAX_REQUESTS}) reached; stopping`);
-  const host = new URL(url).host;
-  const wait = (lastByHost.get(host) || 0) + MIN_GAP_MS - Date.now();
-  if (wait > 0) await sleep(wait);
-  requests++;
-  try {
-    const res = await fetch(url, { ...init, headers: { 'User-Agent': UA, ...(init.headers || {}) } });
-    const text = await res.text();
-    if (!res.ok) throw new Error(`${host} HTTP ${res.status}: ${text.slice(0, 300)}`);
-    return JSON.parse(text);
-  } finally {
-    lastByHost.set(host, Date.now());
-  }
-}
+const polite = createPoliteFetch({ minGapMs: MIN_GAP_MS, maxRequests: MAX_REQUESTS });
+const politeFetch = polite.fetchJson;
 
 // ---------------------------------------------------------------------------------------------
 // Trimming
@@ -294,7 +277,7 @@ async function main() {
       if (/request cap/.test(err.message)) break;
     }
   }
-  console.log(`${requests} request(s) made.`);
+  console.log(`${polite.count()} request(s) made.`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

@@ -1,0 +1,267 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://api.kartverket.no/stedsnavn/v1/navn?sok=Lillehamer&treffPerSide=10&utkoordsys=4258&fuzzy=true",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "side": 1,
+      "sokeStreng": "sok=Lillehamer&treffPerSide=10&utkoordsys=4258&fuzzy=true",
+      "totaltAntallTreff": 1043,
+      "treffPerSide": 10,
+      "viserFra": 1,
+      "viserTil": 10
+    },
+    "navn": [
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Innlandet",
+            "fylkesnummer": "34"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Lillehammer",
+            "kommunenummer": "3405"
+          }
+        ],
+        "navneobjekttype": "By",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.11514,
+          "øst": 10.46628
+        },
+        "skrivemåte": "Lillehammer",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 311824,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Innlandet",
+            "fylkesnummer": "34"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Lillehammer",
+            "kommunenummer": "3405"
+          }
+        ],
+        "navneobjekttype": "Bru",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.10925,
+          "øst": 10.44239
+        },
+        "skrivemåte": "Lillehammer bru",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 167346,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Østfold",
+            "fylkesnummer": "31"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Marker",
+            "kommunenummer": "3122"
+          }
+        ],
+        "navneobjekttype": "Annen kulturdetalj",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 59.60456,
+          "øst": 11.58673
+        },
+        "skrivemåte": "Lillehammer",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 355893,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Troms - Romsa - Tromssa",
+            "fylkesnummer": "55"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Nordreisa - Ráisa - Raisi",
+            "kommunenummer": "5544"
+          }
+        ],
+        "navneobjekttype": "Vik i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 69.92972,
+          "øst": 20.95574
+        },
+        "skrivemåte": "Lillehamna",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 535151,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Troms - Romsa - Tromssa",
+            "fylkesnummer": "55"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Tromsø",
+            "kommunenummer": "5501"
+          }
+        ],
+        "navneobjekttype": "Vik i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 69.86248,
+          "øst": 18.82664
+        },
+        "skrivemåte": "Lillehamna",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 928746,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Troms - Romsa - Tromssa",
+            "fylkesnummer": "55"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Gáivuotna - Kåfjord - Kaivuono",
+            "kommunenummer": "5540"
+          }
+        ],
+        "navneobjekttype": "Berg",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 69.7477,
+          "øst": 20.52093
+        },
+        "skrivemåte": "Lillehammaren",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 545695,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Finnmark - Finnmárku - Finmarkku",
+            "fylkesnummer": "56"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Lebesby",
+            "kommunenummer": "5624"
+          }
+        ],
+        "navneobjekttype": "Bakke",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 70.91406,
+          "øst": 27.39053
+        },
+        "skrivemåte": "Lillehammeren",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 394981,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Akershus",
+            "fylkesnummer": "32"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Bærum",
+            "kommunenummer": "3201"
+          }
+        ],
+        "navneobjekttype": "Adressenavn",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 59.91555,
+          "øst": 10.50753
+        },
+        "skrivemåte": "Lillehauger",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 1068830,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Buskerud",
+            "fylkesnummer": "33"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ringerike",
+            "kommunenummer": "3305"
+          }
+        ],
+        "navneobjekttype": "Li",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.40897,
+          "øst": 9.84134
+        },
+        "skrivemåte": "Lillehammar",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 575033,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Innlandet",
+            "fylkesnummer": "34"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Lillehammer",
+            "kommunenummer": "3405"
+          }
+        ],
+        "navneobjekttype": "Kirke",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.11148,
+          "øst": 10.46412
+        },
+        "skrivemåte": "Lillehammer kirke",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 602306,
+        "stedstatus": "aktiv"
+      }
+    ]
+  }
+}

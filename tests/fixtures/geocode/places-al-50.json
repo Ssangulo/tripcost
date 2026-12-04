@@ -1,0 +1,1194 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://api.kartverket.no/stedsnavn/v1/navn?sok=%C3%85l*&treffPerSide=50&utkoordsys=4258",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "side": 1,
+      "sokeStreng": "sok=%C3%85l*&treffPerSide=50&utkoordsys=4258",
+      "totaltAntallTreff": 47,
+      "treffPerSide": 50,
+      "viserFra": 1,
+      "viserTil": 50
+    },
+    "navn": [
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kristiansand",
+            "kommunenummer": "4204"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.04135,
+          "øst": 7.69524
+        },
+        "skrivemåte": "Åløya",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 61960,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kinn",
+            "kommunenummer": "4602"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.57937,
+          "øst": 5.13395
+        },
+        "skrivemåte": "Ålvora",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 312507,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Fitjar",
+            "kommunenummer": "4615"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 59.87462,
+          "øst": 5.24729
+        },
+        "skrivemåte": "Ålforo",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 914926,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kristiansand",
+            "kommunenummer": "4204"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.04153,
+          "øst": 7.69563
+        },
+        "skrivemåte": "Åloøya",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 176461,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Grimstad",
+            "kommunenummer": "4202"
+          }
+        ],
+        "navneobjekttype": "Øy i sjø",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.25072,
+          "øst": 8.48589
+        },
+        "skrivemåte": "Ålesøya",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 789952,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": null,
+        "kommuner": null,
+        "navneobjekttype": "By",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 57.03333,
+          "øst": 9.93333
+        },
+        "skrivemåte": "Ålborg",
+        "skrivemåtestatus": "internasjonal og prioritert",
+        "språk": "Dansk",
+        "stedsnummer": 424834,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Bremanger",
+            "kommunenummer": "4648"
+          }
+        ],
+        "navneobjekttype": "Fjord",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.83742,
+          "øst": 5.70443
+        },
+        "skrivemåte": "Ålfoten",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 495314,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          },
+          {
+            "fylkesnavn": "Rogaland",
+            "fylkesnummer": "11"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Tysvær",
+            "kommunenummer": "1146"
+          },
+          {
+            "kommunenavn": "Vindafjord",
+            "kommunenummer": "1160"
+          },
+          {
+            "kommunenavn": "Sveio",
+            "kommunenummer": "4612"
+          }
+        ],
+        "navneobjekttype": "Fjord",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 59.52012,
+          "øst": 5.50273
+        },
+        "skrivemåte": "Ålfjorden",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 428005,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Møre og Romsdal",
+            "fylkesnummer": "15"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ålesund",
+            "kommunenummer": "1508"
+          }
+        ],
+        "navneobjekttype": "By",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.47226,
+          "øst": 6.1549
+        },
+        "skrivemåte": "Ålesund",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 192945,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kinn",
+            "kommunenummer": "4602"
+          }
+        ],
+        "navneobjekttype": "Fjord",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.56955,
+          "øst": 5.12561
+        },
+        "skrivemåte": "Ålvorsfjorden",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 211044,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Møre og Romsdal",
+            "fylkesnummer": "15"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Tingvoll",
+            "kommunenummer": "1560"
+          },
+          {
+            "kommunenavn": "Sunndal",
+            "kommunenummer": "1563"
+          }
+        ],
+        "navneobjekttype": "Fjord",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.90146,
+          "øst": 8.357
+        },
+        "skrivemåte": "Ålvundfjorden",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 498336,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kristiansand",
+            "kommunenummer": "4204"
+          }
+        ],
+        "navneobjekttype": "Fjord",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.21642,
+          "øst": 8.05169
+        },
+        "skrivemåte": "Ålefjærfjorden",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 61108,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Snåase - Snåsa",
+            "kommunenummer": "5041"
+          }
+        ],
+        "navneobjekttype": "Verneområde",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 64.20399,
+          "øst": 12.13793
+        },
+        "skrivemåte": "Ålnestangen og Tynestangen naturreservat",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 989128,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Oppdal",
+            "kommunenummer": "5021"
+          }
+        ],
+        "navneobjekttype": "Vidde",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.53199,
+          "øst": 9.78051
+        },
+        "skrivemåte": "Olmflya",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 921446,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": null,
+        "kommuner": null,
+        "navneobjekttype": "Sjøstykke",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 57.55,
+          "øst": 10.5
+        },
+        "skrivemåte": "Ålbæk bugt",
+        "skrivemåtestatus": "internasjonal og prioritert",
+        "språk": "Dansk",
+        "stedsnummer": 60783,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Buskerud",
+            "fylkesnummer": "33"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ål",
+            "kommunenummer": "3328"
+          }
+        ],
+        "navneobjekttype": "Tettsted",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.63024,
+          "øst": 8.56071
+        },
+        "skrivemåte": "Ål",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 552132,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Oppdal",
+            "kommunenummer": "5021"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.59587,
+          "øst": 9.66527
+        },
+        "skrivemåte": "Ålma",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 557505,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kvam",
+            "kommunenummer": "4622"
+          }
+        ],
+        "navneobjekttype": "Tettsted",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.43274,
+          "øst": 6.43164
+        },
+        "skrivemåte": "Ålvik",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 551244,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": null,
+        "kommuner": null,
+        "navneobjekttype": "Tettsted",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 57.59583,
+          "øst": 10.41667
+        },
+        "skrivemåte": "Ålbæk",
+        "skrivemåtestatus": "internasjonal og prioritert",
+        "språk": "Dansk",
+        "stedsnummer": 182786,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Rogaland",
+            "fylkesnummer": "11"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Gjesdal",
+            "kommunenummer": "1122"
+          }
+        ],
+        "navneobjekttype": "Tettsted",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.76417,
+          "øst": 5.85254
+        },
+        "skrivemåte": "Ålgård",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 304594,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Rogaland",
+            "fylkesnummer": "11"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Sokndal",
+            "kommunenummer": "1111"
+          }
+        ],
+        "navneobjekttype": "Tettsted",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.39028,
+          "øst": 6.36859
+        },
+        "skrivemåte": "Ålgård",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 571135,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ullensvang",
+            "kommunenummer": "4618"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.24467,
+          "øst": 7.11272
+        },
+        "skrivemåte": "Olbogo",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 65352,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Møre og Romsdal",
+            "fylkesnummer": "15"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ålesund",
+            "kommunenummer": "1508"
+          }
+        ],
+        "navneobjekttype": "Kommune",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.47124,
+          "øst": 6.15435
+        },
+        "skrivemåte": "Ålesund kommune",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 450122,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Froland",
+            "kommunenummer": "4214"
+          }
+        ],
+        "navneobjekttype": "Tettsted",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.50481,
+          "øst": 8.64739
+        },
+        "skrivemåte": "Åleborg",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 640261,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Akershus",
+            "fylkesnummer": "32"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Nordre Follo",
+            "kommunenummer": "3207"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 59.79382,
+          "øst": 10.91569
+        },
+        "skrivemåte": "Ålielva",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 22269,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Høyanger",
+            "kommunenummer": "4638"
+          },
+          {
+            "kommunenavn": "Vik",
+            "kommunenummer": "4639"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.01029,
+          "øst": 6.15576
+        },
+        "skrivemåte": "Ålrekelvi",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 676356,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Sunnfjord",
+            "kommunenummer": "4647"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "sidenavn",
+        "representasjonspunkt": {
+          "nord": 61.5515,
+          "øst": 6.21626
+        },
+        "skrivemåte": "Ålhuselva",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 396811,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kinn",
+            "kommunenummer": "4602"
+          },
+          {
+            "kommunenavn": "Bremanger",
+            "kommunenummer": "4648"
+          },
+          {
+            "kommunenavn": "Gloppen",
+            "kommunenummer": "4650"
+          }
+        ],
+        "navneobjekttype": "Isbre",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.74106,
+          "øst": 5.63553
+        },
+        "skrivemåte": "Ålfotbreen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 433632,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Buskerud",
+            "fylkesnummer": "33"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Ål",
+            "kommunenummer": "3328"
+          }
+        ],
+        "navneobjekttype": "Kommune",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.63028,
+          "øst": 8.56116
+        },
+        "skrivemåte": "Ål kommune",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 449885,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Møre og Romsdal",
+            "fylkesnummer": "15"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Sunndal",
+            "kommunenummer": "1563"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.77654,
+          "øst": 8.51766
+        },
+        "skrivemåte": "Ålvundelva",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 506282,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Rogaland",
+            "fylkesnummer": "11"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Sokndal",
+            "kommunenummer": "1111"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.35093,
+          "øst": 6.31173
+        },
+        "skrivemåte": "Ålgårdselva",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 330278,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestfold",
+            "fylkesnummer": "39"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Sandefjord",
+            "kommunenummer": "3907"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 59.33391,
+          "øst": 10.04883
+        },
+        "skrivemåte": "Åletjønnelva",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 937804,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Nordland",
+            "fylkesnummer": "18"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Fauske - Fuossko",
+            "kommunenummer": "1841"
+          },
+          {
+            "kommunenavn": "Sørfold",
+            "kommunenummer": "1845"
+          }
+        ],
+        "navneobjekttype": "Isbre",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 67.24143,
+          "øst": 16.06716
+        },
+        "skrivemåte": "Ålmåjalosjiegŋa",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Lulesamisk",
+        "stedsnummer": 866865,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Finnmark - Finnmárku - Finmarkku",
+            "fylkesnummer": "56"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Deatnu - Tana",
+            "kommunenummer": "5628"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 70.57533,
+          "øst": 28.0846
+        },
+        "skrivemåte": "Olmmoščuohppanjohka",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Nordsamisk",
+        "stedsnummer": 627291,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Kristiansand",
+            "kommunenummer": "4204"
+          }
+        ],
+        "navneobjekttype": "Tettbebyggelse",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.04878,
+          "øst": 7.69399
+        },
+        "skrivemåte": "Ålo",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 509109,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Holtålen",
+            "kommunenummer": "5026"
+          }
+        ],
+        "navneobjekttype": "Bygdelag (bygd)",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.84185,
+          "øst": 11.3013
+        },
+        "skrivemåte": "Ålen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 880284,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Rogaland",
+            "fylkesnummer": "11"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Eigersund",
+            "kommunenummer": "1101"
+          }
+        ],
+        "navneobjekttype": "Dal",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.62072,
+          "øst": 6.37303
+        },
+        "skrivemåte": "Ålega",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 452275,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Sunnfjord",
+            "kommunenummer": "4647"
+          }
+        ],
+        "navneobjekttype": "Bygdelag (bygd)",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.53035,
+          "øst": 6.23224
+        },
+        "skrivemåte": "Ålhus",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 312992,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Møre og Romsdal",
+            "fylkesnummer": "15"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Sunndal",
+            "kommunenummer": "1563"
+          }
+        ],
+        "navneobjekttype": "Bygdelag (bygd)",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.84001,
+          "øst": 8.52161
+        },
+        "skrivemåte": "Ålvund",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 862360,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Nordland",
+            "fylkesnummer": "18"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Steigen",
+            "kommunenummer": "1848"
+          }
+        ],
+        "navneobjekttype": "Bygdelag (bygd)",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 67.91929,
+          "øst": 15.1728
+        },
+        "skrivemåte": "Ålstad",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 260172,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Innlandet",
+            "fylkesnummer": "34"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Vestre Slidre",
+            "kommunenummer": "3452"
+          }
+        ],
+        "navneobjekttype": "Fjell",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.01773,
+          "øst": 8.97508
+        },
+        "skrivemåte": "Ålfjell",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 492764,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Bergen",
+            "kommunenummer": "4601"
+          }
+        ],
+        "navneobjekttype": "Fjell",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.37747,
+          "øst": 5.38713
+        },
+        "skrivemåte": "Ulriken",
+        "skrivemåtestatus": "vedtatt",
+        "språk": "Norsk",
+        "stedsnummer": 855750,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Fjaler",
+            "kommunenummer": "4646"
+          }
+        ],
+        "navneobjekttype": "Dal",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.28959,
+          "øst": 5.12234
+        },
+        "skrivemåte": "Åledalen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 493371,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Bremanger",
+            "kommunenummer": "4648"
+          }
+        ],
+        "navneobjekttype": "Bygdelag (bygd)",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 61.83933,
+          "øst": 5.67626
+        },
+        "skrivemåte": "Ålfoten",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 434265,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Alver",
+            "kommunenummer": "4631"
+          }
+        ],
+        "navneobjekttype": "Dal",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.56623,
+          "øst": 5.34027
+        },
+        "skrivemåte": "Åldalen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 651153,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Vestland",
+            "fylkesnummer": "46"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Alver",
+            "kommunenummer": "4631"
+          }
+        ],
+        "navneobjekttype": "Dal",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 60.778,
+          "øst": 5.14281
+        },
+        "skrivemåte": "Åløypet",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 469189,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Agder",
+            "fylkesnummer": "42"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Åmli",
+            "kommunenummer": "4217"
+          }
+        ],
+        "navneobjekttype": "Dal",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 58.79225,
+          "øst": 8.42219
+        },
+        "skrivemåte": "Ålmdalen",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 415417,
+        "stedstatus": "aktiv"
+      }
+    ]
+  }
+}

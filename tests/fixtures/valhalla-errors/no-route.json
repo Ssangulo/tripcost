@@ -1,0 +1,23 @@
+{
+  "recorded": "2026-12-04",
+  "request": {
+    "locations": [
+      {
+        "lat": 78.2232,
+        "lon": 15.6267
+      },
+      {
+        "lat": 78.0648,
+        "lon": 14.2335
+      }
+    ],
+    "costing": "auto"
+  },
+  "status": 400,
+  "body": {
+    "error_code": 442,
+    "error": "No path could be found for input",
+    "status_code": 400,
+    "status": "Bad Request"
+  }
+}

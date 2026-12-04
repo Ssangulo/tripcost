@@ -1,0 +1,119 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://api.kartverket.no/stedsnavn/v1/punkt?nord=63.4301&ost=10.4008&radius=500&koordsys=4258&utkoordsys=4258&treffPerSide=5",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "side": 1,
+      "sokeStreng": "nord=63.4301&ost=10.4008&radius=500&koordsys=4258&utkoordsys=4258&treffPerSide=5",
+      "totaltAntallTreff": 125,
+      "treffPerSide": 5,
+      "viserFra": 1,
+      "viserTil": 5
+    },
+    "navn": [
+      {
+        "meterFraPunkt": 129,
+        "navneobjekttype": "Skole",
+        "representasjonspunkt": {
+          "nord": 63.42896,
+          "øst": 10.40028
+        },
+        "stedsnavn": [
+          {
+            "navnestatus": "hovednavn",
+            "skrivemåte": "Bybroen videregående skole",
+            "skrivemåtestatus": "privat og prioritert",
+            "språk": "Norsk",
+            "stedsnavnnummer": 1
+          }
+        ],
+        "stedsnummer": 1091966,
+        "stedstatus": "aktiv"
+      },
+      {
+        "meterFraPunkt": 330,
+        "navneobjekttype": "Annen administrativ inndeling",
+        "representasjonspunkt": {
+          "nord": 63.42917,
+          "øst": 10.39452
+        },
+        "stedsnavn": [
+          {
+            "navnestatus": "historisk",
+            "skrivemåte": "Sør-Trøndelag fylke",
+            "skrivemåtestatus": "godkjent og prioritert",
+            "språk": "Norsk",
+            "stedsnavnnummer": 1
+          }
+        ],
+        "stedsnummer": 328026,
+        "stedstatus": "relikt"
+      },
+      {
+        "meterFraPunkt": 44,
+        "navneobjekttype": "Museum/galleri/bibliotek",
+        "representasjonspunkt": {
+          "nord": 63.43048,
+          "øst": 10.40106
+        },
+        "stedsnavn": [
+          {
+            "navnestatus": "hovednavn",
+            "skrivemåte": "Trondheim folkebibliotek",
+            "skrivemåtestatus": "godkjent og prioritert",
+            "språk": "Norsk",
+            "stedsnavnnummer": 1
+          },
+          {
+            "navnestatus": "hovednavn",
+            "skrivemåte": "Tråanten åålmehgærjagåetie",
+            "skrivemåtestatus": "vedtatt",
+            "språk": "Sørsamisk",
+            "stedsnavnnummer": 2
+          }
+        ],
+        "stedsnummer": 1084403,
+        "stedstatus": "aktiv"
+      },
+      {
+        "meterFraPunkt": 274,
+        "navneobjekttype": "Bruk",
+        "representasjonspunkt": {
+          "nord": 63.4277,
+          "øst": 10.39957
+        },
+        "stedsnavn": [
+          {
+            "navnestatus": "hovednavn",
+            "skrivemåte": "Bispeboligen",
+            "skrivemåtestatus": "godkjent og prioritert",
+            "språk": "Norsk",
+            "stedsnavnnummer": 1
+          }
+        ],
+        "stedsnummer": 361673,
+        "stedstatus": "aktiv"
+      },
+      {
+        "meterFraPunkt": 21,
+        "navneobjekttype": "Adressenavn",
+        "representasjonspunkt": {
+          "nord": 63.43027,
+          "øst": 10.40141
+        },
+        "stedsnavn": [
+          {
+            "navnestatus": "hovednavn",
+            "skrivemåte": "Kongens gate",
+            "skrivemåtestatus": "vedtatt",
+            "språk": "Norsk",
+            "stedsnavnnummer": 1
+          }
+        ],
+        "stedsnummer": 1022677,
+        "stedstatus": "aktiv"
+      }
+    ]
+  }
+}

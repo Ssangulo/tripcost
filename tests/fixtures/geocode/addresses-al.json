@@ -1,0 +1,362 @@
+{
+  "recorded": "2026-12-04",
+  "url": "https://ws.geonorge.no/adresser/v1/sok?sok=%C3%85l*&treffPerSide=10&utkoordsys=4258",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "treffPerSide": 10,
+      "side": 0,
+      "totaltAntallTreff": 10000,
+      "viserFra": 0,
+      "viserTil": 10,
+      "sokeStreng": "sok=%C3%85l*&treffPerSide=10&utkoordsys=4258",
+      "asciiKompatibel": true
+    },
+    "adresser": [
+      {
+        "adressenavn": "Øvre-Ålsvegen",
+        "adressetekst": "Eikro, Øvre-Ålsvegen 172",
+        "adressetilleggsnavn": "Eikro",
+        "adressekode": 1016,
+        "nummer": 172,
+        "bokstav": "",
+        "kommunenummer": "3328",
+        "kommunenavn": "ÅL",
+        "gardsnummer": 111,
+        "bruksnummer": 4,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "ÅL",
+        "postnummer": "3570",
+        "adressetekstutenadressetilleggsnavn": "Øvre-Ålsvegen 172",
+        "stedfestingverifisert": true,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 60.63343200313841,
+          "lon": 8.555415373394409
+        },
+        "oppdateringsdato": "2024-01-01T00:00:00",
+        "adresseid": "196797808",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      },
+      {
+        "adressenavn": "Øvre-Ålsvegen",
+        "adressetekst": "Styrkestad, Øvre-Ålsvegen 346",
+        "adressetilleggsnavn": "Styrkestad",
+        "adressekode": 1016,
+        "nummer": 346,
+        "bokstav": "",
+        "kommunenummer": "3328",
+        "kommunenavn": "ÅL",
+        "gardsnummer": 103,
+        "bruksnummer": 1,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "ÅL",
+        "postnummer": "3570",
+        "adressetekstutenadressetilleggsnavn": "Øvre-Ålsvegen 346",
+        "stedfestingverifisert": false,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 60.633600702694444,
+          "lon": 8.530410670136744
+        },
+        "oppdateringsdato": "2024-01-01T00:00:00",
+        "adresseid": "196797508",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      },
+      {
+        "adressenavn": "Ål idrettspark",
+        "adressetekst": "Ål idrettspark 1",
+        "adressetilleggsnavn": null,
+        "adressekode": 1144,
+        "nummer": 1,
+        "bokstav": "",
+        "kommunenummer": "3328",
+        "kommunenavn": "ÅL",
+        "gardsnummer": 110,
+        "bruksnummer": 535,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "ÅL",
+        "postnummer": "3570",
+        "adressetekstutenadressetilleggsnavn": "Ål idrettspark 1",
+        "stedfestingverifisert": true,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 60.630408500679344,
+          "lon": 8.571245042087568
+        },
+        "oppdateringsdato": "2024-01-01T00:00:00",
+        "adresseid": "196806076",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      },
+      {
+        "adressenavn": "Ål idrettspark",
+        "adressetekst": "Ål idrettspark 2",
+        "adressetilleggsnavn": null,
+        "adressekode": 1144,
+        "nummer": 2,
+        "bokstav": "",
+        "kommunenummer": "3328",
+        "kommunenavn": "ÅL",
+        "gardsnummer": 110,
+        "bruksnummer": 41,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "ÅL",
+        "postnummer": "3570",
+        "adressetekstutenadressetilleggsnavn": "Ål idrettspark 2",
+        "stedfestingverifisert": true,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 60.62989482897515,
+          "lon": 8.57093383922161
+        },
+        "oppdateringsdato": "2024-01-01T00:00:00",
+        "adresseid": "392289787",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      },
+      {
+        "adressenavn": "Ålgårdsheiå",
+        "adressetekst": "Ålgård Fotballklubb klubbhus, Ålgårdsheiå 27",
+        "adressetilleggsnavn": "Ålgård Fotballklubb klubbhus",
+        "adressekode": 1174,
+        "nummer": 27,
+        "bokstav": "",
+        "kommunenummer": "1122",
+        "kommunenavn": "GJESDAL",
+        "gardsnummer": 7,
+        "bruksnummer": 487,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "ÅLGÅRD",
+        "postnummer": "4331",
+        "adressetekstutenadressetilleggsnavn": "Ålgårdsheiå 27",
+        "stedfestingverifisert": true,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 58.77559030863739,
+          "lon": 5.8682159578776645
+        },
+        "oppdateringsdato": "2025-04-02T10:06:49",
+        "adresseid": "476293670",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      },
+      {
+        "adressenavn": "Øvre-Ålsvegen",
+        "adressetekst": "Øvre-Ålsvegen 10",
+        "adressetilleggsnavn": null,
+        "adressekode": 1016,
+        "nummer": 10,
+        "bokstav": "",
+        "kommunenummer": "3328",
+        "kommunenavn": "ÅL",
+        "gardsnummer": 111,
+        "bruksnummer": 181,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "ÅL",
+        "postnummer": "3570",
+        "adressetekstutenadressetilleggsnavn": "Øvre-Ålsvegen 10",
+        "stedfestingverifisert": true,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 60.63020091244872,
+          "lon": 8.554421700461438
+        },
+        "oppdateringsdato": "2024-01-01T00:00:00",
+        "adresseid": "196798428",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": {
+            "epsg": "EPSG:4258",
+            "lat": 60.62994720348456,
+            "lon": 14.554534857104992
+          }
+        }
+      },
+      {
+        "adressenavn": "Øvre-Ålsvegen",
+        "adressetekst": "Øvre-Ålsvegen 11",
+        "adressetilleggsnavn": null,
+        "adressekode": 1016,
+        "nummer": 11,
+        "bokstav": "",
+        "kommunenummer": "3328",
+        "kommunenavn": "ÅL",
+        "gardsnummer": 111,
+        "bruksnummer": 238,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "ÅL",
+        "postnummer": "3570",
+        "adressetekstutenadressetilleggsnavn": "Øvre-Ålsvegen 11",
+        "stedfestingverifisert": true,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 60.629790402307286,
+          "lon": 8.552749526602451
+        },
+        "oppdateringsdato": "2024-01-01T00:00:00",
+        "adresseid": "196798429",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      },
+      {
+        "adressenavn": "Øvre-Ålsvegen",
+        "adressetekst": "Øvre-Ålsvegen 12",
+        "adressetilleggsnavn": null,
+        "adressekode": 1016,
+        "nummer": 12,
+        "bokstav": "",
+        "kommunenummer": "3328",
+        "kommunenavn": "ÅL",
+        "gardsnummer": 111,
+        "bruksnummer": 1,
+        "festenummer": 25,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "ÅL",
+        "postnummer": "3570",
+        "adressetekstutenadressetilleggsnavn": "Øvre-Ålsvegen 12",
+        "stedfestingverifisert": false,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 60.63005290886337,
+          "lon": 8.553656098148679
+        },
+        "oppdateringsdato": "2024-01-01T00:00:00",
+        "adresseid": "196798430",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      },
+      {
+        "adressenavn": "Øvre-Ålsvegen",
+        "adressetekst": "Øvre-Ålsvegen 125",
+        "adressetilleggsnavn": null,
+        "adressekode": 1016,
+        "nummer": 125,
+        "bokstav": "",
+        "kommunenummer": "3328",
+        "kommunenavn": "ÅL",
+        "gardsnummer": 112,
+        "bruksnummer": 64,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "ÅL",
+        "postnummer": "3570",
+        "adressetekstutenadressetilleggsnavn": "Øvre-Ålsvegen 125",
+        "stedfestingverifisert": true,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 60.63134641480957,
+          "lon": 8.548480174956016
+        },
+        "oppdateringsdato": "2024-01-01T00:00:00",
+        "adresseid": "196797812",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      },
+      {
+        "adressenavn": "Øvre-Ålsvegen",
+        "adressetekst": "Øvre-Ålsvegen 132",
+        "adressetilleggsnavn": null,
+        "adressekode": 1016,
+        "nummer": 132,
+        "bokstav": "",
+        "kommunenummer": "3328",
+        "kommunenavn": "ÅL",
+        "gardsnummer": 107,
+        "bruksnummer": 36,
+        "festenummer": 0,
+        "undernummer": null,
+        "bruksenhetsnummer": [],
+        "objtype": "Vegadresse",
+        "poststed": "ÅL",
+        "postnummer": "3570",
+        "adressetekstutenadressetilleggsnavn": "Øvre-Ålsvegen 132",
+        "stedfestingverifisert": false,
+        "representasjonspunkt": {
+          "epsg": "EPSG:4258",
+          "lat": 60.63180862163947,
+          "lon": 8.549756845369934
+        },
+        "oppdateringsdato": "2024-01-01T00:00:00",
+        "adresseid": "196797785",
+        "atkomstpunkt": {
+          "oy": null,
+          "nodetat": null,
+          "sommer": null,
+          "vinter": null,
+          "generell": null
+        }
+      }
+    ]
+  }
+}

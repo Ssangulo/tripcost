@@ -1,0 +1,23 @@
+{
+  "recorded": "2026-12-04",
+  "request": {
+    "locations": [
+      {
+        "lat": 78.2232,
+        "lon": 15.6267
+      },
+      {
+        "lat": 59.9139,
+        "lon": 10.7522
+      }
+    ],
+    "costing": "auto"
+  },
+  "status": 400,
+  "body": {
+    "error_code": 154,
+    "error": "Path distance exceeds the max distance limit: 1500000 meters",
+    "status_code": 400,
+    "status": "Bad Request"
+  }
+}
