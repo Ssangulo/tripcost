@@ -313,7 +313,8 @@ Format of an entry:
 
 ### D-034 Map attribution line (flagged against D-025)
 - Date: 2026-12-04
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-04 ("OK to D-034 and D-035")
 - Decision: the map shows one small attribution line (OpenStreetMap/OpenFreeMap, Statens vegvesen
   NLOD, Kartverket). Nothing else about method or sources appears in the interface.
 - Why: those licences require visible attribution. D-025 (confirmed) keeps method and sources text
@@ -321,7 +322,8 @@ Format of an entry:
 
 ### D-035 Return trip with a route: price the reverse route (amends D-017 for route mode)
 - Date: 2026-12-04
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-04 ("OK to D-034 and D-035")
 - Decision: when tolls and ferries come from a route and the return switch is on, the way back is
   fetched as its own route and priced, instead of reusing the outbound amounts. Hand-entered
   extras keep D-017's behaviour.

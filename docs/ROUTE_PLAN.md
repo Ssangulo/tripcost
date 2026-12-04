@@ -59,11 +59,10 @@ the same fields".
    Trondheim, Nord-Jæren, Kristiansand). Prices from NVDB alone are labelled "estimate". [D-032]
 4. Ferry data: copied in by a scheduled job with source + date, while permission is requested. [D-033]
 
-## Open flags (proposed, need Daniel's OK)
-- **D-034, against D-025 (no method/sources text in the UI):** map data licences require a visible
-  attribution line on the map. Plan: one small attribution control on the map only.
-- **D-035, amends D-017:** with a route, the return trip fetches the reverse route and prices it,
-  because one-way stations and rush hours make the way back cost a different amount.
+5. Map attribution: one small attribution line on the map only, the single exception to D-025
+   (map data licences require it). [D-034]
+6. Return trip with a route: the way back is fetched as its own route and priced, because one-way
+   stations and rush hours make it cost a different amount (amends D-017 in route mode). [D-035]
 
 ## Architecture
 ```

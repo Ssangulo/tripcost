@@ -72,6 +72,8 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Map:** custom vector style matching the app (MapLibre + OpenFreeMap), light and dark. [D-031]
 - **Toll prices:** NVDB stations and rules + our own sourced price tables for the big city rings; NVDB-only prices are labelled "estimate". [D-032]
 - **Ferry prices:** the AutoPASS price list is copied in with source and date while permission is requested; no data = "price unknown", never 0. [D-033]
+- **Map attribution:** one small attribution line on the map, required by the data licences; the only exception to D-025. [D-034]
+- **Return trip with a route:** the way back is fetched and priced as its own route (amends D-017 in route mode). [D-035]
 - **Assumptions:** one tyre life for all sets in Phase 1 (per-type wear is Phase 2); every assumption is listed in `docs/ASSUMPTIONS.md` with how to fix it. [D-022]
 
 ## Phase 2 and beyond (end goal, not now)
