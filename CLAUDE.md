@@ -81,6 +81,7 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Unidentified tolls:** an OpenStreetMap toll gantry no station explains is shown as a "possible toll not identified" warning; it never changes the price. [D-046]
 - **Way back:** by default it leaves on arrival; the user can pick a return time. [D-047]
 - **Places:** Norway only for now; more countries are coming, so keep the country filter easy to widen. [D-048]
+- **Uncertain prices:** each toll/ferry item carries a small tag (estimate / price unknown / price list ended), no summary line. [D-050]
 
 ## Phase 2 and beyond (end goal, not now)
 - Calculate bom (road tolls) and ferje (ferries) automatically from the route.

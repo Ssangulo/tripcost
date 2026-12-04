@@ -505,3 +505,14 @@ Format of an entry:
   test checks the list against `data/tolls/projects/`.
 - Why: the page must stay quick and keep working with manual values (D-017). A browser cannot list
   a folder.
+
+### D-050 Uncertain prices are tagged on each item
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-04: "To show prices that are unknown make it a tag as you proposed."
+- Decision: in the route UI (R3), each toll passing and ferry crossing whose price is not certain
+  carries a small tag on that item: "estimate" (NVDB-only price, D-032), "price unknown" (D-033;
+  left out of the sum, never 0) or "price list ended" (D-042). There is no separate summary line
+  per route. The tag text is localised in en/nb/es (D-009).
+- Why: the tag sits next to the number it qualifies, so the user sees which item is uncertain
+  without a separate explanation, and no method text enters the UI (D-025).
