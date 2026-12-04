@@ -338,3 +338,27 @@ Format of an entry:
   `compute()` stays unchanged; every alternative route gets its full trip cost. Built in phases
   R0–R4, each its own Plan Mode session with agents (D-006).
 - Why: same separation as Phase 1 (D-011, D-012), so the route layer plugs into the existing model.
+
+### D-037 Toll charged direction derived from road geometry
+- Date: 2026-12-04
+- Status: proposed
+- Decision: for one-way stations, compute the heading of the NVDB road link at the station's
+  position (flipped for links running against metering and for "Mot metrering") and store it as
+  `chargedHeading`. Checked against rutepris `belastesKurs` and 5 hand-checked stations; stations
+  that can't be resolved count as two-way and are listed. Details: `docs/ROUTE_PLAN.md` → Phase R0.
+- Why: NVDB toll points carry no heading, and wrong direction = a toll charged or missed.
+
+### D-038 City toll tables are hand-curated, not scraped
+- Date: 2026-12-04
+- Status: proposed
+- Decision: one JSON per city project with validity periods and a source URL + checked date per
+  price; the refresh job opens a GitHub issue before a period expires and monthly as a re-check reminder.
+- Why: scraping div markup breaks silently; a wrong price that looks official is worse than a stale
+  one flagged as stale.
+
+### D-039 Data refresh job commits only small, green changes
+- Date: 2026-12-04
+- Status: proposed
+- Decision: weekly rebuild + tests; commit to `main` only if green and small (≤ 5 % stations/crossings
+  added or removed, no price moves > 50 %), otherwise open a PR for Daniel.
+- Why: keeps data fresh without letting a bad fetch publish wrong prices unseen.

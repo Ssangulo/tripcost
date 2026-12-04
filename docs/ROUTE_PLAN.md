@@ -177,3 +177,179 @@ come from the car preset, so the car name stays hidden (D-029). All text in en/n
 - Network tab: at most 1 router request per second; the page still works with manual values when
   routing is down.
 - Checked in en/nb/es, light/dark and a mobile width.
+
+---
+
+# Phase R0 plan (approved 2026-12-04, not started)
+
+
+## Context
+The route planner (`docs/ROUTE_PLAN.md`, D-030…D-036) needs three datasets in the repo before any
+pricing code or map can be built:
+1. Every toll station, with position, base prices, rush windows, hour rule and charged direction.
+2. Sourced price tables for the five big city rings (D-032).
+3. Every AutoPASS ferry crossing with prices and quay coordinates (D-033).
+
+R0 builds these with reproducible scripts, a scheduled refresh job and tests. It writes no UI and no
+pricing engine; those are R1–R3.
+
+Probes run in this session (2026-12-04) fixed the exact source formats.
+
+**NVDB type 45**
+- One page holds all 460 objects (1.5 MB). Loop until `returnert === 0`: the `neste` link is always
+  present, even on the last page.
+- WKT is **lat lon**, in two formats: `POINT Z (…)` and `POINT(…)`.
+- Prices, rush times, `Timesregel` (+ varighet, passeringsgruppe) and `Innkrevningsretning` (Med /
+  Mot metrering / Begge) are egenskaper.
+- `Bomstasjonstype`: 435 AutoPASS, 7 ferry charging points, 18 private roads.
+- The list endpoint returns the version valid today. Passing `tidspunkt=2027-01-01` returns next
+  year's versions.
+- **Direction can't be read from the object alone.** One-way stations need the bearing of their road
+  link, from `stedfesting.veglenkesekvensid` + `relativPosisjon` + `strekning.retning`.
+
+**NVDB 770/64**
+- 770 "Ferjesamband": 140 routes as sailing lines, joined to ferry-price routes on
+  `FDB_Ferjesambands_Id`. It holds no fares.
+- 64 "Ferjekai": 379 quays as points or polygons, with `NSR_Stopplace_ID`. Quays link to their route
+  through `inkluder=relasjoner`.
+
+**autopassferje.no/priser**
+- `var priceObject = […]` is valid JSON (WordPress `wp_localize_script`); robots.txt allows the page.
+- 125 routes, 795 crossings, 7,944 price rows.
+- Price fields: `full_pris` / `easygo` (−10 %) / `stl_firma_avtale` (−40 %) / `stl_privat_avtale`
+  (−50 %), each with `_nullutslipp` (zero-emission), `_bompenger` (toll share already included) and
+  `_bompenger_nullutslipp` variants.
+- Every row is valid until 2027-01-01; no 2027 prices are published yet.
+- Free crossings: 492 in zone "0". Varaldsøy–Årsnes is zone 0 but costs 48 kr.
+- Moss–Horten (Bastø) is not in the list.
+
+**City price pages** (verified 2026 prices; Oslo and Bergen have announced 2027 prices):
+- Fjellinjen (Oslo; prices in div markup, no table).
+- Ferde: Bergen, Nord-Jæren, Kristiansand.
+- Vegamot (Trondheim; 4 HTML tables).
+
+**rutepris** (MIT, 4 commits on 2026-11-12, about 106 tests):
+- Same approach (NVDB + company pages).
+- Each station has a charged heading `belastesKurs`, matched within 30 m and 70°.
+- It has no 2027 prices.
+- **Use it as an independent cross-check, not as a source.**
+
+## Decisions this plan makes (to log as `proposed`)
+- **D-037 Charged direction from road geometry.** At build time, for each one-way station, fetch its
+  road link from the NVDB road network and compute the heading of the link at `relativPosisjon`.
+  - If metering runs against the link (`strekning.retning = MOT`), flip it.
+  - If the station is "Mot metrering", flip it.
+  - Store the result as `chargedHeading` (degrees).
+  - Validate it two ways:
+    - against rutepris `belastesKurs` (target ≥ 95 % within 45°, every disagreement listed);
+    - against 5 hand-checked stations (e.g. Oslo Bygrensen, inbound).
+  - A station that can't be resolved gets `chargedHeading: null` and is treated as two-way, recorded
+    in the coverage report and as an assumption.
+- **D-038 City tables are hand-curated, not scraped.**
+  - One JSON file per project with validity periods, so 2027 prices can sit alongside 2026.
+  - Each price carries its source URL and the date checked.
+  - Scraping div markup breaks silently; a wrong price that looks official is worse than a stale one
+    flagged as stale.
+  - The refresh job opens a GitHub issue when a table's current period ends within 30 days, and
+    monthly as a reminder to re-check the pages (mid-year changes happen: Bergen EV prices from
+    25 Mar 2026, Nord-Jæren from 4 Aug 2026).
+- **D-039 Refresh job commits only small, green changes.**
+  - Weekly: rebuild both datasets → `node scripts/sources.mjs` → `node --test`.
+  - Commit to `main` only if tests pass and the change is "small": ≤ 5 % of stations or crossings
+    added or removed, and no price moves by more than 50 %.
+  - Otherwise it opens a PR for Daniel instead.
+  - Stated plainly: auto-commits mean prices update without Daniel seeing them, so the limits above
+    are the safeguard.
+- **Moss–Horten:** one hand-entered crossing from Bastø's price page, sourced like the city tables.
+
+## Files
+```
+scripts/lib/nvdb.mjs            fetch with X-Client, paging until returnert===0, WKT lat-lon parser, egenskap lookup
+scripts/build-tolls.mjs         NVDB 45 (+ tidspunkt=next 1 Jan) + road-link headings → data/tolls/stations.json
+scripts/build-ferries.mjs       priceObject + NVDB 770 + 64 → data/ferries/crossings.json
+scripts/check-tables.mjs        expiry / reminder check for data/tolls/projects/*.json (used by the workflow)
+data/tolls/stations.json        slim records: id, name, project, operatorId, lat, lon, road, type,
+                                small/large price, rush {small, large, windows[]}, hourRule {rule, minutes, group},
+                                direction {kind: both|with|against, chargedHeading}, validFrom/To; top-level source+licence
+data/tolls/projects/{oslo,bergen,trondheim,nord-jaeren,kristiansand}.json
+                                periods[] {validFrom, validTo, rush {days, windows, julyFree?},
+                                prices by fuel {petrol, diesel, ev, hydrogen} × {withoutTag, withTag} × {normal, rush},
+                                hourRule, monthlyCap (informational), stations: [NVDB ids or name rule], source {url, checked}}
+data/ferries/crossings.json     per crossing: routeId, routeName, county, operator, zone, from/to {name, lat, lon, quayId},
+                                tollIncluded, prices AP1/AP2/MC × {full, tag10, company40, private50} × {normal, zeroEmission}
+                                (+ toll share), validFrom/To; top-level source + "licence: not stated, permission requested"
+data/ferries/manual.json        Moss–Horten (Bastø), hand-entered with source
+data/ferries/routes.geojson     simplified NVDB 770 sailing lines for the map (NLOD), ~50 m tolerance
+docs/data-reports/tolls.md      generated: counts, missing prices, unresolved directions, rutepris comparison
+docs/data-reports/ferries.md    generated: matched/unmatched quays, free crossings, zone anomalies
+tests/data-tolls.test.js        schema, ≥ 440 AutoPASS stations, all in Norway bbox, prices ≥ 0, rush windows parse,
+                                one-way ⇒ heading or listed in the report, city tables: periods contiguous, every station id exists
+tests/data-ferries.test.js      schema, ≥ 780 crossings, zone 0 ⇒ price 0 except listed exceptions, tag10 ≈ 0.9 × full
+                                (ferry part), quay coordinates present or listed as unmatched
+.github/workflows/refresh-data.yml   weekly cron + manual trigger; D-039 limits; Node 20; issues via gh
+```
+**Shared files changed:**
+- `scripts/sources.mjs`: a new "Datasets" section lists each dataset's source, licence, date and
+  counts, and the city-table periods.
+- `docs/ASSUMPTIONS.md`:
+  - A-12: NVDB prices outside the city tables may be stale.
+  - A-13: monthly caps are not applied (a single trip).
+  - A-14: ferries outside AutoPASS are missing, except Moss–Horten.
+  - A-15: charged direction is derived from geometry; unresolved stations count as two-way.
+  - A-16: ferry data licence not stated.
+- `docs/DECISIONS.md`: D-037 to D-039.
+- `docs/ROUTE_PLAN.md`: R0 marked done.
+- `README.md`: data licences/attribution (NLOD text, autopassferje source).
+
+**Reuse:**
+- The `source {kind, text, url, date}` node shape from `data/countries/no.json`.
+- The test style of `tests/sources.test.js` and `tests/assumptions.test.js`.
+- No dependencies: Node's built-in `fetch`. `package.json` gains scripts `data:tolls`,
+  `data:ferries`, `data`.
+
+## Ferry quay matching
+- Crossing names are "A - B". Match each name to the 64 quays that belong to the route (via 770
+  relations), using normalised names (case, æøå, "ferjekai"/"kai" suffixes).
+- If that fails, fall back to Entur NSR stop places by name, using `ET-Client-Name`.
+- Florabassenget has 172 crossings in zone 34; match those through their quays the same way.
+- Unmatched crossings stay in the data with `from/to.lat = null`, are listed in the report, and later
+  price as "unknown" (never 0).
+
+## Agents (run in parallel, disjoint files)
+- **Agent A, tolls:**
+  - `scripts/lib/nvdb.mjs`, `build-tolls.mjs`, `stations.json`, the headings (D-037), the rutepris
+    cross-check, `tests/data-tolls.test.js` (station part), `docs/data-reports/tolls.md`.
+  - The rutepris comparison reads its `data/bomstasjoner.json` via raw.githubusercontent at report
+    time only; nothing of it is committed.
+- **Agent B, ferries:** `build-ferries.mjs` (imports `scripts/lib/nvdb.mjs` once A has it; A writes
+  that file first), `crossings.json`, `manual.json`, `routes.geojson`, `tests/data-ferries.test.js`,
+  `docs/data-reports/ferries.md`.
+- **Agent C, city tables:**
+  - The five `projects/*.json` from the official pages: 2026, plus 2027 where announced; takstgruppe
+    1 (small car) only.
+  - Station membership by NVDB ids, taken from `Navn bompengeanlegg` / `Operatør_Id` and, for
+    Trondheim's inner vs outer cordons, by station name.
+  - `scripts/check-tables.mjs`; the city-table part of the tolls test.
+- **Me, integration:** `sources.mjs` Datasets section, ASSUMPTIONS, DECISIONS, the workflow,
+  package.json scripts, README, ROUTE_PLAN status. Then run everything, review the agents' diffs,
+  spot-check prices by hand, and commit.
+
+**Waiting on Daniel (not blocking R0):** the two emails (Vegvesen route planner credentials,
+AutoPASS ferry data permission).
+
+## Verification
+- `npm run data` from a clean checkout regenerates byte-identical files. The scripts are
+  deterministic: sorted keys, rounded prices, no timestamps except the source date.
+- `node --test` passes: existing 20 tests + the new data tests.
+- **Manual spot checks:**
+  - **Toll prices:** Sandviken (Bergen) 38/70 kr base/rush in NVDB.
+  - **City tables:** Bergen diesel 38 (70) without a tag; Oslo diesel 42 (50) in 2026 and 44 (52)
+    in 2027.
+  - **Ferries:**
+    - Mortavika–Arsvågen AP1 is 178 kr with 74 kr toll included, and 167.6 kr with a tag.
+    - Svelvik–Verket AP1 is 51 kr.
+    - Lavik–Oppedal (1045) has quay coordinates.
+  - **Headings:** Oslo Bygrensen inbound; the agreement rate with rutepris is in the report.
+- **Workflow:** run once with `workflow_dispatch` on a branch to confirm it builds, tests and
+  commits/opens a PR, and that GitHub Pages redeploys after an Actions push.
+- The data reports read cleanly and list every gap.
