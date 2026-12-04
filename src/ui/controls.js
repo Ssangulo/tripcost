@@ -1,7 +1,7 @@
 // Input controls. Each slider pairs a large inline-editable value with a custom track
 // (Baymard: always pair a slider with a typed value). Type any value; the track covers the usual range.
 
-import { t, plain, num, unit, parse, decimalsOf } from './format.js';
+import { t, plain, num, unit, parse, decimalsOf, toDisplay, fromDisplay, converted } from './format.js';
 
 const RESET_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.5"/><path d="M3 2.5V5h2.5"/></svg>';
 const MINUS = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -49,7 +49,14 @@ function sourceText(node) {
  */
 export function slider(param, node, value, onChange) {
   const id = `in-${param.key}`;
-  const digits = decimalsOf(param.step);
+  // Money inputs are stored in the base currency and shown in the display currency (D-026).
+  const isMoney = /money/.test(param.unit || '');
+  const show = (v) => (isMoney ? toDisplay(v) : v);
+  const digits = (() => {
+    if (!isMoney || !converted()) return decimalsOf(param.step);
+    const s = toDisplay(param.step); // one step, in display units
+    return s >= 0.5 ? 0 : Math.min(3, Math.ceil(-Math.log10(s)));
+  })();
   const el = h('div', { class: 'ctl', 'data-key': param.key });
 
   const head = h('div', { class: 'ctl-head' });
@@ -106,21 +113,21 @@ export function slider(param, node, value, onChange) {
     const x = toT(param, cur);
     el.style.setProperty('--t', x);
     range.value = Math.round(x * P);
-    range.setAttribute('aria-valuetext', `${num(cur, digits)} ${unit(param.unit)}`);
+    range.setAttribute('aria-valuetext', `${num(show(cur), digits)} ${unit(param.unit)}`);
     // Grouped digits when reading (13,500), plain while typing (13500).
-    if (!fromInput) input.value = document.activeElement === input ? plain(cur, digits) : num(cur, digits);
+    if (!fromInput) input.value = document.activeElement === input ? plain(show(cur), digits) : num(show(cur), digits);
     fit();
     const changed = Math.abs(cur - def.value) > 1e-9;
     badge.dataset.kind = changed ? 'custom' : def.source.kind;
     badge.textContent = t(`kind.${badge.dataset.kind}`);
     badge.title = t('ctl.source');
     reset.hidden = !changed || !sourced;
-    reset.title = t('ctl.reset', { v: `${num(def.value, digits)} ${unit(param.unit)}` });
+    reset.title = t('ctl.reset', { v: `${num(show(def.value), digits)} ${unit(param.unit)}` });
     reset.setAttribute('aria-label', reset.title);
   };
   const paintDefault = () => {
     tick.style.left = `${toT(param, def.value) * 100}%`;
-    tick.title = t('ctl.default', { v: num(def.value, digits) });
+    tick.title = t('ctl.default', { v: num(show(def.value), digits) });
   };
   const commit = (v, fromInput = false) => {
     cur = v;
@@ -144,7 +151,7 @@ export function slider(param, node, value, onChange) {
   input.addEventListener('input', () => {
     const v = parse(input.value);
     fit();
-    if (Number.isFinite(v) && v >= 0) commit(v, true);
+    if (Number.isFinite(v) && v >= 0) commit(isMoney ? fromDisplay(v) : v, true);
   });
   input.addEventListener('blur', () => paint());
   input.addEventListener('keydown', (e) => {
@@ -154,7 +161,7 @@ export function slider(param, node, value, onChange) {
       commit(Math.max(0, snap(param, cur + (e.key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 10 : 1) * param.step)));
     }
   });
-  input.addEventListener('focus', () => { input.value = plain(cur, digits); fit(); input.select(); });
+  input.addEventListener('focus', () => { input.value = plain(show(cur), digits); fit(); input.select(); });
   reset.addEventListener('click', () => commit(def.value));
 
   paintDefault();

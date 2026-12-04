@@ -21,6 +21,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-08 national average fuel price | accepted limitation |
 | A-09 one consumption figure per season | accepted limitation |
 | A-10 tyre ageing not modelled | open, Phase 2 |
+| A-11 fixed EUR exchange rate | open, see BACKLOG B-01 |
 
 ---
 
@@ -104,3 +105,15 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   With three sets in rotation, each set covers only part of the year's km.
 - **Impact:** if sets are retired on age, the real cost/km is higher than price ÷ km.
 - **How to fix (Phase 2):** tyre cost per km = price ÷ min(life km, max age × km per year on that set).
+
+### A-11 EUR exchange rate fixed at 1 EUR = 10.677 NOK (Norges Bank, 3 Dec 2026)
+- **Where:** `data/countries/no.json` → `exchangeRates.EUR`
+- **Why assumed:** Daniel asked for a NOK/EUR switch using the current rate, fixed for now (2026-12-04).
+  The rate is Norges Bank's official daily rate (spot, ECB concertation 14:15 CET), fetched from its
+  open API. The page states the rate and its date whenever EUR is shown.
+- **Impact:** every amount shown in EUR drifts with the exchange rate. EUR/NOK moves about
+  ±1–3% in a typical month, and every euro figure is off by the same percentage. NOK figures are
+  unaffected: all calculations run in NOK.
+- **How to fix:** see `docs/BACKLOG.md` → B-01 (daily automatic update). Until then, update by hand:
+  `curl "https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=1&locale=en"`,
+  put the last value and its date in `exchangeRates.EUR`, then run `node scripts/sources.mjs`.

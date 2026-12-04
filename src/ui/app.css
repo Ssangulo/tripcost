@@ -296,3 +296,51 @@ details.adv > summary:hover { color: var(--ink); }
   .mini { display: flex; }
   .mini.show { transform: none; }
 }
+
+/* ---------- Share ---------- */
+.result-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer;
+  padding: 6px 12px 6px 10px; border-radius: 999px; font-size: var(--fs-sm); font-weight: 500;
+  background: rgb(255 255 255 / 0.08); color: var(--panel-ink);
+  transition: background var(--dur) var(--ease);
+}
+.share-btn:hover { background: rgb(255 255 255 / 0.16); }
+.fx { margin: var(--s-4) 0 0; font-size: 11.5px; color: var(--panel-faint); line-height: 1.45; }
+
+dialog.share {
+  width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+  padding: var(--s-5); border: 0; border-radius: var(--r-lg);
+  background: light-dark(#ffffff, #1a1b1e); color: var(--ink);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+dialog.share::backdrop { background: rgb(17 17 19 / 0.55); backdrop-filter: blur(2px); }
+dialog.share[open] { animation: share-in 180ms var(--ease-out); }
+@keyframes share-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { dialog.share[open] { animation: none; } }
+.share-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s-4); }
+.share-title { margin: 0; font: 600 var(--fs-xl)/1.2 var(--display); }
+.share-preview { display: block; width: 100%; height: auto; border-radius: var(--r-md); background: var(--panel); }
+.share-link { margin-top: var(--s-4); }
+.share-link input {
+  width: 100%; font: 400 var(--fs-sm)/1.4 var(--sans); color: var(--muted); background: var(--sunken);
+  border: 0; border-radius: var(--r-sm); padding: 9px 12px; text-overflow: ellipsis;
+}
+.share-link input:focus { outline: 2px solid var(--ink); outline-offset: 0; color: var(--ink); }
+.share-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); }
+.btn {
+  flex: 1 1 auto; border: 0; cursor: pointer; padding: 11px 16px; border-radius: var(--r-md);
+  font-size: var(--fs-md); font-weight: 500; background: var(--sunken); color: var(--ink);
+  transition: background var(--dur) var(--ease);
+}
+.btn:hover { background: var(--hover); }
+.btn-primary { background: var(--ink); color: var(--on-ink); }
+.btn-primary:hover { background: light-dark(#2e3338, #d4d6da); }
+.share-status { margin: var(--s-3) 0 0; min-height: 1.4em; font-size: var(--fs-sm); color: var(--muted); }
+
+/* Narrow phones: two switches + theme must fit beside the mark */
+@media (max-width: 480px) {
+  .top { gap: var(--s-2); }
+  .brand span { display: none; }
+  .seg button { padding: 5px 8px; }
+}

@@ -228,3 +228,33 @@ Format of an entry:
   test; assumptions: `docs/ASSUMPTIONS.md`. Per-value sources stay available behind each badge,
   except for example inputs such as distance.
 - Why: the tool should feel like a product; the transparency moves to the repository.
+
+### D-026 Display currency switch NOK / EUR at a fixed official rate
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-04 ("make a switch next to languages that lets you use euro also - use
+  the current conversion and leave it fixed for now and write this pending fix for the future")
+- Decision: a NOK/EUR switch beside the language switch. The model always computes in the country's
+  own currency (NOK); conversion happens only at display and input (`src/ui/format.js`). Links store
+  NOK values plus `cur=EUR`. The rate is Norges Bank's official rate of 3 Dec 2026 (1 EUR = 10.677 NOK),
+  stated on the page whenever EUR is shown. Per-km amounts show 3 decimals in EUR. Automatic daily
+  updating is pending: A-11, BACKLOG B-01.
+- Why: Spain is the next market; a fixed, dated, official rate is honest until automation exists.
+
+### D-027 Share card
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-04 ("Lets make a share card! that sends the trip cost")
+- Decision: the result can be shared as a card with the trip cost. How it works is D-028.
+- Why: sharing the cost (e.g. splitting a trip with friends) is the natural next step after
+  calculating it.
+
+### D-028 How sharing works
+- Date: 2026-12-04
+- Status: proposed
+- Decision: a Share button in the result panel opens a dialog with a 1200×630 card drawn in the
+  browser (`src/ui/card.js`, pump-display style). Phones get the native share sheet with the image,
+  text and link. Every device can copy the link and summary, or download the image. A pasted link
+  previews with one generic card (`og.png`, rendered from `scripts/og.html`): a static site can't
+  produce a preview per trip (BACKLOG B-02).
+- Why: works on GitHub Pages with no server; the image looks like the product.

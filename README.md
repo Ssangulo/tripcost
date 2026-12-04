@@ -32,6 +32,7 @@ Tests (Node 20+): `node --test`
 | `docs/METHODS.md` | the formulas |
 | `docs/SOURCES.md` | every default and its source (generated: `node scripts/sources.mjs`) |
 | `docs/ASSUMPTIONS.md` | every assumption, its impact, and how to replace it |
+| `docs/BACKLOG.md` | pending fixes and future work |
 | `docs/DECISIONS.md` | decision log (what, why, when, confirmed or not) |
 | `DESIGN.md` | design system |
 | `vendor/` | self-hosted Barlow fonts + third-party licences |

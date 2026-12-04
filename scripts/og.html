@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Renders the generic link-preview card. Rebuild og.png (from the repo root, with a local server):
+     python3 -m http.server 8765 &   then screenshot http://127.0.0.1:8765/scripts/og.html at 1200x630.
+     Add ?trip to render a sample trip card instead (for checking the share-card layout). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../src/ui/tokens.css">
+<style>html,body{margin:0;background:#1c2024}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { drawGenericCard, drawTripCard, loadCardFonts } from '../src/ui/card.js';
+await loadCardFonts();
+const c = document.getElementById('c');
+if (location.search.includes('trip')) {
+  drawTripCard(c, {
+    brand: 'Tripcost', site: 'ssangulo.github.io/tripcost', car: 'VW Passat B6 Variant 1.9 TDI (BKC), 2006',
+    heading: 'This trip costs you', total: 'kr 1,477',
+    thesis: { strong: '1.9×', rest: 'what you pay at the pump (kr 777).' },
+    parts: [
+      { label: 'Fuel', amount: 'kr 777', share: 777 / 1477, color: '#338ced' },
+      { label: 'Tyres', amount: 'kr 75', share: 75 / 1477, color: '#e76624' },
+      { label: 'Wear & maintenance', amount: 'kr 445', share: 445 / 1477, color: '#00a888' },
+      { label: 'Tolls, ferries & parking', amount: 'kr 180', share: 180 / 1477, color: '#d28e05', dark: true },
+    ],
+    meta: '500 km one way, kr 492 each for 3',
+  });
+} else {
+  drawGenericCard(c, { brand: 'Tripcost', site: 'ssangulo.github.io/tripcost', title: 'What does this trip really cost?',
+    lede: 'Fuel is only part of it. Tyres, wear and the car itself add up.' });
+}
+document.body.dataset.ready = '1';
+</script></body></html>

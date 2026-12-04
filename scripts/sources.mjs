@@ -39,6 +39,12 @@ Formulas are in \`docs/METHODS.md\`.
 | Input | Default (bounds) | Kind | Source |
 |---|---|---|---|
 ${[...rows('summer'), ...rows('winter')].join('\n')}
+
+## Exchange rates
+
+| Currency | Rate | Kind | Source |
+|---|---|---|---|
+${Object.entries(country.exchangeRates || {}).map(([c, n]) => `| ${c} | 1 ${c} = ${n.value} ${country.currency} | ${n.source.kind} | ${esc(n.source.text)} [${new URL(n.source.url).hostname}](${n.source.url}) |`).join('\n')}
 `;
 }
 

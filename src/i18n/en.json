@@ -78,5 +78,20 @@
   "result.fig.perPerson": "Per person",
   "result.fig.people": "{n} people",
   "result.fig.range": "Likely range",
-  "result.fig.rangeWhy": "from estimates"
+  "result.fig.rangeWhy": "from estimates",
+  "currency.label": "Currency",
+  "currency.rate": "1 {cur} = {rate} {base} ({source}, {date})",
+  "result.fx": "Converted at 1 {cur} = {rate} {base}, the {source} rate of {date}. Not updated automatically yet.",
+  "share.button": "Share",
+  "share.title": "Share this trip",
+  "share.native": "Share",
+  "share.copy": "Copy link",
+  "share.download": "Download image",
+  "share.close": "Close",
+  "share.copied": "Link and summary copied.",
+  "share.copyFailed": "Couldn't copy. Select the link above and copy it by hand.",
+  "share.failed": "Couldn't open sharing on this device. Copy the link instead.",
+  "share.text": "This {km} trip really costs {total}: {x} what you pay at the pump ({fuel}).",
+  "share.perPerson": " Split {n} ways, that is {pp} each.",
+  "card.each": "{pp} each for {n}"
 }

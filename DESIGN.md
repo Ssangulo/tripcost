@@ -29,6 +29,12 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
 - **No method/sources text in the interface.** Formulas live in `docs/METHODS.md`, defaults and
   sources in the generated `docs/SOURCES.md`, assumptions in `docs/ASSUMPTIONS.md` (D-025).
 
+- **Share card** (D-027): the same pump display, redrawn at 1200×630 on a canvas
+  (`src/ui/card.js`), so the shared image looks like the product. The link-preview card (`og.png`)
+  carries no numbers, because it is shown for every link.
+- **Currency** (D-026): NOK/EUR sits beside the language switch. Codes, not symbols, because "kr" is
+  also SEK/DKK. The panel states the rate and its date whenever EUR is shown.
+
 ## Tokens
 | role | light | dark |
 |---|---|---|

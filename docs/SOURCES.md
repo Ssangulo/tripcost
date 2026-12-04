@@ -22,3 +22,9 @@ Formulas are in `docs/METHODS.md`.
 | Other fixed costs | 1,500 NOK/yr (1,000–3,000) | assumption | [A-06] Daniel's rough estimate: about 1,500 NOK/yr for EU-kontroll (every 2nd year), parking, washing and yearly rust spraying. Not itemised. Fix: docs/ASSUMPTIONS.md. |
 | Kilometres per year | 13,500 km/yr | owner | [A-04] ~13,500 km/yr as stated in the owner's Passat service records. The odometer span 163,000 km (15 Feb 2025) to 185,060 km (15 Nov 2026) gives ~12,600 km/yr; not yet resolved. |
 | Consumption (winter) | 6.5 L/100 km | owner | Daniel: winter use goes up to about 6.5. |
+
+## Exchange rates
+
+| Currency | Rate | Kind | Source |
+|---|---|---|---|
+| EUR | 1 EUR = 10.677 NOK | official | Norges Bank daily exchange rate (spot, ECB concertation 14:15 CET), 3 Dec 2026: 1 EUR = 10.677 NOK. [A-11] Fixed in the data; not updated automatically yet. [data.norges-bank.no](https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=5&locale=en) |

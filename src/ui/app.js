@@ -1,6 +1,7 @@
 import { compute, range, relativeBounds } from '../model/cost.js';
 import { PARAMS, PARAM, defaultNodes } from '../model/defaults.js';
-import { t, loadStrings, setLocale, money, moneyRange, num } from './format.js';
+import { t, loadStrings, setLocale, money, moneyRange, moneyPerKm, num } from './format.js';
+import { openShare } from './share.js';
 import { slider, toggle, stepper, segmented } from './controls.js';
 
 const CAR_URL = 'data/cars/passat_b6_bkc.json';
@@ -15,7 +16,7 @@ const h = (tag, cls, text) => {
   return el;
 };
 
-const state = { lang: 'en', season: 'summer', values: {}, theme: 'auto' };
+const state = { lang: 'en', season: 'summer', values: {}, theme: 'auto', currency: 'NOK' };
 let car, country, nodes;
 const ctl = {}; // key -> control API
 
@@ -31,6 +32,17 @@ function pickLang() {
   return 'en';
 }
 
+/** Display currencies: the country's own plus any with a stored exchange rate (D-026). */
+const currencies = () => [country.currency, ...Object.keys(country.exchangeRates || {})];
+
+function pickCurrency() {
+  const ok = currencies();
+  const q = new URLSearchParams(location.search).get('cur');
+  if (ok.includes(q)) return q;
+  try { const s = localStorage.getItem('tripcost.currency'); if (ok.includes(s)) return s; } catch {}
+  return country.currency;
+}
+
 function readUrl() {
   const q = new URLSearchParams(location.search);
   if (q.get('season') === 'winter') state.season = 'winter';
@@ -44,25 +56,31 @@ function readUrl() {
   }
 }
 
+/** Query string of the current state. Values stay in the base currency whatever is displayed. */
+function stateQuery() {
+  const q = new URLSearchParams();
+  q.set('lang', state.lang);
+  if (state.currency !== country.currency) q.set('cur', state.currency);
+  if (state.season !== 'summer') q.set('season', state.season);
+  for (const p of PARAMS) {
+    const v = state.values[p.key];
+    if (v === nodes[p.key].value) continue;
+    q.set(p.key, p.type === 'bool' ? (v ? '1' : '0') : String(Number(v.toFixed(6))));
+  }
+  return q;
+}
+const shareUrl = () => `${location.origin}${location.pathname}?${stateQuery()}`;
+
 let urlTimer;
 function writeUrl() {
   clearTimeout(urlTimer);
-  urlTimer = setTimeout(() => {
-    const q = new URLSearchParams();
-    q.set('lang', state.lang);
-    if (state.season !== 'summer') q.set('season', state.season);
-    for (const p of PARAMS) {
-      const v = state.values[p.key];
-      if (v === nodes[p.key].value) continue;
-      q.set(p.key, p.type === 'bool' ? (v ? '1' : '0') : String(v));
-    }
-    history.replaceState(null, '', `${location.pathname}?${q}`);
-  }, 250);
+  urlTimer = setTimeout(() => history.replaceState(null, '', `${location.pathname}?${stateQuery()}`), 250);
 }
 
 async function init() {
   [car, country] = await Promise.all([CAR_URL, `data/countries/${'no'}.json`].map((u) => fetch(u).then((r) => r.json())));
   state.lang = pickLang();
+  state.currency = pickCurrency();
   readUrl();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
   await setLang(state.lang);
@@ -72,8 +90,29 @@ async function setLang(lang) {
   state.lang = lang;
   try { localStorage.setItem('tripcost.lang', lang); } catch {}
   await loadStrings(lang);
-  setLocale(country.locales[lang], country.currency);
+  applyCurrency();
   document.documentElement.lang = lang === 'nb' ? 'nb' : lang;
+  renderAll();
+  writeUrl();
+}
+
+/** "1 EUR = 10.677 NOK (Norges Bank, 3 Dec 2026)" in the current language. */
+function fxText(key, cur, fx) {
+  const date = new Intl.DateTimeFormat(country.locales[state.lang], { day: 'numeric', month: 'short', year: 'numeric' })
+    .format(new Date(fx.source.date));
+  return t(key, { cur, rate: num(fx.value, 3), base: country.currency, source: 'Norges Bank', date });
+}
+
+function applyCurrency() {
+  const fx = country.exchangeRates?.[state.currency];
+  // Stored rate is base units per foreign unit (NOK per EUR); display needs the inverse.
+  setLocale(country.locales[state.lang], state.currency, fx ? 1 / fx.value : 1);
+}
+
+function setCurrency(cur) {
+  state.currency = cur;
+  try { localStorage.setItem('tripcost.currency', cur); } catch {}
+  applyCurrency();
   renderAll();
   writeUrl();
 }
@@ -102,6 +141,19 @@ function renderHeader() {
     b.lang = l;
     b.addEventListener('click', () => { if (l !== state.lang) setLang(l); });
     lang.append(b);
+  }
+
+  const cur = $('#cur');
+  cur.setAttribute('aria-label', t('currency.label'));
+  cur.innerHTML = '';
+  for (const c of currencies()) {
+    const b = h('button', null, c);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(c === state.currency));
+    const fx = country.exchangeRates?.[c];
+    if (fx) b.title = fxText('currency.rate', c, fx);
+    b.addEventListener('click', () => { if (c !== state.currency) setCurrency(c); });
+    cur.append(b);
   }
 
   const th = $('#theme');
@@ -252,7 +304,10 @@ function renderResultShell() {
   const r = $('#result');
   r.setAttribute('aria-label', t('result.heading'));
   r.innerHTML = `
-    <p class="result-heading"></p>
+    <div class="result-top">
+      <p class="result-heading"></p>
+      <button type="button" class="share-btn" id="share-btn"></button>
+    </div>
     <p class="hero" id="hero"></p>
     <p class="thesis" id="thesis"></p>
     <div class="bar" id="bar" role="img"></div>
@@ -262,10 +317,59 @@ function renderResultShell() {
       <span class="own-label"></span>
       <span class="own-amt" id="own-amt"></span>
       <span class="own-note" id="own-note"></span>
-    </div>`;
+    </div>
+    <p class="fx" id="fx"></p>`;
   r.querySelector('.result-heading').textContent = t('result.heading');
   r.querySelector('.own-label').textContent = t('result.withOwnership');
+  const sb = r.querySelector('#share-btn');
+  sb.innerHTML = `${SHARE_ICON}<span>${t('share.button')}</span>`;
+  sb.addEventListener('click', share);
+  const fx = country.exchangeRates?.[state.currency];
+  r.querySelector('#fx').hidden = !fx;
+  if (fx) r.querySelector('#fx').textContent = fxText('result.fx', state.currency, fx);
   shown = 0;
+}
+
+const SHARE_ICON = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2.5M5 5l3-3 3 3"/><path d="M3 8.5v4a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-4"/></svg>';
+
+let last = null; // latest computed result, for sharing
+
+/** Build the share text + card from the latest result and open the share dialog. */
+function share() {
+  if (!last) return;
+  const r = last;
+  const km = `${num(r.km)} km`;
+  const x = `${num(r.marginal / (r.fuelOnly || 1), 1)}×`;
+  let text = t('share.text', { km, total: money(r.marginal), x, fuel: money(r.fuelOnly) });
+  if (r.people > 1) text += t('share.perPerson', { n: r.people, pp: money(r.perPerson.marginal) });
+  const dir = t(state.values.roundTrip ? 'result.return' : 'result.oneWay');
+  const meta = [`${km} ${dir}`];
+  if (r.people > 1) meta.push(t('card.each', { pp: money(r.perPerson.marginal), n: r.people }));
+  const panelColour = { fuel: '#338ced', tyres: '#e76624', wear: '#00a888', extras: '#d28e05' };
+  const thesis = t('result.thesis', { x: '\u0000', fuel: money(r.fuelOnly) }).split('\u0000');
+  openShare({
+    title: `${t('app.name')}: ${money(r.marginal)}`,
+    text,
+    url: shareUrl(),
+    filename: `tripcost-${Math.round(r.km)}km.png`,
+    card: {
+      brand: t('app.name'),
+      site: location.host + location.pathname.replace(/\/$/, ''),
+      car: car.name,
+      heading: t('result.heading'),
+      total: money(r.marginal),
+      thesis: { strong: `${thesis[0]}${x}`.trim(), rest: thesis[1].trim() },
+      parts: COMPONENTS.map((c) => ({
+        label: t(`comp.${c}`), amount: money(r.trip[c]), share: r.marginal ? r.trip[c] / r.marginal : 0,
+        color: panelColour[c], dark: c === 'extras',
+      })),
+      meta: meta.join(', '),
+    },
+    labels: {
+      heading: t('share.title'), native: t('share.native'), copy: t('share.copy'), download: t('share.download'),
+      close: t('share.close'), copied: t('share.copied'), copyFailed: t('share.copyFailed'), failed: t('share.failed'),
+    },
+  });
 }
 
 function bounds() {
@@ -280,8 +384,9 @@ function bounds() {
 function update() {
   const v = state.values;
   const r = compute(v);
+  last = r;
   const rg = range(v, bounds());
-  const pk = (x) => money(x, 2);
+  const pk = (x) => moneyPerKm(x);
 
   // Group headers: live per-km rate of each component
   const setRate = (id, html) => { if (groupRate[id]) groupRate[id].innerHTML = html; };
@@ -377,12 +482,12 @@ function renderReceipt(r) {
     sw.style.setProperty('--c', `var(--p-${c})`);
     const name = h('span', 'name', t(`comp.${c}`));
     if (c === 'wear' && placeholder) name.append(h('span', 'tag', t('kind.placeholder')));
-    const pk = h('span', 'pk', c === 'extras' ? '' : `${money(r.perKm[c], 2)}/km`);
+    const pk = h('span', 'pk', c === 'extras' ? '' : `${moneyPerKm(r.perKm[c])}/km`);
     li.append(sw, name, h('span', 'lead'), pk, h('span', 'amt', money(r.trip[c])));
     ul.append(li);
   }
   const tot = h('li', 'total');
-  tot.append(h('span'), h('span', 'name', t('result.total')), h('span', 'lead'), h('span', 'pk', `${money(r.perKm.marginal, 2)}/km`), h('span', 'amt', money(r.marginal)));
+  tot.append(h('span'), h('span', 'name', t('result.total')), h('span', 'lead'), h('span', 'pk', `${moneyPerKm(r.perKm.marginal)}/km`), h('span', 'amt', money(r.marginal)));
   ul.append(tot);
 }
 

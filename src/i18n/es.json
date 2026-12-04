@@ -78,5 +78,20 @@
   "result.fig.perPerson": "Por persona",
   "result.fig.people": "{n} personas",
   "result.fig.range": "Rango probable",
-  "result.fig.rangeWhy": "según estimaciones"
+  "result.fig.rangeWhy": "según estimaciones",
+  "currency.label": "Moneda",
+  "currency.rate": "1 {cur} = {rate} {base} ({source}, {date})",
+  "result.fx": "Convertido a 1 {cur} = {rate} {base}, tipo de {source} del {date}. Aún no se actualiza automáticamente.",
+  "share.button": "Compartir",
+  "share.title": "Comparte este viaje",
+  "share.native": "Compartir",
+  "share.copy": "Copiar enlace",
+  "share.download": "Descargar imagen",
+  "share.close": "Cerrar",
+  "share.copied": "Enlace y resumen copiados.",
+  "share.copyFailed": "No se pudo copiar. Selecciona el enlace de arriba y cópialo a mano.",
+  "share.failed": "No se pudo abrir el menú de compartir en este dispositivo. Copia el enlace.",
+  "share.text": "Este viaje de {km} cuesta en realidad {total}: {x} lo que pagas en la gasolinera ({fuel}).",
+  "share.perPerson": " Entre {n}, son {pp} por persona.",
+  "card.each": "{pp} por persona, entre {n}"
 }

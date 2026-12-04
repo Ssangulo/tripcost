@@ -48,5 +48,17 @@
         "date": "2026-12-04"
       }
     }
+  },
+  "exchangeRates": {
+    "EUR": {
+      "value": 10.677,
+      "unit": "NOK per EUR",
+      "source": {
+        "kind": "official",
+        "text": "Norges Bank daily exchange rate (spot, ECB concertation 14:15 CET), 3 Dec 2026: 1 EUR = 10.677 NOK. [A-11] Fixed in the data; not updated automatically yet.",
+        "url": "https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=5&locale=en",
+        "date": "2026-12-03"
+      }
+    }
   }
 }

@@ -78,5 +78,20 @@
   "result.fig.perPerson": "Per person",
   "result.fig.people": "{n} personer",
   "result.fig.range": "Trolig spenn",
-  "result.fig.rangeWhy": "fra anslag"
+  "result.fig.rangeWhy": "fra anslag",
+  "currency.label": "Valuta",
+  "currency.rate": "1 {cur} = {rate} {base} ({source}, {date})",
+  "result.fx": "Omregnet med 1 {cur} = {rate} {base}, {source} sin kurs {date}. Oppdateres ikke automatisk ennå.",
+  "share.button": "Del",
+  "share.title": "Del turen",
+  "share.native": "Del",
+  "share.copy": "Kopier lenke",
+  "share.download": "Last ned bilde",
+  "share.close": "Lukk",
+  "share.copied": "Lenke og sammendrag kopiert.",
+  "share.copyFailed": "Kunne ikke kopiere. Marker lenken over og kopier den selv.",
+  "share.failed": "Kunne ikke åpne deling på denne enheten. Kopier lenken i stedet.",
+  "share.text": "Denne turen på {km} koster egentlig {total}: {x} det du betaler på pumpen ({fuel}).",
+  "share.perPerson": " Delt på {n} blir det {pp} hver.",
+  "card.each": "{pp} hver, delt på {n}"
 }
