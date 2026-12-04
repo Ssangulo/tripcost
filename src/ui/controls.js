@@ -44,8 +44,11 @@ function sourceText(node) {
 }
 
 /**
- * Slider + inline number. `param` from PARAMS; `node` = default data node; `onChange(key, value)`.
- * Returns { el, set(value), setNode(node) }.
+ * Slider + inline number. `param` from PARAMS; `node` = default data node;
+ * `onChange(key, value, { reset })` (reset: true when the reset button restored the node's value).
+ * Returns { el, set(value), setNode(node), setHint(text|null) }.
+ * A node of kind 'example' shows no badge, notch, reset or source; `setNode` can switch a slider
+ * between example and sourced (e.g. a 'route' node, D-053), so all of them are built up front.
  */
 export function slider(param, node, value, onChange) {
   const id = `in-${param.key}`;
@@ -63,11 +66,10 @@ export function slider(param, node, value, onChange) {
   const label = h('label', { class: 'ctl-label', for: id });
   label.textContent = t(`param.${param.key}`);
   // Example defaults (e.g. trip distance) are the user's own input: no badge, notch, reset or source.
-  const sourced = node.source.kind !== 'example';
+  const isSourced = (n) => n.source.kind !== 'example';
   const badge = h('button', { class: 'badge', type: 'button', 'aria-expanded': 'false' });
   const reset = h('button', { class: 'ctl-reset', type: 'button', hidden: true }, RESET_ICON);
-  head.append(label, h('span', { class: 'spacer' }));
-  if (sourced) head.append(reset, badge);
+  head.append(label, h('span', { class: 'spacer' }), reset, badge);
 
   const val = h('div', { class: 'ctl-value' });
   const input = h('input', {
@@ -83,19 +85,16 @@ export function slider(param, node, value, onChange) {
     class: 'ctl-range', type: 'range', min: 0, max: P, step: 1, tabindex: 0,
     'aria-label': t(`param.${param.key}`),
   });
-  const tick = h('span', { class: 'ctl-tick', hidden: !sourced });
+  const tick = h('span', { class: 'ctl-tick' });
   track.append(tick, range);
   el.append(head, val, track);
-  const hintKey = `param.${param.key}.hint`;
-  if (t(hintKey) !== hintKey) {
-    const hint = h('p', { class: 'ctl-hint' });
-    hint.textContent = t(hintKey);
-    el.append(hint);
-  }
+  const hint = hintEl(param.key);
+  el.append(hint.el);
   let src = sourceText(node);
-  if (sourced) el.append(src);
+  el.append(src);
   badge.setAttribute('aria-controls', src.id);
   badge.addEventListener('click', () => {
+    if (!src.textContent) return; // e.g. "From route": nothing to open
     const open = badge.getAttribute('aria-expanded') !== 'true';
     badge.setAttribute('aria-expanded', String(open));
     src.hidden = !open;
@@ -117,10 +116,14 @@ export function slider(param, node, value, onChange) {
     // Grouped digits when reading (13,500), plain while typing (13500).
     if (!fromInput) input.value = document.activeElement === input ? plain(show(cur), digits) : num(show(cur), digits);
     fit();
+    const sourced = isSourced(def);
     const changed = Math.abs(cur - def.value) > 1e-9;
+    badge.hidden = !sourced;
+    tick.hidden = !sourced;
+    if (!sourced) { src.hidden = true; badge.setAttribute('aria-expanded', 'false'); }
     badge.dataset.kind = changed ? 'custom' : def.source.kind;
     badge.textContent = t(`kind.${badge.dataset.kind}`);
-    badge.title = t('ctl.source');
+    badge.title = src.textContent ? t('ctl.source') : '';
     reset.hidden = !changed || !sourced;
     reset.title = t('ctl.reset', { v: `${num(show(def.value), digits)} ${unit(param.unit)}` });
     reset.setAttribute('aria-label', reset.title);
@@ -129,10 +132,10 @@ export function slider(param, node, value, onChange) {
     tick.style.left = `${toT(param, def.value) * 100}%`;
     tick.title = t('ctl.default', { v: num(show(def.value), digits) });
   };
-  const commit = (v, fromInput = false) => {
+  const commit = (v, fromInput = false, info = {}) => {
     cur = v;
     paint(fromInput);
-    onChange(param.key, v);
+    onChange(param.key, v, info);
   };
 
   range.addEventListener('input', () => commit(fromT(param, range.value / P)));
@@ -162,7 +165,7 @@ export function slider(param, node, value, onChange) {
     }
   });
   input.addEventListener('focus', () => { input.value = plain(show(cur), digits); fit(); input.select(); });
-  reset.addEventListener('click', () => commit(def.value));
+  reset.addEventListener('click', () => commit(def.value, false, { reset: true }));
 
   paintDefault();
   paint();
@@ -179,10 +182,27 @@ export function slider(param, node, value, onChange) {
       paintDefault();
       paint();
     },
+    setHint: hint.set,
   };
 }
 
-/** On/off switch with a label and optional hint. */
+/**
+ * Hint line under a control: the `param.<key>.hint` string if it exists; `set(text)` replaces it,
+ * `set(null)` restores it. Hidden when empty.
+ */
+function hintEl(key) {
+  const el = h('p', { class: 'ctl-hint' });
+  const hintKey = `param.${key}.hint`;
+  const fallback = () => (t(hintKey) !== hintKey ? t(hintKey) : '');
+  const set = (text) => {
+    el.textContent = text ?? fallback();
+    el.hidden = !el.textContent;
+  };
+  set(null);
+  return { el, set };
+}
+
+/** On/off switch with a label and optional hint. Returns { el, set(value), setHint(text|null) }. */
 export function toggle(param, value, onChange) {
   const id = `in-${param.key}`;
   const el = h('div', { class: 'switch-row' });
@@ -190,12 +210,8 @@ export function toggle(param, value, onChange) {
   const label = h('label', { class: 'ctl-label', for: id });
   label.textContent = t(`param.${param.key}`);
   txt.append(label);
-  const hintKey = `param.${param.key}.hint`;
-  if (t(hintKey) !== hintKey) {
-    const hint = h('p', { class: 'ctl-hint' });
-    hint.textContent = t(hintKey);
-    txt.append(hint);
-  }
+  const hint = hintEl(param.key);
+  txt.append(hint.el);
   const btn = h('button', { class: 'switch', id, type: 'button', role: 'switch', 'aria-checked': String(!!value) });
   btn.addEventListener('click', () => {
     const v = btn.getAttribute('aria-checked') !== 'true';
@@ -203,7 +219,7 @@ export function toggle(param, value, onChange) {
     onChange(param.key, v);
   });
   el.append(txt, btn);
-  return { el, set(v) { btn.setAttribute('aria-checked', String(!!v)); } };
+  return { el, set(v) { btn.setAttribute('aria-checked', String(!!v)); }, setHint: hint.set };
 }
 
 /** − n + stepper for small integers. */

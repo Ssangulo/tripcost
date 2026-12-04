@@ -53,6 +53,7 @@
   "kind.placeholder": "Plassholder",
   "kind.missing": "Ikke oppgitt",
   "kind.custom": "Endret",
+  "kind.route": "Fra ruten",
   "ctl.reset": "Tilbakestill til {v}",
   "ctl.source": "Kilde",
   "ctl.default": "Standard {v}",
@@ -92,5 +93,7 @@
   "share.failed": "Kunne ikke åpne deling på denne enheten. Kopier lenken i stedet.",
   "share.text": "Denne turen på {km} koster egentlig {total}: {x} det du betaler på pumpen ({fuel}).",
   "share.perPerson": " Delt på {n} blir det {pp} hver.",
-  "card.each": "{pp} hver, delt på {n}"
+  "card.each": "{pp} hver, delt på {n}",
+  "dur.hm": "{h} t {m} min",
+  "dur.m": "{m} min"
 }

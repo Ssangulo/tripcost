@@ -70,3 +70,24 @@ export function parse(text) {
 }
 
 export const decimalsOf = (step) => (String(step).split('.')[1] || '').length;
+
+// ---- times (route planner, R3). Clock times are Norwegian time whatever the browser's zone (D-058).
+const TZ = 'Europe/Oslo';
+const dtf = (opts) => {
+  const k = `dt|${locale}|${JSON.stringify(opts)}`;
+  if (!cache.has(k)) cache.set(k, new Intl.DateTimeFormat(locale, { timeZone: TZ, ...opts }));
+  return cache.get(k);
+};
+
+/** "07:30" (24 h, Oslo time). */
+export const clock = (date) => dtf({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date);
+
+/** "Tue 07:30" / "tir. 07:30" / "mar 07:30" (Oslo time). */
+export const weekdayClock = (date) =>
+  `${dtf({ weekday: 'short' }).format(date)} ${clock(date)}`;
+
+/** Travel time from seconds: "6 h 52 min" / "48 min", rounded to the minute (strings dur.hm, dur.m). */
+export function duration(s) {
+  const m = Math.max(0, Math.round(s / 60));
+  return m >= 60 ? t('dur.hm', { h: Math.floor(m / 60), m: m % 60 }) : t('dur.m', { m });
+}

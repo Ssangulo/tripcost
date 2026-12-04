@@ -53,6 +53,7 @@
   "kind.placeholder": "Placeholder",
   "kind.missing": "Not provided",
   "kind.custom": "Changed",
+  "kind.route": "From route",
   "ctl.reset": "Reset to {v}",
   "ctl.source": "Source",
   "ctl.default": "Default {v}",
@@ -92,5 +93,7 @@
   "share.failed": "Couldn't open sharing on this device. Copy the link instead.",
   "share.text": "This {km} trip really costs {total}: {x} what you pay at the pump ({fuel}).",
   "share.perPerson": " Split {n} ways, that is {pp} each.",
-  "card.each": "{pp} each for {n}"
+  "card.each": "{pp} each for {n}",
+  "dur.hm": "{h} h {m} min",
+  "dur.m": "{m} min"
 }

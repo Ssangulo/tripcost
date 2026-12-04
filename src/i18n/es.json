@@ -53,6 +53,7 @@
   "kind.placeholder": "Provisional",
   "kind.missing": "Sin dato",
   "kind.custom": "Modificado",
+  "kind.route": "De la ruta",
   "ctl.reset": "Restablecer a {v}",
   "ctl.source": "Fuente",
   "ctl.default": "Por defecto {v}",
@@ -92,5 +93,7 @@
   "share.failed": "No se pudo abrir el menú de compartir en este dispositivo. Copia el enlace.",
   "share.text": "Este viaje de {km} cuesta en realidad {total}: {x} lo que pagas en la gasolinera ({fuel}).",
   "share.perPerson": " Entre {n}, son {pp} por persona.",
-  "card.each": "{pp} por persona, entre {n}"
+  "card.each": "{pp} por persona, entre {n}",
+  "dur.hm": "{h} h {m} min",
+  "dur.m": "{m} min"
 }
