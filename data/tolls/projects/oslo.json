@@ -1,0 +1,1309 @@
+{
+  "_comment": [
+    "City toll table (D-032, D-038): hand-curated from the operator's official price page, NOT scraped.",
+    "Scope: takstgruppe 1 (vehicles up to 3,500 kg) only. All prices in NOK per passage, as published.",
+    "Schema (same in all five files):",
+    "  id, name, operator, nvdbAnlegg {names[], operatorIds[]} = the NVDB type-45 bompengeanlegg this table covers.",
+    "  source {kind:\"official\", url, checked} = the operator page; checked = date a human last compared it.",
+    "  stationCoverage {nvdbNotPlaced[{nvdbId,name,reason}], operatorNotInNvdb[{name,reason}], note}.",
+    "  periods[]: contiguous, non-overlapping, sorted; validFrom/validTo are inclusive dates (YYYY-MM-DD),",
+    "    validTo null = open-ended (no end announced). A later period exists only if the page announces it.",
+    "    source {url, text, checked}: text quotes (Norwegian) the page line that dates the period.",
+    "    tagDiscount {rates{fuel: number|null}, pricesPublished, text, url}: rate = discount WITH an",
+    "      AutoPASS agreement as the operator states it (null = no rate stated); pricesPublished=false means",
+    "      the *Tag prices below were computed from the stated rate (rounded to 0.01), not printed on the page.",
+    "    rush: null (no rush pricing) | {days:\"mon-fri\", windows:[[\"HH:MM\",\"HH:MM\"],...] (end exclusive),",
+    "      exceptions:[public-holidays|july|christmas-eve|new-years-eve|wednesday-before-easter], text}.",
+    "    hourRule {minutes, charge:\"first\"|\"highest\", chargeSource:\"operator\"|\"nvdb\", groups[{id,name}], text,",
+    "      specialRules[]}: one paid passage per group per window; chargeSource \"nvdb\" = page is silent and the",
+    "      NVDB egenskap \"Timesregel\" was used.",
+    "    monthlyCap {requiresAgreement, limits[{groups[], passes}], text}: INFORMATIONAL ONLY, never applied to a",
+    "      single trip (assumption A-13).",
+    "    zones[] {id, name, hourRuleGroup (an hourRule.groups id), nvdbHourRuleGroups[] (NVDB \"Timesregel,",
+    "      passeringsgruppe\"), rushApplies, direction {kind: both|inbound|one-way|null, text}, stations[{nvdbId,",
+    "      name (NVDB \"Navn bomstasjon\"), pageName (operator page name, null if ambiguous)}],",
+    "      prices {petrol, diesel, ev, hydrogen: {normal, rush, normalTag, rushTag}}}.",
+    "      normal/rush = without AutoPASS agreement; *Tag = with agreement. null = not published / not",
+    "      applicable (rush is null when rushApplies is false). Plug-in hybrids pay the petrol price where the",
+    "      page says so.",
+    "Station ids: NVDB type 45 fetched live on 2026-12-04, matched by Navn bompengeanlegg / Operatør_Id and by",
+    "name or position against the operator's own station list. Re-check with: node scripts/check-tables.mjs"
+  ],
+  "id": "oslo",
+  "name": "Oslo (Bygrensen, Osloringen, Indre ring)",
+  "operator": "Fjellinjen AS",
+  "nvdbAnlegg": {
+    "names": [
+      "Fjellinjen AS"
+    ],
+    "operatorIds": [
+      100140
+    ]
+  },
+  "source": {
+    "kind": "official",
+    "url": "https://www.fjellinjen.no/bompenger",
+    "checked": "2026-12-04"
+  },
+  "stationCoverage": {
+    "nvdbNotPlaced": [],
+    "operatorNotInNvdb": [],
+    "note": "All 94 NVDB objects (84 distinct Bomstasjon_Id) are placed; the operator's station list (https://www.fjellinjen.no/bompenger/bomringene-i-stor-oslo) has 84 names, all found in NVDB. Ring membership is taken from NVDB \"Timesregel, passeringsgruppe\" (230307 = Bygrensen, 230301 = Osloringen + Indre ring), which matches the operator's two hour-rule areas. The page text says 83 stations (Indre ring 38, Osloringen 22, Bygrensen 23), but NVDB has only 21 distinct Bygrensen stations and 63 in the other group (inn/ut pairs Gaustad, Sørkedalsveien, Veitvet have separate ids). Osloringen and Indre ring are one zone here: same price, same hour-rule area, both two-way. NVDB holds 10 objects (at 9 stations) with older small-car prices 40/46 next to the current 42/50 ones; they are listed anyway because their ids are live in NVDB."
+  },
+  "periods": [
+    {
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "source": {
+        "url": "https://www.fjellinjen.no/bompenger",
+        "text": "Takstene gjelder fra 1. januar 2026. Takstgruppe 1: Liten bil — Bensin/ladbar hybrid 38 kr (rush 47), Diesel 42 kr (50), Elbil 21 kr (26).",
+        "checked": "2026-12-04"
+      },
+      "tagDiscount": {
+        "rates": {
+          "petrol": 0.2,
+          "diesel": 0.2,
+          "ev": 0.2,
+          "hydrogen": null
+        },
+        "pricesPublished": false,
+        "text": "Bilister med AutoPASS-avtale får automatisk 20 prosent rabatt på de oppgitte takstene.",
+        "url": "https://www.fjellinjen.no/bompenger"
+      },
+      "rush": {
+        "days": "mon-fri",
+        "windows": [
+          [
+            "06:30",
+            "09:00"
+          ],
+          [
+            "15:00",
+            "17:00"
+          ]
+        ],
+        "exceptions": [
+          "public-holidays",
+          "july"
+        ],
+        "text": "Passering i rushtid registreres i tidsrommet mellom 06.30 - 09.00 og 15.00 - 17.00. Rushtidstillegg kreves ikke inn på lørdager, søndager, offisielle fridager eller i juli."
+      },
+      "hourRule": {
+        "minutes": 60,
+        "charge": "first",
+        "chargeSource": "nvdb",
+        "groups": [
+          {
+            "id": "bygrensen",
+            "name": "Bygrensen"
+          },
+          {
+            "id": "osloringen-indre-ring",
+            "name": "Osloringen og Indre ring"
+          }
+        ],
+        "text": "Alle bilister betaler kun for én bompassering i timen i området Indre ring og Osloringen, og én bompassering i timen i Bygrensen. (Fjellinjen does not say which passage is charged; NVDB: \"Første passering gjelder\".)",
+        "specialRules": []
+      },
+      "monthlyCap": {
+        "requiresAgreement": true,
+        "limits": [
+          {
+            "groups": [
+              "bygrensen"
+            ],
+            "passes": 60
+          },
+          {
+            "groups": [
+              "osloringen-indre-ring"
+            ],
+            "passes": 120
+          }
+        ],
+        "text": "Med AutoPASS-avtale ... maks 60 passeringer på Bygrensen og maks 120 passeringer i området Osloringen og Indre ring. (https://www.fjellinjen.no/bompenger/timesregel-og-m%C3%A5nedstak)"
+      },
+      "zones": [
+        {
+          "id": "bygrensen",
+          "name": "Bygrensen",
+          "hourRuleGroup": "bygrensen",
+          "nvdbHourRuleGroups": [
+            230307
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": "inbound",
+            "text": "Bygrensen har enveis betaling (inn til Oslo)."
+          },
+          "stations": [
+            {
+              "nvdbId": 209148811,
+              "name": "Bærumsveien",
+              "pageName": "Bærumsveien"
+            },
+            {
+              "nvdbId": 209148812,
+              "name": "E 18 hovedløp",
+              "pageName": "E18 hovedløp"
+            },
+            {
+              "nvdbId": 209148815,
+              "name": "E 18 hovedløp",
+              "pageName": "E18 hovedløp"
+            },
+            {
+              "nvdbId": 929790738,
+              "name": "E18 Fiskevollbukta",
+              "pageName": "E18 Fiskevollsbukta"
+            },
+            {
+              "nvdbId": 929790707,
+              "name": "E6 Furuset",
+              "pageName": "E6 Furuset"
+            },
+            {
+              "nvdbId": 929790734,
+              "name": "E6 Taraldrud",
+              "pageName": "E6 Taraldrud"
+            },
+            {
+              "nvdbId": 929790736,
+              "name": "Enebakkveien",
+              "pageName": "Enebakkveien"
+            },
+            {
+              "nvdbId": 929790701,
+              "name": "Fjellveien",
+              "pageName": "Fjellveien"
+            },
+            {
+              "nvdbId": 929790769,
+              "name": "Gamleveien",
+              "pageName": "Gamleveien"
+            },
+            {
+              "nvdbId": 209148810,
+              "name": "Griniveien",
+              "pageName": "Griniveien"
+            },
+            {
+              "nvdbId": 929790714,
+              "name": "Høybråtenveien",
+              "pageName": "Høybråtenveien"
+            },
+            {
+              "nvdbId": 929790728,
+              "name": "Karihaugen",
+              "pageName": "Karihaugen"
+            },
+            {
+              "nvdbId": 929790732,
+              "name": "Ljansbrukveien",
+              "pageName": "Ljansbrukveien"
+            },
+            {
+              "nvdbId": 217619592,
+              "name": "Påkjøring E18 fra Lysakerlokket",
+              "pageName": "Påkjøring E18 fra Lysaker"
+            },
+            {
+              "nvdbId": 760571953,
+              "name": "Påkjøring E18 fra Lysakerlokket",
+              "pageName": "Påkjøring E18 fra Lysaker"
+            },
+            {
+              "nvdbId": 760571954,
+              "name": "Påkjøring Granfoss fra E18",
+              "pageName": "Påkjøring Granfoss fra E18"
+            },
+            {
+              "nvdbId": 209148814,
+              "name": "Påkjøring Granfoss fra Fornebu",
+              "pageName": "Påkjøring Granfoss fra Fo"
+            },
+            {
+              "nvdbId": 929790727,
+              "name": "Rosenholmveien",
+              "pageName": "Rosenholmveien"
+            },
+            {
+              "nvdbId": 929790712,
+              "name": "Rv 4 Skillebekk",
+              "pageName": "Rv. 4 Skillebekk"
+            },
+            {
+              "nvdbId": 929790742,
+              "name": "Rv163 Stovner",
+              "pageName": "Rv. 163 Stovner"
+            },
+            {
+              "nvdbId": 929790722,
+              "name": "Skiveien",
+              "pageName": "Skiveien"
+            },
+            {
+              "nvdbId": 929790747,
+              "name": "Starveien",
+              "pageName": "Starveien"
+            },
+            {
+              "nvdbId": 209148818,
+              "name": "Strandveien",
+              "pageName": "Strandveien"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 38,
+              "rush": 47,
+              "normalTag": 30.4,
+              "rushTag": 37.6
+            },
+            "diesel": {
+              "normal": 42,
+              "rush": 50,
+              "normalTag": 33.6,
+              "rushTag": 40
+            },
+            "ev": {
+              "normal": 21,
+              "rush": 26,
+              "normalTag": 16.8,
+              "rushTag": 20.8
+            },
+            "hydrogen": {
+              "normal": null,
+              "rush": null,
+              "normalTag": null,
+              "rushTag": null
+            }
+          }
+        },
+        {
+          "id": "osloringen-indre-ring",
+          "name": "Osloringen og Indre ring",
+          "hourRuleGroup": "osloringen-indre-ring",
+          "nvdbHourRuleGroups": [
+            230301
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": "both",
+            "text": "Indre ring og Osloringen har toveis betaling."
+          },
+          "stations": [
+            {
+              "nvdbId": 929790731,
+              "name": "Alfaset 3. Industri vei",
+              "pageName": "Alfaset 3. Industri vei"
+            },
+            {
+              "nvdbId": 929790767,
+              "name": "Apalveien",
+              "pageName": "Apalveien"
+            },
+            {
+              "nvdbId": 929790753,
+              "name": "Avkjøring E6 til strømsveien",
+              "pageName": "Avkjøring E6 til strømsve"
+            },
+            {
+              "nvdbId": 929790737,
+              "name": "Avkjøring fra Sinsenkrysset",
+              "pageName": "Avkjøring fra Sinsenkryss"
+            },
+            {
+              "nvdbId": 929790754,
+              "name": "Blindernveien",
+              "pageName": "Blindernveien"
+            },
+            {
+              "nvdbId": 929790735,
+              "name": "Drammensveien",
+              "pageName": "Drammensveien"
+            },
+            {
+              "nvdbId": 929790703,
+              "name": "Dronning Blancas vei",
+              "pageName": "Dronning Blancas vei"
+            },
+            {
+              "nvdbId": 929790768,
+              "name": "Dyvekes vei",
+              "pageName": "Dyvekes vei"
+            },
+            {
+              "nvdbId": 929790746,
+              "name": "E 18 Mosseveien",
+              "pageName": "E18 Mosseveien"
+            },
+            {
+              "nvdbId": 929790715,
+              "name": "E 6 avkjøring til Abildsø",
+              "pageName": "E6 Avkjøring til Abildsø"
+            },
+            {
+              "nvdbId": 929790709,
+              "name": "E18 Bygdøylokket",
+              "pageName": "E18 Bygdøylokket"
+            },
+            {
+              "nvdbId": 929790757,
+              "name": "E18 Bygdøylokket",
+              "pageName": "E18 Bygdøylokket"
+            },
+            {
+              "nvdbId": 86574502,
+              "name": "E18 Maritim",
+              "pageName": "E18 Maritim"
+            },
+            {
+              "nvdbId": 147093914,
+              "name": "E18 Påkjøring fra Sjølyst",
+              "pageName": "E18 Påkjøring fra Sjølyst"
+            },
+            {
+              "nvdbId": 929790756,
+              "name": "E6 Abildsø",
+              "pageName": "E6 Abildsø"
+            },
+            {
+              "nvdbId": 929790716,
+              "name": "E6 Alnabru",
+              "pageName": "E6 Alnabru"
+            },
+            {
+              "nvdbId": 929790717,
+              "name": "E6 Alnabru",
+              "pageName": "E6 Alnabru"
+            },
+            {
+              "nvdbId": 1004721907,
+              "name": "E6 Lodalen",
+              "pageName": "E6 Lodalen"
+            },
+            {
+              "nvdbId": 1004721908,
+              "name": "E6 Lodalen",
+              "pageName": "E6 Lodalen"
+            },
+            {
+              "nvdbId": 1005294181,
+              "name": "E6 Svartdalstunnelen",
+              "pageName": "E6 Svartdalstunnelen"
+            },
+            {
+              "nvdbId": 1014248290,
+              "name": "E6 Svartdalstunnelen",
+              "pageName": "E6 Svartdalstunnelen"
+            },
+            {
+              "nvdbId": 929790766,
+              "name": "Ekebergveien",
+              "pageName": "Ekebergveien"
+            },
+            {
+              "nvdbId": 929790713,
+              "name": "Ensjøveien",
+              "pageName": "Ensjøveien"
+            },
+            {
+              "nvdbId": 929790755,
+              "name": "Fagerheimgata Nord",
+              "pageName": "Fagerheimgata Nord"
+            },
+            {
+              "nvdbId": 929790772,
+              "name": "Fagerheimgata Sør",
+              "pageName": "Fagerheimgata Sør"
+            },
+            {
+              "nvdbId": 929790764,
+              "name": "Fritjof Nansens vei",
+              "pageName": "Fritjof Nansens vei"
+            },
+            {
+              "nvdbId": 929790723,
+              "name": "Grenseveien",
+              "pageName": "Grenseveien"
+            },
+            {
+              "nvdbId": 929790745,
+              "name": "Hasleveien",
+              "pageName": "Hasleveien"
+            },
+            {
+              "nvdbId": 929790720,
+              "name": "Jørgen Løvlands gate",
+              "pageName": "Jørgen Løvlands gate"
+            },
+            {
+              "nvdbId": 931746064,
+              "name": "Karenslyst allè",
+              "pageName": "Karenslyst allè"
+            },
+            {
+              "nvdbId": 929790770,
+              "name": "Kierschows Gate",
+              "pageName": "Kierschows Gate"
+            },
+            {
+              "nvdbId": 929790729,
+              "name": "Kildeveien",
+              "pageName": "Kildeveien"
+            },
+            {
+              "nvdbId": 929790771,
+              "name": "Kongsveien",
+              "pageName": "Kongsveien"
+            },
+            {
+              "nvdbId": 929790699,
+              "name": "Konows gate",
+              "pageName": "Konows gate"
+            },
+            {
+              "nvdbId": 929790719,
+              "name": "Kværnerveien",
+              "pageName": "Kværnerveien"
+            },
+            {
+              "nvdbId": 929790708,
+              "name": "Lambertseterveien",
+              "pageName": "Lambertseterveien"
+            },
+            {
+              "nvdbId": 929790724,
+              "name": "Myhrens verksted",
+              "pageName": "Myhrens verksted"
+            },
+            {
+              "nvdbId": 929790705,
+              "name": "Ole Bulls Gate",
+              "pageName": "Ole Bulls Gate"
+            },
+            {
+              "nvdbId": 929772333,
+              "name": "På og avkjøring E6 Lodalen",
+              "pageName": "På og avkjøring E6 Lodale"
+            },
+            {
+              "nvdbId": 929790751,
+              "name": "På og avkjøring E6 Lodalen",
+              "pageName": "På og avkjøring E6 Lodale"
+            },
+            {
+              "nvdbId": 929790702,
+              "name": "Påkjøring operatunnelen",
+              "pageName": "Påkjøring operatunnelen"
+            },
+            {
+              "nvdbId": 929790774,
+              "name": "Påkjøring til Sinsenkrysset",
+              "pageName": "Påkjøring til Sinsenkryss"
+            },
+            {
+              "nvdbId": 209148807,
+              "name": "Ring 3 Gaustad",
+              "pageName": null
+            },
+            {
+              "nvdbId": 760571978,
+              "name": "Ring 3 Gaustad",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790700,
+              "name": "Ring 3 Gaustad",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790721,
+              "name": "Ring 3 Sinsenkrysset",
+              "pageName": "Ring 3 Sinsenkrysset"
+            },
+            {
+              "nvdbId": 929790750,
+              "name": "Ring 3 Sinsenkrysset",
+              "pageName": "Ring 3 Sinsenkrysset"
+            },
+            {
+              "nvdbId": 929790775,
+              "name": "Ring 3 Sinsenkrysset",
+              "pageName": "Ring 3 Sinsenkrysset"
+            },
+            {
+              "nvdbId": 929790752,
+              "name": "Ring 3 Teisen",
+              "pageName": "Ring 3 Teisen"
+            },
+            {
+              "nvdbId": 86574500,
+              "name": "Rv 163 Veitvet",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790741,
+              "name": "Rv 163 Veitvet",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790718,
+              "name": "RV 4 Carl Berner",
+              "pageName": "Rv. 4 Carl Berner"
+            },
+            {
+              "nvdbId": 929790762,
+              "name": "Rv 4 Linderud",
+              "pageName": "Rv. 4 Linderud"
+            },
+            {
+              "nvdbId": 929790763,
+              "name": "Sandakerveien",
+              "pageName": "Sandakerveien"
+            },
+            {
+              "nvdbId": 929790743,
+              "name": "Sandstuveien",
+              "pageName": "Sandstuveien"
+            },
+            {
+              "nvdbId": 929790706,
+              "name": "Slemdalsveien",
+              "pageName": "Slemdalsveien"
+            },
+            {
+              "nvdbId": 929790759,
+              "name": "Smalvollveien",
+              "pageName": "Smalvollveien"
+            },
+            {
+              "nvdbId": 929790726,
+              "name": "Sognsveien",
+              "pageName": "Sognsveien"
+            },
+            {
+              "nvdbId": 929790765,
+              "name": "St. Halvards gate",
+              "pageName": "St. Halvards gate"
+            },
+            {
+              "nvdbId": 929790710,
+              "name": "Strømsveien",
+              "pageName": "Strømsveien"
+            },
+            {
+              "nvdbId": 929790740,
+              "name": "Suhms Gate",
+              "pageName": "Suhms Gate"
+            },
+            {
+              "nvdbId": 86574499,
+              "name": "Sørkedalsveien",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790744,
+              "name": "Sørkedalsveien",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790704,
+              "name": "Teisenveien",
+              "pageName": "Teisenveien"
+            },
+            {
+              "nvdbId": 929790748,
+              "name": "Tvetenveien",
+              "pageName": "Tvetenveien"
+            },
+            {
+              "nvdbId": 929790749,
+              "name": "Tåsenveien",
+              "pageName": "Tåsenveien"
+            },
+            {
+              "nvdbId": 929790711,
+              "name": "Uelands Gate",
+              "pageName": "Uelands Gate"
+            },
+            {
+              "nvdbId": 929790725,
+              "name": "Vogts Gate",
+              "pageName": "Vogts Gate"
+            },
+            {
+              "nvdbId": 929790733,
+              "name": "Ytre Ringvei Alnabru",
+              "pageName": "Ytre Ringvei Alnabru"
+            },
+            {
+              "nvdbId": 929790739,
+              "name": "Økernveien",
+              "pageName": "Økernveien"
+            },
+            {
+              "nvdbId": 929790730,
+              "name": "Østensjøveien",
+              "pageName": "Østensjøveien"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 38,
+              "rush": 47,
+              "normalTag": 30.4,
+              "rushTag": 37.6
+            },
+            "diesel": {
+              "normal": 42,
+              "rush": 50,
+              "normalTag": 33.6,
+              "rushTag": 40
+            },
+            "ev": {
+              "normal": 21,
+              "rush": 26,
+              "normalTag": 16.8,
+              "rushTag": 20.8
+            },
+            "hydrogen": {
+              "normal": null,
+              "rush": null,
+              "normalTag": null,
+              "rushTag": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "source": {
+        "url": "https://www.fjellinjen.no/bompenger",
+        "text": "Nye takster fra 01.01.2027 — Bensin/ladbar hybrid 40 kr (rush 48), Diesel 44 kr (52), Elbil 21 kr (27).",
+        "checked": "2026-12-04"
+      },
+      "tagDiscount": {
+        "rates": {
+          "petrol": 0.2,
+          "diesel": 0.2,
+          "ev": 0.2,
+          "hydrogen": null
+        },
+        "pricesPublished": false,
+        "text": "Bilister med AutoPASS-avtale får automatisk 20 prosent rabatt på de oppgitte takstene.",
+        "url": "https://www.fjellinjen.no/bompenger"
+      },
+      "rush": {
+        "days": "mon-fri",
+        "windows": [
+          [
+            "06:30",
+            "09:00"
+          ],
+          [
+            "15:00",
+            "17:00"
+          ]
+        ],
+        "exceptions": [
+          "public-holidays",
+          "july"
+        ],
+        "text": "Passering i rushtid registreres i tidsrommet mellom 06.30 - 09.00 og 15.00 - 17.00. Rushtidstillegg kreves ikke inn på lørdager, søndager, offisielle fridager eller i juli."
+      },
+      "hourRule": {
+        "minutes": 60,
+        "charge": "first",
+        "chargeSource": "nvdb",
+        "groups": [
+          {
+            "id": "bygrensen",
+            "name": "Bygrensen"
+          },
+          {
+            "id": "osloringen-indre-ring",
+            "name": "Osloringen og Indre ring"
+          }
+        ],
+        "text": "Alle bilister betaler kun for én bompassering i timen i området Indre ring og Osloringen, og én bompassering i timen i Bygrensen. (Fjellinjen does not say which passage is charged; NVDB: \"Første passering gjelder\".)",
+        "specialRules": []
+      },
+      "monthlyCap": {
+        "requiresAgreement": true,
+        "limits": [
+          {
+            "groups": [
+              "bygrensen"
+            ],
+            "passes": 60
+          },
+          {
+            "groups": [
+              "osloringen-indre-ring"
+            ],
+            "passes": 120
+          }
+        ],
+        "text": "Med AutoPASS-avtale ... maks 60 passeringer på Bygrensen og maks 120 passeringer i området Osloringen og Indre ring. (https://www.fjellinjen.no/bompenger/timesregel-og-m%C3%A5nedstak)"
+      },
+      "zones": [
+        {
+          "id": "bygrensen",
+          "name": "Bygrensen",
+          "hourRuleGroup": "bygrensen",
+          "nvdbHourRuleGroups": [
+            230307
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": "inbound",
+            "text": "Bygrensen har enveis betaling (inn til Oslo)."
+          },
+          "stations": [
+            {
+              "nvdbId": 209148811,
+              "name": "Bærumsveien",
+              "pageName": "Bærumsveien"
+            },
+            {
+              "nvdbId": 209148812,
+              "name": "E 18 hovedløp",
+              "pageName": "E18 hovedløp"
+            },
+            {
+              "nvdbId": 209148815,
+              "name": "E 18 hovedløp",
+              "pageName": "E18 hovedløp"
+            },
+            {
+              "nvdbId": 929790738,
+              "name": "E18 Fiskevollbukta",
+              "pageName": "E18 Fiskevollsbukta"
+            },
+            {
+              "nvdbId": 929790707,
+              "name": "E6 Furuset",
+              "pageName": "E6 Furuset"
+            },
+            {
+              "nvdbId": 929790734,
+              "name": "E6 Taraldrud",
+              "pageName": "E6 Taraldrud"
+            },
+            {
+              "nvdbId": 929790736,
+              "name": "Enebakkveien",
+              "pageName": "Enebakkveien"
+            },
+            {
+              "nvdbId": 929790701,
+              "name": "Fjellveien",
+              "pageName": "Fjellveien"
+            },
+            {
+              "nvdbId": 929790769,
+              "name": "Gamleveien",
+              "pageName": "Gamleveien"
+            },
+            {
+              "nvdbId": 209148810,
+              "name": "Griniveien",
+              "pageName": "Griniveien"
+            },
+            {
+              "nvdbId": 929790714,
+              "name": "Høybråtenveien",
+              "pageName": "Høybråtenveien"
+            },
+            {
+              "nvdbId": 929790728,
+              "name": "Karihaugen",
+              "pageName": "Karihaugen"
+            },
+            {
+              "nvdbId": 929790732,
+              "name": "Ljansbrukveien",
+              "pageName": "Ljansbrukveien"
+            },
+            {
+              "nvdbId": 217619592,
+              "name": "Påkjøring E18 fra Lysakerlokket",
+              "pageName": "Påkjøring E18 fra Lysaker"
+            },
+            {
+              "nvdbId": 760571953,
+              "name": "Påkjøring E18 fra Lysakerlokket",
+              "pageName": "Påkjøring E18 fra Lysaker"
+            },
+            {
+              "nvdbId": 760571954,
+              "name": "Påkjøring Granfoss fra E18",
+              "pageName": "Påkjøring Granfoss fra E18"
+            },
+            {
+              "nvdbId": 209148814,
+              "name": "Påkjøring Granfoss fra Fornebu",
+              "pageName": "Påkjøring Granfoss fra Fo"
+            },
+            {
+              "nvdbId": 929790727,
+              "name": "Rosenholmveien",
+              "pageName": "Rosenholmveien"
+            },
+            {
+              "nvdbId": 929790712,
+              "name": "Rv 4 Skillebekk",
+              "pageName": "Rv. 4 Skillebekk"
+            },
+            {
+              "nvdbId": 929790742,
+              "name": "Rv163 Stovner",
+              "pageName": "Rv. 163 Stovner"
+            },
+            {
+              "nvdbId": 929790722,
+              "name": "Skiveien",
+              "pageName": "Skiveien"
+            },
+            {
+              "nvdbId": 929790747,
+              "name": "Starveien",
+              "pageName": "Starveien"
+            },
+            {
+              "nvdbId": 209148818,
+              "name": "Strandveien",
+              "pageName": "Strandveien"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 40,
+              "rush": 48,
+              "normalTag": 32,
+              "rushTag": 38.4
+            },
+            "diesel": {
+              "normal": 44,
+              "rush": 52,
+              "normalTag": 35.2,
+              "rushTag": 41.6
+            },
+            "ev": {
+              "normal": 21,
+              "rush": 27,
+              "normalTag": 16.8,
+              "rushTag": 21.6
+            },
+            "hydrogen": {
+              "normal": null,
+              "rush": null,
+              "normalTag": null,
+              "rushTag": null
+            }
+          }
+        },
+        {
+          "id": "osloringen-indre-ring",
+          "name": "Osloringen og Indre ring",
+          "hourRuleGroup": "osloringen-indre-ring",
+          "nvdbHourRuleGroups": [
+            230301
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": "both",
+            "text": "Indre ring og Osloringen har toveis betaling."
+          },
+          "stations": [
+            {
+              "nvdbId": 929790731,
+              "name": "Alfaset 3. Industri vei",
+              "pageName": "Alfaset 3. Industri vei"
+            },
+            {
+              "nvdbId": 929790767,
+              "name": "Apalveien",
+              "pageName": "Apalveien"
+            },
+            {
+              "nvdbId": 929790753,
+              "name": "Avkjøring E6 til strømsveien",
+              "pageName": "Avkjøring E6 til strømsve"
+            },
+            {
+              "nvdbId": 929790737,
+              "name": "Avkjøring fra Sinsenkrysset",
+              "pageName": "Avkjøring fra Sinsenkryss"
+            },
+            {
+              "nvdbId": 929790754,
+              "name": "Blindernveien",
+              "pageName": "Blindernveien"
+            },
+            {
+              "nvdbId": 929790735,
+              "name": "Drammensveien",
+              "pageName": "Drammensveien"
+            },
+            {
+              "nvdbId": 929790703,
+              "name": "Dronning Blancas vei",
+              "pageName": "Dronning Blancas vei"
+            },
+            {
+              "nvdbId": 929790768,
+              "name": "Dyvekes vei",
+              "pageName": "Dyvekes vei"
+            },
+            {
+              "nvdbId": 929790746,
+              "name": "E 18 Mosseveien",
+              "pageName": "E18 Mosseveien"
+            },
+            {
+              "nvdbId": 929790715,
+              "name": "E 6 avkjøring til Abildsø",
+              "pageName": "E6 Avkjøring til Abildsø"
+            },
+            {
+              "nvdbId": 929790709,
+              "name": "E18 Bygdøylokket",
+              "pageName": "E18 Bygdøylokket"
+            },
+            {
+              "nvdbId": 929790757,
+              "name": "E18 Bygdøylokket",
+              "pageName": "E18 Bygdøylokket"
+            },
+            {
+              "nvdbId": 86574502,
+              "name": "E18 Maritim",
+              "pageName": "E18 Maritim"
+            },
+            {
+              "nvdbId": 147093914,
+              "name": "E18 Påkjøring fra Sjølyst",
+              "pageName": "E18 Påkjøring fra Sjølyst"
+            },
+            {
+              "nvdbId": 929790756,
+              "name": "E6 Abildsø",
+              "pageName": "E6 Abildsø"
+            },
+            {
+              "nvdbId": 929790716,
+              "name": "E6 Alnabru",
+              "pageName": "E6 Alnabru"
+            },
+            {
+              "nvdbId": 929790717,
+              "name": "E6 Alnabru",
+              "pageName": "E6 Alnabru"
+            },
+            {
+              "nvdbId": 1004721907,
+              "name": "E6 Lodalen",
+              "pageName": "E6 Lodalen"
+            },
+            {
+              "nvdbId": 1004721908,
+              "name": "E6 Lodalen",
+              "pageName": "E6 Lodalen"
+            },
+            {
+              "nvdbId": 1005294181,
+              "name": "E6 Svartdalstunnelen",
+              "pageName": "E6 Svartdalstunnelen"
+            },
+            {
+              "nvdbId": 1014248290,
+              "name": "E6 Svartdalstunnelen",
+              "pageName": "E6 Svartdalstunnelen"
+            },
+            {
+              "nvdbId": 929790766,
+              "name": "Ekebergveien",
+              "pageName": "Ekebergveien"
+            },
+            {
+              "nvdbId": 929790713,
+              "name": "Ensjøveien",
+              "pageName": "Ensjøveien"
+            },
+            {
+              "nvdbId": 929790755,
+              "name": "Fagerheimgata Nord",
+              "pageName": "Fagerheimgata Nord"
+            },
+            {
+              "nvdbId": 929790772,
+              "name": "Fagerheimgata Sør",
+              "pageName": "Fagerheimgata Sør"
+            },
+            {
+              "nvdbId": 929790764,
+              "name": "Fritjof Nansens vei",
+              "pageName": "Fritjof Nansens vei"
+            },
+            {
+              "nvdbId": 929790723,
+              "name": "Grenseveien",
+              "pageName": "Grenseveien"
+            },
+            {
+              "nvdbId": 929790745,
+              "name": "Hasleveien",
+              "pageName": "Hasleveien"
+            },
+            {
+              "nvdbId": 929790720,
+              "name": "Jørgen Løvlands gate",
+              "pageName": "Jørgen Løvlands gate"
+            },
+            {
+              "nvdbId": 931746064,
+              "name": "Karenslyst allè",
+              "pageName": "Karenslyst allè"
+            },
+            {
+              "nvdbId": 929790770,
+              "name": "Kierschows Gate",
+              "pageName": "Kierschows Gate"
+            },
+            {
+              "nvdbId": 929790729,
+              "name": "Kildeveien",
+              "pageName": "Kildeveien"
+            },
+            {
+              "nvdbId": 929790771,
+              "name": "Kongsveien",
+              "pageName": "Kongsveien"
+            },
+            {
+              "nvdbId": 929790699,
+              "name": "Konows gate",
+              "pageName": "Konows gate"
+            },
+            {
+              "nvdbId": 929790719,
+              "name": "Kværnerveien",
+              "pageName": "Kværnerveien"
+            },
+            {
+              "nvdbId": 929790708,
+              "name": "Lambertseterveien",
+              "pageName": "Lambertseterveien"
+            },
+            {
+              "nvdbId": 929790724,
+              "name": "Myhrens verksted",
+              "pageName": "Myhrens verksted"
+            },
+            {
+              "nvdbId": 929790705,
+              "name": "Ole Bulls Gate",
+              "pageName": "Ole Bulls Gate"
+            },
+            {
+              "nvdbId": 929772333,
+              "name": "På og avkjøring E6 Lodalen",
+              "pageName": "På og avkjøring E6 Lodale"
+            },
+            {
+              "nvdbId": 929790751,
+              "name": "På og avkjøring E6 Lodalen",
+              "pageName": "På og avkjøring E6 Lodale"
+            },
+            {
+              "nvdbId": 929790702,
+              "name": "Påkjøring operatunnelen",
+              "pageName": "Påkjøring operatunnelen"
+            },
+            {
+              "nvdbId": 929790774,
+              "name": "Påkjøring til Sinsenkrysset",
+              "pageName": "Påkjøring til Sinsenkryss"
+            },
+            {
+              "nvdbId": 209148807,
+              "name": "Ring 3 Gaustad",
+              "pageName": null
+            },
+            {
+              "nvdbId": 760571978,
+              "name": "Ring 3 Gaustad",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790700,
+              "name": "Ring 3 Gaustad",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790721,
+              "name": "Ring 3 Sinsenkrysset",
+              "pageName": "Ring 3 Sinsenkrysset"
+            },
+            {
+              "nvdbId": 929790750,
+              "name": "Ring 3 Sinsenkrysset",
+              "pageName": "Ring 3 Sinsenkrysset"
+            },
+            {
+              "nvdbId": 929790775,
+              "name": "Ring 3 Sinsenkrysset",
+              "pageName": "Ring 3 Sinsenkrysset"
+            },
+            {
+              "nvdbId": 929790752,
+              "name": "Ring 3 Teisen",
+              "pageName": "Ring 3 Teisen"
+            },
+            {
+              "nvdbId": 86574500,
+              "name": "Rv 163 Veitvet",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790741,
+              "name": "Rv 163 Veitvet",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790718,
+              "name": "RV 4 Carl Berner",
+              "pageName": "Rv. 4 Carl Berner"
+            },
+            {
+              "nvdbId": 929790762,
+              "name": "Rv 4 Linderud",
+              "pageName": "Rv. 4 Linderud"
+            },
+            {
+              "nvdbId": 929790763,
+              "name": "Sandakerveien",
+              "pageName": "Sandakerveien"
+            },
+            {
+              "nvdbId": 929790743,
+              "name": "Sandstuveien",
+              "pageName": "Sandstuveien"
+            },
+            {
+              "nvdbId": 929790706,
+              "name": "Slemdalsveien",
+              "pageName": "Slemdalsveien"
+            },
+            {
+              "nvdbId": 929790759,
+              "name": "Smalvollveien",
+              "pageName": "Smalvollveien"
+            },
+            {
+              "nvdbId": 929790726,
+              "name": "Sognsveien",
+              "pageName": "Sognsveien"
+            },
+            {
+              "nvdbId": 929790765,
+              "name": "St. Halvards gate",
+              "pageName": "St. Halvards gate"
+            },
+            {
+              "nvdbId": 929790710,
+              "name": "Strømsveien",
+              "pageName": "Strømsveien"
+            },
+            {
+              "nvdbId": 929790740,
+              "name": "Suhms Gate",
+              "pageName": "Suhms Gate"
+            },
+            {
+              "nvdbId": 86574499,
+              "name": "Sørkedalsveien",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790744,
+              "name": "Sørkedalsveien",
+              "pageName": null
+            },
+            {
+              "nvdbId": 929790704,
+              "name": "Teisenveien",
+              "pageName": "Teisenveien"
+            },
+            {
+              "nvdbId": 929790748,
+              "name": "Tvetenveien",
+              "pageName": "Tvetenveien"
+            },
+            {
+              "nvdbId": 929790749,
+              "name": "Tåsenveien",
+              "pageName": "Tåsenveien"
+            },
+            {
+              "nvdbId": 929790711,
+              "name": "Uelands Gate",
+              "pageName": "Uelands Gate"
+            },
+            {
+              "nvdbId": 929790725,
+              "name": "Vogts Gate",
+              "pageName": "Vogts Gate"
+            },
+            {
+              "nvdbId": 929790733,
+              "name": "Ytre Ringvei Alnabru",
+              "pageName": "Ytre Ringvei Alnabru"
+            },
+            {
+              "nvdbId": 929790739,
+              "name": "Økernveien",
+              "pageName": "Økernveien"
+            },
+            {
+              "nvdbId": 929790730,
+              "name": "Østensjøveien",
+              "pageName": "Østensjøveien"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 40,
+              "rush": 48,
+              "normalTag": 32,
+              "rushTag": 38.4
+            },
+            "diesel": {
+              "normal": 44,
+              "rush": 52,
+              "normalTag": 35.2,
+              "rushTag": 41.6
+            },
+            "ev": {
+              "normal": 21,
+              "rush": 27,
+              "normalTag": 16.8,
+              "rushTag": 21.6
+            },
+            "hydrogen": {
+              "normal": null,
+              "rush": null,
+              "normalTag": null,
+              "rushTag": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

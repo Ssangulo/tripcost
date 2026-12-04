@@ -1,0 +1,377 @@
+{
+  "_comment": [
+    "City toll table (D-032, D-038): hand-curated from the operator's official price page, NOT scraped.",
+    "Scope: takstgruppe 1 (vehicles up to 3,500 kg) only. All prices in NOK per passage, as published.",
+    "Schema (same in all five files):",
+    "  id, name, operator, nvdbAnlegg {names[], operatorIds[]} = the NVDB type-45 bompengeanlegg this table covers.",
+    "  source {kind:\"official\", url, checked} = the operator page; checked = date a human last compared it.",
+    "  stationCoverage {nvdbNotPlaced[{nvdbId,name,reason}], operatorNotInNvdb[{name,reason}], note}.",
+    "  periods[]: contiguous, non-overlapping, sorted; validFrom/validTo are inclusive dates (YYYY-MM-DD),",
+    "    validTo null = open-ended (no end announced). A later period exists only if the page announces it.",
+    "    source {url, text, checked}: text quotes (Norwegian) the page line that dates the period.",
+    "    tagDiscount {rates{fuel: number|null}, pricesPublished, text, url}: rate = discount WITH an",
+    "      AutoPASS agreement as the operator states it (null = no rate stated); pricesPublished=false means",
+    "      the *Tag prices below were computed from the stated rate (rounded to 0.01), not printed on the page.",
+    "    rush: null (no rush pricing) | {days:\"mon-fri\", windows:[[\"HH:MM\",\"HH:MM\"],...] (end exclusive),",
+    "      exceptions:[public-holidays|july|christmas-eve|new-years-eve|wednesday-before-easter], text}.",
+    "    hourRule {minutes, charge:\"first\"|\"highest\", chargeSource:\"operator\"|\"nvdb\", groups[{id,name}], text,",
+    "      specialRules[]}: one paid passage per group per window; chargeSource \"nvdb\" = page is silent and the",
+    "      NVDB egenskap \"Timesregel\" was used.",
+    "    monthlyCap {requiresAgreement, limits[{groups[], passes}], text}: INFORMATIONAL ONLY, never applied to a",
+    "      single trip (assumption A-13).",
+    "    zones[] {id, name, hourRuleGroup (an hourRule.groups id), nvdbHourRuleGroups[] (NVDB \"Timesregel,",
+    "      passeringsgruppe\"), rushApplies, direction {kind: both|inbound|one-way|null, text}, stations[{nvdbId,",
+    "      name (NVDB \"Navn bomstasjon\"), pageName (operator page name, null if ambiguous)}],",
+    "      prices {petrol, diesel, ev, hydrogen: {normal, rush, normalTag, rushTag}}}.",
+    "      normal/rush = without AutoPASS agreement; *Tag = with agreement. null = not published / not",
+    "      applicable (rush is null when rushApplies is false). Plug-in hybrids pay the petrol price where the",
+    "      page says so.",
+    "Station ids: NVDB type 45 fetched live on 2026-12-04, matched by Navn bompengeanlegg / Operatør_Id and by",
+    "name or position against the operator's own station list. Re-check with: node scripts/check-tables.mjs"
+  ],
+  "id": "nord-jaeren",
+  "name": "Bymiljøpakken (Nord-Jæren)",
+  "operator": "Ferde AS",
+  "nvdbAnlegg": {
+    "names": [
+      "Ferde AS - Bymiljøpakken Nord Jæren"
+    ],
+    "operatorIds": [
+      100014
+    ]
+  },
+  "source": {
+    "kind": "official",
+    "url": "https://www.ferde.no/bomanlegg-og-priser/nord-jaeren",
+    "checked": "2026-12-04"
+  },
+  "stationCoverage": {
+    "nvdbNotPlaced": [
+      {
+        "nvdbId": 1013292326,
+        "name": "Rv13 Solbakk",
+        "reason": "Rv. 13 Ryfast (Solbakktunnelen), a separate project with its own Ferde price page; NVDB files it under this anlegg."
+      },
+      {
+        "nvdbId": 1013292333,
+        "name": "Rv13 Solbakk",
+        "reason": "Rv. 13 Ryfast (Solbakktunnelen), a separate project with its own Ferde price page; NVDB files it under this anlegg."
+      },
+      {
+        "nvdbId": 1013292344,
+        "name": "Rv13 Hundvåg",
+        "reason": "Rv. 13 Ryfast (Hundvågtunnelen), a separate project with its own price (NVDB 24 kr); not on the Bymiljøpakken page."
+      },
+      {
+        "nvdbId": 1013292348,
+        "name": "Rv 13 Hundvåg",
+        "reason": "Rv. 13 Ryfast (Hundvågtunnelen), a separate project with its own price (NVDB 24 kr); not on the Bymiljøpakken page."
+      },
+      {
+        "nvdbId": 1013292378,
+        "name": "Rv 13 Buøy",
+        "reason": "Rv. 13 Ryfast (Hundvågtunnelen), a separate project with its own price (NVDB 24 kr); not on the Bymiljøpakken page."
+      },
+      {
+        "nvdbId": 1013292386,
+        "name": "Rv 13 Buøy",
+        "reason": "Rv. 13 Ryfast (Hundvågtunnelen), a separate project with its own price (NVDB 24 kr); not on the Bymiljøpakken page."
+      },
+      {
+        "nvdbId": 1013292473,
+        "name": "Rv 13 Buøy",
+        "reason": "Rv. 13 Ryfast (Hundvågtunnelen), a separate project with its own price (NVDB 24 kr); not on the Bymiljøpakken page."
+      }
+    ],
+    "operatorNotInNvdb": [
+      {
+        "name": "Stokkaveien",
+        "reason": "Listed in \"Forus bomring\" on the page; no NVDB type-45 object within 300 m of the page's coordinates or with that name."
+      }
+    ],
+    "note": "Matched by the coordinates embedded in the operator page (35 within 10 m, Tanangerveien 71 m, Forussletta 98 m). NVDB \"FV44 Gausel mot sør\" (bilvei + bussvei) is the page's \"Fv. 44 Diagonalen\" (48-60 m). Page rings (Forus, Risavika, Sandnes, Sola, Stavanger, Ytre bomsnitt nord) share one price and one hour rule, so they are one zone."
+  },
+  "periods": [
+    {
+      "validFrom": "2026-08-04",
+      "validTo": null,
+      "source": {
+        "url": "https://www.ferde.no/bomanlegg-og-priser/nord-jaeren",
+        "text": "Gjeldende priser Fra 4. august 2026 — Ordinære kjøretøy: Med avtale 24,00, Uten avtale 30,00; Nullutslippskjøretøy: Med avtale 16,80, Uten avtale 30,00.",
+        "checked": "2026-12-04"
+      },
+      "tagDiscount": {
+        "rates": {
+          "petrol": null,
+          "diesel": null,
+          "ev": null,
+          "hydrogen": null
+        },
+        "pricesPublished": true,
+        "text": "No AutoPASS discount rate stated on the page. It states: \"I Bymiljøpakken skal nullutslippskjøretøy i takstgruppe 1 betale 70 prosent av ordinære kjøretøy etter AutoPASS-rabatt.\" Zero-emission = electric and hydrogen; without agreement they pay the ordinary price.",
+        "url": "https://www.ferde.no/bomanlegg-og-priser/nord-jaeren"
+      },
+      "rush": null,
+      "hourRule": {
+        "minutes": 60,
+        "charge": "first",
+        "chargeSource": "operator",
+        "groups": [
+          {
+            "id": "bymiljopakken",
+            "name": "Bymiljøpakken (alle stasjoner)"
+          }
+        ],
+        "text": "Med timesregel betaler man kun for én passering dersom samme kjøretøy passerer flere bomstasjoner i samme bompengeprosjekt i løpet av 60 minutter. Det er den første passeringen som vil bli belastet.",
+        "specialRules": [
+          "The page says the hour rule covers \"Bymiljøpakken og Hundvågtunnelen\", and NVDB puts the Hundvågtunnelen stations in the same hour-rule group (100001); Hundvågtunnelen itself is not priced in this table."
+        ]
+      },
+      "monthlyCap": {
+        "requiresAgreement": true,
+        "limits": [
+          {
+            "groups": [
+              "bymiljopakken"
+            ],
+            "passes": 75
+          }
+        ],
+        "text": "Med gyldig AutoPASS-avtale og brikke i kjøretøyet belastes maks 75 passeringer pr. kalendermåned pr. kjøretøy/brikke."
+      },
+      "zones": [
+        {
+          "id": "bymiljopakken",
+          "name": "Bymiljøpakken (Forus, Risavika, Sandnes, Sola, Stavanger, Ytre bomsnitt nord)",
+          "hourRuleGroup": "bymiljopakken",
+          "nvdbHourRuleGroups": [
+            100001
+          ],
+          "rushApplies": false,
+          "direction": {
+            "kind": "one-way",
+            "text": "Innkreving i en retning."
+          },
+          "stations": [
+            {
+              "nvdbId": 906727261,
+              "name": "Christian Bjellandsgate, mot Sør - Stav. sentrum",
+              "pageName": "Chr. Bjellandsgate"
+            },
+            {
+              "nvdbId": 906727241,
+              "name": "Dyre Vaas vei, mot Sør - Sandnes sentrum",
+              "pageName": "Dyre Vaas Vei"
+            },
+            {
+              "nvdbId": 1013148191,
+              "name": "E 39 Mosvatnet, mot Nord - Stavanger sentrum",
+              "pageName": "E39 Mosvatnet"
+            },
+            {
+              "nvdbId": 906727251,
+              "name": "E 39 Refsnesveien, mot Sørøst - Forus",
+              "pageName": "E39 Refsnesveien"
+            },
+            {
+              "nvdbId": 906727246,
+              "name": "E 39 Stokkamyra, mot Nord - Forus",
+              "pageName": "E39 Stokkamyra"
+            },
+            {
+              "nvdbId": 906727257,
+              "name": "E 39 Tastatorget, mot Øst - Ytre snitt nord",
+              "pageName": "E39 Tastatorget"
+            },
+            {
+              "nvdbId": 906727239,
+              "name": "Fv. 241 Heigreveien, mot Nordøst - Sandnes sentrum",
+              "pageName": "Fv. 241 Heigreveien"
+            },
+            {
+              "nvdbId": 906727253,
+              "name": "Fv. 314 Gamleveien, mot Nord - Forus",
+              "pageName": "Fv. 314 Gamleveien"
+            },
+            {
+              "nvdbId": 906727235,
+              "name": "Fv. 323 Austråttveien, mot Vest - Sandnes sentrum",
+              "pageName": "Fv. 323 Austråttveien"
+            },
+            {
+              "nvdbId": 906727238,
+              "name": "Fv. 325 Jærveien, mot Nord - Sandnes sentrum",
+              "pageName": "Fv. 325 Jærveien"
+            },
+            {
+              "nvdbId": 906727237,
+              "name": "Fv. 330 Hoveveien, mot Nord - Sandnes sentrum",
+              "pageName": "Fv. 330 Hoveveien"
+            },
+            {
+              "nvdbId": 906727234,
+              "name": "Fv. 332 Hanaveien, mot Sør - Sandnes sentrum",
+              "pageName": "Fv. 332 Hanaveien"
+            },
+            {
+              "nvdbId": 906727236,
+              "name": "Fv. 334 Gml Ålgårdsvn, mot Nord - Sandnes sentrum",
+              "pageName": "Fv. 334 Gml. Ålgårdsv"
+            },
+            {
+              "nvdbId": 906727233,
+              "name": "Fv. 374 Nordsjøveien, mot Nord - Sola flyplass",
+              "pageName": "Fv. 374 Nordsjøvn"
+            },
+            {
+              "nvdbId": 906727267,
+              "name": "Fv. 404 SUS, mot Nord - Stavanger sentrum",
+              "pageName": "Fv. 404 SUS"
+            },
+            {
+              "nvdbId": 906727256,
+              "name": "Fv. 409 Kvernevikveien, mot Sør - Ytre snitt nord",
+              "pageName": "Fv. 409 Kvernevikvn"
+            },
+            {
+              "nvdbId": 906727259,
+              "name": "Fv. 411 Tastagata, mot Sør - Stavanger sentrum",
+              "pageName": "Fv. 411 Tastagata"
+            },
+            {
+              "nvdbId": 906727258,
+              "name": "Fv. 413 Finnestadgeilen, mot Øst - Ytre snitt nord",
+              "pageName": "Fv. 413 Finnestadg"
+            },
+            {
+              "nvdbId": 906727263,
+              "name": "Fv. 415 Nedre Stokkavei, mot Øst - Stav. sentrum",
+              "pageName": "Fv. 415 Nedre Stokkav"
+            },
+            {
+              "nvdbId": 906727264,
+              "name": "Fv. 416 Øvre Stokkavei, mot Øst - Stav. sentrum",
+              "pageName": "Fv. 416 Øvre Stokkav"
+            },
+            {
+              "nvdbId": 906727269,
+              "name": "Fv. 435 Bybrua, mot Nord - Hundvåg",
+              "pageName": "Fv. 435 Bybrua Nord"
+            },
+            {
+              "nvdbId": 1027455303,
+              "name": "Fv. 44 Forussletta, mot Nord - Forus",
+              "pageName": "Fv. 44 Forussletta"
+            },
+            {
+              "nvdbId": 906727243,
+              "name": "Fv. 44 Strandgata, mot Sør - Sandnes sentrum",
+              "pageName": "Fv. 44 Strandgata"
+            },
+            {
+              "nvdbId": 906727247,
+              "name": "Fv. 443 Forusbeen, mot Øst - Forus",
+              "pageName": "Fv. 443 Forusbeen"
+            },
+            {
+              "nvdbId": 906727260,
+              "name": "Fv. 446 Randabergveien, mot Sør - Stav. sentrum",
+              "pageName": "Fv. 446 Randabergvn"
+            },
+            {
+              "nvdbId": 906727232,
+              "name": "Fv. 509 Flyplassveien, mot Sørvest - Sola flyplass",
+              "pageName": "Fv. 509 Flyplassvn"
+            },
+            {
+              "nvdbId": 906727240,
+              "name": "Fv. 509 Oalsgata, mot Sørøst - Sandnes sentrum",
+              "pageName": "Fv. 509 Oalsgata"
+            },
+            {
+              "nvdbId": 1026491364,
+              "name": "FV44 Gausel mot sør (bilvei)",
+              "pageName": "Fv. 44 Diagonalen"
+            },
+            {
+              "nvdbId": 1026491363,
+              "name": "FV44 Gausel mot sør (bussvei)",
+              "pageName": "Fv. 44 Diagonalen"
+            },
+            {
+              "nvdbId": 906727268,
+              "name": "Lagårdsveien, mot Nord - Stavanger sentrum",
+              "pageName": "Lagårdsveien"
+            },
+            {
+              "nvdbId": 906727250,
+              "name": "Moseidsletta, mot Øst - Forus",
+              "pageName": "Moseidsletta"
+            },
+            {
+              "nvdbId": 906727242,
+              "name": "Roald Amundsensgate, mot Sør - Sandnes sentrum",
+              "pageName": "Roald Amundsensgt"
+            },
+            {
+              "nvdbId": 906727255,
+              "name": "Rv. 509 Jåsund, mot Nord - Kvernavik",
+              "pageName": "Rv. 509 Jåsund Nord"
+            },
+            {
+              "nvdbId": 906727265,
+              "name": "Rv. 509 Madlaveien, mot Nordøst - Stav. sentrum",
+              "pageName": "Rv. 509 Madlaveien"
+            },
+            {
+              "nvdbId": 906727254,
+              "name": "Rv. 509 Tanangerveien, mot Sør - Sola",
+              "pageName": "Rv. 509 Tanang Sør"
+            },
+            {
+              "nvdbId": 906727249,
+              "name": "Røynebergveien, mot Sørøst - Forus",
+              "pageName": "Røynebergveien"
+            },
+            {
+              "nvdbId": 906727262,
+              "name": "Ytre Ringveg vest, mot Øst - Stavanger sentrum",
+              "pageName": "Ytre Ringveg Vest"
+            },
+            {
+              "nvdbId": 906727248,
+              "name": "Åsenveien, mot Øst - Forus",
+              "pageName": "Åsenveien"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 30,
+              "rush": null,
+              "normalTag": 24,
+              "rushTag": null
+            },
+            "diesel": {
+              "normal": 30,
+              "rush": null,
+              "normalTag": 24,
+              "rushTag": null
+            },
+            "ev": {
+              "normal": 30,
+              "rush": null,
+              "normalTag": 16.8,
+              "rushTag": null
+            },
+            "hydrogen": {
+              "normal": 30,
+              "rush": null,
+              "normalTag": 16.8,
+              "rushTag": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

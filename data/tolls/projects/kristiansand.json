@@ -1,0 +1,235 @@
+{
+  "_comment": [
+    "City toll table (D-032, D-038): hand-curated from the operator's official price page, NOT scraped.",
+    "Scope: takstgruppe 1 (vehicles up to 3,500 kg) only. All prices in NOK per passage, as published.",
+    "Schema (same in all five files):",
+    "  id, name, operator, nvdbAnlegg {names[], operatorIds[]} = the NVDB type-45 bompengeanlegg this table covers.",
+    "  source {kind:\"official\", url, checked} = the operator page; checked = date a human last compared it.",
+    "  stationCoverage {nvdbNotPlaced[{nvdbId,name,reason}], operatorNotInNvdb[{name,reason}], note}.",
+    "  periods[]: contiguous, non-overlapping, sorted; validFrom/validTo are inclusive dates (YYYY-MM-DD),",
+    "    validTo null = open-ended (no end announced). A later period exists only if the page announces it.",
+    "    source {url, text, checked}: text quotes (Norwegian) the page line that dates the period.",
+    "    tagDiscount {rates{fuel: number|null}, pricesPublished, text, url}: rate = discount WITH an",
+    "      AutoPASS agreement as the operator states it (null = no rate stated); pricesPublished=false means",
+    "      the *Tag prices below were computed from the stated rate (rounded to 0.01), not printed on the page.",
+    "    rush: null (no rush pricing) | {days:\"mon-fri\", windows:[[\"HH:MM\",\"HH:MM\"],...] (end exclusive),",
+    "      exceptions:[public-holidays|july|christmas-eve|new-years-eve|wednesday-before-easter], text}.",
+    "    hourRule {minutes, charge:\"first\"|\"highest\", chargeSource:\"operator\"|\"nvdb\", groups[{id,name}], text,",
+    "      specialRules[]}: one paid passage per group per window; chargeSource \"nvdb\" = page is silent and the",
+    "      NVDB egenskap \"Timesregel\" was used.",
+    "    monthlyCap {requiresAgreement, limits[{groups[], passes}], text}: INFORMATIONAL ONLY, never applied to a",
+    "      single trip (assumption A-13).",
+    "    zones[] {id, name, hourRuleGroup (an hourRule.groups id), nvdbHourRuleGroups[] (NVDB \"Timesregel,",
+    "      passeringsgruppe\"), rushApplies, direction {kind: both|inbound|one-way|null, text}, stations[{nvdbId,",
+    "      name (NVDB \"Navn bomstasjon\"), pageName (operator page name, null if ambiguous)}],",
+    "      prices {petrol, diesel, ev, hydrogen: {normal, rush, normalTag, rushTag}}}.",
+    "      normal/rush = without AutoPASS agreement; *Tag = with agreement. null = not published / not",
+    "      applicable (rush is null when rushApplies is false). Plug-in hybrids pay the petrol price where the",
+    "      page says so.",
+    "Station ids: NVDB type 45 fetched live on 2026-12-04, matched by Navn bompengeanlegg / Operatør_Id and by",
+    "name or position against the operator's own station list. Re-check with: node scripts/check-tables.mjs"
+  ],
+  "id": "kristiansand",
+  "name": "Samferdselspakke for Kristiansandsregionen",
+  "operator": "Ferde AS",
+  "nvdbAnlegg": {
+    "names": [
+      "Ferde AS - Bomringen i Kristiansand"
+    ],
+    "operatorIds": [
+      100146
+    ]
+  },
+  "source": {
+    "kind": "official",
+    "url": "https://www.ferde.no/bomanlegg-og-priser/kristiansand",
+    "checked": "2026-12-04"
+  },
+  "stationCoverage": {
+    "nvdbNotPlaced": [],
+    "operatorNotInNvdb": [],
+    "note": "All 15 NVDB objects placed (14 stations; E39 Fidjane has two objects), matched by the coordinates embedded in the operator page (all within 4 m). The E39 Kristiansand vest - Lyngdal vest stations are a separate project."
+  },
+  "periods": [
+    {
+      "validFrom": "2026-06-03",
+      "validTo": null,
+      "source": {
+        "url": "https://www.ferde.no/bomanlegg-og-priser/kristiansand",
+        "text": "Gjeldende priser Fra 3. juni 2026 — Ordinære kjøretøy: Med avtale 20,00, Rushtid med avtale 30,40, Uten avtale 25,00, Rushtid uten avtale 38,00; Nullutslippskjøretøy: 10,40 / 15,20 / 13,00 / 19,00.",
+        "checked": "2026-12-04"
+      },
+      "tagDiscount": {
+        "rates": {
+          "petrol": null,
+          "diesel": null,
+          "ev": null,
+          "hydrogen": null
+        },
+        "pricesPublished": true,
+        "text": "No discount rate stated on the page; \"Med avtale\" prices are published directly. Zero-emission = electric and hydrogen.",
+        "url": "https://www.ferde.no/bomanlegg-og-priser/kristiansand"
+      },
+      "rush": {
+        "days": "mon-fri",
+        "windows": [
+          [
+            "06:30",
+            "09:00"
+          ],
+          [
+            "14:30",
+            "17:00"
+          ]
+        ],
+        "exceptions": [
+          "public-holidays"
+        ],
+        "text": "Høyere takst: Mandag til fredag i rushtiden kl. 06:30–09:00 og 14:30–17:00. Gjelder kun takstgruppe 1. Lavere takst: Mandag til fredag utenom rushtiden, lørdag, søndag og helligdager. * Rushtid gjelder alle stasjoner."
+      },
+      "hourRule": {
+        "minutes": 60,
+        "charge": "first",
+        "chargeSource": "operator",
+        "groups": [
+          {
+            "id": "kristiansand",
+            "name": "Samferdselspakke for Kristiansandsregionen (alle stasjoner)"
+          }
+        ],
+        "text": "Med timesregel betaler man kun for én passering dersom samme kjøretøy passerer flere bomstasjoner i samme bompengeprosjekt i løpet av 60 minutter. Det er den første passeringen som vil bli belastet.",
+        "specialRules": []
+      },
+      "monthlyCap": {
+        "requiresAgreement": true,
+        "limits": [
+          {
+            "groups": [
+              "kristiansand"
+            ],
+            "passes": 50
+          }
+        ],
+        "text": "Med gyldig AutoPASS-avtale og brikke i bilen belastes maks 50 passeringer pr. kalendermåned pr. kjøretøy/brikke."
+      },
+      "zones": [
+        {
+          "id": "kristiansand",
+          "name": "Bomringen i Kristiansand",
+          "hourRuleGroup": "kristiansand",
+          "nvdbHourRuleGroups": [
+            200026
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": "one-way",
+            "text": "Innkreving en retning."
+          },
+          "stations": [
+            {
+              "nvdbId": 1013962143,
+              "name": "E18 Bjørndalsletta",
+              "pageName": "E18 Bjørndalssletta"
+            },
+            {
+              "nvdbId": 1022267972,
+              "name": "E18 Oddernesbrua",
+              "pageName": "E18 Oddernesbrua"
+            },
+            {
+              "nvdbId": 1022267971,
+              "name": "E39 Fidjane",
+              "pageName": "E39 Fidjane"
+            },
+            {
+              "nvdbId": 1022273614,
+              "name": "E39 Fidjane",
+              "pageName": "E39 Fidjane"
+            },
+            {
+              "nvdbId": 1013962141,
+              "name": "E39 Vesterveien",
+              "pageName": "E39 Vesterveien"
+            },
+            {
+              "nvdbId": 1022267969,
+              "name": "Fv. 471 Lundsbrua Vest",
+              "pageName": "Fv. 471 Lundsbrua Vest"
+            },
+            {
+              "nvdbId": 1022267967,
+              "name": "Fv. 498 Barstølveien Vest",
+              "pageName": "Fv. 498 Barstølveien Vest"
+            },
+            {
+              "nvdbId": 1022267974,
+              "name": "Fv. 498 Barstølveien Øst",
+              "pageName": "Fv. 498 Barstølveien Øst"
+            },
+            {
+              "nvdbId": 1022267968,
+              "name": "Grasdalen",
+              "pageName": "Grasdalen"
+            },
+            {
+              "nvdbId": 1022267973,
+              "name": "Hellemyrbakken",
+              "pageName": "Hellemyrbakken"
+            },
+            {
+              "nvdbId": 1013962142,
+              "name": "Presteheia",
+              "pageName": "Presteheia"
+            },
+            {
+              "nvdbId": 1013962144,
+              "name": "rv9 Grim",
+              "pageName": "Rv. 9 Grim"
+            },
+            {
+              "nvdbId": 1013962140,
+              "name": "Sødal",
+              "pageName": "Fv. 482 Sødal"
+            },
+            {
+              "nvdbId": 1022267975,
+              "name": "Sørlandsparken Øst",
+              "pageName": "Sørlandsparken Øst"
+            },
+            {
+              "nvdbId": 1022267970,
+              "name": "Tinnheiveien",
+              "pageName": "Tinnheiveien"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 25,
+              "rush": 38,
+              "normalTag": 20,
+              "rushTag": 30.4
+            },
+            "diesel": {
+              "normal": 25,
+              "rush": 38,
+              "normalTag": 20,
+              "rushTag": 30.4
+            },
+            "ev": {
+              "normal": 13,
+              "rush": 19,
+              "normalTag": 10.4,
+              "rushTag": 15.2
+            },
+            "hydrogen": {
+              "normal": 13,
+              "rush": 19,
+              "normalTag": 10.4,
+              "rushTag": 15.2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

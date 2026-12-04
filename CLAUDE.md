@@ -43,7 +43,7 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - Link-preview image `og.png`: regenerate by screenshotting `scripts/og.html` at 1200×630 (see its header).
 - Big tasks, each in its own Plan Mode session with agents:
   - **Route planner** (tolls + ferries from the route, map): plan in `docs/ROUTE_PLAN.md`, phases
-    R0–R4. Next: R0 (data foundations).
+    R0–R4. R0 (data) done; next: R1 (pricing engine). Rebuild data: `npm run data`.
   - **Wear study** for the Passat (D-013): replaces the placeholder in `data/cars/passat_b6_bkc.json`
     → `wear.items`.
 

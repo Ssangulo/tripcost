@@ -1,1 +1,10 @@
-{ "type": "module", "private": true, "scripts": { "test": "node --test" } }
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "data:tolls": "node scripts/build-tolls.mjs",
+    "data:ferries": "node scripts/build-ferries.mjs",
+    "data": "node scripts/build-tolls.mjs && node scripts/build-ferries.mjs && node scripts/sources.mjs"
+  }
+}

@@ -1,0 +1,647 @@
+{
+  "_comment": [
+    "City toll table (D-032, D-038): hand-curated from the operator's official price page, NOT scraped.",
+    "Scope: takstgruppe 1 (vehicles up to 3,500 kg) only. All prices in NOK per passage, as published.",
+    "Schema (same in all five files):",
+    "  id, name, operator, nvdbAnlegg {names[], operatorIds[]} = the NVDB type-45 bompengeanlegg this table covers.",
+    "  source {kind:\"official\", url, checked} = the operator page; checked = date a human last compared it.",
+    "  stationCoverage {nvdbNotPlaced[{nvdbId,name,reason}], operatorNotInNvdb[{name,reason}], note}.",
+    "  periods[]: contiguous, non-overlapping, sorted; validFrom/validTo are inclusive dates (YYYY-MM-DD),",
+    "    validTo null = open-ended (no end announced). A later period exists only if the page announces it.",
+    "    source {url, text, checked}: text quotes (Norwegian) the page line that dates the period.",
+    "    tagDiscount {rates{fuel: number|null}, pricesPublished, text, url}: rate = discount WITH an",
+    "      AutoPASS agreement as the operator states it (null = no rate stated); pricesPublished=false means",
+    "      the *Tag prices below were computed from the stated rate (rounded to 0.01), not printed on the page.",
+    "    rush: null (no rush pricing) | {days:\"mon-fri\", windows:[[\"HH:MM\",\"HH:MM\"],...] (end exclusive),",
+    "      exceptions:[public-holidays|july|christmas-eve|new-years-eve|wednesday-before-easter], text}.",
+    "    hourRule {minutes, charge:\"first\"|\"highest\", chargeSource:\"operator\"|\"nvdb\", groups[{id,name}], text,",
+    "      specialRules[]}: one paid passage per group per window; chargeSource \"nvdb\" = page is silent and the",
+    "      NVDB egenskap \"Timesregel\" was used.",
+    "    monthlyCap {requiresAgreement, limits[{groups[], passes}], text}: INFORMATIONAL ONLY, never applied to a",
+    "      single trip (assumption A-13).",
+    "    zones[] {id, name, hourRuleGroup (an hourRule.groups id), nvdbHourRuleGroups[] (NVDB \"Timesregel,",
+    "      passeringsgruppe\"), rushApplies, direction {kind: both|inbound|one-way|null, text}, stations[{nvdbId,",
+    "      name (NVDB \"Navn bomstasjon\"), pageName (operator page name, null if ambiguous)}],",
+    "      prices {petrol, diesel, ev, hydrogen: {normal, rush, normalTag, rushTag}}}.",
+    "      normal/rush = without AutoPASS agreement; *Tag = with agreement. null = not published / not",
+    "      applicable (rush is null when rushApplies is false). Plug-in hybrids pay the petrol price where the",
+    "      page says so.",
+    "Station ids: NVDB type 45 fetched live on 2026-12-04, matched by Navn bompengeanlegg / Operatør_Id and by",
+    "name or position against the operator's own station list. Re-check with: node scripts/check-tables.mjs"
+  ],
+  "id": "bergen",
+  "name": "Bypakke Bergen",
+  "operator": "Ferde AS",
+  "nvdbAnlegg": {
+    "names": [
+      "Ferde AS - Bomringen Bergen"
+    ],
+    "operatorIds": [
+      100126
+    ]
+  },
+  "source": {
+    "kind": "official",
+    "url": "https://www.ferde.no/bomanlegg-og-priser/bypakke-bergen",
+    "checked": "2026-12-04"
+  },
+  "stationCoverage": {
+    "nvdbNotPlaced": [],
+    "operatorNotInNvdb": [],
+    "note": "All 30 NVDB objects placed (29 stations; Dolviken has two NVDB objects). Rush stations matched to the page's own station coordinates (all within 21 m); the 15 stations without rush matched by name. The page marks the same 14 stations with rush as NVDB does."
+  },
+  "periods": [
+    {
+      "validFrom": "2026-03-25",
+      "validTo": "2026-12-31",
+      "source": {
+        "url": "https://www.ferde.no/bomanlegg-og-priser/bypakke-bergen",
+        "text": "Gjeldende priser Fra 1. januar 2026 til 31. desember 2026 kl. 23:59 ... Elektrisk * — * Endret fra 25. mars 2026. (Petrol, diesel and hydrogen prices apply from 2026-01-01; the EV price before 2026-03-25 is not on the page, so the table starts on 2026-03-25.)",
+        "checked": "2026-12-04"
+      },
+      "tagDiscount": {
+        "rates": {
+          "petrol": null,
+          "diesel": null,
+          "ev": null,
+          "hydrogen": null
+        },
+        "pricesPublished": true,
+        "text": "The page publishes \"Med avtale\" prices directly but states no discount rate (the published figures equal 20 % off for petrol, diesel and EV; hydrogen with agreement is 0).",
+        "url": "https://www.ferde.no/bomanlegg-og-priser/bypakke-bergen"
+      },
+      "rush": {
+        "days": "mon-fri",
+        "windows": [
+          [
+            "06:30",
+            "09:00"
+          ],
+          [
+            "14:30",
+            "16:30"
+          ]
+        ],
+        "exceptions": [
+          "public-holidays"
+        ],
+        "text": "Høyere takst: Mandag til fredag i rushtiden kl. 06:30 – 09:00 og 14:30 – 16:30. Lavere takst: Mandag til fredag utenom rushtiden, lørdag, søndag og helligdager. * Rushtid gjelder markerte stasjoner."
+      },
+      "hourRule": {
+        "minutes": 60,
+        "charge": "highest",
+        "chargeSource": "operator",
+        "groups": [
+          {
+            "id": "bypakke-bergen",
+            "name": "Bypakke Bergen (alle stasjoner)"
+          }
+        ],
+        "text": "Med timesregel betaler man kun for én passering dersom samme kjøretøy passerer flere bomstasjoner i samme bompengeprosjekt i løpet av 60 minutter. Det er den dyreste passeringen som vil bli belastet. (NVDB says \"Første passering gjelder\"; the operator page wins.)",
+        "specialRules": []
+      },
+      "monthlyCap": {
+        "requiresAgreement": true,
+        "limits": [
+          {
+            "groups": [
+              "bypakke-bergen"
+            ],
+            "passes": 60
+          }
+        ],
+        "text": "Med gyldig AutoPASS-avtale og brikke i bilen belastes maks 60 passeringer pr. kalendermåned pr. kjøretøy/brikke."
+      },
+      "zones": [
+        {
+          "id": "rush-stations",
+          "name": "Stasjoner med rushtid (markert *)",
+          "hourRuleGroup": "bypakke-bergen",
+          "nvdbHourRuleGroups": [
+            240016
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": "one-way",
+            "text": "Innkreving en retning."
+          },
+          "stations": [
+            {
+              "nvdbId": 141479144,
+              "name": "Damsgårdsveien",
+              "pageName": "Damsgårdsveien"
+            },
+            {
+              "nvdbId": 141140381,
+              "name": "Fjøsangerveien",
+              "pageName": "Fjøsangerveien"
+            },
+            {
+              "nvdbId": 403585193,
+              "name": "Florida",
+              "pageName": "Florida"
+            },
+            {
+              "nvdbId": 82559834,
+              "name": "Fyllingen",
+              "pageName": "Fyllingsdalen"
+            },
+            {
+              "nvdbId": 82559833,
+              "name": "Gravdal",
+              "pageName": "Gravdal"
+            },
+            {
+              "nvdbId": 1017371413,
+              "name": "Gyldenpris",
+              "pageName": "Gyldenpris"
+            },
+            {
+              "nvdbId": 82559837,
+              "name": "Kalfaret",
+              "pageName": "Kalfaret"
+            },
+            {
+              "nvdbId": 1017371414,
+              "name": "Michael Krohns gate",
+              "pageName": "Michael Krohnsgate"
+            },
+            {
+              "nvdbId": 141140383,
+              "name": "Natlandsveien",
+              "pageName": "Natlandsveien"
+            },
+            {
+              "nvdbId": 82559836,
+              "name": "Nyebroen",
+              "pageName": "Nye Nygårdsbroen"
+            },
+            {
+              "nvdbId": 287649715,
+              "name": "Ringveg Vest Dolviken",
+              "pageName": "Dolviken"
+            },
+            {
+              "nvdbId": 1013653112,
+              "name": "Ringveg Vest Dolviken",
+              "pageName": "Dolviken"
+            },
+            {
+              "nvdbId": 82443541,
+              "name": "Sandviken",
+              "pageName": "Sandviken"
+            },
+            {
+              "nvdbId": 141140382,
+              "name": "Storetveitveien",
+              "pageName": "Storetveitveien"
+            },
+            {
+              "nvdbId": 82559832,
+              "name": "Straume",
+              "pageName": "Straume"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 32,
+              "rush": 64,
+              "normalTag": 25.6,
+              "rushTag": 51.2
+            },
+            "diesel": {
+              "normal": 38,
+              "rush": 70,
+              "normalTag": 30.4,
+              "rushTag": 56
+            },
+            "ev": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 17.6,
+              "rushTag": 35.2
+            },
+            "hydrogen": {
+              "normal": 13,
+              "rush": 24,
+              "normalTag": 0,
+              "rushTag": 0
+            }
+          }
+        },
+        {
+          "id": "flat-stations",
+          "name": "Stasjoner uten rushtid",
+          "hourRuleGroup": "bypakke-bergen",
+          "nvdbHourRuleGroups": [
+            240016
+          ],
+          "rushApplies": false,
+          "direction": {
+            "kind": "one-way",
+            "text": "Innkreving en retning."
+          },
+          "stations": [
+            {
+              "nvdbId": 919262153,
+              "name": "E16 Arnavegen, mot nord-vest",
+              "pageName": "Arnavegen"
+            },
+            {
+              "nvdbId": 919262160,
+              "name": "E39 Åsanevegen, mot sør",
+              "pageName": "Åsanevegen"
+            },
+            {
+              "nvdbId": 919262164,
+              "name": "Flyplassvegen",
+              "pageName": "Flyplassvegen"
+            },
+            {
+              "nvdbId": 919262165,
+              "name": "Fv172 Skagevegen, mot sør",
+              "pageName": "Skagevegen"
+            },
+            {
+              "nvdbId": 919262159,
+              "name": "Fv555 Strandkaien, mot vest",
+              "pageName": "Strandkaien"
+            },
+            {
+              "nvdbId": 919262154,
+              "name": "Fv556 Straumevegen, mot nord",
+              "pageName": "Straumevegen"
+            },
+            {
+              "nvdbId": 919262166,
+              "name": "Fv558 Lyderhornsveien, mot sør-øst",
+              "pageName": "Lyderhornsvegen"
+            },
+            {
+              "nvdbId": 919262162,
+              "name": "Fv580 Grimesvingene, mot vest",
+              "pageName": "Grimesvingene"
+            },
+            {
+              "nvdbId": 919262156,
+              "name": "Fv582 Fanavegen, mot nord",
+              "pageName": "Fanavegen"
+            },
+            {
+              "nvdbId": 919262167,
+              "name": "Rv555 Sotravegen, mot øst",
+              "pageName": "Sotravegen"
+            },
+            {
+              "nvdbId": 919262155,
+              "name": "Rv580 Fritz-C-Riebers veg, mot nord",
+              "pageName": "Fritz C. Riebers veg"
+            },
+            {
+              "nvdbId": 919262158,
+              "name": "Småstrandgaten",
+              "pageName": "Småstrandgaten"
+            },
+            {
+              "nvdbId": 919262157,
+              "name": "Steinsvikvegen",
+              "pageName": "Steinsvikvegen"
+            },
+            {
+              "nvdbId": 919262163,
+              "name": "Telleviksveien",
+              "pageName": "Tellevik"
+            },
+            {
+              "nvdbId": 919262161,
+              "name": "Åsanemyrane",
+              "pageName": "Åsamyrane"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 32,
+              "rush": null,
+              "normalTag": 25.6,
+              "rushTag": null
+            },
+            "diesel": {
+              "normal": 38,
+              "rush": null,
+              "normalTag": 30.4,
+              "rushTag": null
+            },
+            "ev": {
+              "normal": 22,
+              "rush": null,
+              "normalTag": 17.6,
+              "rushTag": null
+            },
+            "hydrogen": {
+              "normal": 13,
+              "rush": null,
+              "normalTag": 0,
+              "rushTag": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "validFrom": "2027-01-01",
+      "validTo": null,
+      "source": {
+        "url": "https://www.ferde.no/bomanlegg-og-priser/bypakke-bergen",
+        "text": "Nye priser (Fra 1. januar 2027): Bensin/hybrid 32,00 (rush 66,00), Diesel 39,00 (73,00), Elektrisk 22,00 (46,00), Hydrogen 14,00 (25,00) uten avtale.",
+        "checked": "2026-12-04"
+      },
+      "tagDiscount": {
+        "rates": {
+          "petrol": null,
+          "diesel": null,
+          "ev": null,
+          "hydrogen": null
+        },
+        "pricesPublished": true,
+        "text": "The page publishes \"Med avtale\" prices directly but states no discount rate (the published figures equal 20 % off for petrol, diesel and EV; hydrogen with agreement is 0).",
+        "url": "https://www.ferde.no/bomanlegg-og-priser/bypakke-bergen"
+      },
+      "rush": {
+        "days": "mon-fri",
+        "windows": [
+          [
+            "06:30",
+            "09:00"
+          ],
+          [
+            "14:30",
+            "16:30"
+          ]
+        ],
+        "exceptions": [
+          "public-holidays"
+        ],
+        "text": "Høyere takst: Mandag til fredag i rushtiden kl. 06:30 – 09:00 og 14:30 – 16:30. Lavere takst: Mandag til fredag utenom rushtiden, lørdag, søndag og helligdager. * Rushtid gjelder markerte stasjoner."
+      },
+      "hourRule": {
+        "minutes": 60,
+        "charge": "highest",
+        "chargeSource": "operator",
+        "groups": [
+          {
+            "id": "bypakke-bergen",
+            "name": "Bypakke Bergen (alle stasjoner)"
+          }
+        ],
+        "text": "Med timesregel betaler man kun for én passering dersom samme kjøretøy passerer flere bomstasjoner i samme bompengeprosjekt i løpet av 60 minutter. Det er den dyreste passeringen som vil bli belastet. (NVDB says \"Første passering gjelder\"; the operator page wins.)",
+        "specialRules": []
+      },
+      "monthlyCap": {
+        "requiresAgreement": true,
+        "limits": [
+          {
+            "groups": [
+              "bypakke-bergen"
+            ],
+            "passes": 60
+          }
+        ],
+        "text": "Med gyldig AutoPASS-avtale og brikke i bilen belastes maks 60 passeringer pr. kalendermåned pr. kjøretøy/brikke."
+      },
+      "zones": [
+        {
+          "id": "rush-stations",
+          "name": "Stasjoner med rushtid (markert *)",
+          "hourRuleGroup": "bypakke-bergen",
+          "nvdbHourRuleGroups": [
+            240016
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": "one-way",
+            "text": "Innkreving en retning."
+          },
+          "stations": [
+            {
+              "nvdbId": 141479144,
+              "name": "Damsgårdsveien",
+              "pageName": "Damsgårdsveien"
+            },
+            {
+              "nvdbId": 141140381,
+              "name": "Fjøsangerveien",
+              "pageName": "Fjøsangerveien"
+            },
+            {
+              "nvdbId": 403585193,
+              "name": "Florida",
+              "pageName": "Florida"
+            },
+            {
+              "nvdbId": 82559834,
+              "name": "Fyllingen",
+              "pageName": "Fyllingsdalen"
+            },
+            {
+              "nvdbId": 82559833,
+              "name": "Gravdal",
+              "pageName": "Gravdal"
+            },
+            {
+              "nvdbId": 1017371413,
+              "name": "Gyldenpris",
+              "pageName": "Gyldenpris"
+            },
+            {
+              "nvdbId": 82559837,
+              "name": "Kalfaret",
+              "pageName": "Kalfaret"
+            },
+            {
+              "nvdbId": 1017371414,
+              "name": "Michael Krohns gate",
+              "pageName": "Michael Krohnsgate"
+            },
+            {
+              "nvdbId": 141140383,
+              "name": "Natlandsveien",
+              "pageName": "Natlandsveien"
+            },
+            {
+              "nvdbId": 82559836,
+              "name": "Nyebroen",
+              "pageName": "Nye Nygårdsbroen"
+            },
+            {
+              "nvdbId": 287649715,
+              "name": "Ringveg Vest Dolviken",
+              "pageName": "Dolviken"
+            },
+            {
+              "nvdbId": 1013653112,
+              "name": "Ringveg Vest Dolviken",
+              "pageName": "Dolviken"
+            },
+            {
+              "nvdbId": 82443541,
+              "name": "Sandviken",
+              "pageName": "Sandviken"
+            },
+            {
+              "nvdbId": 141140382,
+              "name": "Storetveitveien",
+              "pageName": "Storetveitveien"
+            },
+            {
+              "nvdbId": 82559832,
+              "name": "Straume",
+              "pageName": "Straume"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 32,
+              "rush": 66,
+              "normalTag": 25.6,
+              "rushTag": 52.8
+            },
+            "diesel": {
+              "normal": 39,
+              "rush": 73,
+              "normalTag": 31.2,
+              "rushTag": 58.4
+            },
+            "ev": {
+              "normal": 22,
+              "rush": 46,
+              "normalTag": 17.6,
+              "rushTag": 36.8
+            },
+            "hydrogen": {
+              "normal": 14,
+              "rush": 25,
+              "normalTag": 0,
+              "rushTag": 0
+            }
+          }
+        },
+        {
+          "id": "flat-stations",
+          "name": "Stasjoner uten rushtid",
+          "hourRuleGroup": "bypakke-bergen",
+          "nvdbHourRuleGroups": [
+            240016
+          ],
+          "rushApplies": false,
+          "direction": {
+            "kind": "one-way",
+            "text": "Innkreving en retning."
+          },
+          "stations": [
+            {
+              "nvdbId": 919262153,
+              "name": "E16 Arnavegen, mot nord-vest",
+              "pageName": "Arnavegen"
+            },
+            {
+              "nvdbId": 919262160,
+              "name": "E39 Åsanevegen, mot sør",
+              "pageName": "Åsanevegen"
+            },
+            {
+              "nvdbId": 919262164,
+              "name": "Flyplassvegen",
+              "pageName": "Flyplassvegen"
+            },
+            {
+              "nvdbId": 919262165,
+              "name": "Fv172 Skagevegen, mot sør",
+              "pageName": "Skagevegen"
+            },
+            {
+              "nvdbId": 919262159,
+              "name": "Fv555 Strandkaien, mot vest",
+              "pageName": "Strandkaien"
+            },
+            {
+              "nvdbId": 919262154,
+              "name": "Fv556 Straumevegen, mot nord",
+              "pageName": "Straumevegen"
+            },
+            {
+              "nvdbId": 919262166,
+              "name": "Fv558 Lyderhornsveien, mot sør-øst",
+              "pageName": "Lyderhornsvegen"
+            },
+            {
+              "nvdbId": 919262162,
+              "name": "Fv580 Grimesvingene, mot vest",
+              "pageName": "Grimesvingene"
+            },
+            {
+              "nvdbId": 919262156,
+              "name": "Fv582 Fanavegen, mot nord",
+              "pageName": "Fanavegen"
+            },
+            {
+              "nvdbId": 919262167,
+              "name": "Rv555 Sotravegen, mot øst",
+              "pageName": "Sotravegen"
+            },
+            {
+              "nvdbId": 919262155,
+              "name": "Rv580 Fritz-C-Riebers veg, mot nord",
+              "pageName": "Fritz C. Riebers veg"
+            },
+            {
+              "nvdbId": 919262158,
+              "name": "Småstrandgaten",
+              "pageName": "Småstrandgaten"
+            },
+            {
+              "nvdbId": 919262157,
+              "name": "Steinsvikvegen",
+              "pageName": "Steinsvikvegen"
+            },
+            {
+              "nvdbId": 919262163,
+              "name": "Telleviksveien",
+              "pageName": "Tellevik"
+            },
+            {
+              "nvdbId": 919262161,
+              "name": "Åsanemyrane",
+              "pageName": "Åsamyrane"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 32,
+              "rush": null,
+              "normalTag": 25.6,
+              "rushTag": null
+            },
+            "diesel": {
+              "normal": 39,
+              "rush": null,
+              "normalTag": 31.2,
+              "rushTag": null
+            },
+            "ev": {
+              "normal": 22,
+              "rush": null,
+              "normalTag": 17.6,
+              "rushTag": null
+            },
+            "hydrogen": {
+              "normal": 14,
+              "rush": null,
+              "normalTag": 0,
+              "rushTag": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -180,7 +180,39 @@ come from the car preset, so the car name stays hidden (D-029). All text in en/n
 
 ---
 
-# Phase R0 plan (approved 2026-12-04, not started)
+# Phase R0: done 2026-12-04
+
+**Result** (details: `docs/data-reports/`, `docs/SOURCES.md` → "Route-planner datasets"):
+- **Tolls:** `data/tolls/stations.json` has 460 stations, stored as 486 records because 26 stations
+  already have a separate 2027 price period.
+  - 425 AutoPASS stations have a price.
+  - 213 of 214 one-way stations have a charged heading (D-037). Method as in A-15: ramps use their
+    own metering, and a compass word in the name wins when it disagrees by more than 90°.
+  - Checks: 207 of 207 agree with rutepris within 45°, 137 of 144 with lane numbers, 50 of 50 with
+    compass names.
+  - Not resolved: Rv. 22 Årum vest.
+- **City tables:** `data/tolls/projects/` holds Oslo and Bergen (2026 + 2027), Trondheim (from
+  2025-09-01), Nord-Jæren and Kristiansand. 177 station ids in all; every price was read on the
+  official page.
+- **Ferries:** `data/ferries/crossings.json` has 795 crossings on 125 routes, and 1,546 of 1,590
+  quay ends are located. `data/ferries/manual.json` holds Moss–Horten (2026 table, ends 2026-12-31).
+  The expiry check covers it.
+- **Tests:** 50 pass. Two runs of `npm run data` give byte-identical files.
+- **Refresh:** `.github/workflows/refresh-data.yml` runs weekly. `scripts/compare-data.mjs` applies
+  the D-039 limits and ignores a change of build date alone.
+
+**Plan deviations (agreed in review):**
+- The minimum is ≥ 440 stations, ≥ 420 priced AutoPASS stations; NVDB has only 435 AutoPASS
+  stations.
+- Station records are keyed by id + validFrom.
+- 14 stations have an hour rule with no duration in NVDB (`minutes: null`).
+
+**Open:**
+- Moss–Horten 2027 prices are needed before 2026-12-31.
+- Run the workflow once by hand (`workflow_dispatch`) to confirm the push, the PR and the Pages rebuild.
+- The 2 emails (D-033 permission, Vegvesen credentials for the R1 reference routes).
+
+## Phase R0 plan (as approved)
 
 
 ## Context

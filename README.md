@@ -18,7 +18,7 @@ python3 -m http.server 8765
 # open http://localhost:8765
 ```
 
-Tests (Node 20+): `node --test`
+Tests (Node 20+): `node --test`. Rebuild the route datasets: `npm run data`.
 
 ## Layout
 
@@ -37,8 +37,24 @@ Tests (Node 20+): `node --test`
 | `DESIGN.md` | design system |
 | `vendor/` | self-hosted Barlow fonts + third-party licences |
 
+## Route data (tolls and ferries)
+
+The route planner (in progress, `docs/ROUTE_PLAN.md`) uses datasets built by scripts, refreshed
+weekly by `.github/workflows/refresh-data.yml`:
+
+| path | what | source | licence |
+|---|---|---|---|
+| `data/tolls/stations.json` | every toll station: position, prices, rush hours, hour rule, charged direction | NVDB object type 45, Statens vegvesen (`npm run data:tolls`) | NLOD |
+| `data/tolls/projects/*.json` | price tables for Oslo, Bergen, Trondheim, Nord-Jæren, Kristiansand | the operators' official price pages, checked by hand | public prices, each with its source |
+| `data/ferries/crossings.json` | every AutoPASS ferry crossing with prices per vehicle class | autopassferje.no/priser (prices); NVDB types 770/64 (routes, quays) (`npm run data:ferries`) | prices: no licence stated, permission requested; NVDB: NLOD |
+| `data/ferries/manual.json` | ferries outside AutoPASS (Moss–Horten) | the operator's price page | public prices |
+| `docs/data-reports/` | what each build found and what is missing | generated | |
+
+Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Statens vegvesen.
+
 ## Licences
 
-Code: MIT (`LICENSE`). Data and documentation: CC BY 4.0. Barlow: SIL OFL 1.1
+Code: MIT (`LICENSE`). Data and documentation: CC BY 4.0, except the route datasets above, which
+keep their sources' licences. Barlow: SIL OFL 1.1
 (`vendor/barlow/OFL.txt`). Colour values from Radix Colors and easing values from Open Props: MIT
 (`vendor/`).

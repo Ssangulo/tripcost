@@ -1,0 +1,110 @@
+# Weekly refresh of the route-planner datasets (D-039).
+# Rebuilds tolls (NVDB) and ferries (AutoPASS + NVDB), regenerates docs/SOURCES.md and runs the tests.
+# - tests fail            -> nothing is committed; an issue is opened
+# - small, green change   -> committed to main (Pages redeploys)
+# - large change          -> a pull request for Daniel to review
+# It also opens an issue when a city toll table's current period ends within 30 days (D-038), and a
+# monthly reminder to re-check the operators' price pages by hand.
+name: Refresh route data
+
+on:
+  schedule:
+    - cron: '17 4 * * 1' # Mondays 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  pages: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Keep the current data for comparison
+        run: mkdir -p "$RUNNER_TEMP/old" && cp -r data "$RUNNER_TEMP/old/"
+
+      - name: Rebuild datasets
+        id: build
+        run: npm run data
+
+      - name: Test
+        id: test
+        run: node --test
+
+      - name: Open an issue if the build or tests failed
+        if: failure()
+        run: |
+          gh issue create --title "Route data refresh failed ($(date -u +%F))" \
+            --body "The weekly data refresh failed at the build or test step. Nothing was committed. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Compare with the previous data
+        id: compare
+        run: node scripts/compare-data.mjs "$RUNNER_TEMP/old/data" data >> "$GITHUB_OUTPUT"
+
+      - name: Commit small changes to main
+        if: steps.compare.outputs.changed == 'true' && steps.compare.outputs.large == 'false'
+        env:
+          SUMMARY: ${{ steps.compare.outputs.summary }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs/SOURCES.md docs/data-reports
+          git commit -m "Refresh route data ($(date -u +%F))" -m "$SUMMARY"
+          git push
+          # Ask Pages to rebuild: pushes made with the workflow token may not trigger it by themselves.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+
+      - name: Open a pull request for large changes
+        if: steps.compare.outputs.changed == 'true' && steps.compare.outputs.large == 'true'
+        env:
+          SUMMARY: ${{ steps.compare.outputs.summary }}
+        run: |
+          branch="data-refresh/$(date -u +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data docs/SOURCES.md docs/data-reports
+          git commit -m "Refresh route data ($(date -u +%F)): large change, needs review" -m "$SUMMARY"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" --title "Route data refresh $(date -u +%F): large change" \
+            --body "The weekly refresh changed more than the auto-commit limits allow (D-039). $SUMMARY"
+
+      - name: City toll tables expiring soon
+        run: |
+          node scripts/check-tables.mjs --json > "$RUNNER_TEMP/tables.json"
+          node -e '
+            const r = require(process.argv[1]);
+            const list = [...r.expiringSoon.map((x) => `${x.project}: current period ends ${x.validTo}`),
+                          ...r.noCurrentPeriod.map((x) => `${x.project ?? x}: no current period`)];
+            if (list.length) console.log(list.join("\n"));
+          ' "$RUNNER_TEMP/tables.json" > "$RUNNER_TEMP/expiring.txt"
+          if [ -s "$RUNNER_TEMP/expiring.txt" ]; then
+            title="City toll tables need new prices"
+            if ! gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number' | grep -q .; then
+              gh issue create --title "$title" --body-file "$RUNNER_TEMP/expiring.txt"
+            fi
+          fi
+
+      - name: Monthly reminder to re-check city price pages
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(date -u +%d)" -le 7 ]; then
+            title="Monthly check: city toll price pages ($(date -u +%Y-%m))"
+            if ! gh issue list --state all --search "in:title \"$title\"" --json number --jq '.[0].number' | grep -q .; then
+              gh issue create --title "$title" --body "Re-check the official price pages listed in data/tolls/projects/*.json (source.url of each period) against the tables, and update the 'checked' dates (D-038). Operators change prices mid-year (e.g. Bergen EV 2026-03-25, Nord-Jæren 2026-08-04)."
+            fi
+          fi

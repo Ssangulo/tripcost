@@ -1,0 +1,577 @@
+{
+  "_comment": [
+    "City toll table (D-032, D-038): hand-curated from the operator's official price page, NOT scraped.",
+    "Scope: takstgruppe 1 (vehicles up to 3,500 kg) only. All prices in NOK per passage, as published.",
+    "Schema (same in all five files):",
+    "  id, name, operator, nvdbAnlegg {names[], operatorIds[]} = the NVDB type-45 bompengeanlegg this table covers.",
+    "  source {kind:\"official\", url, checked} = the operator page; checked = date a human last compared it.",
+    "  stationCoverage {nvdbNotPlaced[{nvdbId,name,reason}], operatorNotInNvdb[{name,reason}], note}.",
+    "  periods[]: contiguous, non-overlapping, sorted; validFrom/validTo are inclusive dates (YYYY-MM-DD),",
+    "    validTo null = open-ended (no end announced). A later period exists only if the page announces it.",
+    "    source {url, text, checked}: text quotes (Norwegian) the page line that dates the period.",
+    "    tagDiscount {rates{fuel: number|null}, pricesPublished, text, url}: rate = discount WITH an",
+    "      AutoPASS agreement as the operator states it (null = no rate stated); pricesPublished=false means",
+    "      the *Tag prices below were computed from the stated rate (rounded to 0.01), not printed on the page.",
+    "    rush: null (no rush pricing) | {days:\"mon-fri\", windows:[[\"HH:MM\",\"HH:MM\"],...] (end exclusive),",
+    "      exceptions:[public-holidays|july|christmas-eve|new-years-eve|wednesday-before-easter], text}.",
+    "    hourRule {minutes, charge:\"first\"|\"highest\", chargeSource:\"operator\"|\"nvdb\", groups[{id,name}], text,",
+    "      specialRules[]}: one paid passage per group per window; chargeSource \"nvdb\" = page is silent and the",
+    "      NVDB egenskap \"Timesregel\" was used.",
+    "    monthlyCap {requiresAgreement, limits[{groups[], passes}], text}: INFORMATIONAL ONLY, never applied to a",
+    "      single trip (assumption A-13).",
+    "    zones[] {id, name, hourRuleGroup (an hourRule.groups id), nvdbHourRuleGroups[] (NVDB \"Timesregel,",
+    "      passeringsgruppe\"), rushApplies, direction {kind: both|inbound|one-way|null, text}, stations[{nvdbId,",
+    "      name (NVDB \"Navn bomstasjon\"), pageName (operator page name, null if ambiguous)}],",
+    "      prices {petrol, diesel, ev, hydrogen: {normal, rush, normalTag, rushTag}}}.",
+    "      normal/rush = without AutoPASS agreement; *Tag = with agreement. null = not published / not",
+    "      applicable (rush is null when rushApplies is false). Plug-in hybrids pay the petrol price where the",
+    "      page says so.",
+    "Station ids: NVDB type 45 fetched live on 2026-12-04, matched by Navn bompengeanlegg / Operatør_Id and by",
+    "name or position against the operator's own station list. Re-check with: node scripts/check-tables.mjs"
+  ],
+  "id": "trondheim",
+  "name": "Miljøpakken Trondheim",
+  "operator": "Vegamot AS",
+  "nvdbAnlegg": {
+    "names": [
+      "Vegamot AS"
+    ],
+    "operatorIds": [
+      100120
+    ]
+  },
+  "source": {
+    "kind": "official",
+    "url": "https://www.vegamot.no/takster-og-bomstasjoner/miljopakken-trondheim/",
+    "checked": "2026-12-04"
+  },
+  "stationCoverage": {
+    "nvdbNotPlaced": [],
+    "operatorNotInNvdb": [],
+    "note": "NVDB anlegg \"Vegamot AS\" with Operatør_Id 100120 (27 objects) is Miljøpakken; Vegamot's other anlegg (Operatør_Id 100107 Fv. 714 Lakseveien, 100122, 100124) are separate projects and not in this table. NVDB Bomstasjon_Id equals the station number on the page (51-70, 85-86); stations 51, 63 and 70 have 2-3 NVDB objects (ramps). NVDB hour-rule groups 160007-160013 match the seven snitt exactly."
+  },
+  "periods": [
+    {
+      "validFrom": "2025-09-01",
+      "validTo": null,
+      "source": {
+        "url": "https://www.vegamot.no/takster-og-bomstasjoner/miljopakken-trondheim/historiske/historiske-takster",
+        "text": "Historiske takstpriser — Periode: 01.09.2025 - nå (the current tables on the main page are identical to this period; the main page itself shows no valid-from date).",
+        "checked": "2026-12-04"
+      },
+      "tagDiscount": {
+        "rates": {
+          "petrol": 0.2,
+          "diesel": 0.2,
+          "ev": 0.44,
+          "hydrogen": null
+        },
+        "pricesPublished": true,
+        "text": "Ordningen for reduserte takster gjelder for kjøretøy med gyldig brukeravtale og brikke: Reduksjon av takst på 20 prosent for kjøretøy i takstgruppe 1 ... I takstgruppe 1 betaler nullutslippskjøretøy 70 prosent av taksten for konvensjonelle kjøretøy. (EV with agreement = 0.8 × 0.7 = 0.56 of the full price, i.e. 44 % off; EV without agreement pays the ordinary price.)",
+        "url": "https://www.vegamot.no/getfile.php/133105-1793699450/6.%20Takstvedtak%20og%20Kunngj%C3%B8ringer/11.%20Milj%C3%B8pakken%20Trondheim/Takstvedtak%20Milj%C3%B8pakke%20Trondheim%20for%20tunge%20nullutslippskj%C3%B8ret%C3%B8y%20.PDF"
+      },
+      "rush": {
+        "days": "mon-fri",
+        "windows": [
+          [
+            "07:00",
+            "09:00"
+          ],
+          [
+            "15:00",
+            "17:00"
+          ]
+        ],
+        "exceptions": [
+          "public-holidays",
+          "christmas-eve",
+          "new-years-eve",
+          "wednesday-before-easter"
+        ],
+        "text": "Rushtidsavgift gjelder i tidsrommene mellom 07:00 til 09:00, og 15:00-17:00 (operator page). Rushtidsavgift kreves ikke lørdag, søndag eller helligdager. I tillegg er julaften, nyttårsaften og onsdag før påske fritatt for rushtidsavgift (takstvedtak, linked from the page)."
+      },
+      "hourRule": {
+        "minutes": 60,
+        "charge": "first",
+        "chargeSource": "nvdb",
+        "groups": [
+          {
+            "id": "sor",
+            "name": "Bomsnitt Sør (MiljøSør)"
+          },
+          {
+            "id": "sluppen",
+            "name": "Bomsnitt Sluppen (MiljøSlu)"
+          },
+          {
+            "id": "ost",
+            "name": "Bomsnitt Øst (MiljøØst)"
+          },
+          {
+            "id": "klaebu",
+            "name": "Bomsnitt Klæbu (MiljøKlæ)"
+          },
+          {
+            "id": "byasen",
+            "name": "Bomsnitt Byåsen (Miljøbyå)"
+          },
+          {
+            "id": "tonstad",
+            "name": "Bomsnitt Tonstad (MiljøTon)"
+          },
+          {
+            "id": "omkjoringsveien",
+            "name": "Bomsnitt langs omkjøringsveien (MiljøOmk)"
+          }
+        ],
+        "text": "I Miljøpakke Trondheim gjelder Timesregelen per snitt ... satt til 60 minutter. Passerer samme kjøretøy flere bomstasjoner innenfor samme bomsnitt/gruppe i løpet av 60 minutter, betales det kun for én passering. (https://www.vegamot.no/takster-og-bomstasjoner/miljopakken-trondheim/prisregler/; which passage is charged is not stated, NVDB: \"Første passering gjelder\".)",
+        "specialRules": [
+          "Tverrforbindelsen (requires AutoPASS agreement and tag): after a paid passage at Bøckmans veg (67), no charge at Nydalsbrua nord (55) or Nydalsbrua sør (54); after a paid passage at Tonstad (70), no charge at Nydalsbrua nord (55) or sør (54). Both directions. Does not apply when the hour rule already applies.",
+          "Moholt: passing both Moholt stations (Brøsetvegen and Jonsvannsveien) one after the other without stopping is free."
+        ]
+      },
+      "monthlyCap": {
+        "requiresAgreement": true,
+        "limits": [
+          {
+            "groups": [
+              "sor",
+              "sluppen",
+              "ost",
+              "klaebu",
+              "byasen",
+              "tonstad",
+              "omkjoringsveien"
+            ],
+            "passes": 110
+          }
+        ],
+        "text": "I Miljøpakke Trondheim er månedstaket 110 betalende passeringer per kjøretøy ... Månedstaket forutsetter en gyldig AutoPASS-avtale og bombrikke."
+      },
+      "zones": [
+        {
+          "id": "sor",
+          "name": "Bomsnitt Sør (MiljøSør)",
+          "hourRuleGroup": "sor",
+          "nvdbHourRuleGroups": [
+            160007
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": null,
+            "text": "Not stated on the operator page (NVDB records most stations as charged both ways)."
+          },
+          "stations": [
+            {
+              "nvdbId": 920506370,
+              "name": "Klett - E6, S-snitt",
+              "pageName": "52) E6 Klett"
+            },
+            {
+              "nvdbId": 265182534,
+              "name": "Klett - Rv.707, S-snitt",
+              "pageName": "51) Fv707 Klett"
+            },
+            {
+              "nvdbId": 937707803,
+              "name": "Klett Røddeveien, S-snitt",
+              "pageName": "51) Fv707 Klett"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 17.6,
+              "rushTag": 35.2
+            },
+            "diesel": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 17.6,
+              "rushTag": 35.2
+            },
+            "ev": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 12.32,
+              "rushTag": 24.64
+            },
+            "hydrogen": {
+              "normal": 0,
+              "rush": 0,
+              "normalTag": 0,
+              "rushTag": 0
+            }
+          }
+        },
+        {
+          "id": "sluppen",
+          "name": "Bomsnitt Sluppen (MiljøSlu)",
+          "hourRuleGroup": "sluppen",
+          "nvdbHourRuleGroups": [
+            160008
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": null,
+            "text": "Not stated on the operator page (NVDB records most stations as charged both ways)."
+          },
+          "stations": [
+            {
+              "nvdbId": 265182531,
+              "name": "Nedre Leirfoss (Fossestuvegen), M-snitt",
+              "pageName": "53) Leirfossen"
+            },
+            {
+              "nvdbId": 1017875672,
+              "name": "Nydalsbrua Nord (Oslovn)",
+              "pageName": "55) Nydalsbrua Nord"
+            },
+            {
+              "nvdbId": 1018012521,
+              "name": "Nydalsbrua Sør (Oslovn)",
+              "pageName": "54) Nydalsbrua Sør"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 17.6,
+              "rushTag": 35.2
+            },
+            "diesel": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 17.6,
+              "rushTag": 35.2
+            },
+            "ev": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 12.32,
+              "rushTag": 24.64
+            },
+            "hydrogen": {
+              "normal": 0,
+              "rush": 0,
+              "normalTag": 0,
+              "rushTag": 0
+            }
+          }
+        },
+        {
+          "id": "ost",
+          "name": "Bomsnitt Øst (MiljøØst)",
+          "hourRuleGroup": "ost",
+          "nvdbHourRuleGroups": [
+            160010
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": null,
+            "text": "Not stated on the operator page (NVDB records most stations as charged both ways)."
+          },
+          "stations": [
+            {
+              "nvdbId": 265182530,
+              "name": "Være (Gml. E6), N-snitt",
+              "pageName": "58) Malvikvn - Være"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 17.6,
+              "rushTag": 35.2
+            },
+            "diesel": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 17.6,
+              "rushTag": 35.2
+            },
+            "ev": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 12.32,
+              "rushTag": 24.64
+            },
+            "hydrogen": {
+              "normal": 0,
+              "rush": 0,
+              "normalTag": 0,
+              "rushTag": 0
+            }
+          }
+        },
+        {
+          "id": "klaebu",
+          "name": "Bomsnitt Klæbu (MiljøKlæ)",
+          "hourRuleGroup": "klaebu",
+          "nvdbHourRuleGroups": [
+            160013
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": null,
+            "text": "Not stated on the operator page (NVDB records most stations as charged both ways)."
+          },
+          "stations": [
+            {
+              "nvdbId": 487415242,
+              "name": "Fv 704 Torgårdsletta. K-snitt",
+              "pageName": "85) Fv704 Torgård"
+            },
+            {
+              "nvdbId": 487415243,
+              "name": "Tillerbrua, K-snitt",
+              "pageName": "86) Tillerbrua"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 17.6,
+              "rushTag": 35.2
+            },
+            "diesel": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 17.6,
+              "rushTag": 35.2
+            },
+            "ev": {
+              "normal": 22,
+              "rush": 44,
+              "normalTag": 12.32,
+              "rushTag": 24.64
+            },
+            "hydrogen": {
+              "normal": 0,
+              "rush": 0,
+              "normalTag": 0,
+              "rushTag": 0
+            }
+          }
+        },
+        {
+          "id": "byasen",
+          "name": "Bomsnitt Byåsen (Miljøbyå)",
+          "hourRuleGroup": "byasen",
+          "nvdbHourRuleGroups": [
+            160011
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": null,
+            "text": "Not stated on the operator page (NVDB records most stations as charged both ways)."
+          },
+          "stations": [
+            {
+              "nvdbId": 487415247,
+              "name": "Byåsveien, B-snitt",
+              "pageName": "68) Byåsveien"
+            },
+            {
+              "nvdbId": 487458620,
+              "name": "Bøckmans veg, B-snitt",
+              "pageName": "67) Bøckmans veg"
+            },
+            {
+              "nvdbId": 487415249,
+              "name": "Gamle Oslovei, B-snitt",
+              "pageName": "69) Gamle Oslovei"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 16,
+              "rush": 21,
+              "normalTag": 12.8,
+              "rushTag": 16.8
+            },
+            "diesel": {
+              "normal": 16,
+              "rush": 21,
+              "normalTag": 12.8,
+              "rushTag": 16.8
+            },
+            "ev": {
+              "normal": 16,
+              "rush": 21,
+              "normalTag": 8.96,
+              "rushTag": 11.76
+            },
+            "hydrogen": {
+              "normal": 0,
+              "rush": 0,
+              "normalTag": 0,
+              "rushTag": 0
+            }
+          }
+        },
+        {
+          "id": "tonstad",
+          "name": "Bomsnitt Tonstad (MiljøTon)",
+          "hourRuleGroup": "tonstad",
+          "nvdbHourRuleGroups": [
+            160012
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": null,
+            "text": "Not stated on the operator page (NVDB records most stations as charged both ways)."
+          },
+          "stations": [
+            {
+              "nvdbId": 487415246,
+              "name": "Tonstad, T-snitt",
+              "pageName": "70) Tonstad"
+            },
+            {
+              "nvdbId": 760759641,
+              "name": "Tonstad, T-snitt, rampe 1",
+              "pageName": "70) Tonstad"
+            },
+            {
+              "nvdbId": 760759643,
+              "name": "Tonstad, T-snitt, rampe 3",
+              "pageName": "70) Tonstad"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 16,
+              "rush": 21,
+              "normalTag": 12.8,
+              "rushTag": 16.8
+            },
+            "diesel": {
+              "normal": 16,
+              "rush": 21,
+              "normalTag": 12.8,
+              "rushTag": 16.8
+            },
+            "ev": {
+              "normal": 16,
+              "rush": 21,
+              "normalTag": 8.96,
+              "rushTag": 11.76
+            },
+            "hydrogen": {
+              "normal": 0,
+              "rush": 0,
+              "normalTag": 0,
+              "rushTag": 0
+            }
+          }
+        },
+        {
+          "id": "omkjoringsveien",
+          "name": "Bomsnitt langs omkjøringsveien (MiljøOmk)",
+          "hourRuleGroup": "omkjoringsveien",
+          "nvdbHourRuleGroups": [
+            160009
+          ],
+          "rushApplies": true,
+          "direction": {
+            "kind": null,
+            "text": "Not stated on the operator page (NVDB records most stations as charged both ways)."
+          },
+          "stations": [
+            {
+              "nvdbId": 487458618,
+              "name": "Bratsbergveien, O-snitt",
+              "pageName": "65) Bratsbergveien"
+            },
+            {
+              "nvdbId": 568900609,
+              "name": "Haakon VII s gt , O-snitt",
+              "pageName": "60) Haakon VII s gt"
+            },
+            {
+              "nvdbId": 264832270,
+              "name": "Kroppan bru (Nordgående), M-snitt",
+              "pageName": "56) Kroppan nord"
+            },
+            {
+              "nvdbId": 264832271,
+              "name": "Kroppan bru (Sørgående), M-snitt",
+              "pageName": "57) Kroppan sør"
+            },
+            {
+              "nvdbId": 487458625,
+              "name": "Landbruksvegen, O-snitt",
+              "pageName": "61) Landbruksvegen"
+            },
+            {
+              "nvdbId": 487458622,
+              "name": "Moholt, O-snitt",
+              "pageName": "63) Jonsvn - Moholt"
+            },
+            {
+              "nvdbId": 760759639,
+              "name": "Moholt, O-snitt, rampe 1",
+              "pageName": "63) Jonsvn - Moholt"
+            },
+            {
+              "nvdbId": 760759640,
+              "name": "Moholt, O-snitt, rampe 2",
+              "pageName": "63) Jonsvn - Moholt"
+            },
+            {
+              "nvdbId": 487458627,
+              "name": "Rv 706 Leangensletta, O-snitt",
+              "pageName": "59) Rv706 Leangen"
+            },
+            {
+              "nvdbId": 487458619,
+              "name": "Tempeveien, O-snitt",
+              "pageName": "66) Tempeveien"
+            },
+            {
+              "nvdbId": 487458621,
+              "name": "Thorbjørn Bratts veg, O-snitt",
+              "pageName": "64) Torbj Bratts v"
+            },
+            {
+              "nvdbId": 487458624,
+              "name": "Tungasletta, O-snitt",
+              "pageName": "62) Tungasletta"
+            }
+          ],
+          "prices": {
+            "petrol": {
+              "normal": 16,
+              "rush": 21,
+              "normalTag": 12.8,
+              "rushTag": 16.8
+            },
+            "diesel": {
+              "normal": 16,
+              "rush": 21,
+              "normalTag": 12.8,
+              "rushTag": 16.8
+            },
+            "ev": {
+              "normal": 16,
+              "rush": 21,
+              "normalTag": 8.96,
+              "rushTag": 11.76
+            },
+            "hydrogen": {
+              "normal": 0,
+              "rush": 0,
+              "normalTag": 0,
+              "rushTag": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

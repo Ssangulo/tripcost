@@ -22,6 +22,11 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-09 one consumption figure per season | accepted limitation |
 | A-10 tyre ageing not modelled | open, Phase 2 |
 | A-11 fixed EUR exchange rate | open, see BACKLOG B-01 |
+| A-12 NVDB toll prices outside the city tables | accepted limitation, route planner (D-032) |
+| A-13 monthly toll caps not applied | accepted limitation, route planner |
+| A-14 ferries outside AutoPASS missing | open, route planner |
+| A-15 toll charged direction derived from geometry | open, route planner (D-037) |
+| A-16 ferry price data has no stated licence | open, permission requested (D-033) |
 
 ---
 
@@ -117,3 +122,52 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **How to fix:** see `docs/BACKLOG.md` → B-01 (daily automatic update). Until then, update by hand:
   `curl "https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=1&locale=en"`,
   put the last value and its date in `exchangeRates.EUR`, then run `node scripts/sources.mjs`.
+
+### A-12 Toll prices outside the five city tables come from NVDB as they are
+- **Where:** `data/tolls/stations.json` (built from NVDB object type 45 by `scripts/build-tolls.mjs`).
+- **Why:** NVDB is the only open, national, machine-readable source of toll stations and prices. The
+  five big city rings (Oslo, Bergen, Trondheim, Nord-Jæren, Kristiansand) have their own sourced
+  tables in `data/tolls/projects/` because NVDB was out of date there and has no fuel-type split.
+- **Impact:** elsewhere a price can lag an operator's change by weeks to months, and fuel-type,
+  EV and AutoPASS-tag rules of smaller projects are not modelled. Such prices are labelled
+  "estimate" in the route planner (D-032).
+- **How to fix:** add a project table for any project whose price page differs from NVDB
+  (`docs/data-reports/tolls.md` lists the projects); the weekly refresh keeps NVDB prices current.
+
+### A-13 Monthly toll caps are not applied
+- **Where:** route-planner toll pricing; caps are stored in the city tables for information only.
+- **Why:** a single trip can't know how many passings the driver already made this month.
+- **Impact:** for commuters near a cap the trip's real marginal toll can be 0; for an occasional
+  trip there is no effect.
+- **How to fix:** an optional "already at the monthly cap" switch per project.
+
+### A-14 Ferries outside the AutoPASS price list are missing (except Moss–Horten)
+- **Where:** `data/ferries/crossings.json`, `data/ferries/manual.json`.
+- **Why:** the AutoPASS list covers state ferries and the counties using the AutoPASS regulation.
+  Moss–Horten is entered by hand from Bastø Fosen's price page.
+- **Impact:** a route over another ferry shows "price unknown" for it, never 0.
+- **How to fix:** add each missing crossing to `data/ferries/manual.json` with its official source;
+  `docs/data-reports/ferries.md` lists ferry routes with no price.
+
+### A-15 Toll charged direction is derived from road geometry
+- **Where:** `data/tolls/stations.json` → `direction.chargedHeading` (D-037).
+- **Why:** NVDB stores one-way stations as "with/against metering", not as a compass direction, so
+  the heading is computed from the road link at the station: the link's heading at the station,
+  flipped when the road's metering runs against the link (ramps and side facilities use their own
+  metering, not the main road's), flipped again for "Mot metrering". Where the station name gives
+  a compass direction ("Nordgående") and the result is more than 90° off, the name wins (only
+  Kroppan bru, 2026-12-04). Checks on the 2026-12-04 build: 137 of 144 lane numbers agree, 50 of 50
+  compass names, 207 of 207 within 45° of rutepris.
+- **Impact:** a wrong heading charges a one-way station in the wrong direction. Stations that can't
+  be resolved are treated as two-way (charged both ways, so the cost errs high, not low).
+- **How to fix:** `docs/data-reports/tolls.md` lists unresolved stations and disagreements with an
+  independent source (rutepris); correct them in the build script's override list.
+
+### A-16 Ferry price data is copied from autopassferje.no, which states no licence
+- **Where:** `data/ferries/crossings.json` → `source.prices`.
+- **Why:** it is the only per-crossing, per-vehicle-class price list (D-033). The prices are public
+  facts; reuse permission was requested from Statens vegvesen / AutoPASS.
+- **Impact:** if permission is refused, the data must be replaced (e.g. by the regulation's price
+  zones, entered by hand).
+- **How to fix:** record the answer here and in D-033's follow-up decision.
+

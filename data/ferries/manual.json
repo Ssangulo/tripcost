@@ -1,0 +1,75 @@
+{
+  "_comment": "Ferry crossings NOT in the AutoPASS price list (autopassferje.no/priser), entered by hand from the operator's official price table. Same record shape as data/ferries/crossings.json where possible. Fields the source does not publish are null, never estimated. build-ferries.mjs checks quayId/coordinates against NVDB type 64 and lists the result in docs/data-reports/ferries.md.",
+  "crossings": [
+    {
+      "id": "1000:Moss-Horten",
+      "routeId": 1000,
+      "routeName": "Moss - Horten",
+      "county": "Østfold / Vestfold",
+      "operator": "Bastø Fosen (Torghatten)",
+      "zone": null,
+      "name": "Moss ferjekai - Horten ferjekai",
+      "from": {
+        "name": "Moss ferjekai",
+        "lat": 59.42973,
+        "lon": 10.65428,
+        "quayId": 117614052,
+        "nsr": "NSR:StopPlace:58092"
+      },
+      "to": {
+        "name": "Horten ferjekai",
+        "lat": 59.41208,
+        "lon": 10.48831,
+        "quayId": 119380888,
+        "nsr": "NSR:StopPlace:18699"
+      },
+      "free": false,
+      "tollIncluded": false,
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31",
+      "validToInclusive": true,
+      "prices": {
+        "AP1": {
+          "full": 304,
+          "tag10": 273.6,
+          "company40": null,
+          "private50": null,
+          "agreement30": 212.8,
+          "zeroEmission": { "full": 213, "tag10": 191.7, "company40": null, "private50": null, "agreement30": 149.1 },
+          "tollShare": null
+        },
+        "AP2": {
+          "full": 675,
+          "tag10": 607.5,
+          "company40": null,
+          "private50": null,
+          "agreement30": 472.5,
+          "zeroEmission": { "full": 338, "tag10": 304.2, "company40": null, "private50": null, "agreement30": 236.6 },
+          "tollShare": null
+        },
+        "MC": {
+          "full": 114,
+          "tag10": 102.6,
+          "company40": null,
+          "private50": null,
+          "agreement30": 79.8,
+          "zeroEmission": { "full": 57, "tag10": 51.3, "company40": null, "private50": null, "agreement30": 39.9 },
+          "tollShare": null
+        }
+      },
+      "passengers": {
+        "value": 0,
+        "text": "Passasjerer: GRATIS (foot passengers and cyclists travel free)."
+      },
+      "notes": "Moss–Horten has its own AutoPASS regulation: 10 % off with a valid AutoPASS tag and no agreement; 30 % (agreement30) needs a tag plus a prepaid Moss–Horten agreement. The 40 %/50 % ferry-account discounts of the national AutoPASS list do not apply, so company40/private50 are null. Zero-emission prices apply to vehicles in the Norwegian register with fuel code 5 (electric) or 6 (hydrogen). Prices include 12 % VAT. The source does not say whether a toll share is included, so tollShare is null. validTo is the last valid day (the table says 'til 31. desember 2026'), unlike the AutoPASS list whose gyldig_til_dato is 2027-01-01.",
+      "source": {
+        "kind": "official",
+        "text": "Bastø Fosen / Torghatten: 'Priser 01.01.2026 - 31.12.2026. Taksttabell for RV.19 Moss - Horten, gjeldende fra 1. januar til 31. desember 2026' (PDF linked from the operator's Moss - Horten route page, https://torghatten.no/our-routes/BF). Quay ids and coordinates: NVDB type 64 Ferjekai (NLOD), route id = NVDB 770 FDB_Ferjesambands_Id.",
+        "url": "https://cdn.sanity.io/files/ufla9djl/production/3f99793faf41c5130addbbe883fe3fe72a9d86b5.pdf",
+        "date": "2026-12-04",
+        "validFrom": "2026-01-01",
+        "validTo": "2026-12-31"
+      }
+    }
+  ]
+}
