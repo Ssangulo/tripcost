@@ -611,3 +611,250 @@ I write `geo.js` and `normalize.js` first: the `Route` shape is the contract bet
 - A tiny Node script prints `priceRoute` for Trondheim→Oslo (diesel, no tag, Friday 16:00) as a
   readable receipt, for review against vegvesen.no/trafikk.
 - Performance: pricing one 500 km route takes under 50 ms in Node.
+
+---
+
+# Phase R2: done 2026-12-04
+
+**Result:** the network layer is in `src/route/`; no UI yet (that is R3).
+- `http.js`: the polite queue.
+- `valhalla.js`: routes + traces, with a cache.
+- `geocode.js`: Kartverket search, reverse lookup and autocomplete.
+- `plan.js`: `planTrip`, progressive, with the way back, and `reprice`.
+- `data.js`: lazy loading of the route datasets.
+- Pure additions to the engine: `src/model/route/trace.js` (edge timing) and the gantry check in
+  `tolls.js` (`matchStationsDetailed`).
+- **Decisions:** D-044 to D-049 (proposed). **Assumptions:** A-19 revised, A-21 to A-24.
+- **Fixtures:**
+  - `trace.json` for the 13 reference routes (23 trips), recorded against the stored routes;
+  - `tests/fixtures/valhalla-errors/` (442, 171, 154);
+  - `tests/fixtures/geocode/` (22 answers).
+- **Recorders:** `scripts/record-traces.mjs` and `scripts/record-geocode.mjs` (by hand, never in CI).
+- **Receipt:** `node scripts/route-receipt.mjs <id> --trace` shows the edge timing and the gantry check.
+- **Tests:** 372 pass, 5 TODO, all offline.
+
+**What the evidence showed:**
+- **Edge timing (A-19):** accepted on 22 of 23 trips. Maneuver spreading had toll-station times off
+  by up to 3 min (Oslo inbound −186 s, outbound +136 s; Trondheim→Oslo +66 s), so R2 changes prices
+  near rush-window edges. The one rejection is no-toll trip 0: `/trace_attributes` adds a 27 s node
+  cost on a 19 m zig-zag edge that `/route` does not.
+- **Gantries (D-043 risk):**
+  - No reference trip has a missed toll or an unexplained gantry, so prices are unchanged.
+  - Every gantry next to a station is 0–42 m from it along the route (E6 Lodalen 73 m).
+  - E6 Dal–Boksrud and Boksrud–Minnesund have no OSM gantry.
+  - The Stavanger–Bergen gantry with no NVDB station near is the Mortavika ferry check-in lane
+    (OSM node 7355086897), and Moss has the same (node 13255365327). Hence the 500 m ferry-terminal
+    rule in D-046.
+- **Geocoding:** for "Ål" the place-name API's top 10 misses the town (16th of 50), so we request
+  50 and rank them ourselves. The field filters were checked live, and the top result was right for
+  Steinkjer, Ål, Lillehammer (typed "Lillehamer") and "Kongens gate 1 Trondheim".
+- **Live smoke test** (Trondheim⇄Oslo, 3 alternatives each way):
+  - 8 requests, at least 1,100 ms apart;
+  - first prices after 0.9 s, all traced by 8.0 s;
+  - edge timing and gantry check ok on all 6 routes;
+  - 327 kr out (Tue 11:00) as in R1, 287 kr back (Fri 15:30).
+
+**Open, for R3:**
+- **Show the new states:** edge vs maneuver timing (maybe not at all), "possible toll not
+  identified" (`unidentifiedTolls`), `returnDepartureAssumed`, and the error codes in en/nb/es.
+- **URL state:** store the 5-decimal points plus the label. An alternative's index can change when
+  OSM changes, so store the index + km and check them.
+- **Search results:** matrikkel addresses ("115/66") appear in search results; demote or hide them.
+  The reverse lookup returns the found address's point, not the clicked one.
+- **Data:** the R1 data questions are still open (Dal–Boksrud price, unpriced NVDB objects, direction
+  disputes).
+
+## Phase R2 plan (as approved)
+
+### Context
+R0 (data) and R1 (pure pricing engine, `src/model/route/`) are done. R2 adds the network layer that
+R3's map/UI will call. Per D-036, the adapters go in `src/route/` (that folder doesn't exist yet). R2 delivers:
+- a Valhalla client (alternatives, 1 req/s throttle, cache, typed errors when the server is down);
+- Kartverket geocoding (addresses + place names, for autocomplete);
+- the two R1 open items:
+  - Valhalla `/trace_attributes` toll-gantry nodes as a **second signal for missed tolls** (D-043 risk);
+  - **per-edge timing** (A-19).
+Tests run offline only, against recorded responses. No UI, no i18n strings (R3). `compute()` is untouched.
+
+**Verified live this session (2026-12-04):**
+- **Trace call.** `/trace_attributes` with `shape_match:'edge_walk'` on a route's own leg polyline:
+  - The full 494 km Trondheim–Oslo route took 0.7 s.
+  - The returned shape is identical to the input.
+  - The last node's elapsed time is 24706.56 s; the summary says 24706.558 s.
+  - Ferry edge times equal the type-28 maneuver times. The ~300 s penalty is in both, so nothing needs rescaling.
+- **Gantries vs the R1 matcher.** Trondheim–Oslo: 12 OSM `toll_gantry` nodes, all on stations R1 already
+  charges, 0–73 m along the route (Lodalen is 73 m away).
+  - Two charged stations (Boksrud–Minnesund, Dal–Boksrud) have no gantry in OSM. So a missing gantry must never remove a toll.
+  - Stavanger–Bergen has a gantry at [5.5929, 59.1377] with no NVDB station within 16 km. It is either stale OSM data or a toll we lack.
+- **Kartverket.**
+  - Both APIs answer with CORS `*`, and a `*` prefix works for autocomplete.
+  - Place names have **no server-side type filter**: "Steinkj*" returns a town, a fjord, an island, a hill and a river. So ranking happens on our side.
+  - With `utkoordsys=4258`, the place-name `nord`/`øst` fields are lat/lon.
+
+### Contracts (I write these first; agents build against them)
+```js
+// src/route/http.js — the only fetch wrapper for the router
+createQueue({ minGapMs, fetchImpl, now, sleep }) -> { request(url, init, { signal, timeoutMs }) -> json }
+class RouteError extends Error { code } // offline|timeout|rate-limited|unavailable|no-route|bad-location|aborted|bad-response
+// src/route/valhalla.js
+createValhalla({ queue, baseUrl, cacheSize = 20 }) -> {
+  routes(from, to, { alternates = 2, signal }) -> { key, trips: [trip] },   // trip = res.trip / alternates[i].trip
+  trace(trip, { signal }) -> [legTraceResponse] }                           // one edge_walk call per leg
+// src/model/route/trace.js (pure)
+parseTrace(legResponses, trip) -> { ok, reason?, legs: [{ nodeTimes: [[idx, s]], gantries: [{ idx }] }] }
+applyTrace(route, parsed) -> Route & { timing: 'edge'|'maneuver', gantries: [{ idx, alongM, lonlat }] }
+// src/route/geocode.js
+parseAddresses(json), parsePlaces(json) -> [Result]; rankResults(q, results); parseCoordinates(q) -> Result|null
+createGeocoder({ fetchImpl }) -> { search(q, { signal }), reverse(lon, lat, { signal }) }
+Result = { id, label, sublabel, kind: 'address'|'place'|'coords', type, lon, lat }   // lon/lat rounded to 5 dp
+// src/route/data.js
+PROJECT_TABLES = ['bergen','kristiansand','nord-jaeren','oslo','trondheim']
+loadRouteData({ readJson }) -> { stations, tables, crossings }   // readJson injected: fetch in browser, fs in Node
+// src/route/plan.js
+planTrip({ from, to, withReturn, valhalla, data, priceOpts, onUpdate, signal }) -> { out: [Alt], back: [Alt] }
+reprice(plan, priceOpts) -> plan                      // departure/fuel/tag changes: no network
+Alt = { tripIdx, route, priced, timing, gantryCheck: 'ok'|'pending'|'unavailable'|'partial' }
+// tolls.js (extended)
+matchStationsDetailed(route, stations, opts) -> { passings, gantries: [{ alongM, lonlat, status, stationId? }] }
+// matchStations() stays = .passings, so the R1 tests and snapshots don't change
+```
+
+### Design decisions
+**Valhalla client (D-044)**
+- **Throttle:** one serial queue per host, ≥ 1.1 s between sends.
+  - An aborted request still in the queue frees its slot.
+  - No request is sent until both endpoints are chosen; never one per keystroke.
+- **Retry:** at most one, only for `/route`, only on a network error or 5xx, after 2 s. Never on 429, never for traces.
+- **Timeouts:** 20 s for a route, 15 s for a trace.
+- **Identification:** the body carries `id:'tripcost'`, since the browser can't set a User-Agent.
+- **Errors:** network errors, 429, 5xx and Valhalla codes 442/171 are mapped to `RouteError.code`.
+- **Cache:** in memory only, LRU of 20.
+  - Key = coordinates rounded to 5 dp + costing + alternates. Departure, fuel and tag are not part of it.
+  - Traces are cached under `routeKey#tripIdx`.
+
+**Edge timing (D-045, amends A-19)**
+- `applyTrace` replaces `cumS` with per-edge node times, spread within each edge by distance (export `spreadTime` from `normalize.js`).
+- **No rescaling.** Edge timing is used only when all three hold:
+  - each leg's returned shape equals the input;
+  - the times never decrease;
+  - `|total − summary.time| ≤ max(2 s, 0.5 %)`.
+- **Fallback:** otherwise, maneuver timing (`timing:'maneuver'`).
+- **Multi-leg:** handled like the `fromValhalla` offsets (`normalize.js:33`). If any leg fails, maneuver timing is used for the whole route.
+
+**`geo.js` index fix (done before the agents start)**
+- Today `segmentsNear` stores an enumerable `Map` on `route.index` (`geo.js:158`). A JSON round-trip turns it into `{}`, which then throws.
+- Move it to a module-level `WeakMap` keyed on `route.coords`. `applyTrace` shares `coords`/`cumM`, so the index is shared too.
+
+**Gantries as a second signal (D-046, extends D-043; one station per gantry)**
+- In `tolls.js`:
+  - Stations rejected *only* by the link check (`:142`) are kept as candidates.
+  - The direction tests (`:145-157`) move into a `directionCheck(record, hit)` helper.
+  - After the main loop and before clustering, each gantry gets one status:
+    - `in-ferry`: it lies on a ferry leg. Skipped.
+    - `explained`: a station point was hit within **100 m** along the route, whatever that station's outcome (accepted, free direction, wrong axis, future period, ferry type). Nothing is added.
+    - `rescued`: otherwise, the best link-rejected candidate within 100 m that passes `directionCheck` is added, flagged `rescued-by-gantry`. At most one per gantry, which avoids charging twice at ramps or on divided roads.
+    - `ignored`: on a sourced ignore list of stale OSM gantries (coordinate ±30 m + a reason; a constant in `tolls.js`).
+    - `unmatched`: anything else. It is a **warning only** ("possible toll not identified"): it never adds a price and never changes `complete`.
+- `priceRoute` adds `gantries` and `unidentifiedTolls` to its result.
+
+**Progressive plan (D-047)**
+- **Order:**
+  1. `/route` out, then `/route` back (D-035).
+  2. Price every alternative at once with maneuver timing.
+  3. Fetch traces in priority order: first alternative out, its return, then the other alternatives. Each alternative is repriced as its trace lands, with `onUpdate` after each step.
+- **Cost:** a full plan is at most 2 + 6 requests, about 9 s, but the first prices appear after about 1–2 s.
+- **Failure:** a failed trace never fails the plan; it sets `gantryCheck:'unavailable'`.
+- **Cancel and reprice:** `signal` cancels everything. `reprice` sends no requests.
+
+**Geocoding (D-048)**
+- **Requests:**
+  - Addresses (`ws.geonorge.no/adresser/v1/sok`) and place names (`api.kartverket.no/stedsnavn/v1/navn`) are queried in parallel, with a `*` prefix.
+  - `fuzzy=true` is retried only when both return 0 hits.
+  - Autocomplete waits for 2 characters and 250 ms; a newer query aborts the older one.
+- **Ranking:**
+  - Place types are ranked on our side: town, urban settlement and city district first; nature features last.
+  - Duplicates are removed.
+  - Coordinate strings are accepted ("63.43, 10.40", "63.43 N 10.40 E", decimal commas).
+- **Reverse:** `reverse()` uses `/punktsok` for addresses and `/punkt` for place names, for R3's map clicks.
+- **Output:** results are rounded to 5 dp, so R3's URL state reproduces the cache key without geocoding again.
+
+**Data loading (D-049)**
+- Route data is loaded lazily, only in route mode (`stations.json` 424 KB, `crossings.json` 996 KB).
+- The project-table list lives in code; a test checks it against the folder listing.
+
+**Assumptions**
+- A-19: revised.
+- A-21: OSM gantries can be stale or missing. A missing gantry never removes a toll; an extra one is only a warning.
+- A-22: Valhalla times are free-flow, with no traffic, and the ferry penalty is not a timetable, so passing times at rush hour run early.
+- A-23: the geocoded point snaps to the nearest road, which can be on the wrong side of a fjord.
+- A-24: the FOSSGIS server has no uptime guarantee; the manual inputs keep working when it is down.
+
+### Fixtures (recorded by me, once, by hand; no CI network)
+- Move `politeFetch` out of `scripts/record-reference-routes.mjs` into `scripts/lib/polite-fetch.mjs`.
+- `scripts/record-traces.mjs`:
+  - traces each trip **in the stored `valhalla.json`**, so routes are not re-recorded and the R1 snapshots stay put;
+  - 13 routes, about 24 trips;
+  - saves `tests/fixtures/routes/<id>/trace.json`, trimmed to `{b,e,t,use,toll,type}` per edge plus a `shapeSame` flag.
+- Record `tests/fixtures/valhalla-errors/{442,171}.json`.
+- `scripts/record-geocode.mjs` saves `tests/fixtures/geocode/*.json`: Steinkj*, an address, a fuzzy typo, an empty result, and reverse lookups.
+- Update the fixture README with licences: ODbL for OSM/Valhalla, CC BY 4.0 for Kartverket.
+
+### Agents (parallel, disjoint files, after the contracts + fixtures)
+- **Agent A**
+  - Files: `src/route/http.js`, `src/route/valhalla.js`, `src/model/route/trace.js`; tests `route-http`, `route-valhalla`, `route-trace`.
+  - Tests:
+    - queue spacing on a fake clock: 5 requests take ≥ 4.4 s and are sent in order;
+    - an abort while queued frees the slot; timeouts;
+    - error mapping;
+    - a cache hit when only the price options differ;
+    - one trace per leg.
+  - Fixture checks on all ~24 trips:
+    - edge timing is accepted;
+    - a tampered shape or a time going backwards falls back;
+    - the change in time at each station vs maneuver timing, reported as the A-19 evidence.
+- **Agent B**
+  - Files: `src/route/geocode.js` + `tests/route-geocode.test.js`.
+  - Tests:
+    - parsing both APIs, including the nord/øst mapping;
+    - "Steinkj*" ranks the town first;
+    - duplicates removed; addresses and places mixed;
+    - coordinate formats;
+    - fuzzy retry only on 0 hits; minimum length;
+    - a superseded query is aborted.
+- **Agent C**
+  - Files: `src/model/route/tolls.js`, `src/model/route/index.js`, `tests/route-gantries.test.js`, and `meta.json` → `expected.gantries` only.
+  - Tests:
+    - with no gantries, the R1 suite is unchanged;
+    - the ramp case (Lysaker-type) is not rescued;
+    - a free-direction gantry counts as explained;
+    - an in-ferry gantry is skipped;
+    - the ignore list works; one station per gantry.
+  - Report: a status table per fixture, with every rescue and every unmatched gantry explained, starting with the Stavanger–Bergen gantry. Stale gantries go on the sourced ignore list.
+- **Me**
+  - **Before the agents:** the `geo.js` WeakMap; the contracts; the recorders and fixtures.
+  - **After the agents:**
+    - `src/route/data.js` and `src/route/plan.js`, with tests:
+      - the order out → back → traces;
+      - abort;
+      - `reprice` sends no requests;
+      - a trace failure keeps the result.
+    - `node scripts/route-receipt.mjs` gains `--trace` (fixture `trace.json`) to show timing + gantry status.
+    - Docs:
+      - DECISIONS D-044–D-049 as `proposed`;
+      - ASSUMPTIONS A-19 revised, A-21–A-24;
+      - METHODS (edge timing, the gantry signal);
+      - README attribution rows (OSM/Valhalla ODbL, Kartverket CC BY 4.0);
+      - ROUTE_PLAN "Phase R2: done" + the plan as approved;
+      - BACKLOG B-06 updated.
+    - Review the agents' work, then one commit per logical step on `main` and push (Pages redeploys; there is no UI change, so the live page is unaffected).
+
+### Verification
+- `node --test`: every existing test (233 + 5 TODO) still passes, plus the new suites, fully offline (fetch is never called without a fake).
+- Fixture evidence in the R2 report:
+  - edge timing is accepted on all trips, or each fallback is explained;
+  - the largest time shift at a station vs A-19 maneuver timing;
+  - the gantry status table; the result of the Stavanger gantry investigation.
+- Manual smoke test (Node, real network, ≤ 10 requests): `planTrip` Trondheim → Oslo with a return
+  prints both directions' alternatives, timing `edge`, the gantry check `ok`, and totals within a few
+  kr of the R1 receipt. Geocoder "Steinkjer" → the town first.
+- Network politeness: in the queue test, and in the smoke run's request log, no two Valhalla requests are less than 1.1 s apart.

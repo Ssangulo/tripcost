@@ -33,8 +33,8 @@ Add a manifest and service worker so the page installs with an icon and works of
 for the Play Store as a Trusted Web Activity or with Capacitor.
 
 ## B-06 Route planner: tolls and ferries from the route, on a map (D-030 to D-036)
-Full plan, research and phases R0–R4: `docs/ROUTE_PLAN.md`. R0 (data) and R1 (pricing engine) done
-2026-12-04; next: R2 (routing + geocoding) in its own Plan Mode session. Waiting on Daniel: the two emails (Vegvesen route
+Full plan, research and phases R0–R4: `docs/ROUTE_PLAN.md`. R0 (data), R1 (pricing engine) and R2
+(routing + geocoding, no UI yet) done 2026-12-04; next: R3 (map + route UI) in its own Plan Mode session. Waiting on Daniel: the two emails (Vegvesen route
 API credentials, AutoPASS ferry data permission). Moss–Horten 2027 prices due before 2026-12-31.
 
 ## B-05 Wear study (from A-07, D-013)

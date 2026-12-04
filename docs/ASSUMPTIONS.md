@@ -29,8 +29,12 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-16 ferry price data has no stated licence | open, permission requested (D-033) |
 | A-17 20 % tag discount at stations without a city table | accepted limitation, route planner (D-040) |
 | A-18 some local toll rules not modelled | accepted limitation, route planner |
-| A-19 passing time spread evenly within a maneuver | accepted limitation, route planner |
+| A-19 passing time from Valhalla's free-flow edge times | accepted limitation, route planner (D-045) |
 | A-20 car length (ferry vehicle class) | open |
+| A-21 OpenStreetMap toll gantries can be stale or missing | accepted limitation, route planner (D-046) |
+| A-22 no traffic: free-flow travel times | accepted limitation, route planner |
+| A-23 a searched place is joined to the nearest road | accepted limitation, route planner |
+| A-24 the free routing server can be down | accepted limitation, route planner (D-030, D-044) |
 
 ---
 
@@ -185,13 +189,17 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **How to fix:** encode the rules from `data/tolls/projects/trondheim.json` → `hourRule.specialRules`
   as data-driven exceptions in `priceTolls`, with tests.
 
-### A-19 Time of passing is spread evenly within each route maneuver
-- **Where:** `src/model/route/normalize.js` → `cumS`.
-- **Why:** Valhalla gives a duration per maneuver (a stretch of road), not per metre.
-- **Impact:** the estimated time at a toll station can be off by roughly a minute on long
-  maneuvers, which matters only when a passing falls right at the edge of a rush window or an
-  hour-rule window. Real traffic delays are not known at all.
-- **How to fix:** use Valhalla `/trace_attributes` (per-edge elapsed time) in R2.
+### A-19 Time of passing comes from Valhalla's per-edge times
+- **Where:** `src/model/route/trace.js` → `applyTrace` (`cumS`); fallback `src/model/route/normalize.js`.
+- **Why:** the time at a toll station decides rush prices and the hour rule. Since R2 it is the
+  router's own cumulative time at every road edge, spread by length within that edge (D-045). When
+  the trace is missing or fails its checks, each maneuver's time is spread over its vertices
+  instead.
+- **Impact:** with edge times, the error within an edge is seconds. The maneuver fallback was
+  measured on the 23 reference trips at up to 3 min off at toll stations (Oslo inbound −186 s),
+  enough to cross a rush-window edge. The fallback is used only when the trace fails (1 of 23
+  trips). Traffic is not known at all (A-22).
+- **How to fix:** nothing further for the fallback; see A-22 for traffic.
 
 ### A-20 Car length 4.774 m (bounds 4.774–4.82 m), for the ferry vehicle class
 - **Where:** `data/cars/passat_b6_bkc.json` → `lengthM`.
@@ -218,3 +226,46 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **How to fix:** add a city table for any project that differentiates by fuel or deviates from the
   guideline (`docs/data-reports/tolls.md` lists the projects).
 
+### A-21 OpenStreetMap toll gantries can be stale or missing
+- **Where:** `src/model/route/tolls.js` → `matchStationsDetailed` (gantry check, D-046),
+  `IGNORED_GANTRIES`.
+- **Why:** the gantry check uses OSM `toll_gantry` nodes as a second signal for tolls the NVDB
+  match might miss. OSM is volunteer-mapped: on the reference routes, E6 Dal–Boksrud and
+  Boksrud–Minnesund have no gantry, and ferry check-in lanes carry gantries that charge nothing
+  beyond the ferry.
+- **Impact:** the check only adds evidence. A missing gantry never removes a toll. An extra gantry
+  is only a warning, unless an NVDB station rejected by the link check lies within 100 m: then it
+  rescues that station. A stale gantry next to a correctly rejected ramp station could therefore add
+  one toll that doesn't apply (errs high). No reference route shows this.
+- **How to fix:** add verified stale gantries to `IGNORED_GANTRIES` with source and date.
+  Investigate any recurring "possible toll not identified" as a possible missing NVDB station.
+
+### A-22 Travel times assume free-flowing traffic
+- **Where:** times from Valhalla (`/route`, `/trace_attributes`) → the time of each toll passing and
+  ferry.
+- **Why:** the public FOSSGIS server has no live or historical traffic. Its ferry legs also include
+  a fixed ~300 s penalty, not the timetable.
+- **Impact:** in rush hour the car reaches later stations later than computed, so a passing near
+  the end of a rush window may be priced outside it (errs low). Waiting for a ferry is not counted.
+- **How to fix:** a router with traffic data (self-hosted Valhalla with historical speeds, a
+  "Later" item in `docs/ROUTE_PLAN.md`), or the ferry timetable.
+
+### A-23 A searched place is joined to the nearest road
+- **Where:** Kartverket's point for an address or place (`src/route/geocode.js`) → Valhalla's
+  nearest road.
+- **Why:** a place name's point is a representative point (a town centre, the middle of an area),
+  and the router starts from the closest drivable road to it.
+- **Impact:** near water or on islands the nearest road can be on the wrong side of a fjord, which
+  shows up as a detour, an extra ferry, or a "bad location" error.
+- **How to fix:** search for an address or a specific place instead; R3 may also let the user drag
+  the start and end points on the map.
+
+### A-24 The free routing server can be down
+- **Where:** `src/route/http.js`, `src/route/valhalla.js` (FOSSGIS Valhalla, D-030, D-044).
+- **Why:** the server is free and community-run, with no uptime guarantee and a 1 request per
+  second limit.
+- **Impact:** when it is down or busy, no route is planned. The calculator still works with distance,
+  tolls and ferries typed by hand. A failed trace only loses the edge timing and gantry check for
+  that route.
+- **How to fix:** self-host Valhalla or add a proxy ("Later" in `docs/ROUTE_PLAN.md`) if outages
+  prove common.

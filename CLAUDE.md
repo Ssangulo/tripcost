@@ -43,8 +43,10 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - Link-preview image `og.png`: regenerate by screenshotting `scripts/og.html` at 1200×630 (see its header).
 - Big tasks, each in its own Plan Mode session with agents:
   - **Route planner** (tolls + ferries from the route, map): plan in `docs/ROUTE_PLAN.md`, phases
-    R0–R4. R0 (data) + R1 (pricing engine) done; next: R2 (routing + geocoding). Rebuild data: `npm run data`.
-    Check a route's prices by eye: `node scripts/route-receipt.mjs <fixture-id> --at=2026-12-11T07:30`.
+    R0–R4. R0 (data), R1 (pricing engine), R2 (routing + geocoding in `src/route/`, no UI) done;
+    next: R3 (map + route UI; R2's "Open, for R3" list). Rebuild data: `npm run data`.
+    Check a route's prices by eye: `node scripts/route-receipt.mjs <fixture-id> --at=2026-12-11T07:30 [--trace]`.
+    Tests never touch the network; fixtures are re-recorded by hand (`scripts/record-*.mjs`, 1 req/1.5 s).
   - **Wear study** for the Passat (D-013): replaces the placeholder in `data/cars/passat_b6_bkc.json`
     → `wear.items`.
 

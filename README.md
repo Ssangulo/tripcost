@@ -52,6 +52,15 @@ weekly by `.github/workflows/refresh-data.yml`:
 
 Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Statens vegvesen.
 
+The planner fetches routes and place names live, from the browser:
+
+| service | used for | licence |
+|---|---|---|
+| FOSSGIS Valhalla (valhalla1.openstreetmap.de), `src/route/valhalla.js` | routes, travel times, toll-gantry nodes | © OpenStreetMap contributors, ODbL |
+| Kartverket Adresser + Stedsnavn (ws.geonorge.no, api.kartverket.no), `src/route/geocode.js` | address and place search | © Kartverket, CC BY 4.0 |
+
+Recorded answers from both, used by the tests, are in `tests/fixtures/` with the same licences.
+
 ## Licences
 
 Code: MIT (`LICENSE`). Data and documentation: CC BY 4.0, except the route datasets above, which

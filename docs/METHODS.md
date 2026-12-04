@@ -44,15 +44,24 @@ spread around the new value.
 
 `tests/model.test.js` fails if any number in `data/` lacks a source, or an estimate lacks bounds.
 
-## Route: tolls and ferries (route planner, D-030 to D-042)
+## Route: tolls and ferries (route planner, D-030 to D-049)
 
 Code: `src/model/route/`. The engine prices one route; each alternative route is priced separately and
 fed into the trip cost above as `distanceKm`, `tolls` and `ferries` (D-036).
 
-**Route.** A routing provider's answer (Valhalla) is turned into one line with the cumulative
-distance and time at every vertex (`normalize.js`). Each maneuver's time is spread over its part of
-the line in proportion to length (A-19), so the time of passing a toll station is accurate to about
-a minute. Ferry legs are the maneuvers that board a ferry.
+**Route.** A routing provider's answer (Valhalla, `src/route/valhalla.js`) is turned into one line
+with the cumulative distance and time at every vertex (`normalize.js`). Ferry legs are the maneuvers
+that board a ferry. Times come in two steps:
+- at first, each maneuver's time is spread over its part of the line in proportion to length;
+- once the route has been traced (`/trace_attributes`), the router's own cumulative time at the end
+  of every road edge replaces it, spread by length within each edge (`trace.js`, D-045, A-19).
+  The trace is used only if its line matches the route vertex for vertex (within 1 m), its times
+  never go back, and its total agrees with the route's within max(2 s, 0.5 %); otherwise the
+  maneuver timing stays. Times are free-flow, with no traffic (A-22).
+
+**Planning a trip** (`src/route/plan.js`, D-047): the alternatives out and the alternatives back
+(D-035) are fetched and priced at once. Each is then traced, one request per second, and repriced.
+Places come from Kartverket (`src/route/geocode.js`, D-048).
 
 **Toll passings** (`tolls.js`, tolerances D-041):
 - a station is a candidate where the route comes within 30 m of it; passes more than 300 m apart
@@ -67,6 +76,22 @@ a minute. Ferry legs are the maneuvers that board a ferry.
   holds one per carriageway, or an old and a new version): one is kept, preferring a priced one;
 - ferry collection points are skipped, because their toll is already inside the ferry price;
 - each passing uses the station's price period valid on the local (Europe/Oslo) date of passing.
+
+**Toll gantries, a second signal** (D-046, A-21). Where the route was traced, every OpenStreetMap
+toll gantry it drives through gets exactly one status:
+- *in-ferry*: it lies on a ferry leg, or no station explains it and it is at most 500 m before a
+  ferry leg (a ferry check-in lane; its charge is in the ferry price). Skipped;
+- *explained*: an NVDB station point was hit within 100 m along the route, whatever that station's
+  outcome (charged, free direction, crossing street, not in operation, ferry collection point). Adds
+  nothing;
+- *ignored*: it is on the sourced list of stale gantries (within 30 m);
+- *rescued*: otherwise, the nearest station within 100 m that was rejected **only** by the road-link
+  check, and passes the same direction rules, becomes a passing flagged "rescued by gantry". At most
+  one per gantry; it then clusters, follows the hour rule and is priced like any other. In a 50 m
+  cluster a station that passed every check is kept before a rescued one;
+- *unmatched*: anything else, shown as "possible toll not identified". It never adds a price, is
+  never counted as 0, and never changes whether the price is complete.
+A missing gantry never removes a toll.
 
 **Toll price of one passing.**
 1. If a city table (D-032) covers the station on that date:

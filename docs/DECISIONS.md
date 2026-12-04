@@ -406,3 +406,99 @@ Format of an entry:
   Risk: where OpenStreetMap's road line strays further from NVDB's, a real toll could be missed (the
   cost errs low); R2 adds Valhalla's own toll-gantry nodes as a second signal to catch that.
 
+
+### D-044 Valhalla client: one polite queue, a memory cache, typed errors
+- Date: 2026-12-04
+- Status: proposed
+- Decision: `src/route/http.js` is the only fetch wrapper for the router. One serial queue keeps
+  at least 1.1 s between sends (re-checked after each sleep). A request cancelled while queued frees
+  its slot. Timeouts are 20 s for `/route` and 15 s for `/trace_attributes`. `/route` gets at most
+  one retry, after 2 s, and only when offline or on a 5xx answer; 429 and traces are never retried.
+  Every body carries `id: 'tripcost'`, since a browser cannot set a User-Agent. Answers are cached
+  in memory only, in an LRU of 20 keyed on coordinates rounded to 5 decimals + costing +
+  alternatives. Departure, fuel and tag are not part of the key, so changing them never refetches.
+  Errors reach the UI as codes: offline, timeout, rate-limited, unavailable, no-route (442),
+  bad-location (171), too-far (154), aborted, bad-response.
+- Why: FOSSGIS asks for at most 1 request per second and gives no uptime guarantee (D-030). A live
+  smoke test (Trondheim⇄Oslo with the way back) made 8 requests, the closest 1,100 ms apart.
+
+### D-045 Times along the route come from Valhalla's per-edge times (amends A-19)
+- Date: 2026-12-04
+- Status: proposed
+- Decision: each route is traced with `/trace_attributes` (`edge_walk` on its own polyline). The
+  cumulative time at every edge's end node replaces the per-maneuver spreading; within an edge, time
+  is still spread by length. This is used only when all of these hold, otherwise the maneuver timing
+  stays:
+  - the answer's shape matches the request (same vertex count, every vertex within 1 m);
+  - edges are contiguous and times never decrease;
+  - the total agrees with the route summary within max(2 s, 0.5 %).
+  Times are never rescaled.
+- Why: on the 23 reference trips, maneuver spreading put toll-station times off by up to 3 min
+  (Oslo inbound −186 s, outbound +136 s). That is enough to move a passing across a rush or
+  hour-rule boundary. Edge timing passed every check on 22 of 23 trips. On ferry legs the edge time
+  equals the maneuver time. The one rejection (no-toll trip 0, +27 s) is a node cost that `/trace_attributes`
+  adds and `/route` does not; rescaling would have spread that error over the whole trip.
+
+### D-046 OpenStreetMap toll gantries as a second toll signal (extends D-043)
+- Date: 2026-12-04
+- Status: proposed
+- Decision: the trace's `toll_gantry` nodes are checked against the matched stations. Each gantry
+  gets exactly one status:
+  - in-ferry: on a ferry leg, or unexplained and at most 500 m before one (a ferry check-in lane);
+  - explained: an NVDB station hit within 100 m along the route, whatever its outcome;
+  - ignored: on a sourced stale-gantry list (±30 m; empty today);
+  - rescued: otherwise, the best station within 100 m rejected *only* by the link check, under the
+    same direction rules, becomes a passing flagged "rescued by gantry" (at most one per gantry);
+  - unmatched: anything else, shown as "possible toll not identified". It is never a price, never
+    0, and never changes `complete`.
+  A missing gantry never removes a toll.
+- Why: D-043's link check can miss a real toll where OSM's line strays from NVDB's. On the 23
+  traced reference trips: every gantry next to a station lay 0–42 m from it along the route (E6
+  Lodalen 73 m); there were no rescues and no unmatched gantries; and two charged stations (E6
+  Dal–Boksrud, Boksrud–Minnesund) have no gantry in OSM. The only two unexplained gantries were
+  check-in lanes 370 m before Mortavika (OSM node 7355086897) and 322 m before Moss
+  (node 13255365327). Hence the ferry-terminal rule, applied only after the rescue step so it
+  never hides a rejected station.
+
+### D-047 The trip plan is progressive
+- Date: 2026-12-04
+- Status: proposed
+- Decision: `planTrip` (`src/route/plan.js`) works in this order:
+  1. It fetches the way out, then the way back (D-035), and prices every alternative at once with
+     maneuver timing.
+  2. It traces the alternatives one at a time: first route out, its way back, then the others.
+  3. It reprices each alternative as its trace lands, and reports after every step.
+  If a trace fails, that alternative keeps its maneuver timing (gantry check "unavailable"). If the
+  way back fails, the way out is kept. A cancel stops everything still pending. `reprice()` changes
+  departure, fuel, tag or discount with no request. Without a return time, the way back is priced
+  as leaving on arrival, and the plan says so (`returnDepartureAssumed`).
+- Why: with the way back, a full plan needs up to 8 requests (about 8 s at 1 request per second).
+  Progressive pricing shows prices after about 1 s and refines them after.
+
+### D-048 Geocoding: Kartverket addresses and place names, ranked by us
+- Date: 2026-12-04
+- Status: proposed
+- Decision: both APIs are queried in parallel with a prefix search (50 place names and 20
+  addresses, slim `filtrer`). A fuzzy retry happens only when both return nothing. We rank the
+  results ourselves:
+  - when the query has a house number, addresses come first;
+  - otherwise settlements come first, then addresses, then other places, and nature features last;
+  - an exact name match comes before a prefix match.
+  Duplicates are removed (a town and its "X kommune" become one result; one address per street when
+  no number was typed). Names abroad, which have no kommune, are dropped, because prices are
+  Norway-only. A typed coordinate needs no request. Autocomplete waits for 2 characters and 250 ms,
+  and a newer input cancels the older one. Results are rounded to 5 decimals, the same as the router
+  cache key, so a shared URL reproduces the request without geocoding again.
+- Why: the place-name API has no type filter. For "Ål" its top 10 holds islands, fjords and Danish
+  Ålborg but not the town of Ål, which is 16th of 50. Nominatim forbids autocomplete. Live check on
+  2026-12-04: Steinkjer, Ål, Lillehammer (typed "Lillehamer") and "Kongens gate 1 Trondheim" all come
+  first.
+
+### D-049 Route data is loaded only in route mode
+- Date: 2026-12-04
+- Status: proposed
+- Decision: `src/route/data.js` loads the toll and ferry datasets (about 1.4 MB) the first time a
+  route is planned, not when the page opens. The city-table file names are listed in code, and a
+  test checks the list against `data/tolls/projects/`.
+- Why: the page must stay quick and keep working with manual values (D-017). A browser cannot list
+  a folder.
