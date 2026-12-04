@@ -1,10 +1,13 @@
 // Prints a readable receipt of tolls and ferries for one recorded reference route, for checking the
 // pricing engine by eye against vegvesen.no/trafikk. No network.
-//   node scripts/route-receipt.mjs trondheim-oslo [--alt=0] [--at=2026-12-11T16:00] [--fuel=diesel] [--tag] [--discount=none]
-// --at is Oslo local time.
+//   node scripts/route-receipt.mjs trondheim-oslo [--alt=0] [--at=2026-12-11T16:00] [--fuel=diesel] [--tag] [--discount=none] [--trace]
+// --at is Oslo local time. --trace applies the recorded Valhalla trace (trace.json): per-edge timing
+// (D-045) and the toll-gantry check (D-046), as the live page does once a trace arrives.
 import { readFileSync, readdirSync } from 'node:fs';
 import { fromValhalla } from '../src/model/route/normalize.js';
 import { priceRoute } from '../src/model/route/index.js';
+import { parseTrace, applyTrace } from '../src/model/route/trace.js';
+import { loadTraced } from '../tests/helpers/trace-fixture.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -33,7 +36,11 @@ const kr = (x) => (x == null ? 'unknown' : `${x.toFixed(2)} kr`);
 const v = read(`tests/fixtures/routes/${id}/valhalla.json`);
 const trips = [v.trip, ...(v.alternates || []).map((a) => a.trip)];
 const trip = trips[Number(args.alt || 0)];
-const route = fromValhalla(trip);
+let route = fromValhalla(trip);
+if (args.trace) {
+  const { traceLegs } = loadTraced(id)[Number(args.alt || 0)];
+  route = applyTrace(route, parseTrace(traceLegs, trip));
+}
 const departure = osloTime(args.at || '2026-12-08T11:00');
 const car = read('data/cars/passat_b6_bkc.json');
 const projects = readdirSync(new URL('data/tolls/projects/', root)).filter((f) => f.endsWith('.json')).map((f) => read(`data/tolls/projects/${f}`));
@@ -58,4 +65,11 @@ for (const c of r.ferriesResult.crossings) {
   console.log(`  ${String(c.name ?? c.legName).padEnd(50).slice(0, 50)} ${kr(c.price).padStart(12)}  ${c.basis}${c.tollIncluded ? ', toll included' : ''}${c.flags.length ? `  [${c.flags.join(', ')}]` : ''}`);
 }
 console.log(`  total ${kr(r.ferries)}`);
+if (args.trace) {
+  console.log(`\nTrace: timing ${route.timing}${route.timingReason ? ` (${route.timingReason}: ${route.timingDetail})` : ''}`);
+  console.log(`Toll gantries (OpenStreetMap): ${r.gantries == null ? 'not checked' : `${r.gantries.length}, ${r.unidentifiedTolls} unidentified`}`);
+  for (const g of r.gantries || []) {
+    console.log(`  km ${(g.alongM / 1000).toFixed(1).padStart(6)}  ${g.status.padEnd(10)} ${g.reason || ''}${g.stationId ? ` (station ${g.stationId})` : ''}`);
+  }
+}
 console.log(`\nComplete: ${r.complete ? 'yes' : 'NO (some prices unknown, left out of the totals)'}`);
