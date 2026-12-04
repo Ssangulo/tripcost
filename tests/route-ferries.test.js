@@ -251,3 +251,26 @@ test('the car preset carries a sourced length', () => {
   assert.equal(car.lengthM.unit, 'm');
   assert.ok(car.lengthM.source?.kind && car.lengthM.source.text && car.lengthM.source.url);
 });
+
+test('discount fallback order: first offered discount wins, flagged when the first choice is missing', () => {
+  // Moss–Horten has no 40/50 % agreements: a private50 + tag user pays the tag price, not full.
+  const moss = price1(MOSS, { discount: ['private50', 'tag10', 'none'] }).c;
+  assert.equal(moss.price, 273.6);
+  assert.deepEqual(moss.flags, ['discount-not-offered']);
+  // The Moss–Horten agreement is offered there and is used without a flag.
+  assert.deepEqual(price1(MOSS, { discount: ['agreement30', 'tag10', 'none'] }).c.flags, []);
+  // Lavik–Oppedal offers private50: no fallback needed.
+  const lav = price1(LAVIK, { discount: ['private50', 'tag10', 'none'] }).c;
+  assert.equal(lav.price, 40.5);
+  assert.deepEqual(lav.flags, []);
+  // agreement30 is not offered on Lavik: the tag price, flagged.
+  const a = price1(LAVIK, { discount: ['agreement30', 'tag10', 'none'] }).c;
+  assert.equal(a.price, 72.9);
+  assert.deepEqual(a.flags, ['discount-not-offered']);
+  // A one-element list behaves like the plain string.
+  assert.deepEqual(price1(LAVIK, { discount: ['agreement30'] }).c, price1(LAVIK, { discount: 'agreement30' }).c);
+  // ['none'] = full price, no flag.
+  assert.deepEqual(price1(LAVIK, { discount: ['none'] }).c.flags, []);
+  assert.throws(() => price1(LAVIK, { discount: [] }), RangeError);
+  assert.throws(() => price1(LAVIK, { discount: ['tag10', 'student'] }), RangeError);
+});

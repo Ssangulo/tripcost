@@ -118,6 +118,9 @@ function basisOf(c) {
  * Price matched ferry legs.
  * @param matches  output of matchFerries
  * @param opts     { date: Date, vehicleClass: 'AP1'|'AP2'|'MC'|null, fuel, discount }
+ *   discount: one discount, or a fallback order such as ['private50', 'tag10', 'none']: the first
+ *   one the crossing offers is used, then the full price (D-051 + R3 ferry agreements). A
+ *   prepaid agreement needs an AutoPASS tag, so 'tag10' is the natural second choice.
  *   date: the day of travel (its Oslo calendar date is checked against each price period).
  *   vehicleClass null (e.g. a vehicle over 8 m) → every paid crossing is unknown.
  * @returns { total, unknown, crossings: [...] }. Unknown prices are null, excluded from `total` and
@@ -130,20 +133,22 @@ function basisOf(c) {
 export function priceFerries(matches, opts = {}) {
   const { date, vehicleClass = null, fuel = 'petrol', discount = 'none' } = opts;
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) throw new TypeError('priceFerries: opts.date must be a valid Date');
-  if (!DISCOUNTS.includes(discount)) throw new RangeError(`priceFerries: unknown discount '${discount}'`);
+  const chain = Array.isArray(discount) ? discount : [discount];
+  if (!chain.length) throw new RangeError('priceFerries: empty discount list');
+  for (const d of chain) if (!DISCOUNTS.includes(d)) throw new RangeError(`priceFerries: unknown discount '${d}'`);
   if (!FUELS.includes(fuel)) throw new RangeError(`priceFerries: unknown fuel '${fuel}'`);
   if (vehicleClass != null && !CLASSES.includes(vehicleClass)) throw new RangeError(`priceFerries: unknown vehicleClass '${vehicleClass}'`);
   const day = osloYmd(date);
   const zeroEmission = ZERO_EMISSION_FUELS.has(fuel);
-  const key = discount === 'none' ? 'full' : discount;
+  const keys = chain.map((d) => (d === 'none' ? 'full' : d));
 
-  const out = (matches || []).map((m) => priceOne(m, { day, vehicleClass, zeroEmission, key }));
+  const out = (matches || []).map((m) => priceOne(m, { day, vehicleClass, zeroEmission, keys }));
   const known = out.filter((x) => x.price != null);
   const total = Math.round(known.reduce((s, x) => s + x.price, 0) * 100) / 100;
   return { total, unknown: out.length - known.length, crossings: out };
 }
 
-function priceOne(m, { day, vehicleClass, zeroEmission, key }) {
+function priceOne(m, { day, vehicleClass, zeroEmission, keys }) {
   const leg = m.leg || {};
   if (!m.crossing) {
     return {
@@ -176,11 +181,10 @@ function priceOne(m, { day, vehicleClass, zeroEmission, key }) {
       flags.push('zero-emission-price-unknown');
     }
   }
-  let used = key;
-  if (table[key] == null) {
-    used = 'full';
-    if (key !== 'full') flags.push('discount-not-offered');
-  }
+  // First offered discount in the caller's order, then the full price. The flag says the first
+  // choice was not available (so a '50 %' user sees why the price is higher).
+  let used = keys.find((k) => table[k] != null) ?? 'full';
+  if (used !== keys[0] && keys[0] !== 'full') flags.push('discount-not-offered');
   const price = table[used];
   if (price == null) return unknown('price-missing');
 
