@@ -441,7 +441,8 @@ Format of an entry:
 
 ### D-046 OpenStreetMap toll gantries as a second toll signal (extends D-043)
 - Date: 2026-12-04
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-04: "For D-046, accept the warning" (the "possible toll not identified" warning is shown; it never changes the price). The 500 m ferry-terminal rule is part of this entry.
 - Decision: the trace's `toll_gantry` nodes are checked against the matched stations. Each gantry
   gets exactly one status:
   - in-ferry: on a ferry leg, or unexplained and at most 500 m before one (a ferry check-in lane);
@@ -462,7 +463,8 @@ Format of an entry:
 
 ### D-047 The trip plan is progressive
 - Date: 2026-12-04
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-04: by default the way back leaves on arrival, and the user can select a return time (R3 adds that input; until then `returnDepartureAssumed` marks the default).
 - Decision: `planTrip` (`src/route/plan.js`) works in this order:
   1. It fetches the way out, then the way back (D-035), and prices every alternative at once with
      maneuver timing.
@@ -477,7 +479,8 @@ Format of an entry:
 
 ### D-048 Geocoding: Kartverket addresses and place names, ranked by us
 - Date: 2026-12-04
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-04: Norway only for now; more countries will be added soon, so the Norway filter (`parsePlaces` drops names with no kommune) must stay easy to widen per country (D-002).
 - Decision: both APIs are queried in parallel with a prefix search (50 place names and 20
   addresses, slim `filtrer`). A fuzzy retry happens only when both return nothing. We rank the
   results ourselves:

@@ -78,6 +78,9 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Map attribution:** one small attribution line on the map, required by the data licences; the only exception to D-025. [D-034]
 - **Return trip with a route:** the way back is fetched and priced as its own route (amends D-017 in route mode). [D-035]
 - **Assumptions:** one tyre life for all sets in Phase 1 (per-type wear is Phase 2); every assumption is listed in `docs/ASSUMPTIONS.md` with how to fix it. [D-022]
+- **Unidentified tolls:** an OpenStreetMap toll gantry no station explains is shown as a "possible toll not identified" warning; it never changes the price. [D-046]
+- **Way back:** by default it leaves on arrival; the user can pick a return time. [D-047]
+- **Places:** Norway only for now; more countries are coming, so keep the country filter easy to widen. [D-048]
 
 ## Phase 2 and beyond (end goal, not now)
 - Calculate bom (road tolls) and ferje (ferries) automatically from the route.
