@@ -1,0 +1,235 @@
+{
+  "trip": {
+    "legs": [
+      {
+        "shape": "k`qjpBexniSi@fDUlCOhCE~C@pHPdI`@jF\\zFpAbDf@nb@tBxnApAd{@w@zE}@tRSdBCjBHhBX~Af@lAh@n@l@Vn@Bl@Uh@i@f@cAZsA~DW`I_C~Bg@hBGvHoBvAu@bB_CrCzE`AbAjAVtFm@fJKj_@wB`BnCdC\\pAC|BSzBo@|F}D\\wCOwFd@gBh@kBh@cC^gBl@yDn@aDd@sBb@kBb@iBl@sBf@}Ar@cBp@{AtAwAbCgAbl@xBfBp@`BpAtCtBp@`@lCxC|PhA~Qv@jFu@fCRpGh@~cB~R|sA`]bnAxs@vlBbxBvvBzrDpxBnfEheEtjLfnGx~WvuAz}g@jNjoh@jNjoh@jNjoh@jNjoh@ciAz_d@emAryPWn|AGnPAbADfCBvDB|ABjHBjK?dDFjFPnCh@dD|AdD~BbC`ErBfg@hUr\\lOjp@pZng@pUfUvJxKpEvA~@rBnB`A`Bh@|Ap@|Bb@rBj@xELdC^pB^|@`@~@z@rGV~DLjEAhF{@dLkAdPq@tE}@~D}BhIs@`BwFEeKoAkFq@mHo@oGWcHScLk@{Ju@oIgBmJ_CoJwC{KkCgQ{I_S}KwEsBmDgAqIcF{C}AoDyBU}Aa@oAk@}@o@e@s@Mu@J}@JeBHoC_@{C_AqLyFmHuEiD_DmA}AoCaFM{@Qw@s@yAcAm@eAD_Av@m@xAmArBmAfBsAvAm@l@mFdCsCs@gAYyEyBsA}@gBkAaCqBsByBeEgFcH{JiEiGcJmOmLsYuG}QkE{MkC}I_DaMaKqd@yDtEsBpCgJpPeKlRc[vk@kCbF}@zAaAhBcAbBcYhh@aDzFkV|c@i@~@iCpEsKtRcDbIsA~Em@|Ei@hIiDjf@i@nE~NxVfBvCuAxE",
+        "maneuvers": [
+          {
+            "type": 1,
+            "begin_shape_index": 0,
+            "end_shape_index": 14,
+            "time": 19.132,
+            "length": 0.242,
+            "street_names": [
+              "19",
+              "Rådhus plass"
+            ],
+            "instruction": "Drive west on 19/Rådhus plass."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 14,
+            "end_shape_index": 26,
+            "time": 6.975,
+            "length": 0.034,
+            "instruction": "Enter the roundabout and take the 2nd exit onto 19/Østre Kanalgate."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 26,
+            "end_shape_index": 33,
+            "time": 5.813,
+            "length": 0.072,
+            "street_names": [
+              "19",
+              "Østre Kanalgate"
+            ],
+            "instruction": "Exit the roundabout onto 19/Østre Kanalgate."
+          },
+          {
+            "type": 9,
+            "begin_shape_index": 33,
+            "end_shape_index": 39,
+            "time": 8.702,
+            "length": 0.109,
+            "street_names": [
+              "19"
+            ],
+            "instruction": "Bear right to stay on 19."
+          },
+          {
+            "type": 23,
+            "begin_shape_index": 39,
+            "end_shape_index": 73,
+            "time": 28.203,
+            "length": 0.341,
+            "street_names": [
+              "19"
+            ],
+            "instruction": "Keep right to stay on 19."
+          },
+          {
+            "type": 28,
+            "begin_shape_index": 73,
+            "end_shape_index": 89,
+            "time": 2496.219,
+            "length": 10.371,
+            "street_names": [
+              "Horten - Moss",
+              "19, 140"
+            ],
+            "instruction": "Take the Horten - Moss/19, 140 Ferry."
+          },
+          {
+            "type": 29,
+            "begin_shape_index": 89,
+            "end_shape_index": 98,
+            "time": 3.27,
+            "length": 0.061,
+            "street_names": [
+              "19"
+            ],
+            "instruction": "Drive west on 19."
+          },
+          {
+            "type": 16,
+            "begin_shape_index": 98,
+            "end_shape_index": 116,
+            "time": 34.291,
+            "length": 0.432,
+            "street_names": [
+              "19"
+            ],
+            "instruction": "Bear left to stay on 19."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 116,
+            "end_shape_index": 120,
+            "time": 1.964,
+            "length": 0.013,
+            "instruction": "Enter the roundabout and take the 1st exit onto 19."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 120,
+            "end_shape_index": 129,
+            "time": 6.328,
+            "length": 0.08,
+            "street_names": [
+              "19"
+            ],
+            "instruction": "Exit the roundabout onto 19."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 129,
+            "end_shape_index": 130,
+            "time": 0.616,
+            "length": 0.004,
+            "instruction": "Enter the roundabout and take the 1st exit onto Midgardsveien/310."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 130,
+            "end_shape_index": 149,
+            "time": 38.181,
+            "length": 0.359,
+            "street_names": [
+              "Midgardsveien",
+              "310"
+            ],
+            "instruction": "Exit the roundabout onto Midgardsveien/310."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 149,
+            "end_shape_index": 155,
+            "time": 3.1,
+            "length": 0.018,
+            "instruction": "Enter the roundabout and take the 1st exit onto 310."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 155,
+            "end_shape_index": 164,
+            "time": 10.092,
+            "length": 0.094,
+            "street_names": [
+              "310"
+            ],
+            "instruction": "Exit the roundabout onto 310."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 164,
+            "end_shape_index": 171,
+            "time": 5.519,
+            "length": 0.024,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Strandpromenaden/310."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 171,
+            "end_shape_index": 193,
+            "time": 28.867,
+            "length": 0.299,
+            "street_names": [
+              "Strandpromenaden",
+              "310"
+            ],
+            "instruction": "Exit the roundabout onto Strandpromenaden/310."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 193,
+            "end_shape_index": 214,
+            "time": 39.272,
+            "length": 0.407,
+            "street_names": [
+              "Skippergata",
+              "310"
+            ],
+            "instruction": "Turn left onto Skippergata/310."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 214,
+            "end_shape_index": 216,
+            "time": 7.19,
+            "length": 0.043,
+            "street_names": [
+              "Storgata",
+              "310"
+            ],
+            "instruction": "Turn left onto Storgata/310."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 216,
+            "end_shape_index": 217,
+            "time": 3.071,
+            "length": 0.008,
+            "street_names": [
+              "Torggata",
+              "310"
+            ],
+            "instruction": "Turn right onto Torggata/310."
+          },
+          {
+            "type": 6,
+            "begin_shape_index": 217,
+            "end_shape_index": 217,
+            "time": 0,
+            "length": 0,
+            "instruction": "Your destination is on the left."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "has_time_restrictions": false,
+      "has_toll": false,
+      "has_highway": false,
+      "has_ferry": true,
+      "min_lat": 59.408452,
+      "min_lon": 10.483376,
+      "max_lat": 59.434048,
+      "max_lon": 10.657682,
+      "time": 2746.813,
+      "length": 13.013,
+      "cost": 2795.393
+    }
+  },
+  "alternates": []
+}

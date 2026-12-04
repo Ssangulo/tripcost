@@ -44,6 +44,54 @@ spread around the new value.
 
 `tests/model.test.js` fails if any number in `data/` lacks a source, or an estimate lacks bounds.
 
+## Route: tolls and ferries (route planner, D-030 to D-042)
+
+Code: `src/model/route/`. The engine prices one route; each alternative route is priced separately and
+fed into the trip cost above as `distanceKm`, `tolls` and `ferries` (D-036).
+
+**Route.** A routing provider's answer (Valhalla) is turned into one line with the cumulative
+distance and time at every vertex (`normalize.js`). Each maneuver's time is spread over its part of
+the line in proportion to length (A-19), so the time of passing a toll station is accurate to about
+a minute. Ferry legs are the maneuvers that board a ferry.
+
+**Toll passings** (`tolls.js`, tolerances D-041):
+- a station is a candidate where the route comes within 30 m of it; passes more than 300 m apart
+  along the route count separately (out and back, loops);
+- the route must also run along the station's own road: within 4 m of the station's position on its
+  NVDB road link where the link is a carriageway, within 15 m where NVDB draws one centreline for a
+  divided road (D-043). This rejects ramps and parallel roads that pass within 30 m;
+- a one-way station counts only when the direction of travel is within 70° of its charged heading
+  (D-037); a two-way station only when the route runs within 45° of the road's axis; a station with
+  no known heading or axis counts both ways and is flagged (A-15);
+- several NVDB objects within 50 m of each other along the route are one charging point (NVDB often
+  holds one per carriageway, or an old and a new version): one is kept, preferring a priced one;
+- ferry collection points are skipped, because their toll is already inside the ferry price;
+- each passing uses the station's price period valid on the local (Europe/Oslo) date of passing.
+
+**Toll price of one passing.**
+1. If a city table (D-032) covers the station on that date:
+   price = table price for the fuel, × rush if the zone has rush pricing, the time falls in a rush
+   window (Mon–Fri, end exclusive) and no exception applies (public holidays, July in Oslo, …),
+   with the AutoPASS-agreement column when the driver has a tag.
+2. Otherwise NVDB: base price, or the rush price inside the station's own windows (Mon–Fri except
+   public holidays); EVs pay the NVDB EV price where it exists (else the base price, flagged); a tag
+   gives 20 % off (D-040, A-17). These prices are labelled *estimate*.
+3. No price anywhere → *unknown*: left out of the total and shown as unknown, never as 0.
+
+**Hour rule.** Passings in the same hour-rule group within the group's duration (usually 60 min,
+counted from the first paid passing) are charged once: the first passing (`first`) or the most
+expensive one (`highest`), as the table or NVDB says. A passing after the window opens a new one.
+
+Not modelled (A-13, A-18): monthly caps, Trondheim's Tverrforbindelsen and Moholt rules, vehicles
+over 3,500 kg.
+
+**Ferries** (`ferries.js`): a ferry leg matches the crossing whose two quays both lie within 1.5 km
+of the leg's ends (either direction). Price = the AutoPASS (or manual) price for the vehicle class
+(AP1 up to 6 m), the zero-emission column for EVs and hydrogen cars, and the chosen discount
+(none, AutoPASS tag 10 %, ferry agreement 40/50 %). Toll shares included in a ferry price are never
+added again. A leg with no matching crossing is *unknown* (never 0). A price used outside its
+published period is flagged, not extrapolated (D-042).
+
 ## Assumptions and limitations
 
 All of them, with their impact and how to replace each, are in `docs/ASSUMPTIONS.md`.

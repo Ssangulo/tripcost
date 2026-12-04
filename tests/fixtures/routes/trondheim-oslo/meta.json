@@ -1,0 +1,93 @@
+{
+  "id": "trondheim-oslo",
+  "from": {
+    "name": "Trondheim, Torvet",
+    "lat": 63.43049,
+    "lon": 10.39506
+  },
+  "to": {
+    "name": "Oslo S (Jernbanetorget)",
+    "lat": 59.91116,
+    "lon": 10.75003
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Long E6 route; direction pair with oslo-trondheim. Also carries the cross-January case (no own fixture): same geometry, departure 2026-12-31 23:30 Oslo time, so passings after midnight use the 2027 station records.",
+  "recordedSummary": {
+    "valhallaKm": [494.256,487.488,533.541],
+    "vegvesenKm": [493.7,533.1,554.5],
+    "vegvesenTollSmall": [359,561,307]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 359,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        },
+        {
+          "tollSmall": 561,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        },
+        {
+          "tollSmall": 307,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [[],[],[]],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 327,
+          "tollsUnknown": 1,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [1017875672,1018012521,487415246,920506370,1025249144,1009718219,1008998435,522556498,579090246,305830476,305830577,929790707,929790716,1004721907]
+        },
+        {
+          "tolls": 327,
+          "tollsUnknown": 1,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [1017875672,1018012521,487415246,920506370,1025249144,1009718219,1008998435,522556498,579090246,305830476,305830577,929790707,929790716,1004721907]
+        },
+        {
+          "tolls": 327,
+          "tollsUnknown": 1,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [1017875672,1018012521,487415246,920506370,1025249144,1009718219,1008998435,522556498,579090246,305830476,305830577,929790707,929790716,1004721907]
+        }
+      ]
+    },
+    "crossJanuary": {
+      "note": "No own fixture: the trondheim-oslo Valhalla geometry with this departure.",
+      "snapshot": {
+        "departure": "2026-12-31T23:30:00+01:00",
+        "fuel": "diesel",
+        "tag": false,
+        "vehicleClass": "AP1",
+        "ferryDiscount": "none",
+        "tolls": 333,
+        "tollsUnknown": 1,
+        "stationIds": [1017875672,1018012521,487415246,920506370,1025249144,1009718219,1008998435,522556498,579090246,305830476,305830577,929790707,929790716,1004721907]
+      }
+    }
+  }
+}

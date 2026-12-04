@@ -295,6 +295,30 @@ These keep the heading from `Innkrevningsretning`, the property meant for it. Th
 | 1005294181 E6 Svartdalstunnelen | 1014248290 E6 Svartdalstunnelen | 11 m | left (consistent) |
 | 1016030833 Kleggerud rampe | 1016030835 Kleggerud nord | 59 m | **right** |
 
+## Road axis and road-link point (route matching)
+
+Every station, one-way or not, gets the road link it sits on (step 1 above, same link and date). Stored as:
+
+- `direction.axisHeading`: the link's heading at the station, folded to an axis, 0 ≤ axis < 180° (no direction: 30° and 210° are the same axis).
+  For a resolved one-way station it equals `chargedHeading` modulo 180°.
+- `link`: the station's position on that link (`lat`, `lon`) and its `level`: `road` when NVDB draws one centreline for the whole road
+  (detaljnivå "Vegtrase", typically a divided road with both carriageways on one link), `carriageway` when the link is the carriageway
+  itself ("Vegtrase og kjørebane", "Kjørebane", "Kjørefelt").
+
+The route matcher uses both to reject ramps, side roads and parallel roads that pass inside the 30 m radius: the route must run along the
+station's axis and pass close to its link point (thresholds and evidence in `src/model/route/tolls.js`). A station without an axis keeps the
+radius-only behaviour and its passings are flagged `axis-unknown`.
+
+Records with an axis: 485 of 486 (99.8 %); level `road` 164, `carriageway` 321. By charging direction: both 254/254, with 118/118, against 95/96, unknown 18/18.
+
+Distance between the link point and the station's own point: median 0.5 m, 90th percentile 6.9 m, max 27.8 m (link points over 50 m from the station are not trusted: no axis). One-way records whose charged heading and axis disagree (consistency check): 0.
+
+### Stations without a road axis
+
+| NVDB id | Name | Valid from | Direction | Reason |
+|---|---|---|---|---|
+| 1018553406 | Rv. 22 Årum vest | 2025-08-11 | against | interpolated link point is 69 m from the station point |
+
 ## Cross-check against rutepris
 
 rutepris (MIT, [github.com/Mathias-EH/rutepris](https://github.com/Mathias-EH/rutepris)), `data/bomstasjoner.json` generated 2026-11-12T20:55:03.892Z, fetched at build time and not stored. It lists 443 stations; 442 matched ours (442 by NVDB id, the rest by nearest within 30 m).
@@ -506,4 +530,4 @@ NVDB already holds a different version valid on 2027-01-01 for 26 stations (pric
 | 1025249144 | E6 Søberg | E6 Ulsberg-Melhus | 45 / 91 | 47 / 93 |
 | 1028072297 | — | — | — / — | 40 / 81 |
 
-Fetch: 460 objects valid on 2026-12-04, 460 valid on 2027-01-01, 199 road link sequences.
+Fetch: 460 objects valid on 2026-12-04, 460 valid on 2027-01-01, 432 road link sequences.

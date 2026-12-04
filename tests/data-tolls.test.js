@@ -11,7 +11,7 @@ const { stations } = data;
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
-const KEYS = ['id', 'name', 'project', 'operatorId', 'type', 'lat', 'lon', 'road', 'prices', 'rush', 'hourRule', 'direction', 'url', 'validFrom', 'validTo'];
+const KEYS = ['id', 'name', 'project', 'operatorId', 'type', 'lat', 'lon', 'link', 'road', 'prices', 'rush', 'hourRule', 'direction', 'url', 'validFrom', 'validTo'];
 const isNullOr = (v, check) => v === null || check(v);
 const isStr = (v) => typeof v === 'string' && v.length > 0;
 const isPrice = (v) => isNullOr(v, (x) => typeof x === 'number' && Number.isFinite(x) && x >= 0);
@@ -64,10 +64,17 @@ test('toll stations: every record has the expected schema', () => {
     }
 
     const d = s.direction;
-    assert.deepEqual(Object.keys(d), ['kind', 'chargedHeading', 'method'], at);
+    assert.deepEqual(Object.keys(d), ['kind', 'chargedHeading', 'axisHeading', 'method'], at);
     assert.ok(['both', 'with', 'against', 'unknown'].includes(d.kind), at);
     assert.ok(isNullOr(d.chargedHeading, (h) => typeof h === 'number' && h >= 0 && h < 360), `${at}: heading ${d.chargedHeading}`);
     assert.ok(isStr(d.method), at);
+    // Road axis (route matching): 0 ≤ axis < 180, present exactly when the road-link point is.
+    assert.ok(isNullOr(d.axisHeading, (h) => typeof h === 'number' && h >= 0 && h < 180), `${at}: axis ${d.axisHeading}`);
+    assert.equal(d.axisHeading === null, s.link === null, `${at}: axisHeading and link go together`);
+    if (s.link !== null) {
+      assert.deepEqual(Object.keys(s.link), ['lat', 'lon', 'level'], at);
+      assert.ok(['road', 'carriageway'].includes(s.link.level), `${at}: link level ${s.link.level}`);
+    }
 
     assert.match(s.validFrom, DATE, at);
     assert.ok(isNullOr(s.validTo, (t) => DATE.test(t) && t > s.validFrom), `${at}: validTo`);
@@ -80,6 +87,34 @@ test('toll stations: coordinates lie inside Norway and are rounded for stable ou
     assert.ok(s.lon >= 4 && s.lon <= 31.5, `${label(s)}: lon ${s.lon}`);
     assert.ok(decimals(s.lat) <= 6 && decimals(s.lon) <= 6, label(s));
     if (s.direction.chargedHeading !== null) assert.ok(decimals(s.direction.chargedHeading) <= 1, label(s));
+    if (s.direction.axisHeading !== null) assert.ok(decimals(s.direction.axisHeading) <= 1, label(s));
+    if (s.link !== null) {
+      assert.ok(decimals(s.link.lat) <= 6 && decimals(s.link.lon) <= 6, label(s));
+      // The build rejects link points more than 50 m from the station point.
+      const dy = (s.link.lat - s.lat) * 111195;
+      const dx = (s.link.lon - s.lon) * 111195 * Math.cos((s.lat * Math.PI) / 180);
+      assert.ok(Math.hypot(dx, dy) <= 50.5, `${label(s)}: link point ${Math.hypot(dx, dy).toFixed(1)} m from the station`);
+    }
+  }
+});
+
+test('toll stations: (almost) every station has a road axis; the rest are listed in the report', () => {
+  const section = report.split('### Stations without a road axis')[1]?.split(/\n##/)[0];
+  assert.ok(section !== undefined, 'report lacks the "Stations without a road axis" section');
+  const listed = new Set([...section.matchAll(/^\| (\d+) \|/gm)].map((m) => Number(m[1])));
+  const missing = stations.filter((s) => s.direction.axisHeading === null);
+  for (const s of missing) assert.ok(listed.has(s.id), `${label(s)} has no axis and is not listed in docs/data-reports/tolls.md`);
+  for (const id of listed) assert.ok(missing.some((s) => s.id === id), `report lists ${id} without an axis but it has one`);
+  // NVDB 2026-12-04: 485 of 486 records (Rv. 22 Årum vest: link point 69 m from the station).
+  assert.ok(stations.length - missing.length >= 0.98 * stations.length, `${missing.length} records without an axis`);
+  assert.equal(data.counts.axisResolved, stations.length - missing.length);
+  assert.equal(data.counts.axisUnresolved, missing.length);
+  // A resolved one-way station's charged heading lies on its axis.
+  for (const s of stations) {
+    const { chargedHeading: h, axisHeading: a } = s.direction;
+    if (h === null || a === null) continue;
+    const d = Math.abs((((h - a) % 180) + 180) % 180);
+    assert.ok(Math.min(d, 180 - d) <= 0.11, `${label(s)}: charged heading ${h}° vs axis ${a}°`);
   }
 });
 

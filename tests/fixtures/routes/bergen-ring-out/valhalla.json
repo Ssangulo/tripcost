@@ -1,0 +1,739 @@
+{
+  "trip": {
+    "legs": [
+      {
+        "shape": "caberBuv|cI_A`GkBdKgHf`@_CdMiA|D_@p@yBvD`B|Hd@xBjAvF|Gf\\^`BhAfFtAhG~CdOfEhSZtCJhDE~Cm@dJyAvOmBbSkArLU`Cu@jHnG~Hj@r@vU|\\fBdC`F|GxNjQtAzB`KbQ|AnE~@jCj@p@tRxU~DhFjBwIrLyi@~C}ErAsCdL{k@j@_DPcA~@sE|Kil@~@gFX{AZ_BvGm]zIyf@pAwE`AeFvKcm@rCoNd@aEnAuGzDmTnIqe@\\mBRkApAoE|BgLJgCrB_Lj@cDhByJVcBlOs{@~@oFvBmL`Myp@rBmJlB{IxMce@tSue@|CqHaB}CoZwh@wAcCoLoSwH}N}BmEeAcBhBcFJYPi@zZs`AvLwQ|BoE^qATaCC{GgEg\\f@mJnAiHbBcFlCkExByDxIuMhDqEzCyDpA{ArFsFpEoDfDaCnCcB`E{B~EkC~IcEjGoC|Aq@xEiBbBq@vIiDxF{BtLkFvLaF|CaDjDoBtC{BpD_EnBiC`CcEfByDfCqG~HcSdCiGtAkCtBmDdB_CdB_EjB}ArBqAnBu@xB_@tBQ|B@pBHrB`@|^rJjKpCzWdHbc@hL~CpBbP|DdEjC~^~GbL~AjLvAbL\\dKAvOiAbIoAtB[hL}CzSwIlIcFbLyHzMiLdJkJpLoMjRmT|QcRrSoVrc@qh@dWqZxDmEvBeC`GaGtFwFrMuJbcA_s@dRoLfCmAbBWjBEbBNpLdCpInB|PtCrJhArDPxFNtJM|H_AlJkAtJ{Ab[wFjQ}C`W_EhKiA`Ee@zUeDdLwArYsEbWkEln@sMrh@aNhSsF|TcItOgHzq@a\\tm@iZ|[mOjHkDxCmArFgBfFkAhGgAv]{Dfw@kJhCZjKi@fFm@vIqAbV}CjEMxCApC?Zx@j@~@n@j@t@Tt@?r@U|@y@r@wAbBShDp@dEbAdG`C~JrD|SzIdIjDdJ|AlcBzw@rd@xSjNnG~ZjNvo@vYf_@`PjLxFlEtBdD`A|Cd@hC?nCSj@f@b@Nb@Ab@QvAF~Ab@nB|@pBnAxBvBpGpIhJlJ|ObNjZrTj\\rUjUfMhQ|HxUhItZvGjq@vKj`@lGde@hHt]rFbOpDvJ`CvR|EzQxExGbBhJfBnObCrJn@|Lf@rCHtEG`EGzH_@lHe@zMsArOsCfOcEbOkF`NcGlHwDvK{GxJsG|MaJvQsLnMiIlJsFzIsEjHaDjHuCnHuCtHaCpIsBnH{AnHgA|Hu@jMi@jKCpH^pKt@tK`BdKrB`LjDpKhEzMbGbJ|En[hRfd@hY~SlM|PxIlMvFbJzC|K|C~JrBzKtAhNn@jKHnJG~Ko@zLwAbMoBrQyD|XuG~[iItVgG|TkEhc@iHdLcBjPyB|^}Dx_@kCrReA|Sy@rQe@~TYhSEzWF~Zv@r_@lA~^zBh[vCnZdDp\\jE~RlDrRvD~JtBni@fMf[dJdSvFzVlJzUpJpYzMlZ|OjVbNbLtHbHlExMfJpF~Df^pWz[jT~d@bWz_@xQxYzJpWzH~XpFl]dEhZtC`UrAlg@z@lvAlB`^n@pw@hAbY~@pSpAtRdBnQxBpRbDlMrCvWzGrLfDfN`FlSfIjLhFbTrKjQfKpStMbPhLtM|JhNjLzo@|k@nMtLfTdSdIrH|HfH|L|JnMhKzJnHdItFvJ|FhNtH~QrJf[`OxQbJbIlEzN|I`SfN~GjFvHlG|QpPrQzQhQfS~GrItQlVvFfIbOnU~N~UruDzgGpJjO|Wt_@|GtItLhNfHtHjHhHlHzGpHlGrH~FrMfJvMfI~RbK`IjDbI|CdInCfI~BfIpBnNpCjIlAjI|@rNbAjIXzSFrNa@rNaAvSkClNoChIqBlSoGdSiI~HyD|MqHvMqItHqFlMeK|QwPpNcOnFiGnL}NxGaJjPkVjHsLnJuPbOuYtJ}ShJwTjF{MtI}UjHiTdHsTjh@ecBlF}PfIsWhH}TjFeQ`S}n@jd@oxAzMgd@~DkN`DcKx_@koAdX}~@jJu\\nUa{@tMmg@zM{h@zL_g@~Lmh@rSu}@tYssAjRg_AzQ{_AhQq`Atm@wlDrKel@xJwg@dKkg@nK}f@lEyR~Kif@bSay@xSax@hMmd@pM}c@|Moc@dN}b@xUqr@nO_c@fOaa@nOo`@hXgp@zX}n@nYqm@`Zgl@rZyj@tQm[p[oh@fRyYj\\af@xRcX`SqWfSyVhVkYdeAamAhc@ci@~PqT|P{Tnb@yk@bb@cm@jPqVla@co@~`@ip@p`@uq@``@{r@p_@ct@`_@iu@p^ov@~Qma@jZ_r@dNc\\~\\}y@xPcc@rJ_WrVyp@h~@ygCzW}s@bXqs@hXcs@je@klAxe@mkAhf@ojAvf@qiAdg@qhArg@qgA`h@qfAnh@oeAzh@qdAd[yl@j[il@n[{k@jf@s{@x_@mp@vj@s_Al\\oi@lk@{}@xk@w|@dl@s{@pl@qz@p]af@dm@ux@lm@ow@d^ad@`n@uu@jn@mt@v^ab@~fAclAfg@gh@j_@u_@n_@c_@r_@s^v_@a^z_@o]pp@yk@d`@e\\h`@s[j`@c[p`@qZnq@ig@v`@eYz`@sX`r@md@ba@gWfa@uVja@cVla@qUna@aUbk@gZpoAap@bs@u_@ra@kUxr@ka@na@oVnc@mXjaAwn@baA}o@zW}P`TiMrX_Oj[}NlV{J|VeJdHqBp_@cKnOeD`IcBfLqBhLgBtYmDvY}BlLo@vWu@`ACtZIpKHxYx@jLl@xNbAfEd@vSvB`RdCxq@bKtWlCjSdAfIRjSDvMUzZeBjGo@jRiCbT_EvSmFnL_ExDeAzGgC|IoDtRcJlRkKfRsL`R{MvQcOlSiRfOuO~GuHtPkSlPoT~OsU|PsX~M}UxN}XlN{YnFyLvMm[fMi\\|EaNzEgNfLc^lE}NnKm_@~Jg`@pDgOxI_`@nIm`@l]ybBfIq_@rIe_@lHeZpKo`@rGyT~La`@pLw\\tHaS~Mc\\lNa[rIaQxIqP~I_PfJmOtHqLhLwPvEoG|JmMhL}MrL_MlI}H`HgGdIwGzH_GzRyMzEz@dKwFzIsEfE{AbB[tAGnBBjBX~Bz@lBlAbAbA~@nAjAvBfArCV`A`@dBl@vDZrFHnFE`DU~Dg@lEu@lEo@p@i@bAc@nAkJfD}Bu@{D_AgE_AgEa@wCEoDNiEj@wCp@wC~@{EzB{PxHib@hSsM~FcFlBgDt@cFl@}CH_EKuDi@{C{@oEeBeEyB}DqC}J}HwD}D}BqDmA{CmA_F}@cFi@qF]wGE{CAqAlEuS|@eCdAEbAm@`A_Bn@gCT_DCeDYeCk@sBy@uAcAo@oB_CkBqDcB}FiAmFsBsGaAeI_A_JeAkNq@_Ma@{LUoK_@e`@_@{ZOoFMcDKuC_@mGi@eGkAyIwAcIiBkHgBwFwEyKaGyK}DmGqFmJiFiKyCiIeBgHu@{Ca@cLLoHh@{Hr@gD`@_BlAUdA_Ax@eBh@cCTuCA}CWwCk@cCcAkBcA}Dy@cIUiDKgCM}DVyBz@uEv@yB`AoBhA}ArAgA~A_A|A]~AOfFSfJOdIq@pF[fDiAdCgB~BuBrB_D~BmE~BgF`Nsa@hKk[|GsTlCuMrQuh@lFgPzFiOtB_F`BwDnFqKpD_GvFkI|EaGrAwAtEaF`IyHxJsIhEwDzO_N`JmIj@q@pJkGrBq@nCQ~@X~@E|@e@v@eAj@}A^qBN_CjCcD|FwKdHmErCgBjFoC`HgC|RwFhEqAtD_B|CeBbDwBbDwC|GeHdK_LzMoOnHiJnE_D~\\ae@zBeD~G_KrEcHlCuE`CcErP_Z`J{QhIiOnH}OdK}NrKuNlXk]hLaN`GeG|GsFjFqCfDsAzDeA`HcBtSmDxRwCnIwAxCi@hD}@nGgBzEaBhEyAlHuA`ImD~HmD`CgAfF{BvSsLzMyH`GmD|EaElDq@|Dk@jDGpDJ|B\\hGtAnP~GfIbDpEjB|DjAjGbAnGj@fCF|B@zEKlFs@bFqAxFyBlFwCfGqEbF{EzEwFtCaE`DgFhDyGnEqJdHmPfGiOvKgWxJyR|GqJjEyEjDiD`GkF`JuGtJyFzQqKxGiDnn@m]|XkOxXoOvFsCpHaEzCcBdCcB`CuBtA}AaAwEk@aGg@}HQaDc@qHeDfAi^jOqChALbCDxAKhB[vBK`@Y`Aw@vA_F|Em@l@mBvAa@P",
+        "maneuvers": [
+          {
+            "type": 1,
+            "begin_shape_index": 0,
+            "end_shape_index": 7,
+            "time": 16.144,
+            "length": 0.085,
+            "street_names": [
+              "Valkendorfsgaten"
+            ],
+            "instruction": "Drive northwest on Valkendorfsgaten."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 7,
+            "end_shape_index": 25,
+            "time": 28.743,
+            "length": 0.193,
+            "street_names": [
+              "Christian Michelsens gate"
+            ],
+            "instruction": "Turn left onto Christian Michelsens gate."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 25,
+            "end_shape_index": 38,
+            "time": 33.398,
+            "length": 0.223,
+            "street_names": [
+              "Teatergaten"
+            ],
+            "instruction": "Turn left onto Teatergaten/5347. Continue on Teatergaten."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 38,
+            "end_shape_index": 78,
+            "time": 94.598,
+            "length": 0.742,
+            "street_names": [
+              "Håkonsgaten",
+              "5350"
+            ],
+            "instruction": "Turn left onto Håkonsgaten/5350."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 78,
+            "end_shape_index": 85,
+            "time": 22.105,
+            "length": 0.14,
+            "street_names": [
+              "E 16"
+            ],
+            "instruction": "Turn left onto E 16/Strømgaten. Continue on E 16."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 85,
+            "end_shape_index": 95,
+            "time": 24.388,
+            "length": 0.168,
+            "street_names": [
+              "E 16",
+              "Lars Hilles gate"
+            ],
+            "instruction": "Turn right onto E 16/Lars Hilles gate."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 95,
+            "end_shape_index": 119,
+            "time": 31.255,
+            "length": 0.31,
+            "street_names": [
+              "E 16",
+              "Fjøsangerveien"
+            ],
+            "instruction": "Turn right toward E 39|E 16|555."
+          },
+          {
+            "type": 21,
+            "begin_shape_index": 119,
+            "end_shape_index": 132,
+            "time": 18.017,
+            "length": 0.131,
+            "street_names": [
+              "E 16",
+              "Fjøsangerveien"
+            ],
+            "instruction": "Take the E 39|E 16 exit on the left."
+          },
+          {
+            "type": 24,
+            "begin_shape_index": 132,
+            "end_shape_index": 213,
+            "time": 256.001,
+            "length": 2.45,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Keep left to take E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 213,
+            "end_shape_index": 229,
+            "time": 15.3,
+            "length": 0.157,
+            "street_names": [
+              "Mindelokket"
+            ],
+            "instruction": "Enter Mindelokket and take the 2nd exit onto E 39/Fjøsangerveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 229,
+            "end_shape_index": 249,
+            "time": 59.743,
+            "length": 0.697,
+            "street_names": [
+              "E 39",
+              "Fjøsangerveien"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Fjøsangerveien."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 249,
+            "end_shape_index": 253,
+            "time": 1.36,
+            "length": 0.009,
+            "instruction": "Enter the roundabout and take the 1st exit onto E 39/Fjøsangerveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 253,
+            "end_shape_index": 428,
+            "time": 399.898,
+            "length": 6.446,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Fjøsangerveien. Continue on E 39."
+          },
+          {
+            "type": 24,
+            "begin_shape_index": 428,
+            "end_shape_index": 705,
+            "time": 568.423,
+            "length": 13.602,
+            "toll": true,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Keep left to stay on E 39."
+          },
+          {
+            "type": 20,
+            "begin_shape_index": 705,
+            "end_shape_index": 728,
+            "time": 18.757,
+            "length": 0.17,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Take exit 64."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 728,
+            "end_shape_index": 731,
+            "time": 1.54,
+            "length": 0.009,
+            "instruction": "Enter the roundabout and take the 1st exit onto Ulvenvegen/5154."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 731,
+            "end_shape_index": 767,
+            "time": 38.451,
+            "length": 0.468,
+            "street_names": [
+              "Ulvenvegen",
+              "5154"
+            ],
+            "instruction": "Exit the roundabout onto Ulvenvegen/5154."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 767,
+            "end_shape_index": 777,
+            "time": 10.919,
+            "length": 0.042,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Halhjemsvegen/5154."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 777,
+            "end_shape_index": 812,
+            "time": 31.608,
+            "length": 0.384,
+            "street_names": [
+              "Halhjemsvegen",
+              "5154"
+            ],
+            "instruction": "Exit the roundabout onto Halhjemsvegen/5154."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 812,
+            "end_shape_index": 821,
+            "time": 8.551,
+            "length": 0.039,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Byvegen/583."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 821,
+            "end_shape_index": 869,
+            "time": 42.554,
+            "length": 0.641,
+            "street_names": [
+              "Byvegen",
+              "583"
+            ],
+            "instruction": "Exit the roundabout onto Byvegen/583."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 869,
+            "end_shape_index": 876,
+            "time": 4.327,
+            "length": 0.025,
+            "instruction": "Enter the roundabout and take the 1st exit onto Byvegen/583."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 876,
+            "end_shape_index": 977,
+            "time": 202.299,
+            "length": 1.888,
+            "street_names": [
+              "Byvegen",
+              "583"
+            ],
+            "instruction": "Exit the roundabout onto Byvegen/583."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 977,
+            "end_shape_index": 982,
+            "time": 9.987,
+            "length": 0.038,
+            "street_names": [
+              "Øyro"
+            ],
+            "instruction": "Turn left onto Øyro."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 982,
+            "end_shape_index": 985,
+            "time": 19.635,
+            "length": 0.075,
+            "instruction": "Turn left."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 985,
+            "end_shape_index": 990,
+            "time": 5.158,
+            "length": 0.014,
+            "instruction": "Turn left."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 990,
+            "end_shape_index": 996,
+            "time": 6.113,
+            "length": 0.031,
+            "instruction": "Turn right."
+          },
+          {
+            "type": 5,
+            "begin_shape_index": 996,
+            "end_shape_index": 996,
+            "time": 0,
+            "length": 0,
+            "instruction": "Your destination is on the right."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "has_time_restrictions": false,
+      "has_toll": true,
+      "has_highway": true,
+      "has_ferry": false,
+      "min_lat": 60.185558,
+      "min_lon": 5.31701,
+      "max_lat": 60.393406,
+      "max_lon": 5.468863,
+      "time": 1969.283,
+      "length": 29.182,
+      "cost": 2283.078
+    }
+  },
+  "alternates": [
+    {
+      "trip": {
+        "legs": [
+          {
+            "shape": "caberBuv|cI_A`GkBdKgHf`@_CdMiA|D_@p@yBvD`B|Hd@xBjAvF|Gf\\^`BhAfFtAhG~CdOfEhSZtCJhDE~Cm@dJyAvOmBbSkArLU`Cu@jHnG~Hj@r@vU|\\fBdC`F|GxNjQtAzB`KbQ|AnEaA~EUrAwAxH{@xEaH|_@eC|PSpBq@dHe@rH}Cnf@i@tHdBlAlHfEdKvGxAfArFnEjFvFnNhSjGpIpFnHt@bAlE`GvCxDjNrPpM`PzDhFpDvBbDL~C_AdCk@hBqAn`@g`@vp@_s@hOuN~^{_@lMcMbFyE|@}AzCsEpCeGbAoCPc@j@cBfAiDtAwEfCkJl@eCjFaUdGwUhCuLlRys@dCoJdAiBpA_IBuAb@uJG}JCaWX_J^aDt@{CbAoBtAq@dCRf@PfB~ApCtEvGjIvGzD`CzEjCpErkDvrFpHlI~DxGlCdF|AvCrEfKhEpKf@hAhEjMvD|M`BvGtDhOfGhYpCrNhEdVxB~MrEh[jBzNbBtNrD~]lCb[hAxOjBfZv@|NfBxb@z@tXv@z^j@xb@V|a@H`e@Mhr@Yhh@k@fn@gBpuAqUhyPgj@dga@_Afu@_@fc@IhUAfXBtMNpTLlK`@nSlA~_@t@nPhB~XxCx]pDnYtEbWdEnRjFvQ~DvLrEfLxFvLrNbXzWdg@hCdGnChHbExKfDvKvEnRrExUtD~W|BxVdBnUrAfZfAnb@`B|s@lAd[hBzXtCnZbEbY~EdWdGtVtE~MfG`PjHzOnIpP|J~QbVjd@|e@p}@pPz[`Q~\\pXzk@bQxZ|GlKfHvJbYn\\p\\x_@nlAtpAxUlWzOvOtIbHzIfGrNtGjKxChLfB`Kb@jKBnOY|IUnTnBrRc@hH?zERfGh@jGnAzEvAnHhDnF~DjCvBpC`CnFnE~ErDfHvEtGvDfIhE|LfCfHpBpFrAfIfApHp@fHXbGFnFr@rHYrg@mE|KuAlLgB~[yJpQiHxNwH`QoJ`TsMrSyNdImGdSyP~HmHtRyRlRaT`RkUtQqVnHsK`Wu`@lCoE`Xoc@pY}d@|Si[fIeLhI}K|S}WhTuVtTmUfBcBtQ_QvP{NnC_CpUoQxUeP~U{NfVmMjGyChB}@pVmKxJuDxViI|V{G~VqF|ToDhMaBfW_CdKm@hWy@bKKjWHjVx@xHVxf@lCf`@dBfLXfWJlDGxQYfWmAdWyB`WeD`KcBxJsBbKuBzVuGvVaIxJqDnVaKhVmL~F_DhCuAlQaKvHsEn]wSlf@eYvMgHt\\mPpD_BhWeL`]yMd]mLj]cKr^cJl\\_HjOmCjO}BlOmBlOwAnO_AxI[fSSfKBrTl@xIf@tMjAtPnBvItAvI~A~OrD|Cr@nOfEvmAz_@pJjCvEfA~NlDnTxDrTlCtT`BxI\\zITvTFtTe@tTqAxIy@rTuCnT_EtRyEv@SrIgCfToHnIgDrPuHbWwMhNoI~PoLtDiC`LqIpcAsv@tc@oWvw@sa@pqAgj@`}@aU`OaCzf@qHxw@mFdWeDf^_Fff@qJhh@{Px`@uP|sAy~@zo@kb@`c@}S`NgFdHqBfW_GdS}CrXuBb]c@l_@pAbYtDvPlDnTtGdWjJz`@tSvZpThZdWbY`ZnV`\\zWx`@fVva@xe@t|@rQzVtXr_@zFvHxHlIdEpDjGfEdD~AdCz@vBr@nEx@tGb@fI?tH}@~HkCnL{GtTkTfVgU`VeUfOcLr\\qXtUwOjIuFjn@i_@jDeBxBa@nEOnDf@vAn@|ACvAu@lAgB|@kCf@mDnA}Fx@iBtBeChG{Eng@qYhSwJzDkBzn@oXra@iKbGf@dEf@~B`ApAjB~Al@`BUvAuAdAkCh@qDrBaCrCsBtGcEjPwDnMoBt^iFfZUjN`@nMfAtLrB~LdCtg@`NtTzFrNzCvNjCnLvB|a@pCjc@r@dJbAjKnCjIvExGjFzKhKnVpVfLbL|a@fb@hOtNla@h`@hEnGlBrCvBlEnArCRdB\\zAr@bB|@fAbAf@|@Fz@Sx@m@|Bt@tDvCfMpJnEtEpc@vb@zm@do@dWtWpKvJnKtJbJzHpIfGrDxCdDxCzAzAfBtCtBnC`@~Bn@nBv@|AvAvA`Bf@bBM|A_AdAyAx@sBj@mC\\iDHsDKqD_@iDw@_DiA}By@oEk@oF[iGQuKIiJOcSi@}YyA}c@kE}gAcFypAw@sSwB}j@cSadF}GceBeLiuCyCyt@gMa_DgEkhAiK{uBkB}e@qAw[iE{tAeAwi@So[FgTRcPpAar@dAmW`B{ZvAwWpCgd@vBe]^qGjAiYb@wTX{WG_WKoGQoJYiH_AoTuAwVyBwZcDy`@qDyc@{UsxCqQs|BGyLUoJ_AyLcM_`BoAuPmAkS_AaSk@gTy@md@Ci`@\\oc@xBwm@tBck@nEkkArDs}@l@yXZcXJu\\SoYy@}ZmAqXcB_UmBeTuD_[iIel@}CsUsDw[kD_]uGyq@iJy`AqJ}aAqNkxAeIwz@cFqj@kH{r@qC}U{B}P{CkRsAgHaBeIeEkPqBuH{A{GqAsGAuA?c@pAaDxAcCzCwCnKoHt@_@fIeEzFeDfDoBnIyD`EiA~@Dz@_@VU\\k@`JoF`Cw@tCi@lFa@bDi@rYgO`I_DlIwBdGoAfRuBtNmB|HmBrH}BjHiDtB[dCX|AbArApAzAV|Aa@pAyA|HVlCn@hIpBdGlAvDb@fGVdFLpH[tGa@`GwB`GiAbGg@~Bp@dBj@bA`CpApAzAZzA_@pAwAbAoCh@sDHeEUaEw@kDoA}B_B{EeBiKaAcH_BmReA_QOaIDeI\\gHV}C`@iD`@cC`ByHxCcKbKa_@@uH~DkN`DcKx_@koAdX}~@jJu\\nUa{@tMmg@zM{h@zL_g@~Lmh@rSu}@tYssAjRg_AzQ{_AhQq`Atm@wlDrKel@xJwg@dKkg@nK}f@lEyR~Kif@bSay@xSax@hMmd@pM}c@|Moc@dN}b@xUqr@nO_c@fOaa@nOo`@hXgp@zX}n@nYqm@`Zgl@rZyj@tQm[p[oh@fRyYj\\af@xRcX`SqWfSyVhVkYdeAamAhc@ci@~PqT|P{Tnb@yk@bb@cm@jPqVla@co@~`@ip@p`@uq@``@{r@p_@ct@`_@iu@p^ov@~Qma@jZ_r@dNc\\~\\}y@xPcc@rJ_WrVyp@h~@ygCzW}s@bXqs@hXcs@je@klAxe@mkAhf@ojAvf@qiAdg@qhArg@qgA`h@qfAnh@oeAzh@qdAd[yl@j[il@n[{k@jf@s{@x_@mp@vj@s_Al\\oi@lk@{}@xk@w|@dl@s{@pl@qz@p]af@dm@ux@lm@ow@d^ad@`n@uu@jn@mt@v^ab@~fAclAfg@gh@j_@u_@n_@c_@r_@s^v_@a^z_@o]pp@yk@d`@e\\h`@s[j`@c[p`@qZnq@ig@v`@eYz`@sX`r@md@ba@gWfa@uVja@cVla@qUna@aUbk@gZpoAap@bs@u_@ra@kUxr@ka@na@oVnc@mXjaAwn@baA}o@zW}P`TiMrX_Oj[}NlV{J|VeJdHqBp_@cKnOeD`IcBfLqBhLgBtYmDvY}BlLo@vWu@`ACtZIpKHxYx@jLl@xNbAfEd@vSvB`RdCxq@bKtWlCjSdAfIRjSDvMUzZeBjGo@jRiCbT_EvSmFnL_ExDeAzGgC|IoDtRcJlRkKfRsL`R{MvQcOlSiRfOuO~GuHtPkSlPoT~OsU|PsX~M}UxN}XlN{YnFyLvMm[fMi\\|EaNzEgNfLc^lE}NnKm_@~Jg`@pDgOxI_`@nIm`@l]ybBfIq_@rIe_@lHeZpKo`@rGyT~La`@pLw\\tHaS~Mc\\lNa[rIaQxIqP~I_PfJmOtHqLhLwPvEoG|JmMhL}MrL_MlI}H`HgGdIwGzH_GzRyMzEz@dKwFzIsEfE{AbB[tAGnBBjBX~Bz@lBlAbAbA~@nAjAvBfArCV`A`@dBl@vDZrFHnFE`DU~Dg@lEu@lEo@p@i@bAc@nAkJfD}Bu@{D_AgE_AgEa@wCEoDNiEj@wCp@wC~@{EzB{PxHib@hSsM~FcFlBgDt@cFl@}CH_EKuDi@{C{@oEeBeEyB}DqC}J}HwD}D}BqDmA{CmA_F}@cFi@qF]wGE{CAqAlEuS|@eCdAEbAm@`A_Bn@gCT_DCeDYeCk@sBy@uAcAo@oB_CkBqDcB}FiAmFsBsGaAeI_A_JeAkNq@_Ma@{LUoK_@e`@_@{ZOoFMcDKuC_@mGi@eGkAyIwAcIiBkHgBwFwEyKaGyK}DmGqFmJiFiKyCiIeBgHu@{Ca@cLLoHh@{Hr@gD`@_BlAUdA_Ax@eBh@cCTuCA}CWwCk@cCcAkBcA}Dy@cIUiDKgCM}DVyBz@uEv@yB`AoBhA}ArAgA~A_A|A]~AOfFSfJOdIq@pF[fDiAdCgB~BuBrB_D~BmE~BgF`Nsa@hKk[|GsTlCuMrQuh@lFgPzFiOtB_F`BwDnFqKpD_GvFkI|EaGrAwAtEaF`IyHxJsIhEwDzO_N`JmIj@q@pJkGrBq@nCQ~@X~@E|@e@v@eAj@}A^qBN_CjCcD|FwKdHmErCgBjFoC`HgC|RwFhEqAtD_B|CeBbDwBbDwC|GeHdK_LzMoOnHiJnE_D~\\ae@zBeD~G_KrEcHlCuE`CcErP_Z`J{QhIiOnH}OdK}NrKuNlXk]hLaN`GeG|GsFjFqCfDsAzDeA`HcBtSmDxRwCnIwAxCi@hD}@nGgBzEaBhEyAlHuA`ImD~HmD`CgAfF{BvSsLzMyH`GmD|EaElDq@|Dk@jDGpDJ|B\\hGtAnP~GfIbDpEjB|DjAjGbAnGj@fCF|B@zEKlFs@bFqAxFyBlFwCfGqEbF{EzEwFtCaE`DgFhDyGnEqJdHmPfGiOvKgWxJyR|GqJjEyEjDiD`GkF`JuGtJyFzQqKxGiDnn@m]|XkOxXoOvFsCpHaEzCcBdCcB`CuBtA}AaAwEk@aGg@}HQaDc@qHeDfAi^jOqChALbCDxAKhB[vBK`@Y`Aw@vA_F|Em@l@mBvAa@P",
+            "maneuvers": [
+              {
+                "type": 1,
+                "begin_shape_index": 0,
+                "end_shape_index": 7,
+                "time": 16.144,
+                "length": 0.085,
+                "street_names": [
+                  "Valkendorfsgaten"
+                ],
+                "instruction": "Drive northwest on Valkendorfsgaten."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 7,
+                "end_shape_index": 25,
+                "time": 28.743,
+                "length": 0.193,
+                "street_names": [
+                  "Christian Michelsens gate"
+                ],
+                "instruction": "Turn left onto Christian Michelsens gate."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 25,
+                "end_shape_index": 34,
+                "time": 24.464,
+                "length": 0.163,
+                "street_names": [
+                  "Teatergaten",
+                  "5347"
+                ],
+                "instruction": "Turn left onto Teatergaten/5347."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 34,
+                "end_shape_index": 47,
+                "time": 30.664,
+                "length": 0.167,
+                "street_names": [
+                  "5347"
+                ],
+                "instruction": "Turn right onto Komediebakken/5347. Continue on 5347."
+              },
+              {
+                "type": 23,
+                "begin_shape_index": 47,
+                "end_shape_index": 70,
+                "time": 48.855,
+                "length": 0.555,
+                "street_names": [
+                  "Nøstegaten",
+                  "5347"
+                ],
+                "instruction": "Keep right to take Nøstegaten/5347."
+              },
+              {
+                "type": 24,
+                "begin_shape_index": 70,
+                "end_shape_index": 86,
+                "time": 16.966,
+                "length": 0.215,
+                "street_names": [
+                  "555"
+                ],
+                "instruction": "Keep left to take 555."
+              },
+              {
+                "type": 17,
+                "begin_shape_index": 86,
+                "end_shape_index": 207,
+                "time": 218.085,
+                "length": 4.749,
+                "street_names": [
+                  "555"
+                ],
+                "instruction": "Stay straight to take the ramp."
+              },
+              {
+                "type": 20,
+                "begin_shape_index": 207,
+                "end_shape_index": 420,
+                "time": 776.982,
+                "length": 7.768,
+                "street_names": [
+                  "555",
+                  "Ytrebygdsvegen"
+                ],
+                "instruction": "Take exit 4."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 420,
+                "end_shape_index": 426,
+                "time": 5.405,
+                "length": 0.03,
+                "instruction": "Enter the roundabout and take the 2nd exit onto Ytrebygdsvegen/557."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 426,
+                "end_shape_index": 438,
+                "time": 36.486,
+                "length": 0.344,
+                "street_names": [
+                  "Ytrebygdsvegen",
+                  "557"
+                ],
+                "instruction": "Exit the roundabout onto Ytrebygdsvegen/557."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 438,
+                "end_shape_index": 444,
+                "time": 5.522,
+                "length": 0.032,
+                "instruction": "Enter the roundabout and take the 1st exit onto Ytrebygdsvegen/557."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 444,
+                "end_shape_index": 476,
+                "time": 106.243,
+                "length": 1.003,
+                "street_names": [
+                  "Ytrebygdsvegen",
+                  "557"
+                ],
+                "instruction": "Exit the roundabout onto Ytrebygdsvegen/557."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 476,
+                "end_shape_index": 484,
+                "time": 5.436,
+                "length": 0.028,
+                "instruction": "Enter the roundabout and take the 2nd exit onto Ytrebygdsvegen/557."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 484,
+                "end_shape_index": 500,
+                "time": 42.951,
+                "length": 0.405,
+                "street_names": [
+                  "Ytrebygdsvegen",
+                  "557"
+                ],
+                "instruction": "Exit the roundabout onto Ytrebygdsvegen/557."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 500,
+                "end_shape_index": 516,
+                "time": 14.269,
+                "length": 0.079,
+                "instruction": "Enter the roundabout and take the 3rd exit onto 580/Flyplassvegen."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 516,
+                "end_shape_index": 563,
+                "time": 174.016,
+                "length": 2.031,
+                "toll": true,
+                "street_names": [
+                  "580",
+                  "Flyplassvegen"
+                ],
+                "instruction": "Exit the roundabout onto 580/Flyplassvegen."
+              },
+              {
+                "type": 23,
+                "begin_shape_index": 563,
+                "end_shape_index": 607,
+                "time": 105.979,
+                "length": 1.354,
+                "street_names": [
+                  "580",
+                  "Flyplassvegen"
+                ],
+                "instruction": "Keep right to stay on 580/Flyplassvegen."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 607,
+                "end_shape_index": 609,
+                "time": 0.509,
+                "length": 0.003,
+                "instruction": "Enter the roundabout and take the 1st exit onto 580/Fanavegen."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 609,
+                "end_shape_index": 619,
+                "time": 10.022,
+                "length": 0.123,
+                "street_names": [
+                  "580",
+                  "Fanavegen"
+                ],
+                "instruction": "Exit the roundabout onto 580/Fanavegen."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 619,
+                "end_shape_index": 623,
+                "time": 1.656,
+                "length": 0.011,
+                "instruction": "Enter the roundabout and take the 1st exit onto 580/Fanavegen."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 623,
+                "end_shape_index": 640,
+                "time": 23.202,
+                "length": 0.296,
+                "street_names": [
+                  "580",
+                  "Fanavegen"
+                ],
+                "instruction": "Exit the roundabout onto 580/Fanavegen."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 640,
+                "end_shape_index": 644,
+                "time": 3.17,
+                "length": 0.021,
+                "instruction": "Enter the roundabout and take the 1st exit onto 580/Fanavegen."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 644,
+                "end_shape_index": 658,
+                "time": 14.601,
+                "length": 0.186,
+                "street_names": [
+                  "580",
+                  "Fanavegen"
+                ],
+                "instruction": "Exit the roundabout onto 580/Fanavegen."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 658,
+                "end_shape_index": 669,
+                "time": 13.74,
+                "length": 0.06,
+                "instruction": "Enter the roundabout and take the 2nd exit onto E 39."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 669,
+                "end_shape_index": 904,
+                "time": 518.825,
+                "length": 12.099,
+                "toll": true,
+                "street_names": [
+                  "E 39"
+                ],
+                "instruction": "Exit the roundabout onto E 39."
+              },
+              {
+                "type": 20,
+                "begin_shape_index": 904,
+                "end_shape_index": 927,
+                "time": 18.757,
+                "length": 0.17,
+                "street_names": [
+                  "E 39"
+                ],
+                "instruction": "Take exit 64."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 927,
+                "end_shape_index": 930,
+                "time": 1.54,
+                "length": 0.009,
+                "instruction": "Enter the roundabout and take the 1st exit onto Ulvenvegen/5154."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 930,
+                "end_shape_index": 966,
+                "time": 38.451,
+                "length": 0.468,
+                "street_names": [
+                  "Ulvenvegen",
+                  "5154"
+                ],
+                "instruction": "Exit the roundabout onto Ulvenvegen/5154."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 966,
+                "end_shape_index": 976,
+                "time": 10.919,
+                "length": 0.042,
+                "instruction": "Enter the roundabout and take the 2nd exit onto Halhjemsvegen/5154."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 976,
+                "end_shape_index": 1011,
+                "time": 31.607,
+                "length": 0.384,
+                "street_names": [
+                  "Halhjemsvegen",
+                  "5154"
+                ],
+                "instruction": "Exit the roundabout onto Halhjemsvegen/5154."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 1011,
+                "end_shape_index": 1020,
+                "time": 8.552,
+                "length": 0.039,
+                "instruction": "Enter the roundabout and take the 2nd exit onto Byvegen/583."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 1020,
+                "end_shape_index": 1068,
+                "time": 42.554,
+                "length": 0.641,
+                "street_names": [
+                  "Byvegen",
+                  "583"
+                ],
+                "instruction": "Exit the roundabout onto Byvegen/583."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 1068,
+                "end_shape_index": 1075,
+                "time": 4.327,
+                "length": 0.025,
+                "instruction": "Enter the roundabout and take the 1st exit onto Byvegen/583."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 1075,
+                "end_shape_index": 1176,
+                "time": 202.299,
+                "length": 1.888,
+                "street_names": [
+                  "Byvegen",
+                  "583"
+                ],
+                "instruction": "Exit the roundabout onto Byvegen/583."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 1176,
+                "end_shape_index": 1181,
+                "time": 9.987,
+                "length": 0.038,
+                "street_names": [
+                  "Øyro"
+                ],
+                "instruction": "Turn left onto Øyro."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 1181,
+                "end_shape_index": 1184,
+                "time": 19.635,
+                "length": 0.075,
+                "instruction": "Turn left."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 1184,
+                "end_shape_index": 1189,
+                "time": 5.158,
+                "length": 0.014,
+                "instruction": "Turn left."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 1189,
+                "end_shape_index": 1195,
+                "time": 6.113,
+                "length": 0.031,
+                "instruction": "Turn right."
+              },
+              {
+                "type": 5,
+                "begin_shape_index": 1195,
+                "end_shape_index": 1195,
+                "time": 0,
+                "length": 0,
+                "instruction": "Your destination is on the right."
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": true,
+          "has_highway": true,
+          "has_ferry": false,
+          "min_lat": 60.185558,
+          "min_lon": 5.250653,
+          "max_lat": 60.393406,
+          "max_lon": 5.468863,
+          "time": 2642.85,
+          "length": 35.826,
+          "cost": 2948.182
+        }
+      }
+    }
+  ]
+}

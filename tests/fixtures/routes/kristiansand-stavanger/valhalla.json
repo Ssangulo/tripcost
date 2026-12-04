@@ -1,0 +1,1130 @@
+{
+  "trip": {
+    "legs": [
+      {
+        "shape": "ih}{mBav_gN|Ou`@nA_DdAkCpVwn@pBiFlBfEzp@xxApApCdA`Cze@bgAdKpUfCxFyDjFoQhc@gDpHiDxHqNf^wFvNmBdFyCdHmWfp@wBxFuVlm@eCvF}InTqK`W}E`L_EjIsV|m@mPza@kLjYyA~CuA|BaBhBmAdA_CdA{@o@gBq@iBIkB^oAt@kAlAy@nA_IzOy@xBm@fC[nBYzCI~C?xBVnFLlAd@nCh@nBdAfCvArBlAbAh@VhB`@nBpDvAvDf@jB~@`EZ~@nA~BnApHlEpRj@`C~HpUdSlb@vLtUlJzQrCdFrEfIhFtHfIzJnP`P`I|JvCvEVhCl@pB~@jAbA\\dAK`As@r@yAdCl@dQtNxOfMjVxSbJhJ|QhPts@hp@vb@z`@fF`GvFhJ|DvIrCdKnClN~BhO|DpX`AxRz@`V^zUR|e@R`y@J|W`@hoAJtb@f@jwALta@f@p_@~@lb@fBt`@`Cta@lBhTpAlMnAjJpDnZjE`[vDxSlGx\\VpAbNxk@`C|IpClKjAdElErOvNzg@lT~u@z\\piAxKhf@bTrq@zQ`k@rG|S~DfPjD|SnBhSnAfRn@xNPxR@zRY~UgA~ZS`EoAfXaBl[cDdaA{@rY{AhSuBxPq@`Bc@tBYlDBrD\\hDx@nC~@|AO`JeAfVuA|\\UxPGbRXvi@Tzb@F|_@ArSElEOhNg@lSw@nR_AfP_ClXmBzQkBvNwB|MgB|J_ApE_BxHyDbPeEbOuFnPuFvNgEpJyNd\\oXxq@yMt\\gKrW_Oz`@sEhPuD`PsHt_@yBlPwCdUcFj_@gElVqHj^cHjZiQvu@cGvVgGfUoOxe@gK`XoOl^wNt^yLz]mIf[eFbUcDtQuGl`@eGzb@mFfe@aCnUoB~Va@vFkBp]wB~j@yArr@w@hj@y@nw@{@lj@[l^i@z\\mAbe@kClm@{Cdk@qGhcAoDnj@_JfwAyEpw@kBv[uCbl@iAnY}@nYg@pVU|PG`OHbPCd\\N~WRnO`@zTl@xWp@|Qx@bQnAx[|@nRrAdQxBlWfCdWfA~JxCvVzBtPbExXvBrMrFj[vPx~@jTblAlHx`@lGnZtChL~AtFjEvM|EzL|CtGbDfG`GlJhJzLzAfB|IbJfJlJ|H|HfFfGfHfJrC`E|J~OpGnLlCpFdHxOjHpQ~Zdz@`^v`AhFxMzLrQ|Nx`@|HbTlb@bjAzSlk@bTrl@rJ`XrQpg@vKtZrH|S~Ofc@rOxa@tW|q@bRve@~]j|@fQfb@xQzb@vOr^xc@~bA~Zrs@h]vy@zCrHlRze@~Qte@hNt^fDbJnXju@tIfVhQng@zTjp@|Lf_@zLl_@nSbp@nL|_@~Rxp@tRhq@jRtq@vK~`@xQlr@jKna@hQbs@~Pns@rPzs@hPft@xLnj@lOdt@zGb\\vLhm@xEdVjPp{@lGv[xI`c@dHf\\fMjj@dL`e@fLtc@zKda@tIhZhKl]bObe@fKzZ~H|Tnd@roAlExLxA`EnQrf@nIpUdC~GfSrj@hR~i@vP`h@jPth@fSvq@nO~i@dRfs@jHlYfKnb@|M~k@vG`ZtL`k@bE`SzI`d@`G~ZxFb[tFh[fJ~i@tEdYnVf_BzCdRpKjn@jHh`@xEdVdG`ZbEnRdJha@dElQfHrYtK|a@jE~OfEbOdFjQfIfXlI|Wz\\fdAfC|HdYl{@zBzGzlBr|F|ClJtG~RvBtGvZz~@b{@bjCxTrs@zRtp@|HrX~Kla@zHzYzFxT`FrRvH|ZpO~o@tM|k@pLfj@`DjOhIla@zApHbNns@nJph@|Fp\\jNnz@bJ`l@vIhl@~El]bIxl@|Kr|@hK`}@rJn}@|I|}@vFnn@~Cv^vCz^zE~n@pGf_AzFp_AlDro@jBn_@xCzo@vDj`A`Dp`AjCt`ArB|`A|A~`AfAbaAn@daATtp@Ftp@GfaAUtp@Sb`@{@daAiChqBw@pw@k@pw@O|[[l`AInjAFrw@\\njAd@rw@p@pw@~@nw@n@rd@v@rd@zAjw@nC`jAxBdw@fC`w@rC|v@vEliAnFdiA`Elv@lEhv@dHnhAjFzu@vFvu@bGnu@lJjgAbK|fApHtt@hLdfAjIbt@xIxs@|M`eArNndA`Gpa@jKpr@vKfr@bFvZ`Ph`AlK|o@vG~b@zGde@jHpi@pI~q@jIrt@dF~f@pDl_@bCbXrB`V`Erg@~Ffy@vC~d@bBxY`Ezv@bD`u@tD~eAz@dZpA~h@zAty@t@vj@l@jr@Tfi@Hfi@Gl~@_@~w@w@~w@]tUYlR{Avu@uA|h@cAj\\eDx~@uq@tgQuAr`@_Bdi@m@jXu@hf@UlWOpYAbr@JpXRlWp@hf@h@hWt@lY|@hXdAdXlAbXrA~VbB|XhBxWxCx_@`AdL`CnWhCdW~E~b@pFpb@jDlVbDhTrGn`@fEtUlElUjLfj@fOpo@bWxdAvTh`AzBtJxFvW|EvU~FzYpIfd@vEhW~EfY|H`e@xGfb@vE|Z~Gre@tDfX~DhZfGdf@fIjr@nFvf@vDv^N|An@tGpHzw@hHh{@bE|i@zBv[vBx[fDhj@hB~[hEh{@nWl`Gf@~KjFbhA|Cvl@nEbx@nBz\\dBdYvHhlAbJfqAdDtc@dlA|dPzRflCvf@bzGjEfp@bCbd@jA|W`A|WlAtd@f@dXh@zd@LfXBhXEhX[zd@_@fXi@dXu@bX_Bnd@mAzWwAvWuCzc@qBlWyBdWqG~n@_Ftb@{c@xsDa@fD}Fzg@oGrj@wRjkBmIn{@aGpo@wH|{@mIrcA_E`h@mIjiAeGv|@gf@pxHgFd|@sA~WqBvd@{Adf@g@fTs@nd@QvQOx_@CpVFxUVr`@n@nd@fAjd@bA|Zr@pQxB|c@lCrc@xBhZvA`Q~Dzb@tElb@hF|a@~Fna@rGz`@fHh`@bIt`@dDrO~T~bAnSr~@nG`ZbRv|@bOxt@pI`c@tSpgAdPn~@pGh^rHxa@nIdd@hGd[pGdZ|GzYbEpPpIv[nCjJlJl\\pI`X|IvW|IrVnJnVvJ|U|JdUlK|TrKbT`LzS`LrRrLnRnLhQbMhQlMlPfMnOrM`OzHhI~WnWbXnVdXlVzWnWlR~SxQ`UvQvVxPnWjPnXjPtZ~NnZhO`]rN|]zMx^bMj_@jLd`@|Kfa@dKdb@nJ~b@|Ifd@bIpd@rHde@lI|i@lUp{ArWzdBdI|h@rHre@dIfe@xIbd@rJjc@lKpb@fLza@tLb`@tMt_@dNj^|Nd]hOn[nPj[pSr]tSl\\pYvd@nOtWlPhZlOzYtOt[bOd\\|N`]lNp]`Nd^rM~^jMr_@vLb`@rLfa@zKba@nKva@dKrb@tJ`c@jJzc@lI~b@nI~d@|Hhe@fH`e@zGte@pGpf@vFhf@jFtf@bFpg@fEdg@|Dzg@jD|g@fCpb@xBfb@bC~i@pBzi@bB`l@rA~n@x@ri@j@|h@d@ro@hIfeLrAxhBl@vk@b@da@bA|s@lA`t@rArs@~Aps@fBxs@pB~s@xBhs@bCfs@jC|s@`Crl@vFxoAvCxm@nA|VR|`@fE`bAdBxh@|Aho@`L~gF`CvgATzMD`J?rIU~Fi@nIiBpIgAhBmA\\eA`A{@`Bk@zB[jCErCLrC^bCn@pB|@tAfAv@jAPhAOfAq@|@oAp@kB`@_CnB}AjCyBxI{E~Bi@xNcChBa@zJHbCr@`CrAv@|BbAbBlAdAtAb@tA?tAa@lAeAdAcBv@}Bf@oCnAwArCkBz@_@dAWzG{@bXkBrF_@vLk@tLObIN|Hb@fLvAzH|A`L`DzKjEnHpDpKrGfKxH~GdGvJzJpGvHhGhIxIvMxFvJ`DdGvH`P~ElLvE|LhCpHdEvM|HfYhHfZ`Rdy@dExPrGxUnExNnChI`F~MxHfRjIhQ`G`LnDjGnEhHxFnIzDlF~GrIfH|HfEhEnHzGvHdGbIvFvLhHhPrIboCvpAbPbItK~FnGrDnK|GfKpHbGvE~JtIxJhJnNdOrFnGfJhL`J|LxInMpIbNvL`T~HnOtH~OpKpVhKzW~J`Yx^tfAvLv\\hKpX`Ol_@pRpd@~MpZhq@|wAnWlk@fOz\\bWhl@`Z`s@|b@`fAbV`n@zWrr@hN`^fEfKjEzJjEnJjHdO`FrJfI|NlIhNbF|HzIhMjFfHdJjLdGdHxFlGLNnK|KxOxOrPhPbmApkAtN`N~DzA`g@ng@ff@dh@xe@vh@xYn\\n_@pc@~i@vp@~^`e@x^te@r^hf@j^|f@zk@ry@zc@rp@hBnGdd@lr@xg@xx@|NxT|KdOvHfJrEbF`SlS|GpGvH~F|AjBrB~C|BvDZ`Cl@pBv@xAbA|@hA\\hACfAe@`AcAtGhAtBl@zAfAnBbC~BfDjBxDfBdE`BlFvApFdA|E~A~Iz@rFt@|Fz@~Ij@vKp@hNfAzXl@nQf@|Ij@dIt@`Ij@fGhAvMX`Fd@`M[tAUnBEtBDtBPpBZxAd@lAj@`An@l@t@Zv@FpBrFbA~Cp@tC`CzMpGd\\tE|UhCrLrJdc@nBvJrEfRzC~LdFrQ`Jj[rLb]d@vAbDvKtJl[n`@zrA`Rrn@vBtHxEjPpDzTzFzXpBxJrB~KrApIjApJrAtLzA~Pd@lItB|f@h@za@?~HEbJOnMWvNg@zOoA~VcAhPeDje@_Erk@cLrfBa@~FmBn\\_GzhAeA~Q}Ehl@oEfa@UhIsFn^uLvp@wHf\\eMbf@iL`a@it@xdCmMdd@oNrk@gKvk@wErZyCxT_DhZ}Cz^}IfpA{KxiBwDzm@qFx{@sd@roHaB`MaB`U{B~T_CbR_C~NiEfSsErRyEzNmI`U{Mp\\qBhEqCbGkQhd@cMd^gHtUsKxb@_K`f@eE|UoD|UgAlID`CsAvKaBdO_CxVeHp}@iDlh@qAdSgA`QcFfx@qBbXsC~TaBzIwB~IiDrKcCbH{BrFsCjFeFvIsIpLcQxVcHzKqEnI_DlHeFpNyBfIeBtH{ArHqC~Ps@|EqDl]wEdi@eLdtA_CjV}ChWiEbWcF`VeFlSk^xlAyGhViHf[sEzVmEh\\}BxTwVt|CqFhf@{EfZwFrX{WlcA_U`y@aNrd@}Pfg@sK~XwHrOiIrLiJnJqJfGkG`CkE`AoD`@gIBc\\s@wGZeGz@qH~BuFtCqH|FcHnIwGlLoClGuD~K{ChL{CvNyCxRqAjMeAzOcN|xC}M~wCo@hRs@l_@Mlm@j@drBYd_@y@xUuAvU}BbWcEv\\}NxbAmEl]aDh\\eDbg@wLh{Bk@rKcAjR}AnY_A|Qa@xLS|KGnJDjNX|[pAfaABhIAlHSjL[nJo@bL{@dJ}AxLyAfIcClL{Mzj@wBlLaCjPgC`WyGziAqAdNyA|JoCtL{EnNaHjOeV`f@uHhRaE`NgCtLyCbVaCbYqIhjAeAzKeCfPsClLuEdMiF`KsPfXaDvGsCzHyBxHuEpTuLdr@_EtUoIvj@mInn@gr@tcGaIjr@mVntBoUttBgQtbB}DdZ}EjZmFxW{HdZ_Ptg@e[v_A{I~YkFlT_EvRuGj_@iEtY_F`^kEnYoCxPkD`ReEbRmEtPuEnOmEjMmH`QeEvIyDzG{E`Ie[|b@uEfGuFjHmFbIsE`HuFxJyFdLgOn]w^r|@uKzTa[bo@uJtRkLfTsWlf@iHxNyEfLqFlNqHjSgUxn@_Zfx@gKrZ}FjQgGzSuJb`@oL`e@{DjNsCdJgCtGiDrHaDzF{CnEeD~DwDtD{D~CuDdCsDjBoDjAmEbAgEf@mOlA}DVqkBbN_RvAkHp@qG`AwE~@iHjB_F`B}FdCoGdD}DjCkEbDyDhDyEhFqF|G{FtHe\\jd@c[db@}PdU}SdZ{ElHuDfGaD|FmDzGmC`GeD|HuF`NsHdRsMp\\yInU}L~\\kFnP{ExPaHjV}F|ReEdM_EpKwEtKoFvKkFlJiHvK_HlKgHrK{m@d~@og@|u@cGjJcEbHgDrGuDfI_EzJeFlN{DrLiEfPwErR_EtQsD`RkCbPaDdUsBbRkBxS_BfTgAjR_AjXm@`ToAhg@sBlz@]~MiDrpAoC~aA{@nX{@~TqApUmBf[eDzb@gFpl@uEzg@aFte@gCjS_DzTo]xaC{Ep\\oC~SqBnPmBnSmCz\\}Bp[eEdr@}GlkAi_@fqGcE~r@cIdsAmAbTyV~hEyFbt@oKdaBg@fEk@pCcB~Ey@n@u@`Am@pAs@bCa@vCMbDDbDThC`@|Bn@lBx@zAHbFGpJStCuBpa@a@rGcBpZ}Bpa@wA~a@}@`OqA`SyAxPiBbQgCbRkCnPeDjQoDrP}AnGkCbKaE`NwCvIuEjLeGjN{GpMsGlLsGnJiHfJ}EnFuFlFqHhGcOjLosBv|AwEnD{uA|dAyUtQ{HlGiHlGmJfKeIjKiGxIeMrPcEvHcEpIcEzIkIfRcCfHaEbLuDhMcExNuD~NiEhRkIrb@_CjJiU|`AeEdQkGrWuEpP_H~T_HnQyIbSgQt\\qVjc@ePfXm[pj@_^bp@}HbPgIbSwFzNeG`QkEfMgEnM}Trw@cG`TyG~RsCxHiF~HgEfEkEfD{F`CcGnAgJpAoF~@mEnB_DdCyCnDeCjG}AnH}@lIUpIFxE@bDjAxM`AnJ`d@t_EtInu@rBnRfAxLr@zJf@|KNfK@zIKxJe@nKu@tKaAtJsAxJqAvHeBxIsB`KgFdVgHpZcg@lwBcWdfAsK`e@wD`QwDdMmBvJqBhLoAbL}@hLk@bLUbKEjKBjFHnGh@jQd@rI\\hHPtGYhBIpBDrBcAnGo@hD{@rD_ClHgDlJqEbLoGnNmIlQsHvQyJvW}HdTkKzZoI~WoIbYuL~a@mMtf@gK`b@{J|c@gK|g@}Jth@kGd_@{Fb^eEhYyD`XgEp\\uF~e@sE|a@wCvZwDlb@}Cd`@iExk@}Fbw@}BfZeCfXcE|`@cEt\\_Gpa@sEpY{DfT{FzY_HpZ{F|TqHjXcK`]eJxYiLf^eNhe@gOph@oJ~]wLtf@kKnc@sIv`@}Hp_@cJhe@kLnp@qPzdAkd@nuCueAh{GgKnp@w_@rcCaLls@_A`GmLpv@yGxb@mGfc@eF`a@yEl`@wFhe@gGxj@kM`lAcJzy@aFde@{DxZeCxQsD`VuDjTcDnPyBfKgB`GcBpDoCrE{AnBwAVoA`AgAbBw@`Cc@vCQbDDdDX~C]`F]bFe@hE{Gb[aAlDqChJiDpM}BtKeBvJqAnJaAxIs@nM_@~JQlJCpLLdKRzJJjFvA|d@ZtVKtUm@lNeCp[gFjd@iD`YgIdh@}EdUe\\zmAwDvLsD~K{BtFwCjGqCpEcD`EsD`DoDbCmD|AqFlBoMxDcGtBaF`CuCdByD`DsDtDgEhF_Tn]qG~HwChDiDfD{C`CkDvB_ErB}HnDy[tNoFlCiDvBsCpBkExDyC|CaD`EcClDgC`EaCjEuD`IwArDeAxCaDpLkCjLyBvKuBlMcB~MmA`My@`Q]dPMvQb@~~C@pY]fTw@jVwAbV}A~SwB`SsDzVoG|_@sb@rcCiCfQiBpP{ArOgAfR}@vUoB`s@}@rQqAhN_BtMgBpJyBfKsB|G{DnKwDpHaErGkFvGaFrE_EpCyDhBgExAqEn@}EZsEGqE_@eTsFsJaCiEc@iEOkDBgD\\mE`AkDlAcEtBcExCgHzGeMrNoMpPiDhEqEzEaDlC}EbDkFlCyBt@cDr@yBXiI`@u^v@kRj@aGLoE\\}Ft@gCf@gHlCeDfBkFlD}FhFiDxDcBzB{CtE_DrFcDzGeC~FuDjKwCzJqBbIw@lDwAbIuAxIiAhIuAbMiJz_AcDxZmBxN}CrQgBxIuB|IiEbOqFdOsBxEoFfKuBhD{DzFcGjHyF`Guv@ht@kGfF}DhC}FvCgHzBcEx@cF`@eDAqE[aDm@mGqBcEoBeD{B}BiBuEuEmEyFsCqEqFqKiD{H}IgUiPac@qIiScGeMaFoJoE_IwF_JwCcEcDyDiD}C}C{BwC_BaEcByDgA{Cg@aCWiCEqCDgCTmCd@wDlAeFnCwC~BaEnEqBtCqNxT_EpFiExEiDxCgBnAqEzBuDfAyDf@iFDaGo@ih@aLuZ{Fgo@uKsMmB_I{@sG_@{DEeFFkFXqGl@kNjB{L~AoWfE_Dt@yFpBgFjCiHjFgC~BgEzEgCjDaD`FaCdEiDvGuDlI{DzJeCdHcEjNsEvQuCpMmIba@yCzMiEhPaCvHoClHcB~D_DrGiCzE}@~AuAvByXjb@_E|GsCnFsD`IeE|KeC~HcDfMcC|LcBdKu@nFqArLkAhN}@dMaCfa@cBhV{@tJoB|PeB~KcAtFwCrMiB~G{CrJsEjLyBxEkEzHyKjPkMvPg_@~e@ir@l}@sC~DyE|H_EdIkD`JyIvY}E~NmDdIeEhHsEhGsMzOqOnQ{G`HcGrEcCnAqE`BsDj@eDTcJJy[Q}G@aER_Gv@aGhBaG|CuEnDeCfC{AlBeCzD}CfGwFdOkKb[qFnNqF`MwO`\\wYhm@yJxR{HpMwIvL{NtPa]z^uk@hm@sWvWeHnGwHvF{ExC_P`JsEzCqCxBmElE{BtCyCxEmDbH_Qj_@sErIyDnG{ExGcGvGiFrEeMnJ_CzBaDdEkBxCeCbFmDnJ}BtIcB|I}@lGg@nEy@pKk@~MgAn]iCn~@m@jYE~NFhL`CtsAZdXRzYF`XIlOYjOSfI_@~Hs@`Mi@rHkD`f@kC~[qBdWqEnl@s@tI}AfSsDpf@oP|vByE`l@oDfa@sF|h@mW|}B}Dp\\eDbWmJlp@ab@brCitApdJeA|GcD|Te@~Cqw@~kFmIrj@QjA}CjN}CnJeAhBiBzCs@\\m@j@qBMw@IwAa@_EsBqBg@aBiDyByFyCuJoCqK_AaE_DsOiCoOgCgRcAaKw@gK]iGYoIIkFAwLFkEVoIViFz@gKb@}DvAuJdBeJlB}Itf@iuBhHqYvFyStGcUtG{ShHeTxLk\\lz@svBrOq`@lCqHhJoZfAcEp@sD^aELeCBeBAiEUgEOaB_@_CYaFMmAYmAaBaEsB_GaA}COcC_@yBm@eBuA{B_IaJ{CaDsJwIeAUc@BeAZ_Az@w@tAi@lBY|BIdCDdCN`BSvE[pEe@|Doj@`vC_Id`@yBvJqD|NqGhUuBvPeGzQaQhf@mHrR{J|VqM`[wFlMkEpJyHpPmLvVgEvIsRx`@yj@njAke@j`AuTdc@i]fp@iRj]mRv\\cYle@qYjd@}Yjc@sLvPqZta@}Zp`@eTlWkTxV{[v]oM|Mk\\~[s\\xZ}\\rYg]jX{UhQ_VpPmNhJgVlOkVvNeWlNcOzHsg@tV_p@vY}g@jTkaCvaAw_@jPoWlLmWzLm_@hRg_@jSyNpIoNrImN`J_V`Po]zVuUvQ}\\`Yu\\hZk\\n[_\\t\\u[z]i[`_@}Zf`@qZha@sLrPgS|YsYxc@uRj[_LfRsXhf@}Qb]oKjSoQb^gWji@wVhj@gVhk@wUfl@cV~n@g`@teA_JnVonBhlFuD`Kyv@xuBsQhg@iUxp@wTtq@eTnr@oNbf@eIjY}Rht@iR`u@oHhZ{Lhh@qLth@{G~ZgPpw@kGn[iK`j@{N~x@gNpy@_Jhk@cFv\\yH`i@kFx_@qEd]qHnl@eHxl@uJl|@iGjm@oId}@mF|m@aFbn@yGb~@cGl~@yBz^kDzn@_D`o@sCdo@{Af_@yHpyBwDpcAaEb_A_D~n@gFv~@}Dpn@gEln@uEfn@aF~m@_Il}@}Fnm@eJr|@}D|]{A`NeHtl@qHll@}Hbl@sA~IeIlj@aLvt@uFt]eFpZyD~Ta@zCkLvo@iLvm@_G~YgGtZoN|q@u^neBcCjM{Ijc@kKfj@uHnb@gEtUiNvy@aJnk@uIvk@uLf{@}MbcAaFr[uDzR{ErTmMpi@gDdOoAdGsCxOcCrPsBvPkUb|ByBxQaAfHoCxP}CxOqDdOcEnNyE`N}FfNiGjMiI`OiDrFkDjFcJ|LeHjIcJhJaKxIiKrHgEjC_HrDeIrDwEhBoLxD_\\nJeIvC_ItDsFfDsHzFuCfCiH`Ha]x]gr@rs@s\\l]_eB|fBkqAprA_pC~rCiTfVsO~QkJ|LkIhLoMdSeIlNqf@|{@cqAf`Ckt@prAo_@br@sWhe@qPvYoa@pr@gW`d@mHzNkFnLuKfY}F~P{FhSiDfNwD|OmEpUwIfb@gFn\\mN~~@wDl\\}@bI{I`{@aDv_@gCh`@{Bjb@GpOu@bRg@lPa@|MWlN_@lQUnQSvj@Tvk@~A||@p@zS|An]|Ddp@~Edl@|CpZ~Ev`@rDvX`I`h@pFr\\vh@lvChHxb@~CzTrCxTnCxXhBlVjBr\\bBth@j@lb@vA~pBt@x]fAj[lB`b@`Cv^nCn\\bDb\\hHdk@~I|j@bKdh@bZjuAfHl`@lGhd@rBtRjCb[~A~W`Bjd@l@zb@BnY]j`@i@|X{Gf`Co@p\\a@h^GjWAjJHjV\\x[d@j[`Ape@vD`{B`@bm@f@tn@Zfz@Bf_AGjm@a@t_Aw@biAq@dg@iAre@}Ah`@_C~c@gCz^}Ctb@iBlWqI`iA{Epm@kBf\\_AbSwA|]q@dX_@|WM`[A|\\HjZh@j|Bj@~wBBxq@GvlAa@vjCk@tEOv}AgAzzAW`z@Ot{BS|sBYba@kAvk@uCr~@J~EeD~w@gDhq@sDvq@qGliAwFd}@eEjn@eDbe@mIpiAkDvc@yBxX}Cv]cErf@wFvn@aElc@sExe@wEpe@oDp\\{Dh\\{CtUyD~WoDpSuD~RoDdQ{DrPkDbN_EvNkErNeFjPgFlOqCdIg|H~rTow@jzBeOvd@gLda@cKpa@aKte@wFlZ_Gf^{Fha@yGrh@gzE|ea@eQxvAcPflAaM|z@etB|_NyCvR}Grc@uA~EypAvmIo`@hgCeJ`j@yF`ZkK|f@aIh\\oEbQyKp`@{FfRsInWyJxX}Mb]iIrRqSvc@mJxQ_Wrc@sj@l`AgN`VoPhY}Ylg@_AbBydAvgB{}@t}AaKbQiAnBkZpf@{Uj]i@fAUnAy@dAsR`UiSzRySrPyRfMwT`LqS~HcJnC{KjC{TpDuTnB{[pAavMfZaPr@{MhA{MlByJrByJhCuJ`DqJxDoJnEkJdFgJ|FaJrG_JhHwI~HsItIkIhJ}GlIwGzI{H`LqHtLoI`OsA~BqGpM_G|LeHpOmOt\\iEpJ_ExImKtU}fCfvFoSzd@m[|u@gNt]kPfb@gCzD_I`TcVxq@_g@pyAiS`m@kQ~f@mb@lhAaOf_@iFrL}LhZkUvh@ih@~mA{yAbkDaJtSw^n{@aAxC_@nBkeDtzHiIjR_fBtbEqFnMw\\nw@qLpZiFdOyEhOqFpRcEhPuEvSeEfTwDtTeDdUwCrUcC|UuBhVcBpV{@vOi@zLm@`Qa@hO[nOMtMEzMAhMD`QL|ORhOXhNh@pQf@nLn@nMp@`Lx@|LbAtMtAxUjCdVtJ~x@dGhc@tBhOx[d~BjHlk@t@xGtC~V`Fjf@vDhd@rCpa@jAjTpBre@dA~b@ZdUN~PF`[Kt\\UxXsAxk@[fNm@fTaF|pAi@|NKpCSlFoAhh@UxQKr]N~\\ZpSb@zR~@|Wp@xN~AtWnB|VvAhObFhc@pEl\\vDfWx@`GpClRnHre@xKbw@tBvPnCdWtAjRbAzT\\hNLxNGbQOtN_@fT}DtcBw@dd@qAjh@O`M@~NOrIK|KIlPBvQT|O`@hPn@hNf@|IjBbVbBxOxBrPtAxIrCfOrE~R|FtSlGxQfLpYHPp`@j}@zMr[rCfIfFzNvEjOtEhPhEvPrDhQlD`RzCpQrCjSzBpRzBrStEve@jz@jrJx@dJvMz{AzDnh@`E`r@~Bpi@n@lU^~UVn_@AtLOl\\c@lY{@~X_A~UyBhb@eDzj@eAzP[fGqCdk@g@`Oi@zXKzM?dNBhSJtSjB`gCRv_@JzZE|QSvQSlJe@fNe@`Ko@jKcCfZuCtXuL~dAaD`XeDvXaEt^sBlSwBzTiAhNqAjSy@zPy@`TMfSEbQLvWJnHv@|]`D|kATxFx@bUl@~Sf@~S^bTj@hi@HdTBdTMji@]v^]`Tc@~Si@|Ss@zSw@|PcAdRqB`[{AxR{Cx]wBbTwC`WsF~a@kGra@kEzWy_AtoFgD~PmB`J_CrJwElPeEtL_C|FgCvFqElIoHhL}DlFqFfGgExDsIpGsHlEkQlHeGtBoH`DgUjIof@xQqLbFeI~DmI|EuJhH{H`HgJdKkCbD}DtFkEvGiElHeIfOwI|Poj@jiAgSra@uFjK}CvFgGpM}GvMgKbRaOdViZfd@mRfZgJdP}FjL}EfLaBhEkDjKuChKkC~KmCbNqB`M{BbQi@rFiAnNqAlTq@rUQpLi@zp@ShRi@~Tq@pO}ArVkApNiFxk@{@`Lu@zL}@|PSjHc@tV?jDDdP`@`UfAfWdAvOx@dI|D|ZdMru@fCjPhCfRhAbJxBnTbCt[f@dJh@hLRdLLn[AhKKlJc@vOUzG[hFg@vHk@rGoAlLyBbPwCrPoAjGeBhH_ErN{EpNiAxCiD~HsFnKuExH}HlKqG|G{LnJuEzC}FhCcGnBgIdBiIr@yGBqCE}CUgIkAsFuAkDoAwHkDwJuGmKiKkC{CgFyKyDaF{EgHqCcFiFsKeTuc@uXgi@yDaHkD}FoEwGyFcIeGmHuIqJuHcIkFsEuF}B_IoFmJwF}GyC{G}BiHaBiJoAeBKoKUaEFyHp@yGdAoDt@uDhA{GnCaIfEcG|DyExDuHjH}DlE{FjHqDlFcQ|Xif@xaA{MlVoNzYgIjRmH|QwBnFcP~b@iU`n@{Ll_@ya@`jA{IlWyD~LuEvPkCjKoAvFkElUeCdPoB~Ns@pGsArNqBvXcBn[aArR}Dx`AsBh[}AfPqAtKsAnJyAbJeFvVyKza@aYhkAsKpc@_Ofl@sBnJeFrTwEbT}Fn]mAxI{B~R{@bJaBjSo@hJcAbS]tK}BfbAeH|{Co@fTq@|Mo@fJw@pJaAlJyBdPmCvPeBxH_BpHeCfJoCfJaFpMwE~KuFnKsFpIoBfCiCdD_FtF{GjGgEjCeAj@kJfFca@jPqEzAuIrCmBh@wLdDeLhB_SpB}O`AwNj@yQSsM{@uDj@}OsBiCa@eKuBePgEkC_AsKsDgMkFy|I{bEePmHyL{E_M{DcIkBoLkBsLaAuLWgIFuLp@yL|A_F|@cHdBkIjCmE`B_JdEqMlHyIjGmLvJcJbJyDhEeFjGcPhUkOxUq}AbfCyEhIoJlOiYpd@aExG_Yrd@{LrSeSx^iMxWkKzUwa@naAuMrY{EvJmIfPiMfUuNzUmOpUupDvkFub@lo@{tCpmE}MdSmDzEsDzEkJxK_KtJ{DbDiHdFmHjEiFfC{D`BcDhAcKvCcEx@kHfAuNlAmb@hBqOdAuNfBgNrCmJfCoFhBoFrBeJ~D_JvEiFzCyI|FcFtDsIbH}ElEsLxLiL|MaLdOuKbPoKtPufApgBcPhWsJpN{GfJ_HxIyIzJeBfBeC|BgF|EkWzO_LhGmK`FwKnDqRxDaFr@yH|@gGZ{PTyWy@aKg@sK{@__@iC}MJkHWcG?uLTuDRoGp@}Et@{b@lJ}IzAaJbAiYbBmf@tBsLT_LSsHy@sGuAoGuBaHgDyE}CaGmEmf@mb@eJoHeHoEaEmBmCaAkGwAuIq@wIPuXtAwEFgEGuEU{Dc@cEaAkEcBqG}DyFcF_HwHeCkDkBwCgCqEyF_LoSsa@ubAgpBcHkMiHcLoF_HiQaSezAq`B{M_OcFcG_C{C}EwHcFqJmF_M{CqIqCgKiAoFeB{JkAyIiAcKeAmLyJymA_BaOsCsReB_JgBqH}BgImCoIsDyJoF}KoGqKkFmHgE{EsGeG{F}DoHsDkHgCuFoAaFs@{BQ}FMeDReGrAcCh@qK~D}c@bUiaApg@MHwInEiK`GwGvEyC`C{EnEyC~CsF|GoEvGeEbH_CjEiCpFkDdIqJ|VkRbh@{HpRcDxGgFxIsBxCaEbFkEjE{EfE}DlCgG~CiaAz\\_FxBqGhDmCnBaDpCeFtFaBvBwCjE}AnCwBhEeBxDgE`L_DjKwCzLiCrMwBzMkBlO_AfJk@tHi@rI_@rJQrHOpQ@`[j@|zB`DxkKf@hbBFbSZhrA^`~AMxRc@bOc@|Iw@nKu@hI}@vHsArJcAjG}BpL_D|LuDdL_EdKoe@phAiD`JcDnJwBrHyA~FuArGwDbTcCtRqAfOi@bJYjF]zJOxIIbMHr\\`@zfA?rA@dPMjSMnIg@pPu@bPcA`OcApLmBpQaBhMcAbHoBfLeClMaCnKaCpJgBhGqDdLgEhLuCfHsHpOuDrGqDlFkCnDeFdG_FbFcFrE_E~CeEtCaIhEcCbAwFpBoElAsIpAyDXuGLoMg@{J_AeFq@sk@sIoy@wMoVoDk[_DgOu@iRUySXoDP}Kx@aHv@yIpAwL|B_LtCgF~AqJpDeMpFqDfBgMdH{GhE_H|EuLpJcMjLgGfGkIpIgVpWc^v`@qa@pd@_KbKmIlHsDlCsEvCkFlCmFtBsEnAmEt@oG`@oEBqGSwGk@cHmAeJiCkHaDkFoCwFuDcDeCmG{FmYaXsNaL{IkFsI}D{FmBaL{CwgAwW_QmEsJcDqFcCmDqBsCiBmGeF{FwFgDwDuEcG}EeH}Rg[yFuIoI{KkH{HmEwDuDoCcGmDgFaC}J}CkHmAeE[aHMqCFyEVoEj@aGpA}DnAcIhDmBfA_GnDcMdJguAjfAaZ|TyS|Nq]vTgC~A{a@vWosDt}Bim@h_@eLvGmGbDuI|DcGzBaIfC{JbC}[rGmeEzu@{\\~FkKzAuI~@kGZ}LCqJ}@kEq@mFmAexHewBuBo@qY{HqO{C{KiAqKMoELoFl@}FnAsEpA_GbCwGdDyCnBcGpEuCjCo@j@eDtDqCnDiFjHcEpGqJbQeU~b@eG|K}K`RqE|GqCxDoIlKiH|HcG~FeHlGgH~Fik@nc@sGlEqO~LmHtIgFdIiK|R_CpF{N|a@}Ntc@_Jt[kF`N_GtMcDxG_D~FiFlIaFzGkHvHyF`FWPaEpCeFpCi@XgEdBiErAwD|@iEt@oFf@oFPuD@{A@oJ_@im@kDoCU}JWiF?iJl@cEl@_BXkJjCeGhCsDrBqD|BcGrEaCtBaGpGwGbIuGtIaXb_@kErFgDvD}EdFgDzCsB|AcHxD{ChA}IdCeJjAcJFgJ}@_JyBkj@iTmJ_BcJOcJ~@aJdC}ItDiIvF}HxHmHvJgC~DeHdMwh@z~@iD`GwHpL{HrK{MdQ_G`GgHxFqDtB}BbAyIvCmE~@oC^_ERuD?uJi@qKcBaQiDyIuAoK_AuFMyH?sEJeMjAmKvBkJzCqHrDyDlCmF|EoGlHsDlFkFfJsDtH}L~WwH|NaIpKoEzEqGpFeDzBaCpA_H`CeUbFgUpEaUbF{TlG{TvImTlKaT`NaXxQ{L~HsIxE{DhBqIfDaQlFcNxDuKjBeM|E_JvEyDpCcFfDmHhHkFbHyBhDeEvHoCfGiBxEsBfGkCvImEbR{ClOmIde@sDlQiE|P}EpO{FrNmD`HeChEcGlI_FvGc_@he@oJhMeAvAkFnHcD`FqDdG}E|IsKlUkKnVsN`\\}JfT{DlHiF`JeI`N[V_ItM{BvE}HbM{EdHgEnFoKhLwHrGeExCiMvHcM~GgObIgWfM_WfLuN`G__@lMiYdIqYrGwOpCcQbCyUvBaUl@kT_@sQu@wKs@_Fo@wFyAw@SsC_AwFcC}R}Kea@mVoTwMeHqDyDgBiFiB_HsAuAQsFa@{`@uAaDIgg@}AcDW}IqAiIsBqHsCgE}BsCoBuJwIaHsIaH{KoCeFmBiEqDmJ{CyI{DaNqEeRcBeIm\\ocBsDkQmDiO_BqGuCqK_GgRkH}RqBuEqDiImHqNyGwK{OmTqFeG{H_H}CuBsHcEoGqCeHgC{HqBcIwAwCYwHYuFB{DR}Ed@I?qDf@uEjAmCx@wElBwIfFsD~CaFzEgJfL{EfHoJ`QeHhOmE`LqFdQ}DvOqD~PuA|HmApIoAlJgA`KcBjSsAzUo@lSUjR?pQF|Ij@bWp@lOhAbQlAlNrAxLvC`SlChOtAfHpCrLnCtJhDfKdDvIpFdMpCzFvJzQxOtYjn@ljA|MvWfBtElF|N`FlP`E`P|DrQfDvQlCxRlBfSpAtSdAfT^~IJnF^dVBzMEbK]jTc@lOa@rIqA~SiMpeB{R|gCiA|KyAxLuA~IcBhJcB|G{D~MeCfHaCbGuBpEmDvGeE~G{C`EeEvEsH|GuaA~v@iCtB_[hV_IvGqH`HqIjJeG`I{I`N{KpSqHdPcGxOeEvMiC|JeCtLiBtLmBbQu@rJo@`MWbIOjO@lHL~Mh@jRzDpaA\\fNTjSCbPKbIo@pUqAbVgAbOm@pGoAfLcA|HoHti@{BzSaA|JaAdN}@|Pa@rKQxN?rIF|LXjRHhE`@zPhA|b@XhOHrPGdQ]|Vk@nSiAvTgB|UiBlQyClUmDrSwCjN}FrUcDpKcGnQiMf^mArD}Kt\\wJ|\\kF|RoG~VuFhV_c@|pBm@rCGZ_If^S|@ao@vwCoKvf@cAtEgJrb@qT|bAk@bCMj@qFfTmCbJiGxQmFbNcHpO}EvJiIxNwG|JcIbK_HrHmFhF_JtHqHdF{GzDiFfCsOxFi@Nc_@pKia@pKcIhCoJvDyFbDkBnAk@^aHnFgD|CoChCsHlIq~A`oBk`CrvCgCbDeF~GsDpFqC`EeKzPkM~UeKxT}ItT_KhY_ChHaFxPcHbXu@|CsE|RgDtP_G`]qDlW}D|ZgDn[yAbP}@fKoAbQq@bL{Brk@S|IqC~gAYxL_Bdv@iDzrAcBfk@uBl|@a@fPQ|Km@|]Y~e@EfUAnROrg@Erm@BhNMv]c@f]}@nVe@bKmAzQuAfNqE`\\wBjLsDjQ{FdWcOdn@aApEkEbPiD~KiEdLoJlSqClFkAxBwT`\\qDfEw}@biAyVv[mCjDkUf\\sK~P}n@xeAcpA|uBgq@viAaq@lhAaVba@e[bh@qo@pgAo[nh@qOlVgGjJuM~QqR|VqMfOqThUgTbSgO~L}T|O_V|NuOnIeZnMwnBjs@uk@jTilA`c@aK`EwGjD{FtD}D|C_G|FiEbFiDtEsCnEyEbJcFlLiSjh@oFxMqGnNeGlLgIbNyKrPmNvRwFdH_SpTk`Dl~CwJzIqJtH{F`Ec`@`WwSlOiNdM}KbL{FvGoPbTaaBfxBwn@jz@gRpVcQfVcEpGkCpEo@hAcHzNsCpHuDbLkHnWw`@p}AwFxT}EtRoDzOiCnNuAxJmAnKaBpRw@|Qc@~VHbT\\fNn@~NXpE|@tK`AnJlCfTj|@`lG~B`P|CtRfH~_@nCjMzC|MdKp`@fcAbcD~\\|gAjGrRtYf`AjIbZdG|UvKnd@vI`a@xGp\\jDhRnK`o@|]xaCtL`w@`O~~@jy@pcFlKjq@bCtR`BfR~A|WrDnu@hAzOz@jIrB~OdBxLpA|HpD`PzDhMpAjDrF`LxWbd@pEjJrBhF|ApEjBjGhDbNhCnNzA~Kn@hGz@tLr@lO`Bli@rGlaCjA~XvB`]xBdWvAdMdJ~t@hBzOlAxLnBhXbE`u@~@hNpB`UbBrPfCxSrCtRpZfhBlBlNrBjSpAhQz@zQv@vXrBl{@lAh\\dAhPl@pHfIpv@zAtPn@lJ\\~IVxN@xLKhK{@lUqFh{@y@xQk@tUGhIBbKPbNb@|OvA`X|A~Q|H~u@v@zJv@tN`@pNJpOQpY[`Rk@l\\c@tb@Cj\\DvOZ~Td@pP|@bU~ArYh@nIzAtRzA|OpD|[rCrSj[ttBhDzVhBpOjAtLnBrUtBp\\hEdt@`BvThBdR`DnWhK|p@vHld@pEr[xAhMdCdW`Dja@pAhRjArTf@fMb@vLb@`Sd@zj@T|n@d@no@z@`i@hAn_@hAzWpAjTpBpYhBbUxAhPnB`RxFbd@rEvZnEdWnF`XpH~[~B`KvAhF|Jpd@`CtJpfAjgEdGnVjH|[|DxSpCpP`CjP~D~\\fCzWjJhhAvB~TxB~R|Eb_@fNr}@jBdN|ArNbBxQrAvQ|Ap[j@vRTpOHdPChQQlQe@xR_AvT}@rOyArReAfLeGxi@kBbPoQhzAWxBaK|z@qDh^_B|Sw@lN_@vLYdN?fMTbPZtH|@fMtAdNt@xFhCbOhBzHdBtGjC`IrF`NrDdHxCfFpF`IhEtElFjEbKpGlIfEhUjJf_@`SvG|E`HxGhDzD`FvGbDnFpF|KxDvJpErOrA`GfIzc@~H`e@rDpU`Inj@hBrOtDn^fBhSlAvPpCpe@zKryB~Bpj@lC`l@tBbi@fAla@v@dk@Rth@AnZoChoI?tTFfJRjLVfIl@hLdBbUfCjT~BdN|BtK`CvJpDlLzCdIrEzJnC`FfErGhDjEbChCpBpBvEpDnNpIbSfKdNbIfJ|G`LtJtHhHlHdIzOtRnI`LzMpSz@vAp@fAtBhDjF|JfHjOjKnVfQjc@pGvQzJpZfE`PxApGpCnOlBdNzAnO|@jMf@tKj@nW@~VSxJQvGe@~Jq@dKeArK_BpMyCzP_EhQ_DrKgF~NqEdKyG~LuFfI_N`QyMzNqMjMmLjKiG~E_@N[`@cKdHiLdHaT~K{Bv@kCzAid@tS_`@tPcXjKwKhD}GdB_`@zHwElAeFdBoEnB_JtEsOjKc~Cn}BwMxJiU|Pid@p\\cs@~h@yBbBgBjA{D|CoLnJqHdHqJpJyIhKcEdGoJlPsQ`^qDlHqIdPaFlIuDtFyFjHoDhE}E|EuH|GoCrBoFdDcExB}OhG{FvAoGzAgHn@sJJyIUsI_A{Ba@iBY{EiAaGkB}EqBaBw@_HyD}DgCmEmDaGmFcEaEkEcF{EmGaLcQ{}@o{AwSm\\kLePoMuP_I}JwSqVwKgN_JwMoF_JwEuIuJ{RsUug@cC}EqFqJqEmGcD{DoEiEiFcEwE{CyG}CuDuAaMkC}Fo@sGKuF\\aFv@{HnBoHzCoEnCkK~H{MlMoEfFsPdTgdArvAuHjJ}HhIgIhHgIlGmIpFwItE{IzD{G~BaGzAqHxA_MbBaMv@}FH_GE{Ji@uJiAee@yHiGeA}y@yNyDq@qeEmt@_L_B}MaAwQ_@iNTkN`AmALsBPgMzBeSpF{LlEwQzIqHjEsI|FgL|IqJrIeOtOsFpGmJxL{C~Ded@pl@yCzDwxAdmBoOrRgLvL_LxJeEdDuG|EkFfDmMdHoPnHwFpBoLjDyPhDeAJuD`@mQvAiKNkLIyMu@mPiBi~@eOuVmDuReBgQq@iTM}JVyLp@yMdAqJfAsLhBsIfB{@RUDmKhCeHrBqOpF{JtEiIhEgO|I_KpGgJtGoLfJmP~NsJtJsIrJYZUVcCtC{K~McgEhpFqKfMcJlJiSzQkBzAeLnI_L`HsKfFaIlCisEtdAcU|FwPbFsTpIgJ~D}KhFgKrFwPnKiPdLwJnHeMpKoAhAwRxQ_X|XgH`Ig~@pfAgb@|d@oUrUyYnW_Av@wDfDasCrcCaCpBcEnDib@d_@oO~NiI~IwH`JcIdKeKpNkIjMyIxNmHxMuFxKeOh\\yDdJ_HhQg@rASh@_@`AwJhYw@pCaFrLmFdQwJv]gHd[gDfPuFvUw@tG_B`K{F`b@eY~mB{G~g@wCpWo@lEgQrlAcx@hrF_PtfAiLbw@}rAdeJyChRiBlKoBbKcDdOgBjHaCvIyBnH}DjLoH|QeG`NgGbMyDxGq[pg@eOfWcCpEkE~ImFfM}FjNsGhQ_IpVmFfR}DrOkC`LcDhPsBnLwCrRgFva@}A|N_B~PoDbg@MxBOfDkBza@{@~Xe@~\\MfZLjk@~BneEQzw@GnH[vWoA~e@a@bK_@lJaAnSeDni@}Drd@gFvh@aUf{Bkj@tvFU|BwAxMem@tfGii@bqFoDn_@iGpr@iDxb@q@nK}Bt^}B~b@aB`a@gA`[kBfn@u@|[y@bd@]vn@E`p@Ltr@~@~fAfDboCfGncFDnDrCx{Bp@zq@FvROv_@UzO[~Ms@tQ{@`QmAbRyAbSc@bFoBzSwCrWcGzb@e`Bp~JkIrh@oDlWoBdSoAhRcAbXWtNC`IB|NLhKd@`PvO|xD|Cfy@vP`fE~Aj_@|@lOfA`OvAjOpEd_@jFn`@~X~qBbMh_A|@bJd@fGr@lOZ|M@nRInG_@hL{@xMgBpOyAdJiAzFqAxFkE~Ogq@||BsN`g@kGfVkCbLmEvTqDzTOpAuAlJaCrTgCxZgAbQu@lOg@rNi@fTQvOEnNBlMN|O^xPXfIzBvb@~@`NvBxU`Wr{BpHbr@xCj[vD|c@lCl`@dDjl@p]j`HfQbgDx@vNvA`SvCb\\vC`WlErZtEpW`CfL|DbQx@bD^zAXhApDhNnw@r}CxXnfA|GlY~BnLbC|MzCjSn@zEb@dDlC~V`B~Rl@bJx@xQb@pOXnQPdYMz\\s@jj@yH~dEsD`uBKdCuCdeB{@`m@E~OD~JV|Rt@fVf@nKjAtQfAhNnA`MzCtU~AnK~Mzy@bCfQfAjJtCp[jDtm@`LryB|Hp{AlCn^bDl\\nKj}@`Epd@vBdSv@bI|ArSbAxSVpIVdT@tIOfTcAv^uIdsBy@fTq@jT_@nTMpTHpTZpTh@jTrAz^tZtqHjGjsAbXrrFb@bHzAzSr@hI|BhStCtRlD|Q~DfQnErPf[zeAlMbc@~GtUzKp_@`ExPtAhHvCdR|BzR|AnS`AzSxB|~@z@hTj@vIj@fIv@hI~B`SlApHxAzH|DlQhBzGbFxOvFrNdApBtGzLnSh[jCnEdC|EzDfJrB`GlBrGzCvHfCtMfBfLvAdNpA~Oj@tKhNzvEVzR@hLUfQ_@~Jc@xIgAnTi@bN]rLIxLFnLXfNxBne@rCtl@LjCtAlYlB`b@lCfc@rCt^bBpQfB`PxBrPdAtGtDxSlF|VjEhPbDrKpG|QvHxQzTnf@`F|LfDrJ|ChKxCjLpC~MdE`WzH`o@hRnaBbDh^j@fI\\nGV~FZhMRfQ?hHIzNuA|~@EhFAjP\\xSj@dQhA|R`CnW|CzTzE~WbF`UnHbZj^rvAdF`UtEzUlEbXrJbn@tEbU|DtNzCxI~B`GdE~IlGdMt[vk@rFhJpFbI`CxCzJpKxHzGdq@zl@vPdOvChCtI|HfOvN`FrFxCtDtG|JtEvIzD~I`HvRjBxGlCvKnCtMfBrKhApIfAfJ~BfVjOnaB\\dDdAtH|A|JdB|I|A~G~BhIbExKhDjHxFzIjJhLlTpV|D`FvFnItG`Nx@tBzCzJtAzFpB|JfAfHfAfJdBxR|Gr~@`Uf`Dr@dK~SfxCxSzxCvBbXlCtVf@|CpAfH|AdHnCbKhAlDbC~GxWhm@`FnMbBdFlD`MjAtEtAbG|@hExBvLlDtV`BpPb@bOz@dOp@nPj@hXHfZ@nOI~OYxMk@dPa@|KuA~PuClZmCrSkB`MgBtLkC|KyAnGgF~QsH~VyCxGsGfNqF~J]j@{KzNuLnPu@|@{KxKuQbLwGbCgAf@gHnCwWpJme@jR{BbCmC~@{YnKo\\|Ks]zLi@Ry{Adh@mKjDoLtEmHzCyIrEkIdFuEhDuOlNsFdGeHrIqDdFeDjFcItNaF~J}E|KeDhIw@rBcD`JgMbe@{DbS_D|NwCrOmC|OaBvKcCzQ_Ghf@aBtPaAvLwBfXuBvTcGxl@iBvOwCvSyCpRuE`WoIf`@uFhTuDzMyI|W_HdRmHbRwHrPu]pq@wH`PcHvOwHlRiJzVaDnJeCrHuG|TiGpUuIp^qH`a@iEzV_BnK_Gvb@aDvWsG~m@we@j{E{Hpp@qDxVoFp]kHna@yElV_FpToFtTaOnj@uQbi@aHdRmOb^eSla@oJfQwNfVsNdT_H|I{OrR}JnKoKbKeKfJwXpToe@`]ya@~ZwKfIsg@v^owAheAaMlIkKpGgL`GeEdBsO`GgLbDgGtAaGjAeHbAqQjAgMHkJM_I_@mUiBeKsBuNoDkSyHeO{GozA}w@_f@_XkyA{v@eu@ea@yL}HyFmEqFuE{FyFoEwEyDoEqLgOsFsI_GwJcDaGyHoOkFwL{HoS{F}PsE_O_@wAmAeEqEcQiAeFwEmTuF{YcQgeAoGo^uCoO}FyYuBwJoBqIiCwJmDoLaE{MiJ_XiGaP_G}M_FmKiMkVkD}F_FqHqEqGuHuJgL{M{DyD}DoDoKgIsGuIoNaIuG_DgJcEaMcEqMoCwD_AwEo@aHaAiJ}@eO[cF@eHVmPbBiIvAiIpBoHrBiGtB_IfDgIfE}JpIcKbHcKdI}MrMwGdHmInKsLvPgPnV}Sp\\sLtQwTv]s]ji@i\\jh@si@jz@gObVk|@~tAwQ|XoNrT_OnTg@r@qV`^{O`TqG~H{HrIuPxPgO~MaEbDqKxHkTlNeNlHeF|B_PbGwJfDqKvC{QvDuQhCyIr@}ShA_LHeg@Xct@Amu@P__@Fa@?a`@D_A@_c@b@oPb@mQ|@kE`@iNhB{ShDyX`HoXbJyL~E{CxAeI~DyKrFkPxJaSdNuf@|]mPjK_LbGcJxDuL~DmMbD}LxBiNjAwJ`@{JAcHQoMaA}PiCgIoB_JiCkOgGuEuBuCaB_FwCcLwHsMiKcIkHaPiRmGaIkIqL{NiViJwQgDaHgRye@kH}WqOip@eM}r@oGsd@a@uCaAqHyH{l@cC}R_FiXsDmWuEyYqDcTuEwUiFwTqEcQsFiRgGwRmGqQgI}SuIiRkImP}FcKcMkS{NaS}G_IsLkMgHyGmGsFwG_FgJoG_S_LoUmJeKiDop@{QyeAsWiwAo^sl@iNseAcYaRqE_l@mOkIiBqSqFyRuFkGqBqZiK{XqKsQ{H}c@wTeXcOed@sXybA_p@c_@cUqO_JcMkGoQsJsCoAs@]oHcDgOaGk\\qKy_@}Iu]oGsMgBcg@iGiR_Cq_@gEwPyBcSiCyKuBmHeB{TyH{P_JcIqFqH{FcHmGsOsPeHgJ_GyI{FsJwDqGaN_XcGeMoSgd@_IwQo[cs@mTwe@uPa^kG{LwNsWaLkR}LcRaF}GuMuOkD_EgA{CiNgPuGaGwScS{MkKuNwIiFuDgH_CmOgIuMcGqUgI_FsAqRqEqHuAaL_B}Ky@uXoAqLSyYZ_ZtAyUzA{h@hEaa@vDs{@tGo}@pHiO~@aaB~MopA|Jus@pGyb@pEiMtAqQvCaPpDuF`B{JlDqR~IqK~FqJxF_OvKmMxKwHlHeSrTcJxKiJ|L_QhWoCjEsG~KmIjP_CfFeNz[{CvHiHfSeEfM}CfKuEtPqC|KUdAyB~IwHn]iFzV{@|EgCzMqDhTkCxP{BnPsDhZgDr]k@|FoQhrBqA|NmE|c@gBjPK`Aw@dG_@nCs@jFcFtXyBdJ_EfN}CzI_FdLeBrDsChFgEpGkJfLsHfIgH|G{IpH{HrFaFbBsFtCeLdFsNbEeG|AuDt@}Fh@sELyFDeDOwDW_KmCaFaAaCmAw@i@qBmAaHqFwEqE}D{EgGcJsFeKaHwPcDuJ_CwH{@aD{BsJuBmKqCqQaJuq@qCoRsByLy@_EuBwI{BkHuBoFwA{CaD}FcBeCkCwCiFoEmC_BsCiAcFy@{DUqC@aGb@}MvB{d@hJiLjBqEX_E@sBU_F{@aCm@wD_BiDmByJmIea@sa@}H}FkFoCqE_BgEkAoEo@kEUkEEkGN{BV_I~AgFzAoFvBsCxAwGpE}EfEsEvEoGlIwDdGsF`LmC`HqChIoFhQ{[jiA[hAcj@`nBoEdQaFdUsCnOmBvL}Frc@c@dEaAzLmCbb@iAfYg@tUQvLqAxxAoJrjLe@ze@_@xW_Ar_@y@tS{ApX_BlVuRjoCsD|g@y`@tzFuWxxDoC`_@uAhQ}BrVsAbNcDzYgF~a@sDxWmC`QwI|i@cJ`g@{Gb\\yDhQmIn]_M`d@_FfPqIvW}Kf[yJtVyG~O{EhKaFbKmOtY_r@xmAaSf^yo@vjAyNlXgIdQyEjLcFxMyVps@qpEzsMkLd^kHvUgv@phCyHpWOf@cd@t|AuT`u@ed@x{AwDfLyCfImFvLwFzJiRtX_DbEwKjO{EfIyC|FiCxFgChGoD`KeDnLeCzKy@fEgCbPiLzz@}BvN{@lEeDlN{CfK_EfLyEfLaJxQ_DzFwE~HcBnCcHvJ{HzI}FfFaFnDaCrAiIlDaXdIwJnD{GfDaHvEwDdDiDnD_BjB}DxFuCxE_EtHqEtKkDhKyBnIiBdJuAbJkAdJqFvj@gPrfBYbDgEre@yAbPeGfq@g@vFkW|qCyEzi@kBpVmB|XqCzb@eCr`@s@~KmD`o@OlC_L|zBmf@drJcEru@{ArTcApMaB`RmDp\\qBfPiDfVsLfv@mJvk@o^l|BgMbw@}CxQ}@rBiEbUuKbo@qFt[uBhLeDhPuCdMsDfNeCjIsI`Y}EfOyLf[EbB_BnD_FfJiGlKmFhIyJlM{HpIsEnEgGlF{KvIgL`H{TfMauAzu@mLhG}RjImIfCmHlBcHtAmKbBixAvOm[|D{I`B{JfCeJzCkH~CgEvBiElCeFvD_EjDeHlHmWxYgLhMuExE_D|CeDrCiHhF{DdCsDlBkEpBsDtAgErA}JvBaJz@iITeHIqGo@eCa@kImBkGwBmGoCmCwAqGiEcCkBmFyEwHuIuGsIaHkKwTg^shB}wCoBaD}HyLiFyHuKaOaNmQsKgM}KiL}KgKoGmFiGyEySeOsNuImJgF{LwF{J}DuHoCsKcD{UmFeKeB}JqAeS_BsWgAkQI_FDySp@aNrAqPjCaJpBkWnHkAb@oIrC}bCt|@qAd@q|Alj@uPlFqMbDmGdAcGr@_Ll@}GFoHIsKg@uHm@gI_AyxAaVw]qFoKeAeIe@mPU_NNwF^{NjAmMlB{H~AsI~BcIlCkLvE}PtIwNxI__Cx|AsPvKsNtIuItEyQ|HkPnFwPfEkKpB{MbBeh@dEmlD~Tsf@pDifBvKc_CpO}CR}JjAyMdCkNlDcNhFoOhHkQlKuKzHwL~JcpIhdIsInH}K~HoHtE{IvEeBv@m@VsK`EiIbCyUfF{\\jG}SjFsFhB_TtI{G|CkJ|Ec`CfyAo]zT_~Ej|C}w@zf@eZ`R_H~EwHpGgB`BwMhNgGfHsE~FmKhOaFhImFpJcLpU}HtQuIrUyHrVgFhRiCpKiD|N{FtWa~AdmHee@~xBuGfYgGvWiDbNqKp`@aMra@uKl\\oGtQyNl`@wFxN{IjTmRrd@w`@l_AcOf]{JfVuk@btAwt@lfBaf@riAmMd[mrA~~CcXro@}]bz@g`@f_A_L|WmWbn@qS~e@cb@`cAuIpTyJxXoJpZaFbQ}E~QoGvWqDjPuIzb@sGv\\qL`o@kGr[eEjRmEbQmF~R{FhRgH~SkGnP}CvHaFdLcH~NyFxK{@~AaOhTaHlKoHzJc^~g@_OrSyp@f_AucBl`C_HtJag@dr@sa@|k@ayC`gE_]re@y^jh@sKxOyOdWiF`KaEtIiE~JmInUwHbWgElP{DrQyC`P{BnN}B|O}BvQeBxQ}AbSuA`VwAfb@g@jZYvm@Er`@a@j|@m@j^cA~^kAlWkBhY{AxPsAjNcBlNeF|^mDvRsFtWiEhQ{ErPwFbQuE~LcDzH_DnGcFdKwFnJgEjHsHbMiOtUuLjQmDzEwKrQ}E`GwBjC{kAzyAik@|s@_f@`m@gC`DauDbwE{M`QwFvHuKvOmIpNgFtJgDlH}JhVmGdQoF~P}EjQkEdR{BlKuC`O}E|YgChQaBhNoA~KqBzT_CzZwVjtDiOf{BIvAeFrt@StCuAxH{Dbc@oApNq@pIi@fH}@pN{AxWyApZ{Ax`@a@z[U~Ge@dOqAdOy@hVq@rYg@xYUxSCx[DhW\\b`@j@d]V|M~@fL`AhZtAn`@zCn|@bBti@f@lRZxSHtVCvKMnMg@`Ti@vMk@zJsA|QuAzNoB~P{BrP}Fp_@{Q`iA_AtFuAjI{EjZuCrRyCfTmBvPoAdNo@vJo@zL[nIk@nUYjYCtSJhUp@vj@FvCfA`t@vAdy@h@`b@@|IGtLw@pFoB|^eBjRsBhOeBtJiAnFiBfHaD|IQCu@Hq@l@g@hAW~AEfBBl@q@jEe@bCm@zBgEbOgLr^yGxUiGhSyGvTiNtd@gHnVgFjPyd@j|AqEtMgBzC}@`By@Ro@j@s@bB[fCAp@?TY~Cs@tFiAdGwAdG_DtLqBvMcFzSkGjY_Gh[{Nnz@UnAkCvOi\\lnBiAvGkb@zdCiEbSiQfeAgAtFqG~^kDbPiE~N]l@Yx@a@fCGlAB`BIlCe@bIa@tEaAzGwDhRiCjQyAbHsBxJkFfUc@~AUdAgBjH??eFdRmGbTyDtLeIhUoFlNuIpSeLpVkCbFoGdIeF|H{FpHkRvVq@|@aBvB{LhOqVnYcUhWyDpGc|Ap|Aa~@f~@sq@~q@kK~KoJ`LmDpEwJfNyG`KmF~IwK~RgH|N}FpM{EpLiE`LqGbRiCpIaI|XaGxTcBlG_GfUwBpIsNrj@sG`WyFvTkLrd@aM`f@}@xD}XvgAoEtQylAryE}DtOo@bC{a@`aBeHxXum@|aCsS~w@sDjN{DdNyFnQmH`SkExK{KpVuJtRcw@zxA_DlGyCzG_GdOkC~HaFpPmAxEiA|EsB~JkDpR{A`KqA~JiAzJaA|J}B`YiWtrDuC~]aBbQwBdSgBrNkCrR}BbOyGn_@{FrXoFfVoDnNkDnMaMjc@sOfg@eNva@_D`JeOna@uO``@ySfg@}HpQwHhQgL|VkGjNiyBb~EkT|e@{^dy@oKbVsFxMcE`LwCxIeEhNwCxKgE|QwApHiA|G_DxSoAfK{A|NoAdOm@|Iy@pOy@rUOxGS~MI~PD|\\XfYlAfx@p@t^XtXFhRCjRUvS[dPYlJ}@|SwAvUeBlTkBbRcA|ImDtWsCvP}BlMwBtK{B~JwBtIiCpJuCvJcGjQeDzIwDbJwEdK{DzHuCjFmGjKmHjKkEtF_GxGeFlFaIjHwCbCmGrEcHhEkE~ByOzGoFbBgJzBwJhBgDd@sv@fN{B^mOhCwLrB{H@{[fDs]fFoARoDj@eDf@iAN{K`BmCh@kShEwD|@}l@jNyP|Fou@vMgWlFkHzBqJ`E}FrCaJpFuF|DsFlEoLxKcFpFgHpIcHlJ{FpI}IjOeGvLwEbKaCtFcDlIeG`QgHpUkThv@gKx^mFfRkK~^uD~MmOrj@kUrx@eLb_@eDvJuEhMwGtPmH`QgK|T}HdO_G`KwEhH_IxKsE`GeHjI{G`HaInHke@p`@sHfGsg@pa@a[dWi}AlpAsU~SeIvGcWxWkL`MsPhP}q@xg@kQdLaQjLe\\|TgO`M{PbO{NzO{NdQcIjKkIfMiJhPwKhS{HhPkKxVgMh]kQdk@uQpq@qIp`@oGn\\qIfh@uEt^iEz`@}Cd`@cDta@oGr`A{GrgA}HbjAaIzkAaItdAmQzsBsFjn@qAjN{Dv`@}Ixt@cFz\\wGj_@yDvRwHxYeFlS_HhUcRfh@qK|UeJxSwI|OgJvO{LlR}IfLsNbPyMjN{c@`_@sk@~`@mh@j[iv@fb@gk@v[eTtK_\\~L}IfDmVxGsOfDkRnDgYnCsZnCer@rE{PjByMlCkR`EsObEcVlJqQnI}KtF{^nTuWxSgU~SaM|M}LvNsIfL}IjM_PtWqNtWeP~\\uGdOcG~NqGtPiKjZ{IlYqHdXuK~c@yJzc@iOxw@iLdp@wKjk@}Hn`@{Ltl@{Lfi@uN~k@gDlMiGtUqKh_@iKz]gNna@mMb[gPb\\{KrS{KzPwKtOgLdNuWzWcg@~`@eqAdaAimAp|@k\\xUw_@xXso@te@qK~Hcw@fh@u^~Si]nQyh@|Tis@nUm~@lVukAvYkf@|La[zHek@|McbAlRow@|Lgi@nGcVhCka@|Cma@`AwYj@ch@c@qcA_Dq[eAki@wBaI]m`B}Ikb@_EyXaD}P{DwMiDeJ{CuHkDiG}CyNyHkLmIqLoIoMgMeKcKkKyL}ReXcPoX_P}Y}Qw`@kk@}nA_T{a@eLcSaPiVyNyQaQ}Q{P{OkJuG{P{KkSiKePuFiPoEmMmCiJiB}Dg@uKqAiQmAgLQqNDgO^iMz@gO`Cq[fGmQdFuPdGaObG}PdI}DnBa]dP_^nO}KdEmLtDkN|DqMxCqMfC_OnBcMlAcLj@uM`@aLDsMG}M[_Qu@{`AsGkb@uCsn@eCcMWu^WkID{KXed@nB}VrBeWpCgPhCiQpCcKvBuLrCoObEkJbCgLfDiZ~KaUnJer@z\\{]~Rw\\pToSbOiR~NeQdOyMlLuNjMwT`SiRlQ{LzLkO`Osy@fy@uWfWqSpRoJdIuLxJiKdIeMdJsL|HaMnHeMrGoP|HcVhJgXlJg]dLeMdEsXzJqGfCyNrGcKxEwLnGaO|I_LlH{LlIcQ|MuMzKgLfKqMxLoPtPcLvL}JbLmJxKmJbLmJvLaPxS}TvZkUl\\gPjVqYlc@mYrd@oeA`dBov@jnAwe@ft@wRlYiTnZgSjXcP`SqLxNkHpI}JrKmRjSeLxKeEzDwJ|IoKzIsM~JcKhHqNjJcN|HiMrGyHpDkH|CeJpDoFjBsGvBcKrCuK|BsJdB_KdAyBXgAHsIn@gGb@gCHyHPwLAsKYiLm@gLiAmL_BoL_CoKmCyKoDmLeEkLmF_KgFsKmGiLuHsKaIkK_JkJwI{J{J}J_LsIeKyImL_LoPyJwOqIaOuDeHyAsCeKwR_Qy^gHyOoKaW_Rae@{Vcq@u_@odAaSai@{KwXyHqQcG_NsIiQoJgQyI_OcMkR{HmKkJwLyG}HyI{IwIoIsKgJaGuEyKkH_I{EmRiJ{QuH}L{DeH{AuJsBkR_DuFaAuLeBsNwAcRcBsNoAyZkC_Hi@ow@iG}x@sGic@cEmZcEyTuDkZoHuQwFeUuI_PqHaQwKwMyJqKkI{UkT}QwRmScX{Xad@cS{]aSsa@iPq^oCgG{kCetGeh@gpAwj@_vAmp@a_BgXul@{U_f@wQeZuJsNoJ_NmJaL}NcPaHsG{HaHkJuHcNmJsNoI{NcHcQ{GaFwAqF}A{JeCuFeAyLaBkDa@kJu@yHWsJKwNLwLl@eKbAaKpAiLzBsLtCqKpDaIxCaFnBkHfDiLhGsL~GmObJ{KtHkNrJmHfFyMfJqAx@me@~\\wb@dZab@~X_WfOaOdI_SpI{StHiO|DgWbFuNfBeSlBuTlA_^dAk\\XsMDi^@eIwDqEs@aFq@yCg@sIsAkKgBgHeBeHaCqIuE}B}@oC[{C?gDr@qCpAsElDgG`CuAOsA\\kAlA{@pBeCdAmB\\kDNoQ{@u{AmKky@{I{k@sHqDq@wAm@wAgA{BmCe@mAm@aA_Ay@gA_@gA@eA^aA~@c@r@qBz@wA^wB?sBS}g@eJqc@aIaGuAyE{A}EwBaEyBeBuAeBmB{AmCiAqCi@aCw@iBeAkAiAi@oACkA^gBLmAMmA_@eB}@wDqC_EmCkEcCaFwBgDaA{F{A_IkBeHq@oK}@cDa@gCi@}Am@qB_Bi@sAs@_Aw@k@{@S{@@uBmA_BsAsAyAqAoC_B{Fo@sCoF}Z_CcMsB}JkBaIyNel@wMih@{FeUeHgXaBkFqCaHoBsD}BkDaCsCqAiAcCuBqP_M{GaFaDaDcAmAiAaCgAmCgAyDy@}D}@eGImBYcBg@qAq@u@o@Wi@gGcAkMiAwJsHsi@g@eDcEmZsA_MM_CW_COgEF{@D}@CgBOcB[yAe@gA[c@_@YgBcGwHaw@W_HTeBDsBMqB_@cBm@iA_@[_@QuBsL{AqKoAiK_D_YaCeU}BkNgBcQyDi^y@uImJ_|@oFch@yFwg@aAaIoC_SqFg\\qDuQ_BeHwHiY_FyOoF}OkCyGqFsLoGiMiCyEoCqEcHuKoHuJsHaJgNgMcDiCaD_CwIgFwIkEkDyA}I{Cs_AwYoEsAsDeDiJqEgFqCa@cB_@o@w@m@{@Aw@`@o@dA_@`BMfC[lFe@pEmD~QqB`Qc@dHiIvrAYfFQbEM~DCfEAtB@vAFxHXxMA|Eg@~J[zDJdC^vBp@fEJ~ADvAAdCSlGIhFG|G@rHTxZFnO@dEE|DMlEWxEe@tFw@hGmDxV{CbRs@`@e@t@[fAOrAAxANfBEdCGpBM|AQnAiAxHc@xB{@nD}@jCcKzOoKhPmArBqO|WcBvCz@xDzCvMnArFlAjFlC~LzCzMpDlP`E|Qt@fDtDfNdDzMrD~NJl@Hx@@l@Cz@Gp@Mh@Uf@~@fAZRzBf@tARhCRxER|CInEa@pCe@dCq@nBw@`CoApBqAhCyB`FkFzBqCN]d@uAXaAN]^k@nNgUb@i@h@e@^Yb@W`@Ob@Mb@G`@CfKRn@@`ABvCFpDF",
+        "maneuvers": [
+          {
+            "type": 1,
+            "begin_shape_index": 0,
+            "end_shape_index": 5,
+            "time": 24.141,
+            "length": 0.127,
+            "street_names": [
+              "Kirkegata"
+            ],
+            "instruction": "Drive southeast on Kirkegata."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 5,
+            "end_shape_index": 12,
+            "time": 33.903,
+            "length": 0.28,
+            "street_names": [
+              "Dronningens gate",
+              "471"
+            ],
+            "instruction": "Turn right onto Dronningens gate/471."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 12,
+            "end_shape_index": 36,
+            "time": 76.544,
+            "length": 0.573,
+            "street_names": [
+              "Vestre Strandgate",
+              "471"
+            ],
+            "instruction": "Turn right onto Vestre Strandgate/471."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 36,
+            "end_shape_index": 59,
+            "time": 19.917,
+            "length": 0.127,
+            "instruction": "Enter the roundabout and take the 3rd exit onto E 18/Vesterveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 59,
+            "end_shape_index": 79,
+            "time": 26.492,
+            "length": 0.337,
+            "street_names": [
+              "E 18",
+              "Vesterveien"
+            ],
+            "instruction": "Exit the roundabout onto E 18/Vesterveien."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 79,
+            "end_shape_index": 86,
+            "time": 6.506,
+            "length": 0.029,
+            "instruction": "Enter the roundabout and take the 3rd exit onto E 39/Vesterveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 86,
+            "end_shape_index": 131,
+            "time": 132.948,
+            "length": 1.473,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39."
+          },
+          {
+            "type": 23,
+            "begin_shape_index": 131,
+            "end_shape_index": 151,
+            "time": 42.825,
+            "length": 0.547,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Keep right to stay on E 39 toward Stavanger."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 151,
+            "end_shape_index": 158,
+            "time": 5.394,
+            "length": 0.032,
+            "instruction": "Enter the roundabout and take the 2nd exit toward Stavanger."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 158,
+            "end_shape_index": 783,
+            "time": 1124.337,
+            "length": 27.256,
+            "toll": true,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout toward Stavanger."
+          },
+          {
+            "type": 20,
+            "begin_shape_index": 783,
+            "end_shape_index": 790,
+            "time": 44.968,
+            "length": 0.485,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Take exit 10."
+          },
+          {
+            "type": 24,
+            "begin_shape_index": 790,
+            "end_shape_index": 796,
+            "time": 5.833,
+            "length": 0.055,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Keep left to take E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 796,
+            "end_shape_index": 813,
+            "time": 13.438,
+            "length": 0.072,
+            "instruction": "Enter the roundabout and take the 2nd exit onto E 39."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 813,
+            "end_shape_index": 822,
+            "time": 6.022,
+            "length": 0.113,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 822,
+            "end_shape_index": 832,
+            "time": 6.932,
+            "length": 0.048,
+            "instruction": "Enter the roundabout and take the 1st exit onto E 39."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 832,
+            "end_shape_index": 966,
+            "time": 241.325,
+            "length": 4.556,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 966,
+            "end_shape_index": 974,
+            "time": 4.771,
+            "length": 0.032,
+            "street_names": [
+              "Imekrysset"
+            ],
+            "instruction": "Enter Imekrysset and take the 1st exit onto E 39/Kristiansandsveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 974,
+            "end_shape_index": 999,
+            "time": 14.145,
+            "length": 0.267,
+            "street_names": [
+              "E 39",
+              "Kristiansandsveien"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Kristiansandsveien."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 999,
+            "end_shape_index": 1010,
+            "time": 6.148,
+            "length": 0.035,
+            "street_names": [
+              "Marnarkrysset"
+            ],
+            "instruction": "Enter Marnarkrysset and take the 2nd exit onto E 39/Kristiansandsveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 1010,
+            "end_shape_index": 1404,
+            "time": 703.135,
+            "length": 12.766,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Kristiansandsveien. Continue on E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 1404,
+            "end_shape_index": 1415,
+            "time": 7.912,
+            "length": 0.047,
+            "instruction": "Enter the roundabout and take the 2nd exit onto E 39/Mandalsveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 1415,
+            "end_shape_index": 1543,
+            "time": 171.888,
+            "length": 3.239,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Mandalsveien. Continue on E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 1543,
+            "end_shape_index": 1546,
+            "time": 1.466,
+            "length": 0.01,
+            "instruction": "Enter the roundabout and take the 1st exit onto E 39/Mandalsveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 1546,
+            "end_shape_index": 1628,
+            "time": 167.002,
+            "length": 3.154,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Mandalsveien. Continue on E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 1628,
+            "end_shape_index": 1636,
+            "time": 5.767,
+            "length": 0.04,
+            "instruction": "Enter the roundabout and take the 1st exit onto E 39/Mandalsveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 1636,
+            "end_shape_index": 2039,
+            "time": 455.131,
+            "length": 8.588,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Mandalsveien. Continue on E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 2039,
+            "end_shape_index": 2041,
+            "time": 0.892,
+            "length": 0.006,
+            "instruction": "Enter the roundabout and take the 1st exit onto E 39."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 2041,
+            "end_shape_index": 2094,
+            "time": 47.968,
+            "length": 0.901,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 2094,
+            "end_shape_index": 2111,
+            "time": 15.571,
+            "length": 0.108,
+            "street_names": [
+              "Herdalskrysset"
+            ],
+            "instruction": "Enter Herdalskrysset and take the 1st exit onto E 39."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 2111,
+            "end_shape_index": 6141,
+            "time": 7354.83,
+            "length": 134.503,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 6141,
+            "end_shape_index": 6148,
+            "time": 3.754,
+            "length": 0.017,
+            "instruction": "Enter the roundabout and take the 2nd exit onto E 39/Sandnesveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 6148,
+            "end_shape_index": 6163,
+            "time": 21.659,
+            "length": 0.378,
+            "street_names": [
+              "E 39",
+              "Sandnesveien"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Sandnesveien."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 6163,
+            "end_shape_index": 6169,
+            "time": 3,
+            "length": 0.016,
+            "instruction": "Enter the roundabout and take the 2nd exit onto E 39/Sandnesveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 6169,
+            "end_shape_index": 6190,
+            "time": 37.758,
+            "length": 0.66,
+            "street_names": [
+              "E 39",
+              "Sandnesveien"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Sandnesveien."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 6190,
+            "end_shape_index": 6195,
+            "time": 2.141,
+            "length": 0.014,
+            "instruction": "Enter the roundabout and take the 1st exit onto E 39/Sandnesveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 6195,
+            "end_shape_index": 6886,
+            "time": 1304.742,
+            "length": 24.833,
+            "toll": true,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Sandnesveien. Continue on E 39."
+          },
+          {
+            "type": 20,
+            "begin_shape_index": 6886,
+            "end_shape_index": 6902,
+            "time": 30.756,
+            "length": 0.217,
+            "street_names": [
+              "E 39",
+              "Motorveien"
+            ],
+            "instruction": "Take exit 39 onto 441 toward Sentrum."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 6902,
+            "end_shape_index": 6906,
+            "time": 3.129,
+            "length": 0.019,
+            "instruction": "Enter the roundabout and take the 1st exit onto E 39/Motorveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 6906,
+            "end_shape_index": 6917,
+            "time": 41.13,
+            "length": 0.434,
+            "street_names": [
+              "E 39"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Motorveien. Continue on E 39."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 6917,
+            "end_shape_index": 6925,
+            "time": 5.51,
+            "length": 0.029,
+            "instruction": "Enter the roundabout and take the 2nd exit onto E 39/Motorveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 6925,
+            "end_shape_index": 6939,
+            "time": 22.791,
+            "length": 0.24,
+            "street_names": [
+              "E 39",
+              "Motorveien"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Motorveien."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 6939,
+            "end_shape_index": 6945,
+            "time": 4.29,
+            "length": 0.026,
+            "instruction": "Enter the roundabout and take the 1st exit onto E 39/Motorveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 6945,
+            "end_shape_index": 6962,
+            "time": 31.898,
+            "length": 0.178,
+            "toll": true,
+            "street_names": [
+              "E 39",
+              "Motorveien"
+            ],
+            "instruction": "Exit the roundabout onto E 39/Motorveien."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 6962,
+            "end_shape_index": 6967,
+            "time": 3.413,
+            "length": 0.017,
+            "instruction": "Enter the roundabout and take the 1st exit onto Madlaveien/441."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 6967,
+            "end_shape_index": 6997,
+            "time": 57.135,
+            "length": 0.412,
+            "street_names": [
+              "Madlaveien",
+              "441"
+            ],
+            "instruction": "Exit the roundabout onto Madlaveien/441."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 6997,
+            "end_shape_index": 7002,
+            "time": 3.028,
+            "length": 0.015,
+            "instruction": "Enter the roundabout and take the 1st exit onto Kannikgata/441."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 7002,
+            "end_shape_index": 7012,
+            "time": 18.763,
+            "length": 0.135,
+            "street_names": [
+              "Kannikgata",
+              "441"
+            ],
+            "instruction": "Exit the roundabout onto Kannikgata/441."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 7012,
+            "end_shape_index": 7020,
+            "time": 4.27,
+            "length": 0.019,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Bergelandsbrua/441."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 7020,
+            "end_shape_index": 7023,
+            "time": 10.041,
+            "length": 0.072,
+            "street_names": [
+              "Bergelandsbrua",
+              "441"
+            ],
+            "instruction": "Exit the roundabout onto Bergelandsbrua/441."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 7023,
+            "end_shape_index": 7030,
+            "time": 4.477,
+            "length": 0.02,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Bergelandsbrua/441."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 7030,
+            "end_shape_index": 7070,
+            "time": 120.942,
+            "length": 0.886,
+            "street_names": [
+              "441"
+            ],
+            "instruction": "Exit the roundabout onto Bergelandsbrua/441. Continue on 441."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 7070,
+            "end_shape_index": 7078,
+            "time": 5.412,
+            "length": 0.026,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Verksalmenningen/4568."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 7078,
+            "end_shape_index": 7094,
+            "time": 24.934,
+            "length": 0.209,
+            "street_names": [
+              "Verksalmenningen",
+              "4568"
+            ],
+            "instruction": "Exit the roundabout onto Verksalmenningen/4568."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 7094,
+            "end_shape_index": 7097,
+            "time": 3.353,
+            "length": 0.014,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Verksgata/4568."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 7097,
+            "end_shape_index": 7115,
+            "time": 24.673,
+            "length": 0.171,
+            "street_names": [
+              "Verksgata",
+              "4568"
+            ],
+            "instruction": "Exit the roundabout onto Verksgata/4568."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 7115,
+            "end_shape_index": 7121,
+            "time": 4.809,
+            "length": 0.016,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Østervågkaien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 7121,
+            "end_shape_index": 7134,
+            "time": 26.868,
+            "length": 0.141,
+            "street_names": [
+              "Østervågkaien"
+            ],
+            "instruction": "Exit the roundabout onto Østervågkaien."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 7134,
+            "end_shape_index": 7153,
+            "time": 57.504,
+            "length": 0.176,
+            "street_names": [
+              "Breigata"
+            ],
+            "instruction": "Turn left onto Breigata."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 7153,
+            "end_shape_index": 7188,
+            "time": 84.881,
+            "length": 0.232,
+            "street_names": [
+              "Kirkegata"
+            ],
+            "instruction": "Turn left onto Kirkegata."
+          },
+          {
+            "type": 4,
+            "begin_shape_index": 7188,
+            "end_shape_index": 7188,
+            "time": 0,
+            "length": 0,
+            "instruction": "You have arrived at your destination."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "has_time_restrictions": true,
+      "has_toll": true,
+      "has_highway": true,
+      "has_ferry": false,
+      "min_lat": 58.029841,
+      "min_lon": 5.695418,
+      "max_lat": 58.972725,
+      "max_lon": 7.997331,
+      "time": 12735.243,
+      "length": 229.436,
+      "cost": 12092.387
+    }
+  },
+  "alternates": [
+    {
+      "trip": {
+        "legs": [
+          {
+            "shape": "ih}{mBav_gN|Ou`@nA_DdAkCpVwn@pBiFlBfEzp@xxApApCdA`Cze@bgAdKpUfCxFyDjFoQhc@gDpHiDxHqNf^wFvNmBdFyCdHmWfp@wBxFuVlm@eCvF}InTqK`W}E`L_EjIsV|m@mPza@kLjYyA~CuA|BaBhBmAdA_CdA{@o@gBq@iBIkB^oAt@kAlAy@nA_IzOy@xBm@fC[nBYzCI~C?xBVnFLlAo@nF}A~DgCtGm@hBe@vCk@lEUzEAzDFpB~@hQjF~q@~@nKpAjMfAxKf@hGj@jKVdL@xOQxI_@`J[dF_@|DwA|K}CrPuE`T{DfOmFhQuClI}FfNuLtWuA`DyFpMeHfReBrF_C~Iu@nDiApH_@dDUvBu@jKqAf\\k@dNcBxVi@tEqAbJqAnI{@|EwC`Nw@hD_BnG_BpFwCbL_BbHgCtMSrBCbBe@nDaAjIiB|OsAfQ[xGc@lKO`MD~MPnIDbC|@v`@ThITzS?lEClCK|CQ`I_@`Hi@|Fw@rF}BnKiB`HyB~GiE~LeKfX{EjMkBtFaCbIc@bB{@hDo@pDgApGSlA_BpMc@bDw@pGoBbQkHln@mCvU_Ijp@SrB}@nHmHfm@m@bFcEf\\aHnk@}AlLyF`j@gB|RsBz[_AzQmDpz@oBf_@_C~YgEz\\sBxIaAzE_P||@cGr\\cChNwHpd@cGd^uBjMsBxJ{B`KiCxJwB`HoDnJgFpLaBdD}BvDeAzAyEvFuApAyGfF_@Xq@h@oDnCcAhBSLaBfAul@j`@gq@jc@su@rf@cBfAof@`[u|@ri@a`@lVi|A`cAwNpJmi@f^_MzHyGjDcFvB{FlBmHfB_HfAuGl@cN^iAcAq@]mDYcK}AaFa@}OsAgKoAyFq@sH_@uGEuC~Ay@C}LMaVVkKd@qQrAiJhAmMxB}KlCoKlDgLzEaHhDeKbGmJpGkLlJmIvHcLlLiMvNaE`FkI~KsGfJcKpOc@p@oE`HiZrf@}E|HkFnH{RxWsE~FqF`HkYj]KJiEhFML_Zj^uNvPqIjJya@dc@e]pb@qEfFwH`I{I|HsKhIkErCmNpHgLbHkKhGaM`IyT~KsAn@oFdCgXvLii@fUiZjMyPzHiBx@cI`EoHhEeIxFqErDkEjEaDtDmE`GoCnEwCpFyEpJ}Rfc@oGbN{DrHcDvFoB`DuFbImEnFsGzGoJ~HoFnD{G~DsFzC}MxGyFtCkNzGsXnNwNnIaG~DcBlAsErDeD~CyBbC_CzCgEpGqDvGwClGqGzOiD`KwBbHmB`HeBpHqA`GoDxRgBrMmAdLmApOy@~MoBzg@eAjT}AzRkBrM}BrKm@hA[`AUhAMnAGrA?tAHpALlATfAFrNCf@_AhPi@rIQz@aAlFoClMcBjGgChImEnLyDtIkE`IgBzCmG`J_EzEeFfFkDzCsGzE_DbB_C|@yEdB}EpAuDl@}D^oDFcIKgFg@uF}@yGkBwIsDe@SuJ}D}GmBwF{@{CUaFMmMy@eXd@oN\\{XpAuCF{P~AgJ~@_I|AkM|CaM~D{RdC}Fr@mW~Ca[zDcTxCqEh@uVfEqJvAwG|@qDXuDLaFSoGqAgDsAe@SsBoAiCqBaCyBmCyCiA}AiA{AQW}CwEuLcSoDaGo@gAgBsCcHaLoF}HmDiEiCoCi@c@}AmAuLuIeUqNwb@aXi^kU_d@wXwCkB}@k@QKeKqGqLyFoDwAqMoD{HiAcDc@}@KgEe@sYoCuMcAgCQoHi@u]yBqEOmOm@oCIqISsLOmFGuF@aNBmK\\gFr@oEjAyFbCsNjIk@\\}IrFmGhD{KzEid@xP}GxCiFpC{EdD_FjEsBxBeDfEkDlFoGhLoXxh@mG|HsEfHiYv`@}DxGsErIeDpH}M|[iNd]yDrIyEbJsBjDeC`DgCjCmEnEeG`HcPvIyT~KeMzGcMtHkJfGup@xe@{OrKuOzJcTxLqOzHaH|CwLxE}LbEwJpCoA\\gRpEeSpDqEx@wRvBcDXiQ`AsKRsKEyNq@e@GwFi@mHuAyGeBwKyDeGuCkF{C_GyDcJeHiLkKsLoK}JkJyGyFqEyDaFkDuHyDsCeAoCo@yDk@aBIaDB_EZyDl@aH|BwDjBmBvAcAt@cF`FqEhGqDjGo@pAkBnEcBxEsAdEwAvFmCnN{@lFsA|Im@xCg@tB{@dC}@nBsBrCkAbAiBz@uBd@oAHoCGwn@uGaAKwKu@kDKgFJqE\\uEd@iDj@aATkATmC|@w@VqF~BeB|@mB`AkIlF{EzDqNdLeEvC_EzBqIbD{A^{D~@a@H}El@yBZyE^mQb@iIE}Jq@sCGgGDsBIc@?gDcBqBuAwA_B}AsB?yAKuASqAk@gB{@eAeAa@eAF}@j@s@lAg@dBSjBEnBoBvCwBvAkDlAyFfCi@JgFnAaEfBo@\\{DnCqIpHeHrGgeAt_Awm@xj@iKxKeDbEoCxD{GhLmCtFYj@{BhFmC|GkBhFkB|FsCbKqElSyClPeCfOaNl{@kBlL{Gla@iBtIgAhE_BpFkAfDsB|EmA`CyBnDqDfFsKpNeEzFmBxC{GjLeD~G{C~HmC`J_D~LiBnImAnGm@bDgFnXaB~HqCpMyB`JqTh}@wLxh@uCvMaD~Mu@dDcMti@ym@llCeUp`AgAfEiBhGaBvE_BvDoDjHcXlg@kBnD{EnJgDdHwFbMoFnMkLtYyOna@i}@f}BuNr^{G`PcEbIcDrF{HfLy\\``@aLbN_M~PwHfMwClF{BrE{H~Oeu@f_BgOp\\mFfMeGbP}CfJyChK}DjOqGfYq]pbBmOtr@oCdLiDlMuBdHcDvJkGpPgHdPkDdHsGbMqI`NqKdOkHnJyk@xs@kp@`z@oGpIaGpIoNzTeL|RkQl\\{U|d@gx@p_BwH|N{GjLgDfF}DrFgHtIgHtHkh@fh@gGbHoCnDuGjJ}H`Mem@jcAatAh|BoEnH_KlO{JpMeK|KmIbIyMpLe\\`YoFrFmGfH_IrKwDzFsDhGuInPyJnTui@`rAyfAviCoTxe@sFdNaClG}HlSk|@xuBeG~O_DfJwEdOeCvIyGvVaRpu@iVzaAyLxe@_E|N_BjF{CdJyC~HuDvI{G|MgH~LeEjG_E`FgEtEqErE_KfJyLnKyPnO{KtKcGtGaEfFqG~IoEfH{G|LsEnJ_FdLcDrI{DdLaE`NkB`HwE`SoEbUsGf_@}Vt{AmEpYcBpMq@fG_BfQq@tJo@xLw@pUUtLGfGArUTbRPtGfDr_AzIb`CnBbh@~Ade@fA|c@d@d_@FhPAzVAdOQx[e@xbAO|YkBrxD]js@OlN[zLc@jJ}@xKgBbNqCnOuBtIyBjGsAfDcCpFgClE}CpEeDxD}A|AmDpCeH|DwFxBueAb]_KpDmEjB{ErCaFlEkEnF}DzGuFhMiV`m@wE|KiEbJeDnGgCpEiGdJ}GxIus@d{@c]la@_HvIgEdGeFjIqJrQwn@fsAk@lAwl@lpAyJlQuGxJ_C|CmJzK_E|DoIrHwG`FmEtCmIdE}Bz@_RvFm^|KaP`FwTlHiGhCg@TiJlFeAx@wC|BqEbEmGtGmHfI_P|QkRzT_BnBsn@jt@aGzFwCbCeFnDcGhD_EhByI|CsEfAeEn@_Gh@sFLkHAyKSurAeCyIOux@cBwH]sMoAyK_BkK}BgKiDaJ_EcCmA_By@sIgFeH_FsJ{HeJyI{GoHaIcKc@k@kLeQmLaScs@wqAuhBcfDmBoDeMkUc_AkdBiEoHoFkI{DkFuDsEwI_JyE}DaFmDoCcBgHoDeKsDyIkBaFo@{Jg@kECeJd@aFl@{FjAiF`B_FlByDnBuG`EkDdCu\\bXe]`YkBzAqIjGiHhEmIlDiElAyDt@gEd@cDPmGGuF_@gEq@qD}@}FsBwFqCsCiB{EwDaD}CuDaEuCyDeFaIyDcHmBcEaFyL}ByGqEgO_M}e@}]kvAcI_[uNqj@kE{NqB}F}A_Eg@sAqFaMkCeFcGkKyC{EgGwI}JcNsk@ew@uHmJ_FiFsFqEaGmDcH}CkHqB{H_AwHMsCNkDRmHpA{tAd_@mQxDoKvAaDX{Jb@cNDaEIeH_@wH{@iJaBsFsA}LwDuTeIkd@gQwMmEkEcAyHmA}CUiAIwHA{DPcFh@mHxAyC|@mDnAiEpByDzBgD|BuCzBkG~F_DnDkDlEuDpF}BtDqBnDiE~I{BhFyDbK{AnEaCfIiE`QmAvFkBhKoKdo@aAfIcBxK}A`JkBfJgChKgBnGwBzG_CvG}EjL{GxMsR~ZgM|SmBzCq@hAwKzQsExIaE|IwDxJmBzFuBlHwApFoEnSoBvK{@xFiAdJkBxPCZgA|N_A`O_GjgA_Dln@G~@WlCOpB_E~l@kBfTsAfMyB~PkCbQiBbK}DlR{ZvtAo@jDIh@q@`Eg@`CmDvOggCb}KuIt^_BdG_DfK_FhNiChGiDnHoDvG}ChF}GnJuHzIeHzGoOzLwWrRyTfPcMxJqG|FqFzFeBxBoHfK_GrJ_HfMwVzf@gV`f@sI`PeKjP_F~GkGdIiDbEeQhRgm@tn@wOfOcWvTcOrLiNbKikA~x@yPzLqIzGmGdGyFbH{CpEkFtJ{DrIqBdFmBvF}FhReKp]cGpRcErKsEvJmEpHkBnCeEhF}FlFkEdDgEpCyXrPaElCsI|GaG~FcCvC_GpIcHpLoq@jnA_Sx]cFlIkFbI{FbIcEdFsIhK{BtB{N`MeGrEyE`D{KlGyHxD_E`B_RnGcEjAyKbCqKbBwKz@{GXykCdCk[DgR_AwMeB_PoDkKqDcMuFuIuE{FyDmJiHmJkIsI}IgGgH{HcKmFaIsEoHuDoGwEyIqu@k{AgJuQgFkJcFyHoD{EsGiHwCmCgI{FmC_BaF}B_FeByD}@aF{@gCSkCM{FEc^d@am@pAiYj@mH?aFWoGy@qDu@kCy@_ImD_CqAcFoDuFyE}FwGmEcGwDoGuDiHoBoEwCmHqQoh@iH}RuCyGaBiD}FcK{BcDsE}FgFoF}CmCkGuEwEsCkDcBmDsAcIcCm@KqH}@gAGyAGmBKmD?wGTkD^gHlAma@nI{IdAqDNaGCkDSeFk@qB]eHeBaLgEkOoHuk@iZuLqFaReHuOsEeReEeT}CkPuAyLe@_NM{KL}Np@aM~@_OhBmJzAgHxAmKlCyL`EmLrEuJbE}Ax@_PnIuOpJgIzFiKdIyNfMkq@no@eLpJwDrCmOfJuGbDqHvCoH~BsEhA{K|A{Hj@oFNcLBySIub@k@gJLmEXiJhAwItBoKvDaEjBuF`DoFlDaIpGuGvGyHfJaCbDkKfPy^`o@uOlWyG|IcF`FuAlAcExCmBlAiBx@sG|BqCj@{Gt@qFBmESwFs@wWcF{JyAkG_@yBCqFH}D\\qIrAkD|@qf@hO{KtC{Dp@kFl@qCRqGJiFMuD_@gFy@{D{@eUsGmk@_RgKgCeIiAeDSoGAeGf@cG|@cFnAoHxCmFvCmGjEgCxBkGpGqHhJax@`iA}wAftBiI|KwHfJuFfGeD~CcJvHaFpDqIhFsFjCqGhCaKdD}FpAcJpAmGh@{JVwG?gg@mBcIQkIA_CHeGl@iLtB{CdAcGlC{FlD_DzBuAfAwGfGeGzGaEhF_HtJs{@zqAoOvTmG`ImJ~JiFrEkGlE_I~D}GdCeJnBiDb@qE`@iS|@knApEwRr@yKl@cGj@oFz@uFvAoE|AwGxCkFrCiC`BiFzDwEdE{F~FoDbEoH`KgHnLwC|FuDdIaFbMgBdF_D~JkCpJ{AhGuBvJ_CbMgBhLwAfK{@jHuAdN}AnSkArVk@|TOzUDbOLtHb@bSj@hObH`|An@fPf@nTDzMEzJ[zOi@pMk@bJy@tJ_AvIcCnQaBtJeBnJwIbb@o[x{A{k@`qC{Ht^{F`WoE`QcBdGaFfPyCxI{ExMoGrO{FbMmG~LkHbMgIfMynBtkCsNjSkJ~NqNlVsJpQyHjOuOr\\gNd[kAvCsMnZgF~Kyg@fkAkI~QgGhMoGlLaEnGuG`J{GvHcGvFgInGkDvBuDrB_JrDgGhBmH~AiMnBaa@pF_HrAgD`AyGlCgF|CkHfGiCpCcD~DcChDuEbIwC`GsBzEsDbKmDzLiBtH}AzHgBpKq@hFkAlKo@xG_AfNYpG[xJKpGGnID|RN~J`FzuBpEbjBj@l[RnSD~VQ|Za@`Wo@vUI~Bu@zQcAzQ_Cz]qAnOcBbQ}@zHmBnOqB~NsZtpBgBvK}M`|@sR|nA{Jho@sU|{AiOrbAwNh_AgKfp@wA|HmCtLmEvOgDnJwBfF_BbDoExHqElGoB~ByC|CyClC_DzBcDhBeDvAiDdA}FhAyE`@gDHqIIkVkAgLa@wGAkHr@yCn@kCx@aEhBmC~AuGbFeGxGwFfIcFrJkBhEcBrE}AzEwBvH{CnNmBfLmBtOoA|MkDzc@_b@joFeCnZ}AjP}A~MkCfRgBrKuCvO}CtN{DbPyCzKr@|ArJnTrDhJvAtEjAxEt@rDrAzId@nEf@~FhAxQ|FjhAxA`\\^xKR~L@jLUhOSpFy@lOcCr[oCv\\eCb[y@dNQrFCnFJ`HZdGl@zF~@nFbAfEzAzEzAdEtGpO`AzB`I|RhDzJjBnG~AtGhAjFxAtIjExYxAvIfBjIv@vC`CtH~GxRf_@`dApDhJpEjK|GvNt]~q@rLvTrTn_@pDdH|AnDtAvDrAxEbAlEdAdGjEbZdCjNhCtKhA~DxB~GfChHdGtO~Yht@t[nx@|BzGtCtJrAnFtAzGfArGnAlJlAhMl@xJVzF`@vMJ`LGhMc@rSiAt]U~LF`GTdHl@rJfA`Kn@lEpIjf@jApH|@bHnCnW`@jGlAnSbHzvAtD`s@`@fJzD~r@jEd`Ah@bKvEdx@~@rM|Cpg@^pHPrHDdGEdI[vHc@tFeAbHkArG{AnFsBnFmBhEiYph@uCvEcLrOcC|DuBbFqBfHqAjH{@~G}@xJeBvVs@xLqAxVkE~bAmBx]oAxSgArUYrKEdVNbJVtHz@hQ`BlQhAzI~BdNpA`FlBhEnB|CrBlBhCnA~Bn@hDd@pOtAxC|@fCzAxBfCzBtD`BdEvA|E|AvHxJ~l@zErXfBdIvBtIxC|JdFxM`KxUvMbZtBtF|A|EfAnEbAbFx@hGb@zEZ`FZvHVzL`A|]D|IEdEQnG[tGs@~Hw@rGqIxm@wAnJuAhIeBdJmBfJuBnIsFnSyF~QwBrGoBlEgB|CaBzBgC|B}B~AiCdAmD`AyCl@oc@rEgHbAgIhBwDpAmCrAqCdBuCbCoBxBsBzCaBbDeBdEyAtEcAnEoA~Gu@xGg@xG[`Ha@bMo@fZ]hSCnFM`HIrEq@|\\}A|`Au@t]eAhYwBje@UfRDtHL~FZfHh@zHz@lHbAvG`BfIrAzFjGpU~@bEx@lFd@jFT~FAfGYrGq@`HmAxHqA`GiE~O{DfM}Lh]gb@bhAsO`c@uCdH_DtGcCdEaC~CeCrC}C|CamAzeAcIlHg^h\\{HtH_EfEgGhI{BfE_B|DyApEwAjFoA~GiA|Hq@lHq@`KsAf_@k@|Ji@rHu@pGiArHqHh`@aDbR}CrS{H~i@wFd_@mJpj@}EhUkFbT_AfDsAvFwAjH{@zFs@xFm@pG_@lF[zGU|EQtM@jFJvENrDZrE`@fFrA~KnCrOvH~^vCtPzC|SjKzw@p@rGl@jJ`@rJd@zVJ`LNrJh@`|@Hb]EvPOlLWlMm@fQi@pMqBb[_ApK}@`I}@jFsAzF_BfFoBdFyB`FsM~WmE~JqDxJiCzH}@nCgInVqNf_@iB`G}BjJmAdI}D|\\eAbGwAfH_M`g@iFdUaAdF_A~Fs@jFs@zGi@pGm@vJqFvgAoA`UgAjUu@vQKjFCbFD`EPnIV|Ff@rIlDni@xIfjA`ArNb@xGhApUlAnX~ArWbFjl@nAjR`BxZpCjm@dK~_CvA`Xf@rGj@nGp@hGh@tDjB`KdAlExAzEpDjJrDjInHbOvFfNfCjIbA`EfAtFtAxJz@`JpAhR~@zR\\pJVpKr@~d@ZhXDpFb@`_@`@za@T~Q?lEIzFM`FYjFa@tEqApI}AtGcAhD}Sxl@eHrT_HrXaFfVi@lCu@zDsCrMeBzGsDpKsEbJsQrXuCdFmBbEiCfH{DrNyBxKqArI_Inq@oDdViDtQcMtk@{CrPwBhN_D|UgFve@}AzPs@jMqAze@q@dQq@nLiBlUsGnt@}Cn[kAzJoAzIoAxGoErS{X`aA_CzJ{DvS{ArKc@zEq@dKk@rNKvOHhLhA~T|AfTlJ~|@rGpw@pDt`@|Dh]jt@hzFzM`fAtFbh@jCj^hBph@bA~SvB|]hCb]bHvx@xDff@hBt_@f@vSRzPJpYIrWUrP[pMs@dPu@bLmBlReH`i@}ApMaA|OAzMl@jOzDfe@hAtMpAnMhAhJhBjK~C`LpFzNfXxo@dBpEpEtPvAdIfAdKh@jS?zGUdQ{Abv@eA`c@i@zJaA|JoBlNgGx\\}@jGgA`Ko@pKKfJF`GDbCp@`LhA|KrF~d@f@~DpGve@hCzUh@pHTvI@jKIxJCrGItEsBdrAK`XPrGTvF~@|MxMf{AlDzg@tAzLnBlLnC~LdDfN~XxeAnC~NdBrNhAbNpEhr@d@nKPhH?bHItH]bHaGtz@eL`rAs@nKIdCQzGCrY`@pW^tN|@`Mj@hEvBlL`CpKbApFt@xFR~EA`GYbHmBhVaBfVaElt@eDtg@SdG_@nPGf\\FtVn@~eA?tX_Av]qDp|@aBh\\wA~QwKd`AmGbm@eB`NwB`MqCdL_ExLmB`EeBlCkC~BuCrA{Cd@gFq@c^cJcGe@gCPoBl@oBvAeB|AgBhCuAtCoArD{ApF{@bGk@pGg@jI[`LEhILfKt@`Wp@lLjAbMl@tE~AnJfBjItCzKjGjRdG~P`C|HvBpIbG`XdJ~e@bJti@rGfc@vAtLb@|Et@xKZnHFnANhH@pJSjWeBbcAmBxp@_ExaAeF~{@}Dtk@e@zIM`HLnL|@hKj@~Dl@tCtBvHbA~B`EvIrH|KfLrNfd@ph@bG~HjFbIpEvIvEpLbDhKbClJba@|~AjC~KvC|N~@pHXzDJbDC`Jw@|I_BpHaCzFsAtBsAdBeE`DsFdCsEbAaDLyE[yNuBaFe@oFKwBHyBPeFvA}CbB_FrDaJdIaM|LkHtI{GxJ{DbHmB~DkBtE}CbIaEhLoEhMgDhIyBdE}CxEwGnG{D~BcI~C{e@nNiEz@sGByDiA{A}@_EsDaIsKeBmBuBy@mBZyAfBe@`DEpCTjDl@vCdC`F~BvC`BnBtEbEpQjL`E~CpDpDlDzE`h@b|@pb@tt@dH`LdEvF~BhCpB|B~EjEvU`Q|IjHvEnEpVhYl[t`@nH~JrF|HtIbOfCtFjElJfE|JrI`S`Qha@jDzIrCjIlClJnDnO`k@bqCvAvJhBpQhArPhCtd@vAfOfE~ZnNz|@~D|ZbF|d@bBjSf@|NFxDCbJI|Da@jJwAbPuEz\\c@lCkClOkB`JuAlFaAvCyB|EkAtByCxD{EdEoFbDeMjGkEzCcEdEuDdG{CrGkExKyEbNcF`PwLfc@qJp`@}DbQcH`[aFnVwFdX{BrKwFfXuOxs@sAnGmAxFcAvG_@zEKnCExCwJNgFB}RLmB?sC@iIDoTt@kEh@qDx@qEpBsTvL{YjPsa@dVk`@`R_EdBe~@z[aEvA_KnD_HtBwIrBmIzAcNtBoLxA_TrCa}AxSgpBzWw`@~F_SzBsDPyPG_Hy@ua@sJuXuFsGmBcD_B{C{ByDwDeDiFmCeGmCuImByI_BiLo@uGo@yNs@cQq@cOaAcNkA{IkByIiAmDgBeEoBqDaC}CsBkBgCgBgCmAuCu@qC_@_Ii@so@wCm^qCqYeAaDCsGX_\\jEqEJgESsEw@_Bi@kEcCcEoDsOgPoFeEuE{BsHeBwT_DaQwCuWsFqOiCgG]cKEopAfD}OGuNc@yF@gJbAy]pHgKjAqIV{PY_i@qDyGG_HGqKl@eKtAqNjDgJrDaDtAkWhNifAtm@wMbFwCv@eGv@qK?qMmB_EqAkHcDmHwE_FeEqGiHsFkIoFoJec@y~@wGeM}Tw^khA{fB_FuHoF{HkB{BiCaCeC_B{CyAaDaAuIuAeDUmI[_KCmJn@_j@|MeKvBcF\\sFTqFCuE[qDs@aDaA_DkA{BkAwE{CkGoEsLoJsWoScEkCeCsAeCw@cCk@aDi@kD]sFWy]kAkPg@}G@wGDaG\\cHt@oEz@uDlAeChAaD~BoCzCsB`DwCrGoDjJ}IbWeCxGqBnEiCzEeCdEyDxFiKzM}RrUgh@tp@ab@bh@yG`J_E|GyDhJ{CzJkBhJ_BdMgAnOa@|RF|Rn@rRlC~d@XbOQvHm@|Ii@`E}AhHiB|F}AvDoBrDcCvCsBpB_CrA}Bt@gCf@}CJ{FFqFHwGZkFZmHj@eFt@kKjB}VjFyMfCwIjAuMhAig@zD_IZ_H?uMy@uLyAyKsA}LeBuEgAiHwByNwGuZ_Pun@m[cDkA{Cy@gC[gCE}CNsBd@yCdAmDhBaRtKuDlB_ElAgEb@uECaFe@qEoAkDcBmDkCaDqDsMsSoDsEqCsCyCmBcE}AeFu@uEYsDKmD@mEXwDp@iD~@iDdB}DbCgKdImSpP}DpDuCtCiCnDmCnF{AvDmBfG}AfHyAdJwChSqD|TuBpKwBpHeE`LyFdL}HtN{HjLoGdMmHjQe[fs@}Svd@wGlMeKfQeKzOeKvNkVnYeGvGgHbHgGxEwN`JyFnCsE|AaFjAoEd@}B?aCG_CS}ZqDuLkAqF]mFMcFB{DLwD^iEx@{EpAoGjCcKtHkFdDuEjB{N~DmG~BwDlC{CfDwCfEiDdHkR`h@{ClHwDnHoEjHuMzR}KdOqEdEyDtBmn@pY_GdCiDx@eDTc]Jkh@vAsNBcFMuEa@qVmGoFeAyFe@gFV}El@aG|AwFnB}EjCkFpEwDzEqDpG}DtJaC`IaDtMmDzPaCzM{AzLy@fKo@bNe@ll@q@d_@w@fNyAbNoC`PyRxw@mXflAwQnx@yBjKiBpLyAjOk@nNWvQOlSe@fPsAjQgBhOcGbb@oCxPmH|a@qBjO}A`PeDhj@q@pNWtPHhPTjRfAx`@lF~mARjOQ~SoAxd@SjQCfRl@lnAXxUb@tTl@tQ`C|e@lB~T~BzPlD~SjNrx@fFrWpDrUp@`JJ`Oy@dNkBjLmD`NsQtj@mEnNqE~OwK~b@cFjTsDjNqD`KoExJaP~\\wOpZg^jh@eOnQkO~L{RnNqTrPcTjSkaAfaAcJ~JeEfGoEdI}DpIwE~MgEvNsCzLkEjVsNb`AiC|MiCxK}ClKiDrJcFlLwGfMeFzGgJpKwe@zg@cmApyAyD~F_CrF_C~GqBzJkA~Ik@zHW~KNlMh@~I~@fIpApGbCpI|C`JhJdVxCzJhBvIjAvHx@bI^tIL`KOhJi@|KeAvJkBhKeCjJyC~GkDzF{C~CuDvCqZrNoNjJ{FvE}EbF{ExFeF~GcDlF{OfXiHtOqEjMiGlSkR~t@_Rzq@yG|SmQjb@yKlTmK~PeGlIsOxPoLtJ{QdMeLzF{pB|u@uh@fRiJtC{HlAsOj@kK[wKcC}KwEshAel@}EcBgG}@yHBiLn@eJ`Bcp@lIew@`JkIZqHg@cS}EsRyEkMiEmJ{FyJyHwQgQsKyOqIeQ{Pk`@yY{s@uM}Z{HiS}EuJkEsFqEaDcD}@gDGsEZwDlA{EdB}KjE{E|B}CpBuCtB_D`D{C~CkFzGuKjNoIpLsS|W}C`Eq^pe@eQfUob@ji@uDrDqC`CgDfByCtAyC`AgDr@qCXiCF_DO_De@uEqAcRkF_Di@{CKqCP{B^}CtAcDxB{KhJaG~DmEfBkCp@aIdAs\\p@aKh@mIxA{FrBuMnFmOfFmInBcHl@aI]qj@qL_Dc@kDg@qEKaH`AmEbBaBhAeDzCaBxBcDtFqIzRcCnEsBjCsBhBqGzDaGfCuCr@iCZwCD}DWuGiAuUeGcJc@wEXwBb@kBr@kFzCuFnEiIrIuRtUmCnC}B`B}ErB}FjAaQxBiIrAwHTsEo@uHeCiXcKkGuDeDqCsC}CyCoEkDqGaS{a@eD_HoLgW{@eB}FkLiCkEsCiDyBeBiCuAkC{@sEs@cFAcBL_AHiAVmDt@sCbAoSbLmE|@uEF_RYcFs@gC_AsKcHkHwDwCkAoEs@gASgOEeGX_Fv@uCdAmDpBkCtBuAxApFrHpDrDzB`BrVtN`EtChA|@jF~EfDzEhBxDxAbEtAfFdAjFz@hGn@|Hb@lKHrNKzS@`MLrIf@hKxAzLdA`GxCxLrHzV|AdFzBhKlAdHj@hEr@vH\\dG^nJTlKHxKVt`@|@hrBt@jsApAfdB^zRTtEpAnPdAjJlBpMfC`NlA`GjE`QbSnq@bCtK`BnLp@jH\\xFVjGNdPGdQmAtaAK~LEdGuBnpAQdTBtGPdIv@lKx@jGlA|EdBtEzAtCjBlC`HvIjj@po@zKpMrJzN|BjEjBpE~AvFf@`CdAhHXfDj@tNVpLhEbbC|Cl_BVrHb@nGrClXfBxMhAfGzApGvHxWlCvLbB|KxEz`@|B|NhAtFnArE|AnEtA~CvG~LxB~EnCnIzCrMx@rFv@dHh@jJjBja@j@fIlAbMbAlItBtMfArFbCzJxKta@~B|HnCjIdGzOv[lt@`EhHnOlUnFrKlUnj@nE`MdCpIhBvH|EhV~CbR~Lb{@zCzPzBtJlBlGlCrHhKtTtChHtEvNnIdZ`HjSjHbP`A`BrCpCz@tAbD~HhBvGzMjl@tO~u@jDnLlGfPlR`b@nRl\\|A`DrCdHxGdSrVtx@hP~g@~DdL`Zdv@tEbN~AlGfAbFvDzV~ApIpBpHlBxFrElJjB~ClHnIpLbLfCbCzCzDrc@|o@`\\~h@dDdIdBlFxLpg@lBpGvFjPnRvm@vIrVjXdp@`MtXnCfG|b@fbAfGjOnRpe@~BjF`IvNdRlWrItMt~@j{AjFxHzUh[|LrPhB`ChBdClB`D`DvFlB~DlFtMxFfPfN~b@lRro@xCfJhIbU~AnFnA|E`AxFbA`In@~JX|LBbI[vOgAlXkGdqAq@zQYhT@tHPrL`@rKd@tIdCnZxBbRlGrf@`CjVr@|J|Cvk@f@rFn@|EXxBrDnS|D~Nld@|uArg@xvAxJ|YpEpO~Mhg@vSpo@pQdl@|FlSvDxN|BxK~DlTr`@jzB~BnNlEv[nCtVzAzO~Pd`B|AfSbAnVnBzk@h@|KZfENbBfAdL~@lHnB|MjH`d@fBrNvCfYpIrdA|JjvArK~zAfPj_ChExk@ra@~~FjQtlChEjx@vBje@hDfz@|E`xAxQ`gFtDbiA|ChtArH~cElIxmDLrO@lZm@|p@qAjw@{@~Xm@dMoLrjB_Evr@{HtnA}AlP{AnKoAnGuA`F_CvGqBpEmGpKqEbFcDfCyH|Dyc@xN{CjAiD`BmChB}ChDuBrD}ArDuA`FsCpNw[~cBmDjPkAlFsDhO{D~MaDtJ_DhIeNvZwEpLeFlOiFtR}DxQiCdOsNriAiAvHgCjMuCxKmEbM_F`L{[xm@iFrKwEhLaEnMgDbOmChQ}A~Oe@xH]vIU`SDrJPlI^bJh@lIj@jGhAxJ|AfKzBhMfYnwA~AdJlC`SxEtf@`Dl\\dAxIbBbN`QvfAxF~]dDvQ~DrR~M|j@|DnR`C`OtPhkAnBlKxCdLtAdEzBtFdCbFnClExe@hk@jQ|SbFhHjD~FhErIzDlJfDlJjDnLzBdJ`B~Hji@ltClZz_B~DjQzTbz@dC~KxB`NhBtP|@rNb@zNHvMKhLsBpt@oBjj@y@ng@aAdlB@d\\^jT`AtS|ArQzA|LtAbJtAzHlDvOpEpPzV`|@lO~d@pD~MrDlQ`Ibi@dB`KpEzRp@zBfF~M~J~UpInT|GpSnGhVdGfXdXfxAtGtZrhAfpEvJp]dOvf@xj@vnB|Kba@xLje@bd@piB~E|ThUdhAbd@ltBzEdV~DpUfBxNjAvLbDhe@hSjeDxBpb@`@hRr@vt@lDtfGBxI\\lfAI`OWjQOnKwAxi@e@pZM`TB`Kl@jSd@rIhA|LfBzMrEfVzuA~~F|DhQlDdR~A~K`AbJxApSf@bKnAb[|@jYb@hZ?vXs@pQaBvL}BdKmq@xyBaZ``Aqy@bnCk~@~xCgF|MwSjf@eDvJqBhImB|KaH`g@oBlLaD`NwI~ZcChKqAhHgAlKe@pM@dJRrFPbG`C|b@RbIArHWdRQpVE|k@RfwAKlROjDm@tIeAjJyAjKwPdeAqDbR}CjLyCdI{BnE}DjGaJfJi[pWiHxGiDhEeC|DgBpDmAdDiArEsAxGwBjPoDz]m@zDu@hDyBzHyBpGqCbH{DbJaChGoBzFs@pCy@rDo@jEg@bEe@jFStEEbFFpFRxEZrEh@zFHv@vAxPhCzQdBxNvA`Nd@rHXnHPvHDjHKjIWnJa@xKkApXOvAy@rHcAzHwA|HcA~E_AzDoA|DmAhD_BnDiBnDcBnCiDxE}EpGqRxVub@pj@gJhLuCvCuDlDuDzCiGpEaHlEg`@~TkI|EsQvKuNjJcD`C{BbBsGdGsCdD}ChEyDjGoExIeGrMaJhRsItP_GhJcIrKkEbFuGlGoH`GcCtA_B~@mChB_EdB}DpAmDv@}C`@_DFuDO}C_@oBa@_Dw@cr@qT_MyDkG{AaIoAgJg@gICaJp@cDf@uNtDkBn@uDpAiB~@eFxCc[bViRnNsKfImKpIgJbHiSrOgDtCqC~CqDrFoAjCcBvEeBnGqDlPiCnK}AbFuD`J_GvKcKnOcHzIqEbFqFlF{F|EeNbKoJbFoHvC}JhDuWzGsCv@og@|LgI~BiFlBgJbEuK|Gg^jWmd@t\\uOrJgUnKgQpGwWtJmQvGgf@~QgXjKuNxGmG`E_F`EyJbK}CdEsEdHe\\hj@e^hn@mM~TeEhHgFzKkDpIqCfIuC`KoCtKcArEsAvHsJvp@wDvXkA|IuD`YkXnsBgAfKgA~Lq@hK[zJMlIOvY]`d@_AduAi@h[u@pQgCp_@qEtd@uAtKiBpLwCdO_EtPqJh_@_Mje@uCtJgGxT_C`Hk@bBsBrFeBnEqD|HiCzEeIzLaHbJaFtFuK|IgIpG{HpFmEnDaDhDmCpDkE|GeE`JsFzMkR`i@{ApEiJjRaDrEuElFgGxFcHnEwVnKsC|AmEfDmE~EaFbJmE`LaErMkLfb@_EtNiElOaFfPaH~PwFjLaDtF_FbIcCbDcE~EsGvG{_@n]iMdMkEjFsKfOoD`GwF`KaHrNaEpJsD|J_ExLgErNsAvEyPpp@aGjVkClKiCnJkDxLsFlPyNx_@iFhO_DtHcB|EyBxG}BtGuBnIiAxE{AzG}BfLoDlRmHva@gHfa@gHpa@_CtMyDvS}ClMaCdI}BrGeFdLoMpSc^ph@uwB`dD_H`LyC~F_FrKu@vBeErMgBlG_DxLeKzc@oDpM_DtJuC~GuD|GiUz\\eFhKiFzLkFrNoMh_@uBbHmEfT_BzJo@dFqEt`@kAfHaCnJqB`GgB~DcDdGmQhWsGrIwG~IkQtXqs@lqAoWjf@oBlDs@nAsKtRac@zv@wMvVeC`FkKvWsKv\\qPjn@of@lfBgDdMaDjMwA`Iw@|Gm@hHYrGS|IA`GBtEPjGZ~Fd@hGz@bI|@dGlCtM`GlWnG`WzA~FfCpL|BdMnAbI\\lCf@`EdAzKxCfb@rHllAjQzkCnDfb@~Cx^tIt`A~PdhB\\nGZnMKrLq@hSwAvWcApKoChQ{AbHaB`GeFzSsVbiA}CjMcFnPsDpJoA`C}CrEmBrBmDnC{UzMeJbGqElEiCdDoGbLuEvKuEdNcEjPuCzOeDbY}RbwBqFnl@{Ffp@u@vKiAzWoB~v@]|Le@|I{AxQcArHcB`JwB|IaLta@_BpFs]~lAuTdw@yr@`cCoF|R_Jh^gG`XoFzW_B|IiC|PeBhO{KzhAkHtt@ag@f`FyGfi@iCrOoBrIcBzFuBfG}DhJgEdIw`Ap|A_I|MmDxGsEdKgB~EaDpKeHzWehAdjEmCtJ}HlWkGfRkN`_@qIbUy@zCqAvGyAnMm@xK}@~TqA|c@AnMNxE`@rFb@fDpBvIpEjKxKbSjDdHtDtKfDdMtB`Mj@fFr@xKdAzWLrCn@lIv@tGpBzItBbFbCxDvCtBfDz@xBDbDQdFk@te@mI`FOjEh@xClA~DzDnNzRvDxDnDxAtDZ`Dg@rDaBfDgEvD_JfD{JvMsc@bXk~@rQ}q@rE_P~m@unBdXg|@rBqFvAyCr@q@x@q@p@O~@@bA`Ah@hAVtBFpBa@tFoAzFcExNuAjG_CbPsAlLeVb_C}AhPgBtUs@nO_@hQHlZZrW@nPoAdbABhf@KrQ]zOq@|LqAzMqSl_BwBjMiDzNmKn]y[tbAmC~IoC|K}Jvd@eHtY{Qho@oMbc@uC|IsAnDoCzFiDxFo@t@}D~DsRnM_DjDoE~G{BvEwCvHaAbDiDfO}AnJsAbKeCzTkAjOg@bJQdI?lJPjLX`I~AdTlAvKt@|ErBxJhCbJrGxQvYnt@lMl\\|Rvg@dE~LpAfEjAzDrDzQhBlOnAtPj@lNP`KBbSQ`RwD`zBHvO\\hIr@jIvC~N~BbIlDvJfFpKhRx\\tBvDjGxN|GlRxFzR`EjOpb@nbBdDpNhD~QfCrOlGrf@bMtdA|\\hrCj@bFhIxu@nBpSThDb@hGf@bM^hUJnOM`W[rNUxH_Bv]cGz~@}BbYaCbWuBtRiAvIiCjQiDxRyFtXmExPuGpToCjIkJbUoEzIoD`GyI|LuExF{DpF_J~MiD~F{CdGwCvG_DfIoHzUoLvb@oHn\\mEnTuBxMkBlNiAdM]jIG|DElIPfJf@hMZlEl@~GvBfP`A|FfJvb@zW~fApQbw@bJdc@dFx[fAnIx@rGrBhTfDhi@|Ddw@l@jQb@l[Ijm@B~SIpRFpL^vMz@jJl@fEnBfIvAxDpDdHbFnFjLbIzAzArC|DnBhEfBzGhA`I^bERtDhA|YrAzOzAbKrDbP~B~HtJfYjCnG|@bB~BjDpAvAdBrAvBbAfARbDCvN}B~DStDLdDdA~AnAtBpCt@|AtBzFbCrIlErRvDpRpAhKl@hIr@fSB`MJbd@^nMlAlSdFfn@NxCR~KMrEk@vGuA`H{BbFoA|BeBvAuDjAqB@wBc@oEqBuMeJwDyBaEmAwCIcBVo@ZqClB}@fAoC`FyBfHgAzJWjG?~DTxHj@`HfApJfAnH|E~XrDjO~F|RlHpRtCfJ~AjIv@lIB`DKxGs@lIw@dE_B~EaA~BmCdEkLxNuA~BqB~E}@tCc@tB_AxJKvDH`Jd@`GpB|LnE|Tv@|Et@rGv@`Nj@na@d@xJvC|^LxFCpGOxDi@vFi@rCu@vCeAlCeBrCoArAuAvA_CbBkBx@}Bx@{NjDwDbBeA|@gAxA}@rB}@vCk@pC_@tDW~CIrD?|CLtCbApIr@zCdB|EdCpEnOpTl@~@bBrChDpIfAtDjA|Gr@xGt@hL`@pQNzP\\np@In]q@bc@iAlXo@vIyBpSqDtT_DfN_CvIyAfE}CfI_BlDyCpF{GhKkC~CaBvA_BdAgEfB{YtFsMjBcEv@oHvBkCfAeDvBuB|AuErFsEjHmE|IeGxNqFjP_FvQkCtNs@pE{Mt|@gOh}@cAlIw@|Is@bM_@bMaA~h@sClrAWxRuCnzAkB|u@k@l\\KlFoA~o@QpE]jEm@fDiAfE}@xBeAdB{@bAqAv@wBr@wDh@wN|DmQlD}ThGcJrDuEpC_HdFwK`K}H`K{CtFkEhJuF~JiGdK{QtXkIvOoEbL{C|KgBbJ{@vGo@xFq@pK[vNRlM~B`k@d@dRlCn}AXrXC|Ou@r`@e@z_@ElPJ~^IhQYtOa@zMuA|QsAvJyKzl@gCnP_AlGo@vGo@dIWrIAvITrOnA`s@ZdUj@pg@@jLIvSMtHmAv_AI`HJjKh@tOd@jIz@xLxHxz@~@~IvE`a@vCxUpCvRjEnWtF~YpFxWhFxXxDrWdAjIlQnzAzDnVvKjl@nF~RrC`JdCdGzCbGrDnGjK~MnEjEtDzC|FtDnRhKdJpGxC|CdHdKxBdE~AdEbBtF`BzGrClOxBbTpAxWPnTQlNu@lQm@xJmAzMaJfy@aI`w@qJjz@iA`IkFhXyF`T_BfFqBxF}GdPkO|Yc[tj@wE|JsB`FaEfLwB|J_@pCq@xHg@pNw@p`@]bGa@rE}@vFcCjIsAnDoDtGuHlIgJlIsXdSyF~F}DbGuF`LsAbDsUpr@eA|DyBbKyAfKo@zEeIt|@eCjSoBnLqBrIoC~Iu[|y@ka@lgAm\\r{@cI~TaRnf@m\\b}@wFdNoIzQqSt_@gLpPcIzJoF|FwMnKe]fSqKhGgA~@qBlBuC~DoDxG_AfCoBnGyB|Iw@xDeAzG_AfIg@pGkBd[yZrnGuAxUg@rHaCvVgDrViChNwCrLoBzGgAtC{DtIoDfG}AzBsHrHeCnBmPrKoFlFsAdBkD|Fq`@~|@g\\ft@iDhJmDxKoFxSuYhnAsBnLoAxK]fEQjFOrEA`GRhShAfg@@vQg@pL]nDq@bE}AzGqDfJyEhGeJrIyBfCmBhCuAnCuClHcDpKsLvb@k@tBmT|v@_Mle@m\\jtAsCjK_B`FgArCiBfD}ApBqBnBqC~AsB\\_EO}h@gUkLsD}Dk@uCEuIlA}DrB_CrBgBvByEdJaAjDkArFy@pFm@rFc@vIO~IU|u@a@bMsFtjAo@nS_FlxBwAbi@c@zKu@nKyBrSoCjRoH~c@uAzK}@~KUfG{@~k@u@vPsA`TYrHCdGHrGTzGzDdd@f@|LP|ICfH[bLi@fKs@lJmApKcCfOyOny@sB`MmCdTo@xIUzGKnRL~Kv@dUXvEfD|^h@rLGpJ_An[GbGVxKTpC`@vDvBtLxCtLrBxFrGlLlAdCr@tBZxA\\lCLpB@|E]lDY`AgAfBsBtAoC?aB]wEkBeO{JyFiE]S_BGoBfAiAnA{@fBe@zAqAhGc@jDo@pJIdDCrCLfMxA`j@v@|a@|@ro@DdRSlHcD~g@_@xIKrH@|P`Bbu@DlF]~M]bHa@lGeAvKcBnJ{@pCq@lBoEzHuLbPcBpC}@bCi@vBWrBSfED~CN|Bd@`CrAjEpGjQjChJv@jEfDdUfCvT`D~c@ZlBdAnCt@`AjAh@f@?~@a@n@o@h@cAn@kBh@oC^yCPiCHiDe@md@@cEFwC^uEn@gGrAoLzFkq@ZiBn@qB|@mAz@Yj@BfAt@`@x@^~ANfBJpEIfJQhVJpGRrTb@tRdDxsA\\tKf@fKf@jFd@nCjAjFnDhKhAfCtAxB`BpB~BzBhFpDzOdIzJdFlCvAvi@vVpG|CpZnNdXhMvTfKbXlNxDvCpDzDxArCpB~DrBxFjBdGfD`Pt@dEbHbd@hLlu@tCbQnErUpD`PzCbKzJxWxFpPrBfIXdAzAtJ`AzKXvIKfNShF_C`XGp@{Pb~A_AfJy@`Lg@vK[~TFvKZpOf@nKnA|O~BpSnNp_A|Gjd@vM|}@fIxk@pDvYzAxNr@tIjBv]\\jRHpNUn\\{@zWiBle@qAzj@BxETdEb@tGbCd[RhBZ`Br@jBr@~@~@l@~A`@~ABhCo@bWsKrI{BfHk@nBGdCFfBXrBx@rBnBlBlCbSb`@bPt\\fCdGnCpHjAvEp@~DXlDLlFCfGO~Ea@zFeAnHeBfJoGb[uId_@aBfJqHjh@{Grl@w@rGkDz_@{Dli@e@|SCvTB~Ff@rN~AxQnCnQvAzHlF`T|@hChFpNrFfK|HpLxBhCnBzB`JvHjJvGhEtBfKtDdM|CxIz@nFP~IKnc@}DnESjBTzC|@rClAlFnEvJ~LhGxJzYbi@`DnH`ChF~BxH|AzHdAjIp@nIh@fMZlR?~O_@zOgA|X}AjRoAnJmBjJiC`KiRhn@oChKiChP]hFObIDrI`@zMjBvTz@hGjAfGnB|G|CbInD`HvCpE~BpCbEfDhDbBxEjAnDV~DKrDi@vMmFpX_OxJwExEoAzBK`CD`Cd@vB|@vBlBbB~BrB|E|AdFjG`YjBnGzB~FhAnB`C`CxDjBpDf@tAGdDm@nN}EnBc@zDIvBVvHtB|HbEpCrCt@hAx@vA`BtE~@nDz@dFlAhM`@~LIvLQnJiBbm@cC`_AeBze@aB|ViArM_CtPoAtGoAnFgBbGoDzJ}FjNgChFoKvQgSlWkd@xg@{E|EoGrEsCjAgEv@kE\\yJC}Lq@oEP}Bp@yAt@kDxCsAjBiCvG{@lDg@bDy@fM{@`e@WfHa@tFo@fFm@nDw@hCcAtBcBbCgBfBsR~KeCtCsAvByB~Fu@jCuBjKgCpQsCpW}Cp[wA~QUhEMtEBlMFrDh@|J~@dJnClQvFlZ`ElVvBtP`BjRp@zM`@|V@`\\ObVkA~^wCjr@qDlx@{NvxCiEjaAQpEYtGcB~b@cAf\\MpNE`Xh@rh@^fRdBfn@nBha@pCxd@zC~c@hGbw@`A|JdD`XnBnMxB`Mz@vD`BnHjCnKtCdJzDfK~CdHjCzEfGhIdE~DtExD|QzKt[fPzu@r]h{@~c@nYhPlRbNhMbLbG`GnMrOzCpEnKjSnLpVf^|w@hHbLlFpGlGlF|FpDvGvCrI`D`M`Exc@dLjhAvX`}@zTzD`AtJrBb\\fG`WdCr^lBzK\\xe@vC|Fv@lFjApEvAjKzD`RnInO`HvAp@pQ~HjC|@vEdAxIr@|j@fA~E\\~B`@vBn@dCfAnHdEzFxDnEvDd[dZtrBpqB|e@vc@zPjPbFfGjC`EfBdDnFzLfGhPv@lBbFhKtCtE|AlB|BxB~A~@nBt@nBh@vBXbSxAjWrDzFBvBOtDg@lD{@fEqBvFgDrHiF|SoOvGsDnDuAvF_BzIeBh]}FfQiDhJ{A`Ge@rMc@fN@nz@rAtb@h@pNFvOXzKZfHf@|R~BxWfFfQrEfFdBfFpBjGtCrLjGtNjId]jTrXrQrq@vb@pn@~_@jQnLvKvIhJjIpNhNr\\|\\fAfAbHdHxmBhlBvn@dn@f|@|{@nCxCzDzExAxB|CvE~EpJnCjG~CpI~CxJ`A|C|A~EvAdEvArDjBbEpBfDxB|CvFlGzCzCzG`GnPrM`b@jZ|JtGfIdGvFfErGrDtEnBbI`CnK`BrTtBp[bCnU`@nNS`Mo@zFg@vQgBbNgBpIi@pECxHRtRrA`Fj@nGrAjE|AlCnArDvBtF|DrHlGfLbKrB|AdB`ApCz@fDf@zEEnDm@zMwCpG_@xG^|FrAdFrBpDtBdClBtCnCbBjBpEdG|KpPbH~L|DbIvDpIzGxQhCpI~A~FjEzRfChNlDfU|@`HnAnL|AjRn@vMZ~LFxGAvHGzE_@|NmGlzAsBlh@k@tLgAdPqAhMcBbMmAhHiArFeKnb@eD|NeCrNsAzJ{@rHqAhPw@xPW|Km@p`@s@n_@c@pQ]~Jk@xNs@`NgCv`@wBnV}BbUgCpTmBnNgCxPoC~OwD`SwFnXeEvR{Nlo@oPfv@gDtN{Qhw@qZntAka@bgBeq@fyC_Qnt@wHnXeDhKcGtP_FrL_KrSgHnMiPdYiz@ztAyGjMyJjSoQlb@{CrIwBtFeJtUee@hlAeGxOeTth@cIxQwFfLuHfNoN|Uwe@~u@sSx]gGnLwChGwD|I}EdM}EbN{F~QunAbnEePhk@uRvq@wTpv@eb@bzA{n@lyBgHhVgE|MmCfHkC|FuCnF_D`FoHpJ_XjYaHlIoCpDiCrD_GhJuCdFmFrK_EdJoCdHcC`HkDtKcClI{ElQoWdbAiq@|gC{DxOySjw@cSlv@}BrIaW``AaNxg@_Jn]{F`TsFxSgLrb@wFdRyJnWwS~`@qMhSgf@lp@mWt^wOnXcWjd@yTjd@kNt[qQja@cKlWkJxW{IxYcGxU{BlNiCrTkAbVs@nXMb]Zfe@`@rt@d@rl@KpE]`OkArTqCb[aCxRuEbUmCpLkGrNgH`NkKbMcMpJsN`ImwAfs@a{@ld@ok@b[uPvHoLdCwN^{a@y@cpA{C_^HiV~@g\\zDcs@fKev@rKogAzO}NzBaa@vG{cBlUq_@zFwO`CyPjC_]tFcE~@oKnCmJ|DeJ|EoP|LmKtJsC~Cm[fa@kHlKeOhVyIdPyOb[_NpZaTlh@yRtj@yJlZyNzf@sLx_@aE`N}FbPcCrFuCrFeChEkCxDmClD}CdDwCzCuDvCaEdCwDhBwPnGmd@|NwRpGua@fNuJxCm\\pKk]vKeBj@yqAdc@_IlCce@lOav@xV{}@vZwTnHyVtHyLjD_JzBuK|BoKlBiJzAkH|@}Hd@{J`@gKJmVa@kMo@wd@}DmJsAm^iDqSkCgEi@cFk@iFc@sGKcGRcJp@sc@|E}QjCiSfDuGlAkIpBaHrB{FxBiFlCkR|KiTlMcl@z\\mx@fc@eh@fYsc@xVqXnOkL`Ha\\rQkL~GgbAti@iz@re@qR~JeJnGcKdIiFhGyFtIwDzG}DxIiI`UcDpJmD`NuDdPsCbOgGj`@_X`mBaK~s@wCxTgBrLwGng@aBtN_Fr^eBxKeAfFgGdVyBlG}FxM}Zrj@mDjHqH`QgDfIiNr_@}Lv\\wP`d@ef@prAeI`T_KbV{DhIkD~GsK|Q}ArBgJxJ{OfNmZ`U_PlJoKxF{TtKu[zN}k@dUeHnDaMlGyJ|HgD`DmIzIyHbJwRnUyBpCeGhHqFdGoHzGuHlFcExBiEtAiGnAoFr@eFl@}FReGJoHBoP@cm@q@sAAef@g@qIJwEPuHt@iJlB{Bh@u@RkCp@yA\\eAXcHjCeFhCyCdB_KjHiKlJwUnUoG~EoL~G{`@~OmRbHis@vVa|@d[u]pLkj@dRwPhFiOjGeGxCcEzBsDhCcCrByPhP}NhOah@bi@_F~DiEtCgFfCqGbC_UpGwy@`Y{ErAm]~GmZnF_Ed@qI`AuObB}BToV`BsNrA{JjA{Ft@iFz@wIbBkJbCwM|DwJfEuNjHk`@zTuJvGqMxJcK|I{OhO_PzPiHbJ{JlNuKfRsCrFsCpGmGjMc[vu@_GzMmSfg@qIxQgFdJgEtGcDzDuFxFcG`FqFxD_HrDcF`Ckn@nWsq@lWiMlF_VpLyUtMyKbG}KhFcIzCuNpDoPnC_L|@sUP}LI_L_@qJk@sJmB_PuDcSiEqJ}AsEm@mCYcF]wDSgMu@oLu@iMWoLGcKVoJNkN|@_LdAkOpB}LpBeRjEeLfDkKtDyTtIevArm@}n@fYi]nNoPnHuJpDaEx@eCNaERcCM{Cg@sDiAiRaHiDaAkK_BuHqBqAc@_HgE{UaWaEwDkKyGaF}BmM{HmVgQeQuKwFeFgEwEcJgLcE_HaJwRgFsMyJo]yDaJqCoFy^_h@qFwFsFkE_[aQqLeI{c@_a@{DoCyDkB_PcGsCwAsB}AoCiC{E}EaE}EeJsNuCkFiCgEqCeDqC_CkB}@wBq@qBa@_BGcBAaDRkGn@yOzC}Bf@yBl@sDpAcGjCuC|AmCfB_E~CqDhD{I`KcCtDyR|\\kFrKmSf_@cF|JuDtHaH~OyDfJyBzFaC|IaBjHmDrRkAxGoCnO_B~ImKzo@{@|FoAbLi@pG_ClXiEjq@uDjf@eDjXaKrn@uBrJkGpT{Kh[mQ~h@uCnHqCbF{D~E_LjJsEvCkExBqDjAyEbAuObBkFTeVZoFIef@mCkPGcRv@wGb@cIx@eH~@gQxCiDT_E@cFMyGe@sSuBgO{@o`AoDoW_A{\\gByb@{CaCSmgAsKeg@eEeq@yDkq@yBiq@w@kq@Hiq@jAe]lAc]dBeg@hDcq@pG}s@hJyKjBwKbC_N~DsQhHaNbHeg@nY}PdIeIvCiI`CkIjBqK~AkD\\sCP_H^cGDsFIgHQ{F[{Gk@{LuBoIsBaMyDoAc@wNeFmK}CkFqB{EmAwTeCsKq@yIQgLp@gXzCa`@tDw[pB{EHiQQs[eAePYwEBgGNwEb@wFlAsFlBiDzBuBbCaB`DoC|G{BrG}BzHgN|j@eElQaBjGmBrFmCpG}C|F_C`DuBrBoBvA}Bz@uCn@cDVkEF__@a@_z@cEcOI_[]gRIuHCuTn@gEGsHW}U{@uLC{LA{ECsEO_L_AeGaAiFkAgJsCaHuCaIoE_}BozAuWsNyPaHsPaGwN_D_SmDetImu@oZeB_QI{RtAmPtCiUnFu_@hM{NzD}Cr@cFz@kD^aFP}DKuGa@_Jw@uIiAodAaO}\\_EmKm@kl@uAqa@q@iNCyo@VaHEcHYsGk@smAiQgNgBiMmAmTsAsXmAyaAkAkWOsPOuQSoIa@gLw@iJ{@}IuAo_@{HsEi@kF]eIAgIR}Jp@wm@hH{^|EcEXaDB_Xc@kJc@ayAuJii@{DuVuAcPe@uJCel@FuIOeEQ{Em@}RuDqGaBeOcDmKkBqKu@u^fB}SReS?ea@m@qW{@gEAkK@_JDsG@cTCkMM{DSgDWoY_E_MiBoTyDkFoAuF_Bmb@_RuW}JsEoAuEs@iFe@eH_@cGK{GBgKJaNv@gQxByMdCaj@rOkW|FsKfB}Iz@cF^qHN_EIiDWg^iGo[iGcW}E}BWwKoBqWoEo@KsF_@kH]oKAeSt@uCZsDd@oSvDa@FgGhAs@LcB`@kEdAo\\`IuUvFgFpAsA`@}MnDkq@~S}NzEcCr@cQfGgGzC{EbDcDxCeAdAuApA_DjD}BxCiIdL}Zdc@k@|@e@~@e@dA]fBYnBGxB?nCNdC\\dClHz^|@fEpOft@`DjMlDpLpBtFz@|BdDlHbAzB~BnEjApB`AdBjEdGfFfGh}@d}@vFzG|BhD|AlCdBzDtEpLv@dCnA|D|CfMhCvNp@~ExAhMxExe@tAlLbApIhE`[bAtHvJtr@hEz[fj@t~D~C`Sz@hEfBjHhBnFxIlTrCbGfi@rcArRd`@zFhMxB|FhCfIpBtIhBnKbBfPl@`SL`KApIUnL]vH]zEg@hF_AzHgBdK{A~GcBpFuCjI{CrFwBjDgCxC}BtBcDdCqC|AiC`AyBf@iCZmCB_f@[_U^sKlA}G|A}FnB}EbCqBpAyItHkL|NoIrPmJbR_HxLiC~DeGjHsEbEeF|CeIzDuIpEyCpAgDjA{RbF{Br@qIxBkGvBgGrCiCnBeCtB_E`FgEvHgBnEyAlEmApE{BtL}ApMw@jKi@zLQvGBhNr@bNj@xFhA`IbBbJrDlPtDpNzEbPl`@rmAhF~PtEdQnBzLTpCTdHApEOlF[lEo@vF{C`OgMre@kAhF}BnNk@|F[rFQbGClNJdGXvGh@|GdB`OdBbLnCtOnG`\\~DxQdDbMzC`KbJlXjGzSdD`MrLpf@dFpUjCdO|@dHfBzP`BnXt@fZB|NUjUUrK_AnWo@rKsEvo@mAhUO`GAnNv@ve@r@rQlA~Un@hHnBdO~A~IlGt[nL`m@fFxT~EdQvVxv@|CbLlBtJvAvL^nE`B`b@fBjm@TdSAtI]~SiArV_Gtu@oAbUa@zX?jLt@pTjC|a@fHh~@dPtlBt@bKfAhYPpJN`V?zGa@xXg@zKi@zHiCnUoMvu@{M`v@sCpSuBrQ_B`Pq@nKWpGiAr\\YzQGpSZnv@TzXb@d\\b@bR`@dMl@lM|@~QhClb@hAfOlBvSbBxOdB|NrBnOfCbPtE|WtEdT|Ht]v[tmAjFjSdAdE|EhQx@vCpGxUbIn[lFzVxBvLbAzGXlBrB`NvI~p@hLby@pCfTfEhY|AfJnGt\\|Rxv@tEpRfDnNvCpNbBfJlH|d@pM|`AbHpi@rFpe@zAzOfEzg@pDnp@z@jTj@fSnCljBb@~Nv@rQlAdPz@`IbCdQn_@tcCrC|RzEza@|OfpBvC|\\`O~kB|@hQp@tY`@bXhBrzA|@~k@PpYKxKYfJ_AbMsBvMeD|NqCrJcY|t@uWvt@iE`LqDnHmGbKyK`PwMnQyG`MaHnQiBpEaHzRuF`ScEdPuJ`f@iRnaAiDdNwOdc@mE~MsE|OaMrf@[lAc@fBqArE}Up_AcEtPeC`L{BhMaBlLeAbL]hJMrNBtJb@pPhHpoA~ErcA~AtUrA~NrArKfFbZvMjn@tY`mArDrPnBvLzArMl@|LLjMCtLsDjxAe@`^Nb_@j@bSt@xLp@dIlExYvI|e@rLhm@hD|NvGjUnElMf`@h_An@|A`CvF~ArDnBlEpAxCpIbS`a@j}@tGhNfKrRzGhLdGvIfOfShSjZvG|HnGfGxVpN`DpCzKxOzOxXzMpW|ExK|JrVlDxGjKjP|Td_@vFlJxE~IlDpHvDbKzBlIz@~DtA~In@`HXhGWhn@d@lYpDfq@lFx{@nBtc@^jLNfK@fIQpKcB`Z[xIErIJbJ\\jJ|@lKzAzLdBvKnCtNxD`Q|Rzw@xEzSpIja@fWvfAvBhLtCnQdGxd@`LhcApHfl@dKd~@dBxLlIrh@tIhm@rCvPlDhQbE~Ql^|wAfFvTjCdMhClNxJlm@xIjg@xBnNlCxShE|_@hDnZxFhe@mGzQbe@~aCdLbaA~CfZ|Cn[nAvOx@nO|@z`@Zt]?hWMv]BdVGtPFxV^tMn@xJz@`ItAbI|B|ItClHxDvGlG~FpFbB~DV`DYlFgA`VsGpCa@rEF|Cn@`FbDlCbCtCtDdAvBn@rApBdGxAnGlA`HlAtJ`AdLnCde@b@fNpNpgCpEj{@fIlyAtAxY|AfWb@lFzBnV`CvShOvlAxYptBjIxq@xO~nAbArHjD~V`DfSjCxMjD~NxEvPrEtNdRji@zG|QzGlOnCvErDpEzGpGjFpDdf@`WhFzCzD|CvCbErClGbCpGvB~H`C~KvB|L`DtXlDhb@hDbg@bDfc@`BpQpD`\\jEr[tMz}@fT`xAr`@zmC|L|{@z\\x~B|Ljw@~CxQnMrp@`CrKhJra@pMdj@dVlfAvPzv@h]`|AlKxf@`Ktb@hKp`@xGrUnB~F|BfH~FfPhGnObIdRhLjVnRt`@z[lo@tg@p`AjF|JhrAzgC`S|^xJhQbNdUri@|z@xMnThUfb@fZxm@`KfTbVng@lOt[nPh^vc@x`AhFlMhFjObDtMjCfMlCtOpBlObJ`gAdDx\\fBjPxCrSbDbRdEfSnElQzEbQvShq@~Mjd@hDzMhDbPnCvPtBhQfL|sA`Dx\\bTnrBlDrYxCxStKxn@|w@znEnM`r@zBdLtAdGfE`NVz@Xv@fBfEfKhTxRp_@~GxNtHbOlJvOrNvThGvKrC~FvBvFbEnMfAfEhApF~@lFnBhNnAlLhD~d@~@rKv@lGvA`J`Mzr@lNhs@pApHnApHpAjJfDf[vCj`@`BpZlDpfAx@j\\|@bZxAb\\nE`x@pAfZj@vQ`AfQhAvP~HtbAhC|\\rAdNbCzPdBpJlE~RhDhMzCtJvPlf@bC~HhDxM~AdHpA~G`BnKrBbQhA~L|@dMn@hL\\bJNpG@vNg@`YMnPBnUp@hh@f@tThAja@dCzs@bD|y@fD`o@xE`x@nBlYtIlnAbFnl@jDl]tGlj@xFfc@tJxq@pEzXnE`Wrx@~aE|Hp\\`ExM|EdNvJ~UxQna@xLvYhFdO|Rvm@hJzYlIzXjKl_@tFdTxm@bcCtEnRxLxi@rPzz@p_@tkBzT~hAts@zoDjGbXfD~LzCtJzEdNnFnMlB`EfNzWn\\`m@jKrThHbQrHfSbHbUvD~NvCtMv@pEhBlL~AtMvAvQvIloAvApPbB|NrCjRdFdZfIdc@dQt{@fGb]~Fz`@`d@vcDpCdTnCnV`BhRv@vLpBrf@XzMlAzgAl@~V|@rRpA~SlAlNvBlSnCjR~E~X~V~qA`BpIpUzlAhFlYdKtr@zD~YdKhy@bLlz@xKtt@zNxiApKrs@bDdU`C~QrZ`~BbAvJt@`LRbHJdHMhQg@zM{BlYw@rP]dSHxOPvI`@fKd@tH`Dra@V~E|@rVb@bVd@nL`AtLfB|MxA|HpAnFjSxt@zItZnRtn@nLja@xA`GbApFhB`MlApKj@~Fp@zIdP~wC`Gj_A^nE|@hIdFb]hAfJl@~Fx@bL`@zKPtTL~Hf@|LjA`Vb@~QHpG?nGm@p[CzKLhJT~G|@zOhAnM|@zG|@lFfCrLhH`XbA~E|A~JvApNlAzObDxc@hB~X~AlZf@~QZdU`@lr@VrTP|JRnFx@nLhBfPx@zEvAnGlC|JbFpP`Yn~@lChKpA|G~AxJrL|}@bFna@`BdPzE~h@zBdb@rA|QpCfWdHxi@hEh_@lAlMVdDh@nKf@jQ?hSKhGk@dPeAlOcG|q@{CzYUpC]xGYtKC`Rd@vQVzDpA~NhEv`@~@fIl@hFzD~\\hMh`AtCpRnE~WlBbM|B~PjClTrBlSjKxsAhJ|eAhCrVzH|n@p@~GRlCZhGLjG?xHW~KWdGwAhWYtIKzJ?rKThNt@~Uz@zSb@zIz@vKpBfQ~Knu@bDrVvAxMpCl\\vFbw@tDdf@rLdwAxGft@rBlRlDvX~Jlq@tJ|r@dAnGdAlFpA`FjBzF~DnJrBdEfFhJr\\~j@`DtG`CrFnDjJbCpHbBxFbDrM|ErVbE|VhNh~@hDlSnJdr@jEnYtE~XtK~u@pA|HrB~NzKps@hKxt@hK`s@bV|~ArFlYzDzPfOtk@~J`^pEvT|ChUdEx_@`Cr[xCne@|Bjh@lA~c@jAhi@j@jP~AxVhH|}@bBxPrHr|@|Ix|@bBjLnC|O~CjOnDxN`j@ddB`G|VtCtOfCdPlJl|@|AlP|AlPXhCrJp{@fC`OvCnNfD|MvDfMd`@~}@~FvLpX~h@dZld@lZve@tFhLlOla@nExLboDnkKv@dBdGhNbJ|PnK`R`CfE`N`U|H~N`DtHdCfGdEpLtDhMjBpHz@jDvCnNfC`OvBpOdB|OrAfPxD~|@nDpaAhBx]zBr]jCh]~C~\\pDr\\`Ef\\rEx[bFh[tFzZdGhZrGpYfHnYxH|XdIdXvIpWbJxVpJ~U|JfUxHbPrKrS|KvRjLzQtL~P|L~OhMbOp[d\\lb@fb@tMjNdP`QvMhQjIjMhB|CtHjNjCjFhHhOzIfUjGpQ|Tnv@v_Bf_GjOjj@fIzYjIl]xGv[zDxTjDfUjC~RtCrVlJ`}@bDfWjDhWxDzVtOn|@rL|n@tAxJ|F`]tR~eA`Jxc@x`@feBzBjLrBlNpApK|@nJ`BvUnD~{@lAh]bK`eC`@|GnAzMbAtIdB~LjA`HhPty@ln@p~CnOlu@`Mpk@jLjc@vFtV|A~FhDdKfRfh@bKd[lHhVtBtKb@|Cx@rIThDV`HrB~cApD``Bl@nSd@xI|@hLh@|Ex@rHvB|O|AhJvKvj@jBnKfAhHpCtTtCl]~@dPtAbd@n@rMbFhp@pGdbA~FlbAzCxn@~\\nnIha@nrIrDv|@dAbTt@hL~@|Jj@bF|AxKrCdNnGbVlD`MhDpObChNdChRpA~MlAfRj@~THhL?bKUzQu@n[UnOO~STlQr@fNz@vJdBxOhEj[jBrOtF`i@~@lLXbM@lFWf^RpTRlI`Cvt@pAn`@rAt\\`@fKn@nOt@zKvArNdAhJfAdItAbHpA~FjA|EvClIbClGpCfFzDdFtHrMzBfFtCpHvBpGnBnHhB|IdBvJt@bFx@`I`A|NXrIZnZPrJlAnWz@|K|I`cAdLfmAtC~[dApNlAtUxBfg@~ItjBpAx_@lBr[f@|Jj@pHx@lJrAbMfCnRhExWdFnXfCtLpFjZfEjVzFh_@bCxQtA`NvA|OtAnUnEzt@~Fn{@dDvf@|C`e@vDlo@nCj`@ZrIVfRElPClKOhUBxNTbLVjHd@xIb@vEn@zD`A|GfAdGfA`FlB|HtBzFbDhInFhL|FtOpIz\\jLli@xKjh@hG~YtLri@fSv`A`Rl|@tNtq@jN`q@~FfYhD|OtA~HbAhGfAjHzAxL~ArSjAzWvAf\\|@xM|BlUnCfSjDdR`CtJzDnN|E`PfDtLzAtGhDxRbE`Z`CvMrErSvH`ZtCvL|Jxf@\\bC~@zKbBvZt@nK|AvN~CrRtBrJ`CnJvBhHfBhFdLbZjJ`ZpMhf@rKdd@~If\\hHrStLhYbB|ExD~LpElPlEtRhDnQ~AfKdA`JxBhX`CfS`ApGlA|FhAlEbCvHrBnFdG`NfL~TtC`HnAhEbApFh@tEr@vIpBd]h@vGjBtN|ClPdCtKbBpGrMte@vEjNlUrm@dDlKr@xCz@fFhGz`@zB~J|@nChB|DhC~DbCxChFjErNlItBjBlCfFfVnk@fLhZzIpRnHjQlEtJ|HvNzIhN`GpHzLbNjIdIrF|E|JnHfu@je@nEtC`E`DnC|BtFnFhKnLpH|JhMjSdGlLfJnRxsA|wC`^lt@pE|HvE~GpEtFdDhDlPlMnGdGpHdIxF`H`G`IfRtYtDhFbCvC`E|D~WdThMjL|e@je@xd@le@bt@ft@dHzHfH~HhNzPtUt\\xI|NbI|NrEpJ|CbHdLtYpF~OdDhK|BfIV~@|DhPdBpIt@pEfGta@vBrLtCbLzLla@pDdO\\lBtE`_@rB|NhBlJpDvMhHbS|DbJ|GrNpHvN~D~GpE~GlB|BbDfDrD|CjFxDbHdEpCrBlBlB`LtMdGlFvIpFbQtIvJrFnBtAxEnEvA`B~BjDfEbIfCdGhIfUrKdZ`DbJ~AlF|CvMt@zD|@vGxBxT|A~Tp@bQdAdh@LhN?|KA`SPrId@pG\\pCdAhGv@~CrD`JzP|]xBvDr@r@`Bn@zCl@pAStAlYlB`b@lCfc@rCt^bBpQfB`PxBrPdAtGtDxSlF|VjEhPbDrKpG|QvHxQzTnf@`F|LfDrJ|ChKxCjLpC~MdE`WzH`o@hRnaBbDh^j@fI\\nGV~FZhMRfQ?hHIzNuA|~@EhFAjP\\xSj@dQhA|R`CnW|CzTzE~WbF`UnHbZj^rvAdF`UtEzUlEbXrJbn@tEbU|DtNzCxI~B`GdE~IlGdMt[vk@rFhJpFbI`CxCzJpKxHzGdq@zl@vPdOvChCtI|HfOvN`FrFxCtDtG|JtEvIzD~I`HvRjBxGlCvKnCtMfBrKhApIfAfJ~BfVjOnaB\\dDdAtH|A|JdB|I|A~G~BhIbExKhDjHxFzIjJhLlTpV|D`FvFnItG`Nx@tBzCzJtAzFpB|JfAfHfAfJdBxR|Gr~@`Uf`Dr@dK~SfxCxSzxCvBbXlCtVf@|CpAfH|AdHnCbKhAlDbC~GxWhm@`FnMbBdFlD`MjAtEtAbG|@hExBvLlDtV`BpPb@bOz@dOp@nPj@hXHfZ@nOI~OYxMk@dPa@|KuA~PuClZmCrSkB`MgBtLkC|KyAnGgF~QsH~VyCxGsGfNqF~J]j@{KzNuLnPu@|@{KxKuQbLwGbCgAf@gHnCwWpJme@jR{BbCmC~@{YnKo\\|Ks]zLi@Ry{Adh@mKjDoLtEmHzCyIrEkIdFuEhDuOlNsFdGeHrIqDdFeDjFcItNaF~J}E|KeDhIw@rBcD`JgMbe@{DbS_D|NwCrOmC|OaBvKcCzQ_Ghf@aBtPaAvLwBfXuBvTcGxl@iBvOwCvSyCpRuE`WoIf`@uFhTuDzMyI|W_HdRmHbRwHrPu]pq@wH`PcHvOwHlRiJzVaDnJeCrHuG|TiGpUuIp^qH`a@iEzV_BnK_Gvb@aDvWsG~m@we@j{E{Hpp@qDxVoFp]kHna@yElV_FpToFtTaOnj@uQbi@aHdRmOb^eSla@oJfQwNfVsNdT_H|I{OrR}JnKoKbKeKfJwXpToe@`]ya@~ZwKfIsg@v^owAheAaMlIkKpGgL`GeEdBsO`GgLbDgGtAaGjAeHbAqQjAgMHkJM_I_@mUiBeKsBuNoDkSyHeO{GozA}w@_f@_XkyA{v@eu@ea@yL}HyFmEqFuE{FyFoEwEyDoEqLgOsFsI_GwJcDaGyHoOkFwL{HoS{F}PsE_O_@wAmAeEqEcQiAeFwEmTuF{YcQgeAoGo^uCoO}FyYuBwJoBqIiCwJmDoLaE{MiJ_XiGaP_G}M_FmKiMkVkD}F_FqHqEqGuHuJgL{M{DyD}DoDoKgIsGuIoNaIuG_DgJcEaMcEqMoCwD_AwEo@aHaAiJ}@eO[cF@eHVmPbBiIvAiIpBoHrBiGtB_IfDgIfE}JpIcKbHcKdI}MrMwGdHmInKsLvPgPnV}Sp\\sLtQwTv]s]ji@i\\jh@si@jz@gObVk|@~tAwQ|XoNrT_OnTg@r@qV`^{O`TqG~H{HrIuPxPgO~MaEbDqKxHkTlNeNlHeF|B_PbGwJfDqKvC{QvDuQhCyIr@}ShA_LHeg@Xct@Amu@P__@Fa@?a`@D_A@_c@b@oPb@mQ|@kE`@iNhB{ShDyX`HoXbJyL~E{CxAeI~DyKrFkPxJaSdNuf@|]mPjK_LbGcJxDuL~DmMbD}LxBiNjAwJ`@{JAcHQoMaA}PiCgIoB_JiCkOgGuEuBuCaB_FwCcLwHsMiKcIkHaPiRmGaIkIqL{NiViJwQgDaHgRye@kH}WqOip@eM}r@oGsd@a@uCaAqHyH{l@cC}R_FiXsDmWuEyYqDcTuEwUiFwTqEcQsFiRgGwRmGqQgI}SuIiRkImP}FcKcMkS{NaS}G_IsLkMgHyGmGsFwG_FgJoG_S_LoUmJeKiDop@{QyeAsWiwAo^sl@iNseAcYaRqE_l@mOkIiBqSqFyRuFkGqBqZiK{XqKsQ{H}c@wTeXcOed@sXybA_p@c_@cUqO_JcMkGoQsJsCoAs@]oHcDgOaGk\\qKy_@}Iu]oGsMgBcg@iGiR_Cq_@gEwPyBcSiCyKuBmHeB{TyH{P_JcIqFqH{FcHmGsOsPeHgJ_GyI{FsJwDqGaN_XcGeMoSgd@_IwQo[cs@mTwe@uPa^kG{LwNsWaLkR}LcRaF}GuMuOkD_EgA{CiNgPuGaGwScS{MkKuNwIiFuDgH_CmOgIuMcGqUgI_FsAqRqEqHuAaL_B}Ky@uXoAqLSyYZ_ZtAyUzA{h@hEaa@vDs{@tGo}@pHiO~@aaB~MopA|Jus@pGyb@pEiMtAqQvCaPpDuF`B{JlDqR~IqK~FqJxF_OvKmMxKwHlHeSrTcJxKiJ|L_QhWoCjEsG~KmIjP_CfFeNz[{CvHiHfSeEfM}CfKuEtPqC|KUdAyB~IwHn]iFzV{@|EgCzMqDhTkCxP{BnPsDhZgDr]k@|FoQhrBqA|NmE|c@gBjPK`Aw@dG_@nCs@jFcFtXyBdJ_EfN}CzI_FdLeBrDsChFgEpGkJfLsHfIgH|G{IpH{HrFaFbBsFtCeLdFsNbEeG|AuDt@}Fh@sELyFDeDOwDW_KmCaFaAaCmAw@i@qBmAaHqFwEqE}D{EgGcJsFeKaHwPcDuJ_CwH{@aD{BsJuBmKqCqQaJuq@qCoRsByLy@_EuBwI{BkHuBoFwA{CaD}FcBeCkCwCiFoEmC_BsCiAcFy@{DUqC@aGb@}MvB{d@hJiLjBqEX_E@sBU_F{@aCm@wD_BiDmByJmIea@sa@}H}FkFoCqE_BgEkAoEo@kEUkEEkGN{BV_I~AgFzAoFvBsCxAwGpE}EfEsEvEoGlIwDdGsF`LmC`HqChIoFhQ{[jiA[hAcj@`nBoEdQaFdUsCnOmBvL}Frc@c@dEaAzLmCbb@iAfYg@tUQvLqAxxAoJrjLe@ze@_@xW_Ar_@y@tS{ApX_BlVuRjoCsD|g@y`@tzFuWxxDoC`_@uAhQ}BrVsAbNcDzYgF~a@sDxWmC`QwI|i@cJ`g@{Gb\\yDhQmIn]_M`d@_FfPqIvW}Kf[yJtVyG~O{EhKaFbKmOtY_r@xmAaSf^yo@vjAyNlXgIdQyEjLcFxMyVps@qpEzsMkLd^kHvUgv@phCyHpWOf@cd@t|AuT`u@ed@x{AwDfLyCfImFvLwFzJiRtX_DbEwKjO{EfIyC|FiCxFgChGoD`KeDnLeCzKy@fEgCbPiLzz@}BvN{@lEeDlN{CfK_EfLyEfLaJxQ_DzFwE~HcBnCcHvJ{HzI}FfFaFnDaCrAiIlDaXdIwJnD{GfDaHvEwDdDiDnD_BjB}DxFuCxE_EtHqEtKkDhKyBnIiBdJuAbJkAdJqFvj@gPrfBYbDgEre@yAbPeGfq@g@vFkW|qCyEzi@kBpVmB|XqCzb@eCr`@s@~KmD`o@OlC_L|zBmf@drJcEru@{ArTcApMaB`RmDp\\qBfPiDfVsLfv@mJvk@o^l|BgMbw@}CxQ}@rBiEbUuKbo@qFt[uBhLeDhPuCdMsDfNeCjIsI`Y}EfOyLf[EbB_BnD_FfJiGlKmFhIyJlM{HpIsEnEgGlF{KvIgL`H{TfMauAzu@mLhG}RjImIfCmHlBcHtAmKbBixAvOm[|D{I`B{JfCeJzCkH~CgEvBiElCeFvD_EjDeHlHmWxYgLhMuExE_D|CeDrCiHhF{DdCsDlBkEpBsDtAgErA}JvBaJz@iITeHIqGo@eCa@kImBkGwBmGoCmCwAqGiEcCkBmFyEwHuIuGsIaHkKwTg^shB}wCoBaD}HyLiFyHuKaOaNmQsKgM}KiL}KgKoGmFiGyEySeOsNuImJgF{LwF{J}DuHoCsKcD{UmFeKeB}JqAeS_BsWgAkQI_FDySp@aNrAqPjCaJpBkWnHkAb@oIrC}bCt|@qAd@q|Alj@uPlFqMbDmGdAcGr@_Ll@}GFoHIsKg@uHm@gI_AyxAaVw]qFoKeAeIe@mPU_NNwF^{NjAmMlB{H~AsI~BcIlCkLvE}PtIwNxI__Cx|AsPvKsNtIuItEyQ|HkPnFwPfEkKpB{MbBeh@dEmlD~Tsf@pDifBvKc_CpO}CR}JjAyMdCkNlDcNhFoOhHkQlKuKzHwL~JcpIhdIsInH}K~HoHtE{IvEeBv@m@VsK`EiIbCyUfF{\\jG}SjFsFhB_TtI{G|CkJ|Ec`CfyAo]zT_~Ej|C}w@zf@eZ`R_H~EwHpGgB`BwMhNgGfHsE~FmKhOaFhImFpJcLpU}HtQuIrUyHrVgFhRiCpKiD|N{FtWa~AdmHee@~xBuGfYgGvWiDbNqKp`@aMra@uKl\\oGtQyNl`@wFxN{IjTmRrd@w`@l_AcOf]{JfVuk@btAwt@lfBaf@riAmMd[mrA~~CcXro@}]bz@g`@f_A_L|WmWbn@qS~e@cb@`cAuIpTyJxXoJpZaFbQ}E~QoGvWqDjPuIzb@sGv\\qL`o@kGr[eEjRmEbQmF~R{FhRgH~SkGnP}CvHaFdLcH~NyFxK{@~AaOhTaHlKoHzJc^~g@_OrSyp@f_AucBl`C_HtJag@dr@sa@|k@ayC`gE_]re@y^jh@sKxOyOdWiF`KaEtIiE~JmInUwHbWgElP{DrQyC`P{BnN}B|O}BvQeBxQ}AbSuA`VwAfb@g@jZYvm@Er`@a@j|@m@j^cA~^kAlWkBhY{AxPsAjNcBlNeF|^mDvRsFtWiEhQ{ErPwFbQuE~LcDzH_DnGcFdKwFnJgEjHsHbMiOtUuLjQmDzEwKrQ}E`GwBjC{kAzyAik@|s@_f@`m@gC`DauDbwE{M`QwFvHuKvOmIpNgFtJgDlH}JhVmGdQoF~P}EjQkEdR{BlKuC`O}E|YgChQaBhNoA~KqBzT_CzZwVjtDiOf{BIvAeFrt@StCuAxH{Dbc@oApNq@pIi@fH}@pN{AxWyApZ{Ax`@a@z[U~Ge@dOqAdOy@hVq@rYg@xYUxSCx[DhW\\b`@j@d]V|M~@fL`AhZtAn`@zCn|@bBti@f@lRZxSHtVCvKMnMg@`Ti@vMk@zJsA|QuAzNoB~P{BrP}Fp_@{Q`iA_AtFuAjI{EjZuCrRyCfTmBvPoAdNo@vJo@zL[nIk@nUYjYCtSJhUp@vj@FvCfA`t@vAdy@h@`b@@|IGtLw@pFoB|^eBjRsBhOeBtJiAnFiBfHaD|IQCu@Hq@l@g@hAW~AEfBBl@q@jEe@bCm@zBgEbOgLr^yGxUiGhSyGvTiNtd@gHnVgFjPyd@j|AqEtMgBzC}@`By@Ro@j@s@bB[fCAp@?TY~Cs@tFiAdGwAdG_DtLqBvMcFzSkGjY_Gh[{Nnz@UnAkCvOi\\lnBiAvGkb@zdCiEbSiQfeAgAtFqG~^kDbPiE~N]l@Yx@a@fCGlAB`BIlCe@bIa@tEaAzGwDhRiCjQyAbHsBxJkFfUc@~AUdAgBjH??eFdRmGbTyDtLeIhUoFlNuIpSeLpVkCbFoGdIeF|H{FpHkRvVq@|@aBvB{LhOqVnYcUhWyDpGc|Ap|Aa~@f~@sq@~q@kK~KoJ`LmDpEwJfNyG`KmF~IwK~RgH|N}FpM{EpLiE`LqGbRiCpIaI|XaGxTcBlG_GfUwBpIsNrj@sG`WyFvTkLrd@aM`f@}@xD}XvgAoEtQylAryE}DtOo@bC{a@`aBeHxXum@|aCsS~w@sDjN{DdNyFnQmH`SkExK{KpVuJtRcw@zxA_DlGyCzG_GdOkC~HaFpPmAxEiA|EsB~JkDpR{A`KqA~JiAzJaA|J}B`YiWtrDuC~]aBbQwBdSgBrNkCrR}BbOyGn_@{FrXoFfVoDnNkDnMaMjc@sOfg@eNva@_D`JeOna@uO``@ySfg@}HpQwHhQgL|VkGjNiyBb~EkT|e@{^dy@oKbVsFxMcE`LwCxIeEhNwCxKgE|QwApHiA|G_DxSoAfK{A|NoAdOm@|Iy@pOy@rUOxGS~MI~PD|\\XfYlAfx@p@t^XtXFhRCjRUvS[dPYlJ}@|SwAvUeBlTkBbRcA|ImDtWsCvP}BlMwBtK{B~JwBtIiCpJuCvJcGjQeDzIwDbJwEdK{DzHuCjFmGjKmHjKkEtF_GxGeFlFaIjHwCbCmGrEcHhEkE~ByOzGoFbBgJzBwJhBgDd@sv@fN{B^mOhCwLrB{H@{[fDs]fFoARoDj@eDf@iAN{K`BmCh@kShEwD|@}l@jNyP|Fou@vMgWlFkHzBqJ`E}FrCaJpFuF|DsFlEoLxKcFpFgHpIcHlJ{FpI}IjOeGvLwEbKaCtFcDlIeG`QgHpUkThv@gKx^mFfRkK~^uD~MmOrj@kUrx@eLb_@eDvJuEhMwGtPmH`QgK|T}HdO_G`KwEhH_IxKsE`GeHjI{G`HaInHke@p`@sHfGsg@pa@a[dWi}AlpAsU~SeIvGcWxWkL`MsPhP}q@xg@kQdLaQjLe\\|TgO`M{PbO{NzO{NdQcIjKkIfMiJhPwKhS{HhPkKxVgMh]kQdk@uQpq@qIp`@oGn\\qIfh@uEt^iEz`@}Cd`@cDta@oGr`A{GrgA}HbjAaIzkAaItdAmQzsBsFjn@qAjN{Dv`@}Ixt@cFz\\wGj_@yDvRwHxYeFlS_HhUcRfh@qK|UeJxSwI|OgJvO{LlR}IfLsNbPyMjN{c@`_@sk@~`@mh@j[iv@fb@gk@v[eTtK_\\~L}IfDmVxGsOfDkRnDgYnCsZnCer@rE{PjByMlCkR`EsObEcVlJqQnI}KtF{^nTuWxSgU~SaM|M}LvNsIfL}IjM_PtWqNtWeP~\\uGdOcG~NqGtPiKjZ{IlYqHdXuK~c@yJzc@iOxw@iLdp@wKjk@}Hn`@{Ltl@{Lfi@uN~k@gDlMiGtUqKh_@iKz]gNna@mMb[gPb\\{KrS{KzPwKtOgLdNuWzWcg@~`@eqAdaAimAp|@k\\xUw_@xXso@te@qK~Hcw@fh@u^~Si]nQyh@|Tis@nUm~@lVukAvYkf@|La[zHek@|McbAlRow@|Lgi@nGcVhCka@|Cma@`AwYj@ch@c@qcA_Dq[eAki@wBaI]m`B}Ikb@_EyXaD}P{DwMiDeJ{CuHkDiG}CyNyHkLmIqLoIoMgMeKcKkKyL}ReXcPoX_P}Y}Qw`@kk@}nA_T{a@eLcSaPiVyNyQaQ}Q{P{OkJuG{P{KkSiKePuFiPoEmMmCiJiB}Dg@uKqAiQmAgLQqNDgO^iMz@gO`Cq[fGmQdFuPdGaObG}PdI}DnBa]dP_^nO}KdEmLtDkN|DqMxCqMfC_OnBcMlAcLj@uM`@aLDsMG}M[_Qu@{`AsGkb@uCsn@eCcMWu^WkID{KXed@nB}VrBeWpCgPhCiQpCcKvBuLrCoObEkJbCgLfDiZ~KaUnJer@z\\{]~Rw\\pToSbOiR~NeQdOyMlLuNjMwT`SiRlQ{LzLkO`Osy@fy@uWfWqSpRoJdIuLxJiKdIeMdJsL|HaMnHeMrGoP|HcVhJgXlJg]dLeMdEsXzJqGfCyNrGcKxEwLnGaO|I_LlH{LlIcQ|MuMzKgLfKqMxLoPtPcLvL}JbLmJxKmJbLmJvLaPxS}TvZkUl\\gPjVqYlc@mYrd@oeA`dBov@jnAwe@ft@wRlYiTnZgSjXcP`SqLxNkHpI}JrKmRjSeLxKeEzDwJ|IoKzIsM~JcKhHqNjJcN|HiMrGyHpDkH|CeJpDoFjBsGvBcKrCuK|BsJdB_KdAyBXgAHsIn@gGb@gCHyHPwLAsKYiLm@gLiAmL_BoL_CoKmCyKoDmLeEkLmF_KgFsKmGiLuHsKaIkK_JkJwI{J{J}J_LsIeKyImL_LoPyJwOqIaOuDeHyAsCeKwR_Qy^gHyOoKaW_Rae@{Vcq@u_@odAaSai@{KwXyHqQcG_NsIiQoJgQyI_OcMkR{HmKkJwLyG}HyI{IwIoIsKgJaGuEyKkH_I{EmRiJ{QuH}L{DeH{AuJsBkR_DuFaAuLeBsNwAcRcBsNoAyZkC_Hi@ow@iG}x@sGic@cEmZcEyTuDkZoHuQwFeUuI_PqHaQwKwMyJqKkI{UkT}QwRmScX{Xad@cS{]aSsa@iPq^oCgG{kCetGeh@gpAwj@_vAmp@a_BgXul@{U_f@wQeZuJsNoJ_NmJaL}NcPaHsG{HaHkJuHcNmJsNoI{NcHcQ{GaFwAqF}A{JeCuFeAyLaBkDa@kJu@yHWsJKwNLwLl@eKbAaKpAiLzBsLtCqKpDaIxCaFnBkHfDiLhGsL~GmObJ{KtHkNrJmHfFyMfJqAx@me@~\\wb@dZab@~X_WfOaOdI_SpI{StHiO|DgWbFuNfBeSlBuTlA_^dAk\\XsMDi^@eIwDqEs@aFq@yCg@sIsAkKgBgHeBeHaCqIuE}B}@oC[{C?gDr@qCpAsElDgG`CuAOsA\\kAlA{@pBeCdAmB\\kDNoQ{@u{AmKky@{I{k@sHqDq@wAm@wAgA{BmCe@mAm@aA_Ay@gA_@gA@eA^aA~@c@r@qBz@wA^wB?sBS}g@eJqc@aIaGuAyE{A}EwBaEyBeBuAeBmB{AmCiAqCi@aCw@iBeAkAiAi@oACkA^gBLmAMmA_@eB}@wDqC_EmCkEcCaFwBgDaA{F{A_IkBeHq@oK}@cDa@gCi@}Am@qB_Bi@sAs@_Aw@k@{@S{@@uBmA_BsAsAyAqAoC_B{Fo@sCoF}Z_CcMsB}JkBaIyNel@wMih@{FeUeHgXaBkFqCaHoBsD}BkDaCsCqAiAcCuBqP_M{GaFaDaDcAmAiAaCgAmCgAyDy@}D}@eGImBYcBg@qAq@u@o@Wi@gGcAkMiAwJsHsi@g@eDcEmZsA_MM_CW_COgEF{@D}@CgBOcB[yAe@gA[c@_@YgBcGwHaw@W_HTeBDsBMqB_@cBm@iA_@[_@QuBsL{AqKoAiK_D_YaCeU}BkNgBcQyDi^y@uImJ_|@oFch@yFwg@aAaIoC_SqFg\\qDuQ_BeHwHiY_FyOoF}OkCyGqFsLoGiMiCyEoCqEcHuKoHuJsHaJgNgMcDiCaD_CwIgFwIkEkDyA}I{Cs_AwYoEsAsDeDiJqEgFqCa@cB_@o@w@m@{@Aw@`@o@dA_@`BMfC[lFe@pEmD~QqB`Qc@dHiIvrAYfFQbEM~DCfEAtB@vAFxHXxMA|Eg@~J[zDJdC^vBp@fEJ~ADvAAdCSlGIhFG|G@rHTxZFnO@dEE|DMlEWxEe@tFw@hGmDxV{CbRs@`@e@t@[fAOrAAxANfBEdCGpBM|AQnAiAxHc@xB{@nD}@jCcKzOoKhPmArBqO|WcBvCz@xDzCvMnArFlAjFlC~LzCzMpDlP`E|Qt@fDtDfNdDzMrD~NJl@Hx@@l@Cz@Gp@Mh@Uf@~@fAZRzBf@tARhCRxER|CInEa@pCe@dCq@nBw@`CoApBqAhCyB`FkFzBqCN]d@uAXaAN]^k@nNgUb@i@h@e@^Yb@W`@Ob@Mb@G`@CfKRn@@`ABvCFpDF",
+            "maneuvers": [
+              {
+                "type": 1,
+                "begin_shape_index": 0,
+                "end_shape_index": 5,
+                "time": 24.141,
+                "length": 0.127,
+                "street_names": [
+                  "Kirkegata"
+                ],
+                "instruction": "Drive southeast on Kirkegata."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 5,
+                "end_shape_index": 12,
+                "time": 33.903,
+                "length": 0.28,
+                "street_names": [
+                  "Dronningens gate",
+                  "471"
+                ],
+                "instruction": "Turn right onto Dronningens gate/471."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 12,
+                "end_shape_index": 36,
+                "time": 76.544,
+                "length": 0.573,
+                "street_names": [
+                  "Vestre Strandgate",
+                  "471"
+                ],
+                "instruction": "Turn right onto Vestre Strandgate/471."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 36,
+                "end_shape_index": 52,
+                "time": 14.663,
+                "length": 0.094,
+                "instruction": "Enter the roundabout and take the 2nd exit toward 9/Evje/Grim."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 52,
+                "end_shape_index": 325,
+                "time": 349.03,
+                "length": 5.51,
+                "street_names": [
+                  "9",
+                  "Setesdalsveien"
+                ],
+                "instruction": "Exit the roundabout toward 9/Evje/Grim."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 325,
+                "end_shape_index": 334,
+                "time": 3.95,
+                "length": 0.022,
+                "instruction": "Enter the roundabout and take the 2nd exit onto 9/Setesdalsveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 334,
+                "end_shape_index": 586,
+                "time": 232.197,
+                "length": 4.369,
+                "street_names": [
+                  "9",
+                  "Setesdalsveien"
+                ],
+                "instruction": "Exit the roundabout onto 9/Setesdalsveien."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 586,
+                "end_shape_index": 598,
+                "time": 9.338,
+                "length": 0.042,
+                "instruction": "Enter the roundabout and take the 3rd exit onto 9/Setesdalsveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 598,
+                "end_shape_index": 1588,
+                "time": 1339.979,
+                "length": 25.271,
+                "street_names": [
+                  "9"
+                ],
+                "instruction": "Exit the roundabout onto 9/Setesdalsveien. Continue on 9."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 1588,
+                "end_shape_index": 2367,
+                "time": 959.937,
+                "length": 15.117,
+                "street_names": [
+                  "462"
+                ],
+                "instruction": "Turn left onto Bjellandsvegen/462. Continue on 462."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 2367,
+                "end_shape_index": 3014,
+                "time": 934.133,
+                "length": 14.76,
+                "street_names": [
+                  "455"
+                ],
+                "instruction": "Turn right onto Marnarveien/455. Continue on 455."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 3014,
+                "end_shape_index": 3990,
+                "time": 1670.974,
+                "length": 26.304,
+                "street_names": [
+                  "42"
+                ],
+                "instruction": "Turn left onto Evjeveien/42. Continue on 42."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 3990,
+                "end_shape_index": 6060,
+                "time": 3258.668,
+                "length": 51.493,
+                "street_names": [
+                  "42"
+                ],
+                "instruction": "Turn right onto Eikenveien/42. Continue on 42."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 6060,
+                "end_shape_index": 6487,
+                "time": 651.71,
+                "length": 10.303,
+                "street_names": [
+                  "Sirdalsveien",
+                  "42"
+                ],
+                "instruction": "Turn left onto Sirdalsveien/42."
+              },
+              {
+                "type": 9,
+                "begin_shape_index": 6487,
+                "end_shape_index": 7477,
+                "time": 1872.914,
+                "length": 28.743,
+                "street_names": [
+                  "42"
+                ],
+                "instruction": "Bear right onto Sirdalsveien/42. Continue on 42."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 7477,
+                "end_shape_index": 8704,
+                "time": 2343.114,
+                "length": 40.953,
+                "street_names": [
+                  "E 39"
+                ],
+                "instruction": "Turn right onto E 39/Sørlandsveien. Continue on E 39."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 8704,
+                "end_shape_index": 8711,
+                "time": 3.754,
+                "length": 0.017,
+                "instruction": "Enter the roundabout and take the 2nd exit onto E 39/Sandnesveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 8711,
+                "end_shape_index": 8726,
+                "time": 21.659,
+                "length": 0.378,
+                "street_names": [
+                  "E 39",
+                  "Sandnesveien"
+                ],
+                "instruction": "Exit the roundabout onto E 39/Sandnesveien."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 8726,
+                "end_shape_index": 8732,
+                "time": 3,
+                "length": 0.016,
+                "instruction": "Enter the roundabout and take the 2nd exit onto E 39/Sandnesveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 8732,
+                "end_shape_index": 8753,
+                "time": 37.758,
+                "length": 0.66,
+                "street_names": [
+                  "E 39",
+                  "Sandnesveien"
+                ],
+                "instruction": "Exit the roundabout onto E 39/Sandnesveien."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 8753,
+                "end_shape_index": 8758,
+                "time": 2.141,
+                "length": 0.014,
+                "instruction": "Enter the roundabout and take the 1st exit onto E 39/Sandnesveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 8758,
+                "end_shape_index": 9449,
+                "time": 1304.742,
+                "length": 24.833,
+                "toll": true,
+                "street_names": [
+                  "E 39"
+                ],
+                "instruction": "Exit the roundabout onto E 39/Sandnesveien. Continue on E 39."
+              },
+              {
+                "type": 20,
+                "begin_shape_index": 9449,
+                "end_shape_index": 9465,
+                "time": 30.756,
+                "length": 0.217,
+                "street_names": [
+                  "E 39",
+                  "Motorveien"
+                ],
+                "instruction": "Take exit 39 onto 441 toward Sentrum."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 9465,
+                "end_shape_index": 9469,
+                "time": 3.129,
+                "length": 0.019,
+                "instruction": "Enter the roundabout and take the 1st exit onto E 39/Motorveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 9469,
+                "end_shape_index": 9480,
+                "time": 41.13,
+                "length": 0.434,
+                "street_names": [
+                  "E 39"
+                ],
+                "instruction": "Exit the roundabout onto E 39/Motorveien. Continue on E 39."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 9480,
+                "end_shape_index": 9488,
+                "time": 5.51,
+                "length": 0.029,
+                "instruction": "Enter the roundabout and take the 2nd exit onto E 39/Motorveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 9488,
+                "end_shape_index": 9502,
+                "time": 22.791,
+                "length": 0.24,
+                "street_names": [
+                  "E 39",
+                  "Motorveien"
+                ],
+                "instruction": "Exit the roundabout onto E 39/Motorveien."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 9502,
+                "end_shape_index": 9508,
+                "time": 4.29,
+                "length": 0.026,
+                "instruction": "Enter the roundabout and take the 1st exit onto E 39/Motorveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 9508,
+                "end_shape_index": 9525,
+                "time": 31.898,
+                "length": 0.178,
+                "toll": true,
+                "street_names": [
+                  "E 39",
+                  "Motorveien"
+                ],
+                "instruction": "Exit the roundabout onto E 39/Motorveien."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 9525,
+                "end_shape_index": 9530,
+                "time": 3.413,
+                "length": 0.017,
+                "instruction": "Enter the roundabout and take the 1st exit onto Madlaveien/441."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 9530,
+                "end_shape_index": 9560,
+                "time": 57.135,
+                "length": 0.412,
+                "street_names": [
+                  "Madlaveien",
+                  "441"
+                ],
+                "instruction": "Exit the roundabout onto Madlaveien/441."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 9560,
+                "end_shape_index": 9565,
+                "time": 3.028,
+                "length": 0.015,
+                "instruction": "Enter the roundabout and take the 1st exit onto Kannikgata/441."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 9565,
+                "end_shape_index": 9575,
+                "time": 18.763,
+                "length": 0.135,
+                "street_names": [
+                  "Kannikgata",
+                  "441"
+                ],
+                "instruction": "Exit the roundabout onto Kannikgata/441."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 9575,
+                "end_shape_index": 9583,
+                "time": 4.27,
+                "length": 0.019,
+                "instruction": "Enter the roundabout and take the 2nd exit onto Bergelandsbrua/441."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 9583,
+                "end_shape_index": 9586,
+                "time": 10.041,
+                "length": 0.072,
+                "street_names": [
+                  "Bergelandsbrua",
+                  "441"
+                ],
+                "instruction": "Exit the roundabout onto Bergelandsbrua/441."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 9586,
+                "end_shape_index": 9593,
+                "time": 4.477,
+                "length": 0.02,
+                "instruction": "Enter the roundabout and take the 2nd exit onto Bergelandsbrua/441."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 9593,
+                "end_shape_index": 9633,
+                "time": 120.942,
+                "length": 0.886,
+                "street_names": [
+                  "441"
+                ],
+                "instruction": "Exit the roundabout onto Bergelandsbrua/441. Continue on 441."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 9633,
+                "end_shape_index": 9641,
+                "time": 5.412,
+                "length": 0.026,
+                "instruction": "Enter the roundabout and take the 2nd exit onto Verksalmenningen/4568."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 9641,
+                "end_shape_index": 9657,
+                "time": 24.934,
+                "length": 0.209,
+                "street_names": [
+                  "Verksalmenningen",
+                  "4568"
+                ],
+                "instruction": "Exit the roundabout onto Verksalmenningen/4568."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 9657,
+                "end_shape_index": 9660,
+                "time": 3.353,
+                "length": 0.014,
+                "instruction": "Enter the roundabout and take the 2nd exit onto Verksgata/4568."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 9660,
+                "end_shape_index": 9678,
+                "time": 24.673,
+                "length": 0.171,
+                "street_names": [
+                  "Verksgata",
+                  "4568"
+                ],
+                "instruction": "Exit the roundabout onto Verksgata/4568."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 9678,
+                "end_shape_index": 9684,
+                "time": 4.809,
+                "length": 0.016,
+                "instruction": "Enter the roundabout and take the 2nd exit onto Østervågkaien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 9684,
+                "end_shape_index": 9697,
+                "time": 26.868,
+                "length": 0.141,
+                "street_names": [
+                  "Østervågkaien"
+                ],
+                "instruction": "Exit the roundabout onto Østervågkaien."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 9697,
+                "end_shape_index": 9716,
+                "time": 57.504,
+                "length": 0.176,
+                "street_names": [
+                  "Breigata"
+                ],
+                "instruction": "Turn left onto Breigata."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 9716,
+                "end_shape_index": 9751,
+                "time": 84.881,
+                "length": 0.232,
+                "street_names": [
+                  "Kirkegata"
+                ],
+                "instruction": "Turn left onto Kirkegata."
+              },
+              {
+                "type": 4,
+                "begin_shape_index": 9751,
+                "end_shape_index": 9751,
+                "time": 0,
+                "length": 0,
+                "instruction": "You have arrived at your destination."
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "has_time_restrictions": true,
+          "has_toll": true,
+          "has_highway": true,
+          "has_ferry": false,
+          "min_lat": 58.143347,
+          "min_lon": 5.695418,
+          "max_lat": 58.972725,
+          "max_lon": 7.997331,
+          "time": 15742.28,
+          "length": 253.59,
+          "cost": 14510.5
+        }
+      }
+    }
+  ]
+}

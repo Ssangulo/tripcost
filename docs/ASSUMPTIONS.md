@@ -27,6 +27,10 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-14 ferries outside AutoPASS missing | open, route planner |
 | A-15 toll charged direction derived from geometry | open, route planner (D-037) |
 | A-16 ferry price data has no stated licence | open, permission requested (D-033) |
+| A-17 20 % tag discount at stations without a city table | accepted limitation, route planner (D-040) |
+| A-18 some local toll rules not modelled | accepted limitation, route planner |
+| A-19 passing time spread evenly within a maneuver | accepted limitation, route planner |
+| A-20 car length (ferry vehicle class) | open |
 
 ---
 
@@ -170,4 +174,47 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Impact:** if permission is refused, the data must be replaced (e.g. by the regulation's price
   zones, entered by hand).
 - **How to fix:** record the answer here and in D-033's follow-up decision.
+
+### A-18 Some local toll rules are not modelled
+- **Where:** `src/model/route/tolls.js`.
+- **What:** Trondheim's Tverrforbindelsen (no charge at Nydalsbrua after a paid Bøckmans veg or
+  Tonstad passing, agreement holders only) and the Moholt rule (both Moholt stations in a row count
+  once); vehicles over 3,500 kg (takstgruppe 2); monthly caps (A-13).
+- **Impact:** only short local trips in Trondheim can be overcharged by one passing (8.96–22 kr);
+  long trips are unaffected. Heavy vehicles are outside the calculator's scope.
+- **How to fix:** encode the rules from `data/tolls/projects/trondheim.json` → `hourRule.specialRules`
+  as data-driven exceptions in `priceTolls`, with tests.
+
+### A-19 Time of passing is spread evenly within each route maneuver
+- **Where:** `src/model/route/normalize.js` → `cumS`.
+- **Why:** Valhalla gives a duration per maneuver (a stretch of road), not per metre.
+- **Impact:** the estimated time at a toll station can be off by roughly a minute on long
+  maneuvers, which matters only when a passing falls right at the edge of a rush window or an
+  hour-rule window. Real traffic delays are not known at all.
+- **How to fix:** use Valhalla `/trace_attributes` (per-edge elapsed time) in R2.
+
+### A-20 Car length 4.774 m (bounds 4.774–4.82 m), for the ferry vehicle class
+- **Where:** `data/cars/passat_b6_bkc.json` → `lengthM`.
+- **Why assumed:** Daniel's Passat file has no length, and VW's own spec sheet wasn't found. The value
+  is the published length of the 2006 Passat B6 Variant 1.9 TDI (cars-data.com); vehiclesizes.com
+  gives up to 4.82 m.
+- **Impact:** none on prices as long as the car stays at or below 6.00 m (AutoPASS class AP1). A
+  towbar-mounted bike rack or a trailer can push it over: a trailer is not modelled (a car with a
+  trailer pays 2× or 3× AP1, AutoPASS-regulativ §3.3).
+- **How to fix:** Daniel measures the car or copies the length from the registration document
+  (vognkort), sets `source.kind` to `owner`.
+
+### A-17 Stations without a city table: 20 % tag discount, fuel and EV rules simplified
+- **Where:** `src/model/route/tolls.js` → `NVDB_TAG_DISCOUNT`, NVDB-priced passings.
+- **Source:** Statens vegvesen, "Takstretningslinjer for bompengeprosjekt på offentlig veg" (Feb 2025),
+  §11: "Brikkerabatt: Det gis 20 prosent rabatt for kjøretøy i takstgruppe 1."
+  https://www.autopass.no/siteassets/filer-og-vedlegg/04.-takstretningslinjene/takstretninglinjer-for-bompengeprosjekt-pa-offentlig-veg---februar-2025.pdf
+- **Simplified:** projects that deviate from the guideline are only right if they have a city table.
+  EVs and hydrogen cars pay NVDB's EV price where it exists (5 stations); elsewhere the ordinary
+  price is used as an upper bound and the passing is flagged, although the guideline's
+  zero-emission discount (after the tag discount) usually applies. NVDB's one small-car price is the
+  diesel price where a project differentiates by fuel (e.g. Oslo 42 vs petrol 38), so petrol cars
+  can be overcharged at fuel-differentiated stations without a city table.
+- **How to fix:** add a city table for any project that differentiates by fuel or deviates from the
+  guideline (`docs/data-reports/tolls.md` lists the projects).
 

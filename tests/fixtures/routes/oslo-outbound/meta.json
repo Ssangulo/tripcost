@@ -1,0 +1,66 @@
+{
+  "id": "oslo-outbound",
+  "from": {
+    "name": "Oslo S (Jernbanetorget)",
+    "lat": 59.91116,
+    "lon": 10.75003
+  },
+  "to": {
+    "name": "Drammen, Bragernes torg",
+    "lat": 59.74389,
+    "lon": 10.20449
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Reverse of oslo-inbound: Bygrensen is charged inbound only.",
+  "recordedSummary": {
+    "valhallaKm": [42.435],
+    "vegvesenKm": [43.2],
+    "vegvesenTollSmall": [124]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 124,
+          "knownDifferences": [
+            {
+              "stationId": 209148812,
+              "side": "vegvesen-only",
+              "kind": "vegvesen-wrong-direction",
+              "reason": "E 18 hovedløp (Lysaker) is a Bygrensen station, charged inbound only (Fjellinjen: \"Bygrensen har enveis betaling (inn til Oslo)\"; chargedHeading 56.6°). The outbound line passes it 12.9 m away heading 235° and Vegvesen charges 42 kr; inbound it omits it (oslo-inbound). Vegvesen v2 has the direction inverted at this gantry."
+            }
+          ],
+          "suspectedMatcherBugs": [],
+          "unresolved": [
+            {
+              "stationId": 86574502,
+              "side": "vegvesen-only",
+              "kind": "direction-or-data-gap",
+              "reason": "NVDB holds one Maritim object, charged eastbound (with, chargedHeading 63.3°, on a road-level link with lanes 1–5); no other Fjellinjen object lies within 250 m of it on the westbound side. The outbound line passes it 11.9 m from the station point (7.8 m from its link point) heading 247° and Vegvesen charges 42 kr. Fjellinjen says Osloringen is two-way (\"Indre ring og Osloringen har toveis betaling\"), so either NVDB lacks a westbound Maritim object or Vegvesen ignores the direction here (it is verifiably inverted at Lysaker, Mosvatnet and Arnavegen). Same hour-rule group 230301 as Bygdøylokket, so the full-mode total is the same either way. Not verified."
+            }
+          ],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [[]],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 42,
+          "tollsUnknown": 0,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [929790709]
+        }
+      ]
+    }
+  }
+}

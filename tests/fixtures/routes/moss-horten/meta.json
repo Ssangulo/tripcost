@@ -1,0 +1,56 @@
+{
+  "id": "moss-horten",
+  "from": {
+    "name": "Moss sentrum",
+    "lat": 59.43403,
+    "lon": 10.65772
+  },
+  "to": {
+    "name": "Horten sentrum",
+    "lat": 59.41721,
+    "lon": 10.48332
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Moss–Horten ferry (manual crossing, data/ferries/manual.json).",
+  "recordedSummary": {
+    "valhallaKm": [13.013],
+    "vegvesenKm": [13.5],
+    "vegvesenTollSmall": [0]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 0,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [
+      [
+        "1000:Moss-Horten"
+      ]
+    ],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 0,
+          "tollsUnknown": 0,
+          "ferries": 304,
+          "ferriesUnknown": 0,
+          "stationIds": []
+        }
+      ]
+    }
+  }
+}

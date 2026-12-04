@@ -362,3 +362,47 @@ Format of an entry:
 - Decision: weekly rebuild + tests; commit to `main` only if green and small (≤ 5 % stations/crossings
   added or removed, no price moves > 50 %), otherwise open a PR for Daniel.
 - Why: keeps data fresh without letting a bad fetch publish wrong prices unseen.
+
+### D-040 Toll stations without a city table: 20 % off with an AutoPASS tag
+- Date: 2026-12-04
+- Status: proposed
+- Decision: for stations priced from NVDB, a driver with an AutoPASS agreement/tag pays 80 % of the
+  NVDB price (takstgruppe 1), the national standard discount. City tables use their own columns.
+- Why: NVDB carries no discount field; the 20 % rule is the national standard for small vehicles
+  (A-17 records its source and limits).
+
+### D-041 Route matching tolerances
+- Date: 2026-12-04
+- Status: proposed
+- Decision: a toll station is passed within 30 m of the route; a one-way station needs the direction
+  of travel within 70° of its charged heading; passes more than 300 m apart count separately; a ferry
+  leg matches a crossing whose quays lie within 1.5 km of the leg's ends.
+- Why: 30 m / 70° follow rutepris and catch both carriageways' gantries without picking up parallel
+  roads; Valhalla's ferry ends lie up to ~150 m from NVDB quays. The reference-route tests (R1)
+  check these values against Statens vegvesen's own station lists.
+
+### D-042 Prices outside their published period are flagged, never extrapolated
+- Date: 2026-12-04
+- Status: proposed
+- Decision: a trip dated after a price list's last day still uses the last published price, with a
+  flag the interface must show ("price list ends …"); no inflation or guess is applied. The same
+  applies before a period starts (flag `price-period-not-started`).
+- Why: a guessed future price would look official; the flag keeps the result honest until the
+  refresh job brings the new list.
+
+### D-043 Toll matching also checks the station's own road (extends D-041)
+- Date: 2026-12-04
+- Status: proposed
+- Decision: besides D-041's 30 m / 70° / 300 m, a passing needs the route within 4 m (carriageway
+  links) or 15 m (single centreline of a divided road) of the station's position on its NVDB road
+  link; a two-way station needs the route within 45° of the road axis; NVDB objects within 50 m of
+  each other along the route count as one charging point.
+- Why: the reference routes (Statens vegvesen's own station lists) showed the 30 m radius alone
+  charged ramps and parallel roads (Lysaker, Strandveien, Tonstad …) and double-charged gantries with
+  two NVDB objects (Endalausmarka, Hofstad …): up to 64 kr too much on a trip. After the change 19 of
+  24 reference routes agree exactly with Vegvesen; the other 5 are listed data questions. On the
+  Valhalla (OpenStreetMap) routes matched stations lie ≤ 0.7 m / ≤ 10.7 m from the link point, and
+  every station rejected just beyond the limits was a correct rejection (checked by hand).
+  Risk: where OpenStreetMap's road line strays further from NVDB's, a real toll could be missed (the
+  cost errs low); R2 adds Valhalla's own toll-gantry nodes as a second signal to catch that.
+

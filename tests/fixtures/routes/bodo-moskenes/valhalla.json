@@ -1,0 +1,241 @@
+{
+  "trip": {
+    "legs": [
+      {
+        "shape": "eori_C_qtlZuNt]qBfFmBrEiPlb@wGhOcBhDoAbBgC|C]v@aQt`@gCxFgBdEoBkKyMau@qBwKg@iEkJ_|A{@mLkAgS{JcaB{RajBgB}OiPocBq@qG}D_`@sA}Nc@yHg@wIiCyl@Q}Va@yPM}DMmJ\\iAVsAP_BHgBDiBAkBIgBOaBWaB]sAc@aAq@{@u@[u@Bu@`@o@~@c@hA[xAaBlAcAl@eAP}AP}AIqGK_JeGaJuHeDuLyAkEkAsE?sBGsBQkBWcB]uAc@eAg@q@k@_@s@Gu@RkFgGoDaKaDqHkBeLaBaMeBgOoD_`@_D{c@qBk[cBa[}A}[w@{SoBal@kE{lAiCgt@qHawB}@i^eAcWKcH?uDNmGNeD?kDOeDa@uCi@qBs@uAy@s@}@M}@Vy@|@q@~Ag@zBc@zEeBtFuBzFqBvFmBxF\\jO`@bMlAdDv@fA|@t@`Ah@jAj@XhIhNn}D|@lWeAvEe@`D[tEyAraAYn^_RlbAkHxp@aE~r@GjkAvC`jAhRliCxnA~zPxp@lzIv{AhaSlv@v}IxuGj_o@r\\|tDzTxrDdjBlz_@zKz_EzIfsFpAznGFxvK}VzuN{a@rvH{a@peCol@duB_{@liB}kBrvBm`DdaCwpo@lsR_rNjsGwkL~rIqrNfnRwgI|cUckJh`[_tQjmu@}nHlea@akPjdcAkeNlpy@snWda`BkkTbzsA}yCxeImaF`|B_wH_qBwyS_bI}~Q{zCcwEjr@kuCzuDy}AbcHq~B|_OguB~wHcwIthUmjvB|joFkykEt_oLaipIbu|T}huAfzeDs}~ApppEcaVxdv@}kDbyIacD`cIovAjyDco@lu@eq@{Ksi@y]s\\{l@mWuwAiO_wBW{YCkAd@Sl@w@dBsElBoGrBwIjAeIl@}EZwFPcJXgO@uN@{GGcHSsJQcDi@oJy@Oo@K{@Og@I{@Ks@KSCUAi@As@Ai@AeAHu@F{@Fe@Du@Fy@Hw@Fq@Di@D{@Hq@N_B\\uGPcCRaGXaGLeK@gKf@wCv@_FfC_DfDsC|E{B~EoB`G{A`HwAxHeE~\\wBhSeBtQgB`TaGhp@kG~p@aAfL{BjT{@pGgCvNy@xEhDzKjC`LpDrRlBhM|AzMhBrR|@rNz@pRb@vPRnNBjMAtMk@`g@cBbw@y@xf@Q|QIlR?rI@hFL~TTzQ|@h_@pBde@xBj\\tBnVrAxMvAtL|DxYzApJvBpLhGdZrHdYlIhWtDlJrc@|eA`Sdg@nGpNvCvDbDdD|El@nCi@l@]zAsArDyEzKcQlJeM~H_M~@aBxCoFfFwLfHwThMqg@jDeJxA_CxBcChBoAnBw@tB_@fBOjDDtHx@dB?xCeAnA}@vCeE`AiCn@wCdAyJZgIFqHAeOJy\\d@cLn@{EfAkElCuEdEqCt_@{NbBe@vD_@hFNbDv@jg@xSnC|@pGpDbAl@lBtA|A~AtCjDfApB~LfVlNf\\v@xA|EnJ|BtDfKlTtD`IfSb_@x@bBzFjLnE|H`JhMbCtC~EhFbClBnI|InDxDbE`FjJnKbBjBjG`ItBlDz@rA|CzGjBlFtCbLrAtHjA|GrA|IhAtHbBlHz@fCpF`JpDxCdCjA`Bv@`CbB`FdErDpFbDbGd@z@v@bBrDzJ~AnFpEdRjIv_@nIlc@pG`_@fOhu@|A|G|ArIlBnM|AjMjA|LnAjOjApTp@pSb@lPPpPBdRDtNEpo@Bhi@D|p@BdL@xLHxa@LvVJ|`@D~j@HjJ@zFH|GJrIR`Jb@|J^vHZxEbBbUzAnO|BzRvDvYzGph@xDlZxEp[DXjEf[vDhU|@lExBlKnD|OlBzJlEdUd@xCfApJl@hJB`KGdHi@vH]~Ci@fCq@tBcEbKsIrRmBlFmBdH}AjH}@pGaAdKc@fJYjPGhI?bHTlKXxHz@fHpApGv@tBlB|DnDhGnNfTpB|Db@nAt@pDl@fE^lFDlAAbGOvGO`Cw@rGuD~Um@pEk@fFW|DSdEE|FF`FXrHXdBd@`Ct@nC~@vBvBnCdAt@tAr@`B\\pFp@lGr@tBLhDGpE_@tHQdBNjBb@|AnA~DvE|AdCzBnE`CpHfAdErBhJdBhJz@jGbAfJf@bHVbGLpGb@b_@LjH\\bKd@pHZdDbAhHtAjGvBtGfD~GxAlCjLjQzGnMhBnCxBtBbAr@~@^jHx@xACbAAnOoBlGaAjE_@bHFrBPtALnBf@tBx@dBfA|AjAfArAnFvGhAbBxIdN`QjY~CpGzAlDbC~I~@`FdAbHhBlP~AhQdA|NJlBh@zJjAn\\|DzbAPhIJlK?tEE~CSvFa@lHUjCy@rFaAhEy@`DuF|OeBnFmAhFw@bEcAjH{@hIy@dK{@nMkAzUe@fJc@nL]xMgAht@OzMExJBbK^b]TfUZ~VbApjBFhHP~FZdFf@zGf@tD|@nFpAhFzAdE~c@fv@|IlOhD~FnGpLhA|BjA|CzArF`BvHzBxNv@fGd@rEb@tF`AvPVdF`@rLX`J\\nGb@vFj@rEn@lEhA`GbAfEfBfHx@`Cr@dBbI`KtGfIxIpJf@JnB}AlAqCnAaDnAgE`A_ErAqIxFi`@tEe]n@cE`@qB^kBl@gCh@qBv@cChAsDv@cCbAuCTu@Pg@h@cBh@qAf@aAdAgBdAwAh@g@p@e@t@[`A[dAGz@Cb@Bn@H\\DP?LARCJALENILI\\[NOJMLQTa@Tc@`@{@^aA\\cAf@iBV{APkANt@J`@HXHXHTHPFLFFFDHFLBfb@dF^J^Jp@Zd@Zb@\\\\Xb@^j@l@h@l@pAjBdA|Ab@v@Zt@Xn@\\z@b@xAf@jBb@lB^xAV|@Zn@r@t@bAXbAJpABf@Bh@Dr@Ln@NrAp@nAx@b@TLDL?PARMHMLO~@dIX~B`@tC\\dC`@rCLp@",
+        "maneuvers": [
+          {
+            "type": 3,
+            "begin_shape_index": 0,
+            "end_shape_index": 12,
+            "time": 37.49,
+            "length": 0.187,
+            "street_names": [
+              "Professor Schyttes gate"
+            ],
+            "instruction": "Drive northwest on Professor Schyttes gate."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 12,
+            "end_shape_index": 33,
+            "time": 70.468,
+            "length": 0.537,
+            "street_names": [
+              "Sjøgata"
+            ],
+            "instruction": "Turn right onto Sjøgata."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 33,
+            "end_shape_index": 51,
+            "time": 9.016,
+            "length": 0.045,
+            "instruction": "Enter the roundabout and take the 3rd exit onto 80/Jernbaneveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 51,
+            "end_shape_index": 62,
+            "time": 9.459,
+            "length": 0.106,
+            "street_names": [
+              "80",
+              "Jernbaneveien"
+            ],
+            "instruction": "Exit the roundabout onto 80/Jernbaneveien."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 62,
+            "end_shape_index": 72,
+            "time": 5.14,
+            "length": 0.026,
+            "instruction": "Enter the roundabout and take the 2nd exit onto 80/Jernbaneveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 72,
+            "end_shape_index": 93,
+            "time": 55.715,
+            "length": 0.462,
+            "toll": true,
+            "street_names": [
+              "80",
+              "Jernbaneveien"
+            ],
+            "instruction": "Exit the roundabout onto 80/Jernbaneveien."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 93,
+            "end_shape_index": 106,
+            "time": 9,
+            "length": 0.048,
+            "instruction": "Enter the roundabout and take the 2nd exit onto 80/Terminalveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 106,
+            "end_shape_index": 110,
+            "time": 2.939,
+            "length": 0.032,
+            "street_names": [
+              "80",
+              "Terminalveien"
+            ],
+            "instruction": "Exit the roundabout onto 80/Terminalveien."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 110,
+            "end_shape_index": 112,
+            "time": 3.104,
+            "length": 0.021,
+            "street_names": [
+              "80",
+              "Terminalveien"
+            ],
+            "instruction": "Turn left to stay on 80/Terminalveien."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 112,
+            "end_shape_index": 117,
+            "time": 3.003,
+            "length": 0.021,
+            "street_names": [
+              "80",
+              "Terminalveien"
+            ],
+            "instruction": "Turn left to stay on 80/Terminalveien."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 117,
+            "end_shape_index": 125,
+            "time": 21.701,
+            "length": 0.241,
+            "street_names": [
+              "80"
+            ],
+            "instruction": "Turn right to stay on 80."
+          },
+          {
+            "type": 28,
+            "begin_shape_index": 125,
+            "end_shape_index": 188,
+            "time": 12024.017,
+            "length": 94.443,
+            "street_names": [
+              "Bodø - Moskenes",
+              "18-782"
+            ],
+            "instruction": "Take the Bodø - Moskenes/18-782 Ferry."
+          },
+          {
+            "type": 29,
+            "begin_shape_index": 188,
+            "end_shape_index": 206,
+            "time": 7.288,
+            "length": 0.129,
+            "street_names": [
+              "E 10"
+            ],
+            "instruction": "Drive east on E 10."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 206,
+            "end_shape_index": 254,
+            "time": 25.243,
+            "length": 0.423,
+            "street_names": [
+              "E 10",
+              "Birger Eriksens vei"
+            ],
+            "instruction": "Turn left onto E 10/Birger Eriksens vei."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 254,
+            "end_shape_index": 625,
+            "time": 238.838,
+            "length": 4.474,
+            "street_names": [
+              "E 10"
+            ],
+            "instruction": "Turn left toward Å i Lofoten."
+          },
+          {
+            "type": 16,
+            "begin_shape_index": 625,
+            "end_shape_index": 626,
+            "time": 1.512,
+            "length": 0.007,
+            "street_names": [
+              "Å-veien"
+            ],
+            "instruction": "Bear left onto Å-veien."
+          },
+          {
+            "type": 16,
+            "begin_shape_index": 626,
+            "end_shape_index": 677,
+            "time": 38.693,
+            "length": 0.192,
+            "street_names": [
+              "Å-veien"
+            ],
+            "instruction": "Bear left to stay on Å-veien."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 677,
+            "end_shape_index": 727,
+            "time": 34.026,
+            "length": 0.166,
+            "street_names": [
+              "Å-veien"
+            ],
+            "instruction": "Turn right to stay on Å-veien."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 727,
+            "end_shape_index": 733,
+            "time": 4.781,
+            "length": 0.022,
+            "street_names": [
+              "Middagshaugen"
+            ],
+            "instruction": "Turn right onto Middagshaugen."
+          },
+          {
+            "type": 5,
+            "begin_shape_index": 733,
+            "end_shape_index": 733,
+            "time": 0,
+            "length": 0,
+            "instruction": "Your destination is on the right."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "has_time_restrictions": false,
+      "has_toll": true,
+      "has_highway": false,
+      "has_ferry": true,
+      "min_lat": 67.276657,
+      "min_lon": 12.979847,
+      "max_lat": 67.902329,
+      "max_lon": 14.400597,
+      "time": 12601.441,
+      "length": 101.586,
+      "cost": 12650.622
+    }
+  },
+  "alternates": []
+}

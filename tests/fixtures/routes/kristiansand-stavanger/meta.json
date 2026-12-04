@@ -1,0 +1,93 @@
+{
+  "id": "kristiansand-stavanger",
+  "from": {
+    "name": "Kristiansand sentrum (Torvet)",
+    "lat": 58.14634,
+    "lon": 7.99545
+  },
+  "to": {
+    "name": "Stavanger sentrum (Domkirken)",
+    "lat": 58.96998,
+    "lon": 5.73311
+  },
+  "recorded": "2026-12-04",
+  "purpose": "E39 Sørlandet: Kristiansand ring, E39 projects, Nord-Jæren.",
+  "recordedSummary": {
+    "valhallaKm": [229.436,253.59],
+    "vegvesenKm": [229.1,253.5],
+    "vegvesenTollSmall": [230,30]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 230,
+          "knownDifferences": [
+            {
+              "stationId": 1013148191,
+              "side": "ours-only",
+              "kind": "vegvesen-wrong-direction",
+              "reason": "Mosvatnet is charged northbound only (NVDB name \"mot Nord - Stavanger sentrum\"; chargedHeading 11.3°). Vegvesen's line passes it 0.2 m away heading 12° (the charged direction) and Vegvesen omits it; it charges it southbound instead (stavanger-bergen). Vegvesen v2 has this station's direction inverted."
+            }
+          ],
+          "suspectedMatcherBugs": [],
+          "unresolved": [
+            {
+              "stationId": 1013962141,
+              "side": "vegvesen-only",
+              "kind": "direction-unverified",
+              "reason": "Vesterveien is one-way (with, chargedHeading 88°, eastbound into Kristiansand; Ferde: \"Innkreving en retning\", no direction named). Vegvesen's line passes it 8.9 m from the station point and 5.0 m from its link point (level road) heading 267° (westbound) and charges 25 kr. NVDB contradicts itself: Innkrevningsretning + metering MOT give 88°, but its lanes 1, 3, 5 lie along its link, i.e. westbound (lane-check disagreement in docs/data-reports/tolls.md). For 88°: rutepris, and the ring's pattern: 10 of its 14 one-way stations (Vesterveien included, 24° off) have a charged heading within 60° of the bearing to Kristiansand centre, 4 point away. For 268°: the lane numbers and Vegvesen. Not verified."
+            }
+          ],
+          "collapsedDuplicates": [
+            {
+              "kept": 1026973924,
+              "dropped": [1015029940],
+              "reason": "E39 Storemyr: two NVDB objects 14 m apart, both direction \"both\", same project and price 27. Vegvesen lists 1026973924, which we keep (1.5 m from its link point vs 11.3 m)."
+            }
+          ]
+        },
+        {
+          "tollSmall": 30,
+          "knownDifferences": [
+            {
+              "stationId": 1013148191,
+              "side": "ours-only",
+              "kind": "vegvesen-wrong-direction",
+              "reason": "Mosvatnet is charged northbound only (NVDB name \"mot Nord - Stavanger sentrum\"; chargedHeading 11.3°). Vegvesen's line passes it 0.2 m away heading 12° (the charged direction) and Vegvesen omits it; it charges it southbound instead (stavanger-bergen). Vegvesen v2 has this station's direction inverted."
+            }
+          ],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [[],[]],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 205,
+          "tollsUnknown": 0,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [1026973924,1015029907,1015029972,1014409636,1022281725,906727246,1013148191]
+        },
+        {
+          "tolls": 30,
+          "tollsUnknown": 0,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [906727246,1013148191]
+        }
+      ]
+    }
+  }
+}

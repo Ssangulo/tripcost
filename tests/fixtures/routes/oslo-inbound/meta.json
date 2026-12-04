@@ -1,0 +1,59 @@
+{
+  "id": "oslo-inbound",
+  "from": {
+    "name": "Drammen, Bragernes torg",
+    "lat": 59.74389,
+    "lon": 10.20449
+  },
+  "to": {
+    "name": "Oslo S (Jernbanetorget)",
+    "lat": 59.91116,
+    "lon": 10.75003
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Crosses Bygrensen inbound: rush hour (07:30) vs 11:00.",
+  "recordedSummary": {
+    "valhallaKm": [42.72],
+    "vegvesenKm": [43.1],
+    "vegvesenTollSmall": [42]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 42,
+          "knownDifferences": [
+            {
+              "stationId": 209148812,
+              "side": "ours-only",
+              "kind": "vegvesen-wrong-direction",
+              "reason": "E 18 hovedløp (Lysaker) is a Bygrensen station (NVDB passeringsgruppe 230307, oslo.json zone \"bygrensen\"); Fjellinjen: \"Bygrensen har enveis betaling (inn til Oslo)\". The inbound line passes it 2.3 m away heading 56° (chargedHeading 56.6°) and Vegvesen omits it; it charges it outbound instead (oslo-outbound)."
+            }
+          ],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [[]],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 84,
+          "tollsUnknown": 0,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [209148812,86574502]
+        }
+      ]
+    }
+  }
+}

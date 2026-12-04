@@ -1,0 +1,66 @@
+{
+  "id": "no-toll",
+  "from": {
+    "name": "Tynset sentrum",
+    "lat": 62.2756,
+    "lon": 10.78075
+  },
+  "to": {
+    "name": "Alvdal sentrum",
+    "lat": 62.10862,
+    "lon": 10.62738
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Short rural route in Innlandet (Rv3 Tynset–Alvdal) with no toll stations.",
+  "recordedSummary": {
+    "valhallaKm": [26.593,24.57],
+    "vegvesenKm": [23.6,24.8],
+    "vegvesenTollSmall": [0,0]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 0,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        },
+        {
+          "tollSmall": 0,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [[],[]],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 0,
+          "tollsUnknown": 0,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": []
+        },
+        {
+          "tolls": 0,
+          "tollsUnknown": 0,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": []
+        }
+      ]
+    }
+  }
+}

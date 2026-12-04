@@ -1,0 +1,59 @@
+{
+  "id": "trondheim-cordons",
+  "from": {
+    "name": "Heimdal sentrum",
+    "lat": 63.35041,
+    "lon": 10.35758
+  },
+  "to": {
+    "name": "Trondheim, Torvet",
+    "lat": 63.43049,
+    "lon": 10.39506
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Heimdal → Trondheim sentrum across the Miljøpakken cordons.",
+  "recordedSummary": {
+    "valhallaKm": [14.735,14.574],
+    "vegvesenKm": [10.6],
+    "vegvesenTollSmall": [32]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 32,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [[],[]],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 32,
+          "tollsUnknown": 0,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [487415246,264832270]
+        },
+        {
+          "tolls": 22,
+          "tollsUnknown": 0,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [1018012521,1017875672]
+        }
+      ]
+    }
+  }
+}

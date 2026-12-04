@@ -1,0 +1,59 @@
+{
+  "id": "bergen-ring-out",
+  "from": {
+    "name": "Bergen sentrum (Torgallmenningen)",
+    "lat": 60.39299,
+    "lon": 5.32415
+  },
+  "to": {
+    "name": "Osøyro (Bjørnafjorden)",
+    "lat": 60.18665,
+    "lon": 5.46855
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Out of the Bergen ring (reverse of bergen-ring-in).",
+  "recordedSummary": {
+    "valhallaKm": [29.182,35.826],
+    "vegvesenKm": [29.8],
+    "vegvesenTollSmall": [64]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 64,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [[],[]],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 64,
+          "tollsUnknown": 0,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [1016429813]
+        },
+        {
+          "tolls": 102,
+          "tollsUnknown": 0,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [919262164,1016429813]
+        }
+      ]
+    }
+  }
+}

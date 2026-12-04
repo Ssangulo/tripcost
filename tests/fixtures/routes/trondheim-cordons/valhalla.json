@@ -1,0 +1,538 @@
+{
+  "trip": {
+    "legs": [
+      {
+        "shape": "gerywBcyewRlPlD@kKPoFkDiDuHaDeOgFg@cAqC{C_CcHVkGj@{MxBah@lAuYfAXhJ~BhWnGdFlAlMrCxYtG`B^fJtCzCpCx@l@zBbBhAx@XbDr@nCdAbBpAj@pAOjAiAz@}Bf@cDJwBxDx@vZjGx_@~H|a@nJnMvCfOhCzEPzFQd\\kJ|SwHxl@{S|n@cS~CcApdAm\\nw@cTtb@iKvN}Ed@rOlCzm@j@zP`DtaATpI|D`mBp@rf@j@rk@x@`sA`A~~@|sBmExOMpFk@rCi@fGiD`EuDpEuHtEeKjL{XvF}P|DgKhF_K|FyIxHwJfLeKlG_ErGyCrHqCpI{BrGaAfGUjGLnHl@hHdBrGfBrDf@~Fe@zHLfCPzCj@~@pAfAf@hACdAq@|@yAd@yAZeBlAcB~@s@zAa@lACpB~@rBpAtB`C|AdC~FzKxHdPpAtCjAlDh@bCd@fDJ|APxAVnA^fA`@z@d@l@h@\\j@Nj@?h@Oh@_@f@m@`@y@`@qAX}APgBHkB?oBIkBQgBY}A_@qAQcFEgJL}DFsDQyGzFsyA~Cwp@jB_PfAcPZ}Cv@uEr@cF~@oAzAG`BTrBv@rDlBz@jBfAxEv@lGb@|GJjFE~GGfEI`Eg@nIE~@aA`K_CbJqA`FcBfFoBnEcB`CgCzBoBfAoC\\_C?iEs@yCaAgEkBeG}DwJqHaQyE_pAktAi]k^}g@oi@{q@kt@oaAaeAcd@ig@_h@kp@oToYyT}[}Xab@g[mg@os@mgAc^og@kc@uf@gH_HwIsIyQiPoPcNeVePwU_O_WuMcSuI}PwG_PgFkOiE_RsD{PyC{b@aFiq@oFuu@qFy_@qCgzCwNitDoPiWuAg^yB}OaA_PgBaQcCuOoCcPyCcOiDkPkE_NaEeV}H_QyG_Z}LiXmMwS{K{L_GiNsHg]wQuM_HcNuI_MoIkNaKyKkJgVgSqh@ke@iZsWgYcWuVmTq`Auz@yUcTq`@c]wI}FkHqEah@aZ_RyJw]gPeQyGgI}CqOkFcLsCgNqCwDk@aG}@i]wByRg@eKCc]t@eNpAuRpD{RhF}UbIqUzJyJhFed@|VcLlGmPhKqUxP}RbPwJ~Hep@dl@_SrPgRzNwMtJkO`KkPnJgObIwOzG}PrGmOfFuObEcO`D_O|B_RtB{StA_Ob@sPB_LQaLg@yP_AgYuDsQiD{P}DeR_G_QkGsWgLma@uSq[_Q{PeKoLuJyKgGch@i]yVsQwVeRwa@}\\i^o[af@uc@{l@gl@s\\}\\}SaV{UsXyLcPe\\gf@}Si\\wUqa@gz@}}A{Pu\\ew@}xAgmBuqDyZaj@oX}d@_Tc\\uM{Q_R_W}GqIqNyPeRcSkOsOeDcDyGiGud@m`@wK{IgTiJ{FkC}U}N}SgK}F_Coi@sTwdAi`@qmAqd@oz@}Xg_@sMuB}@cCy@uEoB}QmGqxCscAie@}Ou`@yLmFaCuEsAaFkA{MsCqEy@wXaDuWqD}^mDwReAoVeAoe@_AoJGeUBoB@}Ef@kEx@aL~BkDr@oCj@mUdEoSfF{KxDuIzCcS|IgZtLgBr@{CdAcDnAmCbAoS`I}UdJm`@jM}@j@gZ|PcsA`h@{C`BiN`Gci@zTsFzB{DfBg[|NeFtB{NzGaUzIkAf@yMbFyPhFaEnAmHdCoE~AkBv@mLzEiW`LoFmBs^pKmJvHkDb@ya@~HirA|Vyx@pPoVlBsJpAwFtAwA\\q@Lys@xMsFdAcAnDsCp@sB^m]dGu_@`GsHtAaEj@eH~@eDr@mB\\}UxDsTtDmB\\oBZm@LsUxDuCd@}BnAwB`B{GIoCPc^bFqDjBOH}AGmAPsS`DaC^oDf@IaMBwONgu@Pwl@GsS|DqBzOgH`WkL~R_Jj@Qj@SL}J@oA",
+        "maneuvers": [
+          {
+            "type": 2,
+            "begin_shape_index": 0,
+            "end_shape_index": 1,
+            "time": 11.361,
+            "length": 0.031,
+            "instruction": "Drive south."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 1,
+            "end_shape_index": 3,
+            "time": 11.591,
+            "length": 0.016,
+            "instruction": "Turn left."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 3,
+            "end_shape_index": 9,
+            "time": 31.652,
+            "length": 0.079,
+            "instruction": "Turn left."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 9,
+            "end_shape_index": 13,
+            "time": 27.054,
+            "length": 0.074,
+            "street_names": [
+              "Idrettsveien"
+            ],
+            "instruction": "Turn right onto Idrettsveien."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 13,
+            "end_shape_index": 25,
+            "time": 37.208,
+            "length": 0.205,
+            "street_names": [
+              "Industriveien"
+            ],
+            "instruction": "Turn right onto Industriveien."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 25,
+            "end_shape_index": 34,
+            "time": 12.556,
+            "length": 0.04,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Industriveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 34,
+            "end_shape_index": 51,
+            "time": 133.139,
+            "length": 0.855,
+            "street_names": [
+              "Industriveien"
+            ],
+            "instruction": "Exit the roundabout onto Industriveien."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 51,
+            "end_shape_index": 61,
+            "time": 60.322,
+            "length": 0.402,
+            "street_names": [
+              "Terminalen"
+            ],
+            "instruction": "Turn right onto Terminalen."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 61,
+            "end_shape_index": 91,
+            "time": 103.188,
+            "length": 0.68,
+            "street_names": [
+              "Heggstadmoen"
+            ],
+            "instruction": "Turn left onto Heggstadmoen."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 91,
+            "end_shape_index": 98,
+            "time": 5.169,
+            "length": 0.026,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Brøttemsvegen/704."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 98,
+            "end_shape_index": 112,
+            "time": 13.194,
+            "length": 0.105,
+            "street_names": [
+              "Brøttemsvegen",
+              "704"
+            ],
+            "instruction": "Exit the roundabout onto Brøttemsvegen/704."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 112,
+            "end_shape_index": 134,
+            "time": 13.564,
+            "length": 0.057,
+            "instruction": "Enter the roundabout and take the 2nd exit onto Brøttemsvegen/704."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 134,
+            "end_shape_index": 146,
+            "time": 24,
+            "length": 0.193,
+            "street_names": [
+              "704"
+            ],
+            "instruction": "Exit the roundabout onto Brøttemsvegen/704. Continue on 704."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 146,
+            "end_shape_index": 147,
+            "time": 0.726,
+            "length": 0.004,
+            "instruction": "Enter the roundabout and take the 1st exit onto E 6."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 147,
+            "end_shape_index": 331,
+            "time": 440.809,
+            "length": 7.914,
+            "toll": true,
+            "street_names": [
+              "E 6"
+            ],
+            "instruction": "Exit the roundabout onto E 6."
+          },
+          {
+            "type": 24,
+            "begin_shape_index": 331,
+            "end_shape_index": 444,
+            "time": 580.106,
+            "length": 3.789,
+            "toll": true,
+            "street_names": [
+              "6690"
+            ],
+            "instruction": "Keep left to take 6690."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 444,
+            "end_shape_index": 449,
+            "time": 25.091,
+            "length": 0.12,
+            "street_names": [
+              "Dronningens gate"
+            ],
+            "instruction": "Turn right onto Dronningens gate."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 449,
+            "end_shape_index": 455,
+            "time": 28.439,
+            "length": 0.128,
+            "street_names": [
+              "Munkegata"
+            ],
+            "instruction": "Turn right onto Munkegata."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 455,
+            "end_shape_index": 457,
+            "time": 8.149,
+            "length": 0.011,
+            "instruction": "Turn left."
+          },
+          {
+            "type": 5,
+            "begin_shape_index": 457,
+            "end_shape_index": 457,
+            "time": 0,
+            "length": 0,
+            "instruction": "Your destination is on the right."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "has_time_restrictions": false,
+      "has_toll": true,
+      "has_highway": true,
+      "has_ferry": false,
+      "min_lat": 63.332822,
+      "min_lon": 10.353175,
+      "max_lat": 63.431976,
+      "max_lon": 10.399319,
+      "time": 1567.328,
+      "length": 14.735,
+      "cost": 2095.412
+    }
+  },
+  "alternates": [
+    {
+      "trip": {
+        "legs": [
+          {
+            "shape": "gerywBcyewRlPlD@kKPoFkDiDuHaDeOgFg@cAqC{C_CcHVkGj@{MxBah@lAuYoLmCuJyBqDy@if@wKiU}EwJ_Ce_@eJ[I_b@oKsSiEsM{C}XeHkCq@uBe@aUiFeFq@wCEqD^sDlA}EnCaEzEkEjHuCpFyCjIsBvByCnG_AtCkAtDlChGjE`Kt@hBjL~YxCtH`Rtd@NfJJpFBjGGzGqEo@_XuC{DHyIgCiRkI}`@{P{EsBofAul@m_A_i@a]aI{EAmHo@gc@mHyN_EcGaC}L}EyFcCkGuDgKsHyJkImTkRmCqCaEeGmCeKwAqEqAeFiCmLiD}PcC}OsD_V_Dy@wEtGuExDaW{WwMkF_v@uPyMsEsW_Pql@}`@sTwLyZoIqGaFkGaKwMkVqDyFmG{Euc@}OkLmEyJ_Aqn@zBmNbAwIuEyD_Ck^_g@oPcNyg@{Mck@_VyQyKePoBqQrCySxLkShWih@xz@gD`HgNzZqCzIgCxLyFl]gCpMyCrJaDtF_E`EgE`B}D\\oEm@aEkAcFyCqGcIoEcIgFeNeG{QiAeDuEwMoGkPsQuUyNgN{KqIiLkEcIx@cX`KwIb@aHwCeImLmRgb@}FuGgKsAc\\lNuDD_GmAuEyBaGkJ{I}SqTeg@sYgk@cLoMuK_IqMkEyLwAmSJiSdBk`@o@cQgEcJuF}HoHoJ}J_GgJsDaJ{BaIsBkJeKyl@eDwQaCqJgB{F_B_DuBiDgD}DiDqB{D]iFHaEr@kOzD_IzA_H@kFq@gGiDcFqFsD{FcKeTcVeg@wGeNuOw[gFqKuSsk@aDqLeCuJwBuNyA}IwBcJuBoGgD{GyDeFgD{CyCgBgCk@cCU{@J[\\c@p@c@jB[nD_@hDeOkRcMoQ{KmTqb@wo@mv@aoAye@gs@cIyJqKkJui@a^cHoEyMyJqEcEqAuA{EaG}E}HiFyJkGiOmC_IgE{P}BwLKy@KcFQsFIwFFkG?qEt@gBh@}BZoCJ{CC{CQwCa@iCm@uBy@{A_A}@_@Me@MeAFmAp@eA~Aw@dCg@~C_CjGcBrCsDtDcBjCqDbBqBbAiIxCwFnAcH~@oHj@{FPkH?wKs@wHqA}K_DwJmDoIcE}HsEiBeAsWyQwWoSgd@g^mS_QcRaOgZcV}\\mVkXcOce@qNsD]qGk@cD]{Nq@m\\q@aJi@kJu@iI{@kPgD}OcF}H_CyFaA{F_@kEAgDZaFt@yDlAyDtAkE`ByGvDcLrHeD`CaInGcP~NuUnU}C|CqK|JiHtFaFnC}H~CeEvAiGxAmNnAkCTqFpAmE~BkCpBuBrBgGvHqOrUgKpNaEjEsChCeDdCwHtE_KhEsEx@uCP}BS{Bi@mDiBuC_CiO}OiEaCoEcAqE?oE~@iE`C_E|DsX`^oOlRa_@ze@_EzAiCn@_CJcBEy@cAaAU_AXcAvAq@jC{If@sCtBY?_BZcBr@_B~@uB`BsBzBkJ|HsKjHeJ~EkItCiGz@sHTuLOiWkCyQyAgLi@{IGeIRyHf@sHt@yGhAaMtCkL`EsOnBaD_@iCYcA}AkAm@oAFkAx@gAxBo@hDUbEeFrFeKnKaIzFoLdKcMvMkMlPqMfRqJhQiGfNwGzQiF`TuCzOmCbQmA`JaA`JaBvS}AxWwDlx@w@nM_BnS}@lJuAvL_BnLgBbLmD~QaF~SuEzOwCtIgEpKyGlN{HlMyDjFqGlHeExDoHtFcP~JmbBlbA_aGdnD}MvI{EjDmH`GwIlIsIpJ{EhGiFlHcF~HiGrKyEbJ}F~LcDtHcJ|UaFbOoC`JsEbPkEnPeJh_@kM~h@kYjlAkCxEwEpJkAhCqAMi@Ji@ToAtA{@lBq@vCQrAStDAxCL|Cy@~DmBvJqB|Ie`@b~@iJnRsHdMyH`KeIjIqInG_L`GiNnFoNpDwMlB}AN}DaBuDq@w@_@y@eEkAeCcBmA}AcDsAwHyDa[oMu|AmEmb@}Dm[gDwUwDaVcE_VqL{n@}@uRwAqOu@qNYaJYuSImK?kSDcT@i^b@sQrBmcArHe~ChCml@~IslBLoi@gBghAsJu{@ig@yjCya@esC{]otBaVgkAaS{z@it@swC{`@ugBw[}zA{Nau@mVctAkR_sAuGgj@_NcxAgF_i@wGsh@mJal@{Omr@iJyZ_Xc}@{N{d@yf@_aBsAmE_@mAkHk\\kB_OJeB?iBjDkQlg@{mApAaDd@eAdMqXxAaDjA~BxA`A|A?xA_AjA}Bt@kD`Eu@vJdFlBbAb@Xhg@xYfCxApNdIdH~Dhg@fYzBnArWrQ|Bt@x@Ph@LnDWxDzApAx@fA~@hOhMnOnMfElD~E`ErMtKt@n@fCrB`RpOtC`ChL`JnT`QzEvDiAlKiKvcAUrVF~p@Bbi@@fG@xLdEE|@@nXXhD?|@?th@FxC@AtJIlc@S|kBA|GA|FY~yAWlwAD~N|DqBzOgH`WkL~R_Jj@Qj@SL}J@oA",
+            "maneuvers": [
+              {
+                "type": 2,
+                "begin_shape_index": 0,
+                "end_shape_index": 1,
+                "time": 11.361,
+                "length": 0.031,
+                "instruction": "Drive south."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 1,
+                "end_shape_index": 3,
+                "time": 11.591,
+                "length": 0.016,
+                "instruction": "Turn left."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 3,
+                "end_shape_index": 9,
+                "time": 31.652,
+                "length": 0.079,
+                "instruction": "Turn left."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 9,
+                "end_shape_index": 13,
+                "time": 27.054,
+                "length": 0.074,
+                "street_names": [
+                  "Idrettsveien"
+                ],
+                "instruction": "Turn right onto Idrettsveien."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 13,
+                "end_shape_index": 41,
+                "time": 110.115,
+                "length": 0.606,
+                "street_names": [
+                  "Industriveien"
+                ],
+                "instruction": "Turn left onto Industriveien."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 41,
+                "end_shape_index": 51,
+                "time": 30.973,
+                "length": 0.146,
+                "street_names": [
+                  "Sivert Thonstads vei"
+                ],
+                "instruction": "Turn left onto Sivert Thonstads vei."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 51,
+                "end_shape_index": 81,
+                "time": 143.552,
+                "length": 0.898,
+                "street_names": [
+                  "Bjørndalen",
+                  "6682"
+                ],
+                "instruction": "Turn right onto Bjørndalen/6682."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 81,
+                "end_shape_index": 212,
+                "time": 483.626,
+                "length": 3.207,
+                "street_names": [
+                  "Bjørndalen",
+                  "6682"
+                ],
+                "instruction": "Turn left to stay on Bjørndalen/6682."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 212,
+                "end_shape_index": 238,
+                "time": 45.693,
+                "length": 0.689,
+                "street_names": [
+                  "706"
+                ],
+                "instruction": "Turn right onto 706/Gamle Okstadbakkan. Continue on 706."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 238,
+                "end_shape_index": 255,
+                "time": 12.643,
+                "length": 0.066,
+                "instruction": "Enter the roundabout and take the 3rd exit onto 706/Osloveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 255,
+                "end_shape_index": 349,
+                "time": 139.331,
+                "length": 1.905,
+                "toll": true,
+                "street_names": [
+                  "706",
+                  "Osloveien"
+                ],
+                "instruction": "Exit the roundabout onto 706/Osloveien."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 349,
+                "end_shape_index": 354,
+                "time": 3.497,
+                "length": 0.019,
+                "instruction": "Enter the roundabout and take the 2nd exit onto 706/Osloveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 354,
+                "end_shape_index": 382,
+                "time": 27.985,
+                "length": 0.487,
+                "street_names": [
+                  "706"
+                ],
+                "instruction": "Exit the roundabout onto 706/Osloveien. Continue on 706."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 382,
+                "end_shape_index": 389,
+                "time": 5.698,
+                "length": 0.032,
+                "instruction": "Enter the roundabout and take the 2nd exit onto 706."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 389,
+                "end_shape_index": 450,
+                "time": 114.162,
+                "length": 1.833,
+                "street_names": [
+                  "706"
+                ],
+                "instruction": "Exit the roundabout onto 706."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 450,
+                "end_shape_index": 460,
+                "time": 6.727,
+                "length": 0.038,
+                "street_names": [
+                  "Marienborgtunnelen"
+                ],
+                "instruction": "Enter Marienborgtunnelen and take the 2nd exit onto 706/Marienborgtunnelen."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 460,
+                "end_shape_index": 477,
+                "time": 23.216,
+                "length": 0.347,
+                "street_names": [
+                  "706"
+                ],
+                "instruction": "Exit the roundabout onto 706/Marienborgtunnelen. Continue on 706."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 477,
+                "end_shape_index": 480,
+                "time": 2.592,
+                "length": 0.017,
+                "instruction": "Enter the roundabout and take the 1st exit onto 706/Nedre Ila."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 480,
+                "end_shape_index": 532,
+                "time": 168.317,
+                "length": 2.523,
+                "street_names": [
+                  "706"
+                ],
+                "instruction": "Exit the roundabout onto 706/Nedre Ila. Continue on 706."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 532,
+                "end_shape_index": 534,
+                "time": 0.827,
+                "length": 0.005,
+                "instruction": "Enter the roundabout and take the 1st exit toward Lade/Sentrum."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 534,
+                "end_shape_index": 540,
+                "time": 10.799,
+                "length": 0.16,
+                "street_names": [
+                  "706",
+                  "Havnegata"
+                ],
+                "instruction": "Exit the roundabout toward Lade/Sentrum."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 540,
+                "end_shape_index": 546,
+                "time": 4.922,
+                "length": 0.032,
+                "instruction": "Enter the roundabout and take the 1st exit toward Sentrum."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 546,
+                "end_shape_index": 576,
+                "time": 76.264,
+                "length": 0.591,
+                "street_names": [
+                  "Havnegata"
+                ],
+                "instruction": "Exit the roundabout toward Sentrum."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 576,
+                "end_shape_index": 583,
+                "time": 27.582,
+                "length": 0.18,
+                "street_names": [
+                  "Olav Tryggvasons gate",
+                  "6690"
+                ],
+                "instruction": "Turn right onto Olav Tryggvasons gate/6690."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 583,
+                "end_shape_index": 590,
+                "time": 34.981,
+                "length": 0.156,
+                "street_names": [
+                  "Søndre gate"
+                ],
+                "instruction": "Turn left onto Søndre gate."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 590,
+                "end_shape_index": 598,
+                "time": 59.96,
+                "length": 0.294,
+                "street_names": [
+                  "Dronningens gate"
+                ],
+                "instruction": "Turn right onto Dronningens gate."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 598,
+                "end_shape_index": 604,
+                "time": 33.954,
+                "length": 0.128,
+                "street_names": [
+                  "Munkegata"
+                ],
+                "instruction": "Turn left onto Munkegata."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 604,
+                "end_shape_index": 606,
+                "time": 8.149,
+                "length": 0.011,
+                "instruction": "Turn left."
+              },
+              {
+                "type": 5,
+                "begin_shape_index": 606,
+                "end_shape_index": 606,
+                "time": 0,
+                "length": 0,
+                "instruction": "Your destination is on the right."
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": true,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 63.350083,
+          "min_lon": 10.358091,
+          "max_lat": 63.439446,
+          "max_lon": 10.407316,
+          "time": 1657.237,
+          "length": 14.574,
+          "cost": 2273.886
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "bodo-moskenes",
+  "from": {
+    "name": "Bodø sentrum",
+    "lat": 67.28263,
+    "lon": 14.3796
+  },
+  "to": {
+    "name": "Å i Lofoten",
+    "lat": 67.87933,
+    "lon": 12.98081
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Bodø → Å i Lofoten via the Bodø–Moskenes ferry (a router may instead drive via Lofast; record what it returns).",
+  "recordedSummary": {
+    "valhallaKm": [101.586],
+    "vegvesenKm": [104.2],
+    "vegvesenTollSmall": [21]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 21,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [
+      [
+        "1106:Moskenes-Bodø"
+      ]
+    ],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 21,
+          "tollsUnknown": 0,
+          "ferries": 605,
+          "ferriesUnknown": 0,
+          "stationIds": [640648009]
+        }
+      ]
+    }
+  }
+}

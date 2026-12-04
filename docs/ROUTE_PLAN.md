@@ -385,3 +385,229 @@ AutoPASS ferry data permission).
 - **Workflow:** run once with `workflow_dispatch` on a branch to confirm it builds, tests and
   commits/opens a PR, and that GitHub Pages redeploys after an Actions push.
 - The data reports read cleanly and list every gap.
+
+---
+
+# Phase R1: done 2026-12-04
+
+**Result:** the pricing engine lives in `src/model/route/`:
+- `geo.js`, `normalize.js`: the route line and timing.
+- `calendar.js`: Oslo time, public holidays, rush exceptions.
+- `tolls.js`, `ferries.js`: matching and pricing.
+- `index.js`: `priceRoute`.
+
+**Reference routes:** 13 routes recorded from Valhalla and Statens vegvesen, in
+`tests/fixtures/routes/`. They are re-recorded with `scripts/record-reference-routes.mjs`.
+- **Agreement:** on Vegvesen's own geometry our station sets now agree exactly on 19 of 24 routes,
+  and with Vegvesen's base-price totals once the listed, verified differences are set aside.
+  Vegvesen itself charges some one-way stations in the wrong direction.
+- **Bugs the routes found, fixed (D-043):** ramps and parallel roads were being charged, and
+  gantries with two NVDB objects were charged twice.
+- **Tests:** 233 pass, 5 TODO (the open data questions below).
+- **Receipt:** `node scripts/route-receipt.mjs <id> --at=…` prints a route's tolls and ferries.
+- **Examples** (diesel, no tag): Stavanger→Bergen Tue 11:00 costs 134 kr in tolls + 354 kr in
+  ferries. Trondheim→Oslo costs 327 kr at 11:00 and 376 kr at 07:30 on a Friday.
+
+**Open (data questions, the engine shows them as "price unknown", never 0):**
+- **E6 Dal–Boksrud (305830577):** no small-car price in NVDB, while Vegvesen shows 0 kr. Check on
+  vegfinans.no; it affects every Trondheim–Oslo trip.
+- **10 unnamed, unpriced NVDB AutoPASS objects (Rv5, Rv13, …):** find out whether they collect yet.
+- **One-way direction disputes (TODO tests):** Småstrandgaten (Bergen), Vesterveien
+  (Kristiansand), Maritim (Oslo).
+- **NVDB "Rv13" twins:** identical placeholder objects.
+- **For R2:** use Valhalla's toll-gantry nodes (`/trace_attributes`) as a second signal for tolls
+  the link check might miss (D-043 risk). Passing per-edge time from it would also tighten A-19.
+
+## Phase R1 plan (as approved)
+
+
+### Context
+R0 delivered the data:
+- `data/tolls/stations.json`: 486 records, with charged headings.
+- City tables in `data/tolls/projects/`.
+- `data/ferries/crossings.json` + `manual.json`.
+- The weekly refresh job. Its first manual run succeeded, changed nothing, and opened issue #1
+  because the Moss–Horten prices expire on 2026-12-31.
+
+R1 is the pricing engine. It takes one route (a line plus timing and ferry legs) and returns every
+toll passing and every ferry crossing, each with a price, the time of passing and the basis of that
+price. It must be pure:
+- no DOM and no fetch;
+- runs in the browser and in `node --test` (D-011);
+- `compute()` in `src/model/cost.js` stays untouched (D-036).
+
+No UI work (that is R3), and no network routing (R2), except a manual script that records test
+fixtures.
+
+**Verified this session (2026-12-04):**
+- **Valhalla `/route` geometry:** `{trip, alternates[{trip}]}`. Each leg's `shape` is a polyline
+  with precision 6.
+- **Valhalla maneuvers:** each has `begin_shape_index`, `end_shape_index`, `time` (s), `length`
+  (km), `toll` (present only when true) and `street_names`.
+  - **Ferries are not marked by travel type.** A ferry leg is a maneuver of `type: 28` ("Take the …
+    Ferry"), followed by `type: 29`. Its shape ends lie within about 150 m of the NVDB quays
+    (Lavik–Oppedal).
+  - **Ferry time includes about 300 s of built-in penalty.** That doesn't affect prices.
+- **Valhalla alternates:** Trondheim→Oslo returned 2, Stavanger→Bergen none, Bergen→Sogndal 1.
+- **Valhalla `/trace_attributes`** (`edge_walk`) gives per-edge `use: ferry`, cumulative time, and
+  OSM `toll_gantry` nodes. It is kept for R2, as an optional second signal.
+- **Statens vegvesen route API v2** (open, unofficial; v3 credentials still pending):
+  - It returns 3 alternatives.
+  - Geometry comes as UTM33 paths.
+  - It lists the toll stations passed, in order, with `NVDBID`, `TakstLitenBil`, `PasseringsGruppe`
+    and `TimesRegel`, plus totals `toll_small`.
+  - It ignores rush hour, fuel type and departure time, and **does not apply the hour rule** (its
+    Stavanger→Bergen 208 kr is a plain sum).
+  - Ferries are named, with no price.
+
+### Design
+
+### Normalised route (provider-independent, D-002)
+```js
+Route = {
+  coords: [[lon, lat], …],          // full line, WGS84
+  cumM:   [0, …],                   // cumulative metres per vertex
+  cumS:   [0, …],                   // cumulative seconds per vertex (time spread by length within a maneuver)
+  ferries: [{ fromIdx, toIdx, name, start:[lon,lat], end:[lon,lat] }],
+  lengthM, durationS, source: 'valhalla' | 'vegvesen-v2'
+}
+```
+- `fromValhalla(trip)` and `fromVegvesenV2(feature, directions)` build it. Both are pure.
+- The second needs a UTM33 → WGS84 conversion; its geometry is used in the tests only.
+
+### Files
+| file | contents |
+|---|---|
+| `src/model/route/geo.js` | `decodePolyline(str, precision=6)`, `haversineM`, `bearingDeg`, `angleDiff`, `utm33ToWgs84`, `nearestOnLine(route, pt, fromIdx?)` → {idx, t, distM, alongM}; a grid/bbox prefilter so 486 stations × 10k vertices stays fast |
+| `src/model/route/normalize.js` | `fromValhalla`, `fromVegvesenV2`, `timeAt(route, alongM)` |
+| `src/model/route/calendar.js` | `osloParts(date)` (Europe/Oslo weekday/hour/minute/date via `Intl`, DST-safe), `isNorwegianPublicHoliday(ymd)` (fixed days + Easter: Maundy Thursday, Good Friday, Easter Monday, Ascension, Whit Monday), `isWednesdayBeforeEaster`, `isRush(windows, exceptions, date)` |
+| `src/model/route/tolls.js` | `matchStations(route, stations, {date})` → passings; `priceTolls(passings, tables, opts)` → `{total, passings[], flags[]}` |
+| `src/model/route/ferries.js` | `matchFerries(route, crossings)`; `priceFerries(matches, opts)` → `{total, crossings[], unknown}` |
+| `src/model/route/index.js` | `priceRoute(route, data, opts)` = tolls + ferries + `{distanceKm, tolls, ferries}`, ready to feed `compute()` |
+| `data/cars/passat_b6_bkc.json` | adds `lengthM` with a source (from Daniel's `~/Passat/car.json` if it holds it, otherwise the official spec sheet) → ferry class AP1 |
+
+### Toll matching (`matchStations`)
+- **Records:** only the station period valid on the date of passing is used. The `stations.json` key
+  is id + validFrom; a trip that crosses 1 January uses the right year for each passing.
+- **Distance:** a passing = the route comes within **30 m** of the station point. If the same
+  station is passed more than once (out and back, loops), each pass counts, provided the passes are
+  more than 300 m apart along the route.
+- **Direction:** one-way stations count only when the route's heading at that point is within 70°
+  of `chargedHeading`, as in rutepris.
+  - `chargedHeading: null` (1 station) counts as two-way and is flagged (A-15).
+  - Stations of `type: 'ferry'` (ferry collection points) are skipped: their charge is already in
+    the ferry price (`tollIncluded`), so they must not be counted twice.
+- **Output:** each passing carries `alongM`, `distM`, `headingDiff`, and `time` = departure +
+  `cumS` at that point.
+
+### Toll pricing (`priceTolls`)
+Options: `{ departure: Date, fuel: 'petrol'|'diesel'|'ev'|'hydrogen'|'phev', tag: boolean }`. PHEV
+pays the petrol price; takstgruppe 1 only.
+
+1. **City table first (basis `table`).**
+   - Find the project table whose period covers the passing date and has a zone containing the
+     station id.
+   - Price = `zone.prices[fuel][rush ? 'rush' : 'normal' (+ 'Tag' when tagged)]`.
+   - Rush uses the table's `rush` (days, end-exclusive windows, exceptions) and only applies when
+     `zone.rushApplies`.
+   - A `null` price for the fuel falls back to the NVDB price, basis `nvdb-estimate`.
+2. **Otherwise NVDB (basis `nvdb-estimate`).**
+   - Price = `prices.small`, or `rush.small` inside the station's own windows. NVDB's "08:59" end
+     is inclusive to the minute, and rush is Mon–Fri except public holidays.
+   - **EV:** `smallEv` / `rush.smallEv` where present. Otherwise `small` is kept as an upper bound
+     and the passing is flagged `ev-price-unknown`.
+   - **Tag:** the national 20 % discount for takstgruppe 1 (D-040, A-17).
+   - No price in NVDB → basis `unknown`. It is excluded from the total and counted in `flags`,
+     never treated as 0.
+3. **Hour rule.**
+   - Group key: the table's `hourRuleGroup` where a table applies, otherwise the NVDB `group`.
+   - A window opens at the first charged passing of a group and lasts `minutes`.
+   - `first`: later passings in the window cost 0. `highest`: the window costs its maximum.
+   - Each passing keeps its own `charged`/`reason` so the UI can explain it.
+   - `minutes: null` → no hour rule (the cost errs high), flagged.
+4. **Not modelled, documented** (A-18): monthly caps (A-13), Trondheim's Tverrforbindelsen and
+   Moholt special rules (they need an agreement and very local trips), and takstgruppe 2 / heavy
+   vehicles.
+
+### Ferry matching and pricing
+- **Matching:**
+  - Each route ferry leg is compared with crossings whose two quays lie within 1.5 km of the leg's
+    start and end, in either order.
+  - The nearest pair wins. Crossings with null quays can't match.
+  - No match → `unknown` with the leg's name and endpoints. It is shown as "price unknown", never 0
+    (D-033).
+  - The manual crossings (Moss–Horten) are included the same way.
+- **Pricing:**
+  - Options: `{ date, vehicleClass: 'AP1'|'AP2'|'MC', fuel, discount: 'none'|'tag10'|'company40'|'private50' }`.
+  - Price = `prices[class][discountKey]`, with `zeroEmission` used for EV and hydrogen. The toll
+    share is already included and is never added again.
+  - A date outside `validFrom..validTo` → the price is still used, flagged `price-period-ended`
+    (prices beyond the published period are unknown).
+  - Moss–Horten has no 40/50 % discounts: those fall back to `full` and are flagged.
+
+### Reference routes (golden tests)
+- **Recorder:** `scripts/record-reference-routes.mjs` is run by hand and is not in CI. It throttles
+  to 1 request per second, and saves to `tests/fixtures/routes/<id>/{valhalla.json, vegvesen-v2.json,
+  meta.json}`. The fixtures carry attribution (ODbL / NLOD) in a README.
+- **14 origin–destination pairs:**
+  - Trondheim–Oslo; Oslo–Trondheim (direction).
+  - Stavanger–Bergen (2 ferries + Bergen ring + Nord-Jæren).
+  - Bergen–Sogndal (Lavik–Oppedal or Hella–Vangsnes).
+  - Oslo inbound across Bygrensen at rush hour vs at 11:00.
+  - Oslo outbound (Bygrensen is not charged).
+  - Bergen ring in both directions.
+  - Trondheim cordons.
+  - Kristiansand–Stavanger.
+  - Bodø–Moskenes.
+  - Moss–Horten.
+  - A route with no tolls.
+  - A cross-January date.
+- **Tests on Vegvesen's own geometry, which isolates the matcher from route differences:**
+  - Our matched station-id set = Vegvesen's list. The target is exact equality; every difference
+    is listed with its reason in `meta.json`.
+  - In "Vegvesen mode" (NVDB base price, no rush, no tag, no hour rule) our sum = `toll_small`.
+  - Separate assertions then show what our extras change: hour rule, rush, fuel, tag.
+- **Tests on Valhalla geometry:**
+  - ferry legs match the expected crossings;
+  - totals are stable snapshots;
+  - rush-hour and departure effects behave as expected (07:30 vs 11:00 for Oslo inbound).
+- **Unit tests:**
+  - geo maths against known distances and bearings;
+  - the polyline decoder;
+  - UTM33 against Kartverket reference points;
+  - holidays 2026–2027 (Easter 2026-04-05, 2027-03-28);
+  - DST changeover;
+  - hour rule first vs highest;
+  - the double-count guard for toll-included ferries;
+  - `unknown` never adding 0.
+
+### Decisions to log (proposed)
+- **D-040:** NVDB-only stations get 20 % off with an AutoPASS tag. Source: the national toll
+  guideline; the agent cites the official document, otherwise it stays an assumption.
+- **D-041:** the matching tolerances: 30 m, 70°, 300 m between repeat passes, 1.5 km for quays.
+- **D-042:** prices outside their published period are used but flagged, never extrapolated.
+
+**New assumptions:** A-17 (tag discount for NVDB-only stations), A-18 (special rules not modelled),
+A-19 (time at each station is spread evenly within a maneuver, so it is accurate to about a minute).
+
+### Agents (parallel, disjoint files)
+I write `geo.js` and `normalize.js` first: the `Route` shape is the contract between the agents.
+- **Agent A:** `calendar.js`, `tolls.js` + `tests/route-tolls.test.js`, `tests/route-calendar.test.js`.
+- **Agent B:** `ferries.js` + `tests/route-ferries.test.js`, and the Passat `lengthM` with its source.
+- **Agent C:** the recorder script, the 14 fixtures, `tests/route-reference.test.js` (station sets
+  and Vegvesen-mode totals), `tests/fixtures/routes/README.md`.
+- **Me:** `index.js` (`priceRoute`), `tests/route-geo.test.js`, METHODS.md (toll and ferry formulas),
+  ASSUMPTIONS A-17 to A-19, DECISIONS D-040 to D-042, ROUTE_PLAN status, review, commit, push.
+
+### Verification
+- `node --test`: all existing 50 tests plus the new suites pass, with no network.
+- Reference routes:
+  - the station sets equal Vegvesen's, or each difference is explained;
+  - the Vegvesen-mode totals are equal;
+  - the Oslo inbound route costs more at 07:30 than at 11:00, and the outbound route pays no
+    Bygrensen;
+  - the Stavanger→Bergen hour rule removes the duplicate Bergen-ring charges (Vegvesen's 208 → ours
+    lower, explained).
+- A tiny Node script prints `priceRoute` for Trondheim→Oslo (diesel, no tag, Friday 16:00) as a
+  readable receipt, for review against vegvesen.no/trafikk.
+- Performance: pricing one 500 km route takes under 50 ms in Node.

@@ -1,0 +1,80 @@
+{
+  "id": "oslo-trondheim",
+  "from": {
+    "name": "Oslo S (Jernbanetorget)",
+    "lat": 59.91116,
+    "lon": 10.75003
+  },
+  "to": {
+    "name": "Trondheim, Torvet",
+    "lat": 63.43049,
+    "lon": 10.39506
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Reverse of trondheim-oslo: one-way stations must flip.",
+  "recordedSummary": {
+    "valhallaKm": [493.062,486.193,532.368],
+    "vegvesenKm": [493.3,532.4,553.8],
+    "vegvesenTollSmall": [319,521,267]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 319,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        },
+        {
+          "tollSmall": 521,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        },
+        {
+          "tollSmall": 267,
+          "knownDifferences": [],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [[],[],[]],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 279,
+          "tollsUnknown": 1,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [1004721908,929790716,305830577,305830476,579090246,522556498,1008998435,1009718219,1025249144,920506370,487415246,264832270]
+        },
+        {
+          "tolls": 279,
+          "tollsUnknown": 1,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [1004721908,929790716,305830577,305830476,579090246,522556498,1008998435,1009718219,1025249144,920506370,487415246,264832270]
+        },
+        {
+          "tolls": 279,
+          "tollsUnknown": 1,
+          "ferries": 0,
+          "ferriesUnknown": 0,
+          "stationIds": [1004721908,929790716,305830577,305830476,579090246,522556498,1008998435,1009718219,1025249144,920506370,487415246,264832270]
+        }
+      ]
+    }
+  }
+}

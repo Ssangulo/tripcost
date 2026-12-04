@@ -12,7 +12,12 @@
 //     when the station charges "Mot metrering". Where NVDB contradicts itself and the station name
 //     states a compass direction, the name wins. Evidence for the convention (lane numbers, Oslo
 //     city-boundary inbound, compass words in names, right-hand traffic, rutepris) is in the report.
-//  3. Cross-checks headings and base prices against rutepris (MIT, github.com/Mathias-EH/rutepris),
+//  3. Gives EVERY station a road axis (used by the route matcher against ramps and parallel roads):
+//     `direction.axisHeading` = heading of the station's road link at its position, folded to 0–180°
+//     (an axis, no direction), and `link` = that position on the link { lat, lon, level }, where level
+//     'road' means NVDB models the whole (divided) road as one centreline (detaljnivå "Vegtrase") and
+//     'carriageway' means the link is the carriageway itself. Same link and method as step 2.
+//  4. Cross-checks headings and base prices against rutepris (MIT, github.com/Mathias-EH/rutepris),
 //     fetched at build time only and never committed. If that fetch fails the build still succeeds.
 //
 // Output is deterministic for the same NVDB state: records sorted by (id, validFrom), coordinates
@@ -102,11 +107,12 @@ function slim(o) {
     type: TYPE[e('Bomstasjonstype')] ?? null,
     lat: round(lat, 6),
     lon: round(lon, 6),
+    link: null,
     road,
     prices: { small: num(e('Takst liten bil')), large: num(e('Takst stor bil')), smallEv: num(e('Takst liten elbil')) },
     rush: hasRush ? { ...rushPrices, windows } : null,
     hourRule,
-    direction: { kind: KIND[e('Innkrevningsretning')] ?? 'unknown', chargedHeading: null, method: null },
+    direction: { kind: KIND[e('Innkrevningsretning')] ?? 'unknown', chargedHeading: null, axisHeading: null, method: null },
     url: str(e('Lenke til bomstasjon')),
     validFrom: o.metadata?.startdato ?? null,
     validTo: o.metadata?.sluttdato ?? null,
@@ -151,8 +157,19 @@ function linkHeading(seq, pos, station, date) {
   const p = along(line, cum, s);
   const a = along(line, cum, Math.max(0, Math.min(s - 10, len - 20)));
   const b = along(line, cum, Math.min(len, Math.max(s + 10, 20)));
-  return { heading: bearing(a, b), point: p, offset: distance(p, [station.lon, station.lat]) };
+  // detaljnivå "Vegtrase": one centreline for a divided road (both carriageways); "Vegtrase og
+  // kjørebane" / "Kjørebane" / "Kjørefelt": the link is the carriageway (or lane) itself.
+  const level = vl.detaljnivå === 'Vegtrase' ? 'road' : 'carriageway';
+  return { heading: bearing(a, b), point: p, offset: distance(p, [station.lon, station.lat]), level };
 }
+
+/** Folds a heading to an axis, 0 ≤ axis < 180, rounded to 0.1°. */
+const toAxis = (h) => {
+  const a = round(((h % 180) + 180) % 180, 1);
+  return a >= 180 ? 0 : a;
+};
+// Link points further than this from the station's own point are not trusted (same limit as D-037).
+const MAX_LINK_OFFSET_M = 50;
 
 // Compass words in station names, e.g. "E16 Arnavegen, mot nord-vest" or "Kroppan bru (Nordgående)".
 const COMPASS = { nord: 0, nordøst: 45, øst: 90, sørøst: 135, sør: 180, sørvest: 225, vest: 270, nordvest: 315 };
@@ -164,8 +181,8 @@ function headingFromName(name) {
 }
 
 async function resolveHeadings(records) {
-  const oneWay = records.filter((r) => r.direction.kind === 'with' || r.direction.kind === 'against');
-  const seqIds = [...new Set(oneWay.map((r) => r._loc.seq).filter((x) => x != null))].sort((a, b) => a - b);
+  // Every station with a road-network position gets its link (axis for all, charged heading for one-way).
+  const seqIds = [...new Set(records.map((r) => r._loc.seq).filter((x) => x != null))].sort((a, b) => a - b);
   const seqs = new Map();
   await mapLimit(seqIds, 4, async (id) => {
     try {
@@ -174,21 +191,40 @@ async function resolveHeadings(records) {
       seqs.set(id, { error: String(err.message || err) });
     }
   });
-  for (const r of oneWay) {
+  for (const r of records) {
     const L = r._loc;
-    const fail = (why) => {
+    const oneWay = r.direction.kind === 'with' || r.direction.kind === 'against';
+    let h = null;
+    let why = null;
+    if (L.seq == null || L.pos == null) why = 'no road-network position (stedfesting) on the NVDB object';
+    else {
+      const seq = seqs.get(L.seq);
+      if (!seq || seq.error) why = `road link sequence ${L.seq} not fetched: ${seq?.error ?? 'unknown'}`;
+      else {
+        // Use the link valid on the station version's own start date if that is in the future.
+        const date = r.validFrom && r.validFrom > TODAY ? r.validFrom : TODAY;
+        h = linkHeading(seq, L.pos, r, date);
+        if (h.error) { why = h.error; h = null; }
+        else if (h.offset > MAX_LINK_OFFSET_M) { why = `interpolated link point is ${Math.round(h.offset)} m from the station point`; h = null; }
+      }
+    }
+    if (h) {
+      r.direction.axisHeading = toAxis(h.heading);
+      r.link = { lat: round(h.point[1], 6), lon: round(h.point[0], 6), level: h.level };
+      r._linkHeading = h.heading;
+      r._linkPoint = h.point;
+      r._offset = h.offset;
+    } else r._axisUnresolved = why;
+
+    if (r.direction.kind === 'both') { r.direction.method = 'not-needed'; continue; }
+    if (r.direction.kind === 'unknown') { r.direction.method = 'no-nvdb-direction'; continue; }
+    if (!oneWay) continue;
+    const fail = (reason) => {
       r.direction.method = 'unresolved';
-      r._unresolved = why;
+      r._unresolved = reason;
     };
-    if (L.seq == null || L.pos == null) { fail('no road-network position (stedfesting) on the NVDB object'); continue; }
+    if (!h) { fail(why); continue; }
     if (L.metering !== 'MED' && L.metering !== 'MOT') { fail('no metering direction (strekning.retning)'); continue; }
-    const seq = seqs.get(L.seq);
-    if (!seq || seq.error) { fail(`road link sequence ${L.seq} not fetched: ${seq?.error ?? 'unknown'}`); continue; }
-    // Use the link valid on the station version's own start date if that is in the future.
-    const date = r.validFrom && r.validFrom > TODAY ? r.validFrom : TODAY;
-    const h = linkHeading(seq, L.pos, r, date);
-    if (h.error) { fail(h.error); continue; }
-    if (h.offset > 50) { fail(`interpolated link point is ${Math.round(h.offset)} m from the station point`); continue; }
     const flips = (L.metering === 'MOT' ? 1 : 0) + (r.direction.kind === 'against' ? 1 : 0);
     let along = flips % 2 === 0; // charged in the link's digitisation direction?
     r.direction.method = 'nvdb-link-geometry';
@@ -203,13 +239,9 @@ async function resolveHeadings(records) {
     }
     r.direction.chargedHeading = round(norm360(h.heading + (along ? 0 : 180)), 1);
     if (r.direction.chargedHeading === 360) r.direction.chargedHeading = 0;
-    r._linkHeading = h.heading;
-    r._linkPoint = h.point;
-    r._offset = h.offset;
     r._chargedAlongLink = along; // for the lane-number check
   }
-  for (const r of records) if (r.direction.kind === 'both') r.direction.method = 'not-needed';
-  for (const r of records) if (r.direction.kind === 'unknown') r.direction.method = 'no-nvdb-direction';
+  return seqIds.length;
 }
 
 // ---------- versions ----------
@@ -468,6 +500,42 @@ function report({ records, current, counts, cc, lanes, oslo, rh, fetched, rp }) 
   if (rh.length) p('| Station A | Station B | Distance | B seen from A |', '|---|---|---|---|',
     ...rh.map(({ a, b, d, lateral }) => `| ${a.id} ${md(a.name)} | ${b.id} ${md(b.name)} | ${d.toFixed(0)} m | ${lateral < 0 ? 'left (consistent)' : '**right**'} |`), '');
 
+  // Road axis (route matching)
+  const ax = records.filter((r) => r.direction.axisHeading != null);
+  const axNo = records.filter((r) => r.direction.axisHeading == null);
+  const axOff = ax.map((r) => r._offset).sort((a, b) => a - b);
+  const q = (f) => (axOff.length ? axOff[Math.min(axOff.length - 1, Math.floor(f * axOff.length))].toFixed(1) : '—');
+  const lvl = (l) => ax.filter((r) => r.link.level === l).length;
+  const kinds = ['both', 'with', 'against', 'unknown'];
+  const oneWayAx = ax.filter((r) => r.direction.chargedHeading != null);
+  const axisMismatch = oneWayAx.filter((r) => {
+    const d = Math.abs(((r.direction.chargedHeading - r.direction.axisHeading) % 180 + 180) % 180);
+    return Math.min(d, 180 - d) > 0.11;
+  });
+  p('## Road axis and road-link point (route matching)', '',
+    'Every station, one-way or not, gets the road link it sits on (step 1 above, same link and date). Stored as:',
+    '',
+    '- `direction.axisHeading`: the link\'s heading at the station, folded to an axis, 0 ≤ axis < 180° (no direction: 30° and 210° are the same axis).',
+    '  For a resolved one-way station it equals `chargedHeading` modulo 180°.',
+    '- `link`: the station\'s position on that link (`lat`, `lon`) and its `level`: `road` when NVDB draws one centreline for the whole road',
+    '  (detaljnivå "Vegtrase", typically a divided road with both carriageways on one link), `carriageway` when the link is the carriageway',
+    '  itself ("Vegtrase og kjørebane", "Kjørebane", "Kjørefelt").',
+    '',
+    'The route matcher uses both to reject ramps, side roads and parallel roads that pass inside the 30 m radius: the route must run along the',
+    'station\'s axis and pass close to its link point (thresholds and evidence in `src/model/route/tolls.js`). A station without an axis keeps the',
+    'radius-only behaviour and its passings are flagged `axis-unknown`.',
+    '',
+    `Records with an axis: ${ax.length} of ${records.length} (${pct(ax.length, records.length)}); level \`road\` ${lvl('road')}, \`carriageway\` ${lvl('carriageway')}. `
+    + `By charging direction: ${kinds.map((k) => `${k} ${ax.filter((r) => r.direction.kind === k).length}/${records.filter((r) => r.direction.kind === k).length}`).join(', ')}.`,
+    '',
+    `Distance between the link point and the station's own point: median ${q(0.5)} m, 90th percentile ${q(0.9)} m, max ${axOff.length ? axOff[axOff.length - 1].toFixed(1) : '—'} m `
+    + `(link points over ${MAX_LINK_OFFSET_M} m from the station are not trusted: no axis). One-way records whose charged heading and axis disagree (consistency check): ${axisMismatch.length}.`,
+    '');
+  p('### Stations without a road axis', '');
+  if (axNo.length) p('| NVDB id | Name | Valid from | Direction | Reason |', '|---|---|---|---|---|',
+    ...axNo.map((r) => `| ${r.id} | ${md(r.name)} | ${r.validFrom} | ${r.direction.kind} | ${md(r._axisUnresolved)} |`), '');
+  else p('None.', '');
+
   // rutepris
   p('## Cross-check against rutepris', '');
   if (cc.skipped) p(`Skipped: the rutepris data could not be fetched (${md(cc.skipped)}).`, '');
@@ -524,7 +592,7 @@ async function main() {
   }
   const records = mergeVersions(today, next);
   console.log(`${today.length} stations today, ${records.length} records after merging versions; resolving headings …`);
-  await resolveHeadings(records);
+  const seqCount = await resolveHeadings(records);
   const current = records.filter((r) => r.validFrom <= TODAY && (!r.validTo || r.validTo > TODAY));
 
   const rp = await fetchRutepris();
@@ -546,6 +614,8 @@ async function main() {
     oneWay: oneWay.length,
     headingResolved: oneWay.filter((r) => r.direction.chargedHeading != null).length,
     headingUnresolved: oneWay.filter((r) => r.direction.chargedHeading == null).length,
+    axisResolved: records.filter((r) => r.direction.axisHeading != null).length,
+    axisUnresolved: records.filter((r) => r.direction.axisHeading == null).length,
     withRush: current.filter((r) => r.rush).length,
     withHourRule: current.filter((r) => r.hourRule).length,
     nextYearChanged: idsWithNext.size,
@@ -560,16 +630,16 @@ async function main() {
       attribution: NLOD_ATTRIBUTION,
     },
     counts,
-    stations: records.map(({ _loc, _unresolved, _linkHeading, _linkPoint, _offset, _chargedAlongLink, _nameOverride, ...r }) => r),
+    stations: records.map(({ _loc, _unresolved, _axisUnresolved, _linkHeading, _linkPoint, _offset, _chargedAlongLink, _nameOverride, ...r }) => r),
   };
   mkdirSync(new URL('data/tolls/', root), { recursive: true });
   mkdirSync(new URL('docs/data-reports/', root), { recursive: true });
   writeFileSync(new URL('data/tolls/stations.json', root), toJson(out));
-  const seqs = new Set(oneWay.map((r) => r._loc.seq).filter((x) => x != null)).size;
+  const seqs = seqCount;
   writeFileSync(new URL('docs/data-reports/tolls.md', root),
     report({ records, current, counts, cc, lanes, oslo, rh, rp, fetched: { today: rawToday.length, next: rawNext.length, seqs } }));
   const agree = cc.skipped ? 'skipped' : pct(cc.heading.filter((x) => x.diff <= 45).length, cc.heading.length);
-  console.log(`wrote data/tolls/stations.json (${records.length} records) and docs/data-reports/tolls.md; headings ${counts.headingResolved}/${counts.oneWay}; rutepris agreement ${agree}`);
+  console.log(`wrote data/tolls/stations.json (${records.length} records) and docs/data-reports/tolls.md; headings ${counts.headingResolved}/${counts.oneWay}; axes ${counts.axisResolved}/${records.length}; rutepris agreement ${agree}`);
 }
 
 main().catch((err) => {

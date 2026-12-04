@@ -1,0 +1,285 @@
+{
+  "trip": {
+    "legs": [
+      {
+        "shape": "{e_xuBm`_qS_Def@{Bc[_@gFE]@ELaGe@kM^wALoAFuAAuAIsASkAYaA_@s@e@c@o@Qo@Fm@b@g@|@Y`AQjAoDdCiF|CcIrFmAvAs@rAiGdD}JlGmBlAiJ`GmHfFySnOcKjJkGdJkC~EsEtM{BpHeCpLe@`C{AlMaAdJi@~Gw@jTMnY?tJTh\\PfTv@~|@F`FDvFD`F|@v|@c@zF?fJMfRYtBG|BaB~DiElHgEpJuLfO{Ul[{HpKcElF{CxEoA~AkDzEeFfHyCfEeJfMkC|DigAf}AaNdRyPxVyQrV}X~`@uBrCwHdLkBz@cIxIoBdAyASwAf@oA|A{@hCi@hDMzDFjD\\`DeAfRyAnNy@rMA|Es@pLa@hJ_At\\mAr_@wBhx@InCQjIsRffHgKnnDgBvd@cAr_@wCn~@wDfjAg@jOiEpeAeBh[iBrUqAnLsBxP}BbNwFbY_FhR_JvW{CrHuI|Q_QvZ}Vn_@kKdOglAxaB}m@fz@aLxPeHzLsJnWuEbPqC|MkDlUu@fHaAvL{Ar[AtYTfS~Alo@NnFZhMnAfn@DpJGbl@_@rVAvEObHmAnHgBbXMdBIpHpEl@fCf@bJ`CxF`BjDfAlGdCzDfBvOzH`GnB|ObLf[fYr^xb@hf@rx@nTtg@`BjEjFlLlE~KdCxGpJhZ`J~ZrWveA|Llp@nIvi@hFtYnBxLhCzQ~CtQfD~PbO~q@vDnN~DpM|Rpl@|GjOnF`MfG~LnDrGlEjHhKnPnMrPzLjO~DbFjPjRbZr^dh@zm@hNzNvDnEdSxUhZf^xNxQpUpWna@nf@~`AtiAh`@tc@tOzSj]r_@hPbSrE`FdNfQtCtEfGzHxTt`@hQve@pJp[tJfd@zNhbAvCtUlGhm@tGbu@XhDlE~f@lP`uBnBnY|HhbAhFrm@rKxaA|Er]`Gl\\tDfS`Jdc@~Jh`@pP|k@`Ubs@fe@fuAxIbYnR`i@tFtMnKz[|Ozh@dHdUhMtg@~E~SzH|]|r@jkDbSr`ApLfm@|RtcA|FjZlWjmApXvrArE|SpOpt@nInZnTtv@fJpZlZp~@fF~MjIzT`Oba@|Qjk@xPxm@pVdgArJdf@re@xzBhlAx}F|[l_BfFnU`A|EnLpk@jAxFzYvuAz@fEx@|Dn^heBn_@pdBdW|bAnP~k@xRnn@r^z~@vTrd@`Vr`@rZja@xz@lz@dEfDtFdFx[x]zlE||FzWv]hv@thAp]hh@jr@teAnZdd@zAzBpC`G|c@hl@rJ|K`IhKxWdV~KfJ`[bTnL`H`x@pa@tJzG`OvG`WnTh\\rWjOjNtQ~Rd\\lWfS~Q|J~GnWvNlOjGzRhL`{@ld@pn@~Z`c@pV~YhRlOtMhf@rd@pa@p\\|FxFzG|EtKpGvLjGrJ`EhKnF`_@|ItNdBhc@zBp[fAlZaB`b@uF`XuGpVoL~hAir@`KcJbwAwjAnBuBnBaBrgC{tB`iAi~@zd@q^rO}KdVeLtWyIrLiBbZgCfZ?nDBr\\T|GAnI[`R{BxReFxZ_MpDqAnEkB~p@i^lE{B|NgHnOuFjTgFxZoExGg@vIu@tp@k@le@jCv^|Dbb@lLbElBfEvAbk@zYrj@dc@br@vn@d^v[vb@h]`g@~_@j_@hWhZ|RnmA~u@x{@tj@`|@pk@l~@vp@zs@nl@~p@bk@xa@h^l`Aj}@p`AlaAld@~f@bf@ng@~fAxqAfeAxsAzoAphBj`@fe@lPpPnQzMjJnFjQnH`JjCrIvBlT~CbWBfe@wDdh@yF~VqC|WiDzi@aH|XyCrQ{Bfr@mItXiDxXwC`PqB`Jg@dQe@hORhQdCxKtCbGfBbOhHrNfJhMvJlWzX`QhWrKhSvRrc@vMt`@tMte@nIx]pP`o@nJ`^~Ofp@rJv^jV`aAd]fqAbHrVh[j`AbQjd@dTbf@nXxi@vUrb@jX~_@vS`XnZf\\tb@t^pa@lXzd@lWjwBziAlUlLzLhHt`@vRdvAht@doC|wAdV`M|UxLfLrGlHrExIhDzMhHvh@lXpe@fW|i@fYxg@`Y|h@dYhmB|`A`WpNp\\pPdb@hR`j@`RhGdBnXxGvjAvMfn@|AhJ[`i@sCpXkC|YgE|bEwcAbwAs^dk@eQzi@_Sfz@_b@rx@gk@zOaLfQaQn[gYpc@yc@pt@ut@`p@}k@rv@mh@ri@mUbIiEzOqIx\\_L`d@oLxSwBdv@gLbNw@jGqAdZ_EdeBcSnq@oG|d@sFty@{I|\\aE|^eEjUwCzt@cI~~@sC`p@xFb^xHjXpJ|CjArUhLnUbObq@bl@pNjNvSfU~V`[~j@jt@zBvCb\\ld@zi@hp@`UlYxn@tx@|WzWzZ~WlSfNfS|JdV`IlJvDtJlAtFd@bEJ|F?~GIrH]rEYhGw@dL_CpJoCbJgDzHaE|IyEnIkFbH_FbH{FbI}Ila@}\\jKoInFwE|UuSjEqD|fAa_A`PyMdPyNp_@e[jIqH`|@eu@pTgRp]mZ~F}E~GyF`DoCxUiSdWkTrp@gk@hqAwgAdDwC~a@a_@`NwMlL_NlFkHxFyIrOyW~HcQnGcPjF{OfCqF`EsM|EeFhAOjBgBzBaGt@iE`@kFHsG[sGpBkMrA{TzHw`@|@wE|Zc|AbI{`@hIs^lKwa@~FcSbCkIrBwGtJ}Xt@{BxDsF~J_XtIuQdHgSp@|Dn@vFP|GKrKd@pJ`AxO~B|JjRqZx@_E~BfAlQrDhA_@hOiThReXv@}A",
+        "maneuvers": [
+          {
+            "type": 2,
+            "begin_shape_index": 0,
+            "end_shape_index": 7,
+            "time": 7.013,
+            "length": 0.084,
+            "street_names": [
+              "Parkveien",
+              "2222"
+            ],
+            "instruction": "Drive east on Parkveien/2222."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 7,
+            "end_shape_index": 22,
+            "time": 8.258,
+            "length": 0.035,
+            "instruction": "Enter the roundabout and take the 3rd exit onto Ringveien/30."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 22,
+            "end_shape_index": 56,
+            "time": 34.697,
+            "length": 0.545,
+            "street_names": [
+              "Ringveien",
+              "30"
+            ],
+            "instruction": "Exit the roundabout onto Ringveien/30."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 56,
+            "end_shape_index": 58,
+            "time": 1.113,
+            "length": 0.007,
+            "instruction": "Enter the roundabout and take the 1st exit toward Sentrum."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 58,
+            "end_shape_index": 82,
+            "time": 38.088,
+            "length": 0.6,
+            "street_names": [
+              "30"
+            ],
+            "instruction": "Exit the roundabout toward Sentrum."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 82,
+            "end_shape_index": 90,
+            "time": 7.678,
+            "length": 0.039,
+            "instruction": "Enter the roundabout and take the 2nd exit toward Trondheim/Elverum."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 90,
+            "end_shape_index": 148,
+            "time": 115.745,
+            "length": 1.828,
+            "street_names": [
+              "Nebyveien",
+              "30"
+            ],
+            "instruction": "Exit the roundabout toward Trondheim/Elverum."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 148,
+            "end_shape_index": 579,
+            "time": 1209.643,
+            "length": 22.732,
+            "street_names": [
+              "3"
+            ],
+            "instruction": "Turn left onto 3/Nord-Østerdalsveien. Continue on 3."
+          },
+          {
+            "type": 26,
+            "begin_shape_index": 579,
+            "end_shape_index": 586,
+            "time": 7.456,
+            "length": 0.047,
+            "instruction": "Enter the roundabout and take the 2nd exit onto 3/Nord-Østerdalsveien."
+          },
+          {
+            "type": 27,
+            "begin_shape_index": 586,
+            "end_shape_index": 603,
+            "time": 23.292,
+            "length": 0.436,
+            "street_names": [
+              "3"
+            ],
+            "instruction": "Exit the roundabout onto 3/Nord-Østerdalsveien. Continue on 3."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 603,
+            "end_shape_index": 610,
+            "time": 34.972,
+            "length": 0.067,
+            "street_names": [
+              "Steigjelen"
+            ],
+            "instruction": "Turn right onto Steigjelen."
+          },
+          {
+            "type": 15,
+            "begin_shape_index": 610,
+            "end_shape_index": 612,
+            "time": 26.174,
+            "length": 0.047,
+            "instruction": "Turn left."
+          },
+          {
+            "type": 10,
+            "begin_shape_index": 612,
+            "end_shape_index": 618,
+            "time": 55.633,
+            "length": 0.123,
+            "instruction": "Turn right."
+          },
+          {
+            "type": 5,
+            "begin_shape_index": 618,
+            "end_shape_index": 618,
+            "time": 0,
+            "length": 0,
+            "instruction": "Your destination is on the right."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "has_time_restrictions": false,
+      "has_toll": false,
+      "has_highway": false,
+      "has_ferry": false,
+      "min_lat": 62.108754,
+      "min_lon": 10.606349,
+      "max_lat": 62.288911,
+      "max_lon": 10.782601,
+      "time": 1569.769,
+      "length": 26.593,
+      "cost": 1570.475
+    }
+  },
+  "alternates": [
+    {
+      "trip": {
+        "legs": [
+          {
+            "shape": "{e_xuBm`_qSBd@bElk@j@`IvGvuAXdGrAjOnErQtBtHfDrMp@zGzD]zBAvBVlCv@vEnDt@bApDhHxDpKnAzDdChKfGjU~C|LhCtIjDpN~CzLxA~FpAfG|A`IjArFpC~LdCjJdHdVrM|`@`Q|h@jBxGvUnz@hEbObGdRnAdE~JvYhH~QfHdXXdA`\\phAvHvV`Obh@tDlPjEpTfEbXzA`LpFre@fA`QbJ~rAzH`rAfHpfAbV`wDzBxYlCxSv@zGlD|SlTn~@zO~q@pHta@zFrf@|AhWz@vWRhG@TXxMDhVUhVw@tVgBzYuGv`Am@dWGlY|Avg@bDxk@\\dQNxIB|@LrO?lTcBz`ADjYjAp_@fGncAxBx]nDtq@d@tJdEtgA|Abw@fClyCVzbAEps@KhtAa@n`ACjWaA|xAAf@yAdjBW`iAi@lfA[vn@]xoAMdr@q@nfC_FbwCY~OuCvnAgBvo@oAdu@qBz`AU|M_@bT]ld@BzPPhMj@|Ot@~PhAfQ`AxK`Ef_@fEnUzBpKfGxUbIjUhI`Sba@lgA|Jf[nPbm@tMbi@b^~oB|_@v`CtL`v@|TbtAlRj}@vIh^xVdv@vVbo@`f@znA`Otb@`[du@f\\t}@hNn]xJ`XxQhf@`M`\\lGfO`Lj[hJhZdFjSvAvGfFtZnAfIhI~x@zIvbArDd_@jCnQtHf`@lJz_@|Jd^vOba@hV`d@pN~YbV~a@l[bd@lxBvyCnWvf@xTzf@fG~Nrl@r~ArWfl@n[vs@vOv[|Vld@vXjb@xLvSjOtSpa@bi@rm@dr@lXzZlMbMxPrMp[dZzd@p[vOrJfp@n]bd@zStSfH~h@lMfj@`Lvg@xInbAdGxe@Ktv@wAtd@iAbSBj_@jBtRfD~`@rJnfAh]zM`Hb\\`T`l@xb@jU`PrUzMtd@`TdPbFrh@dLfj@dQ|RxEfQdG|]xRn_@tVdcA~q@nTnNhL~FbN|EnTzEnJz@zM`@vOw@zKeAbc@iGlTcDhRs@rKP|YfDnCn@|Ct@dVfKnHjEjdChcBvn@jc@~DhBrF`DhLtDvLhDrF`AzEZrN[vKiA~VyDvTeDjFaAvAOf@IjKkA~Nk@pF?xHFfIZpr@rFd\\xB|[pDQdIu@bQsD|i@yG`_A}Gj_A_BpUc@nG{@nKu@lI}AhRs@|KgBlTyBf[eMzbB[nF_BfScJfnAcFfr@cAjMIfCWhCuDje@sCba@{@fOSrFOzI?pDWdDGnUFtIlE{B|NgHnOuFjTgFxZoExGg@vIu@tp@k@le@jCv^|Dbb@lLbElBfEvAbk@zYrj@dc@br@vn@d^v[vb@h]`g@~_@j_@hWhZ|RnmA~u@x{@tj@`|@pk@l~@vp@zs@nl@~p@bk@xa@h^l`Aj}@p`AlaAld@~f@bf@ng@~fAxqAfeAxsAzoAphBj`@fe@lPpPnQzMjJnFjQnH`JjCrIvBlT~CbWBfe@wDdh@yF~VqC|WiDzi@aH|XyCrQ{Bfr@mItXiDxXwC`PqB`Jg@dQe@hORhQdCxKtCbGfBbOhHrNfJhMvJlWzX`QhWrKhSvRrc@vMt`@tMte@nIx]pP`o@nJ`^~Ofp@rJv^jV`aAd]fqAbHrVh[j`AbQjd@dTbf@nXxi@vUrb@jX~_@vS`XnZf\\tb@t^pa@lXzd@lWjwBziAlUlLzLhHt`@vRdvAht@doC|wAdV`M|UxLfLrGlHrExIhDzMhHvh@lXpe@fW|i@fYxg@`Y|h@dYhmB|`A`WpNp\\pPdb@hR`j@`RhGdBnXxGvjAvMfn@|AhJ[`i@sCpXkC|YgE|bEwcAbwAs^dk@eQzi@_Sfz@_b@rx@gk@zOaLfQaQn[gYpc@yc@pt@ut@`p@}k@rv@mh@ri@mUbIiEzOqIx\\_L`d@oLxSwBdv@gLbNw@jGqAdZ_EdeBcSnq@oG|d@sFty@{I|\\aE|^eEjUwCzt@cI~~@sC`p@xFb^xHjXpJ|CjArUhLnUbObq@bl@pNjNvSfU~V`[~j@jt@zBvCb\\ld@zi@hp@`UlYxn@tx@|WzWzZ~WlSfNfS|JdV`IlJvDtJlAtFd@bEJ|F?~GIrH]rEYhGw@dL_CpJoCbJgDzHaE|IyEnIkFbH_FbH{FbI}Ila@}\\jKoInFwE|UuSjEqD|fAa_A`PyMdPyNp_@e[jIqH`|@eu@pTgRp]mZ~F}E~GyF`DoCxUiSdWkTrp@gk@hqAwgAdDwC~a@a_@`NwMlL_NlFkHxFyIrOyW~HcQnGcPjF{OfCqF`EsM|EeFhAOjBgBzBaGt@iE`@kFHsG[sGpBkMrA{TzHw`@|@wE|Zc|AbI{`@hIs^lKwa@~FcSbCkIrBwGtJ}Xt@{BxDsF~J_XtIuQdHgSp@|Dn@vFP|GKrKd@pJ`AxO~B|JjRqZx@_E~BfAlQrDhA_@hOiThReXv@}A",
+            "maneuvers": [
+              {
+                "type": 3,
+                "begin_shape_index": 0,
+                "end_shape_index": 10,
+                "time": 16.146,
+                "length": 0.196,
+                "street_names": [
+                  "Parkveien",
+                  "2222"
+                ],
+                "instruction": "Drive west on Parkveien/2222."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 10,
+                "end_shape_index": 256,
+                "time": 835.468,
+                "length": 10.164,
+                "street_names": [
+                  "2222"
+                ],
+                "instruction": "Turn left onto Kongsveien/2222. Continue on 2222."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 256,
+                "end_shape_index": 286,
+                "time": 56.75,
+                "length": 0.662,
+                "street_names": [
+                  "2252"
+                ],
+                "instruction": "Turn right onto Olav Gjærevolls vei/2252. Continue on 2252."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 286,
+                "end_shape_index": 509,
+                "time": 686.298,
+                "length": 12.826,
+                "street_names": [
+                  "3"
+                ],
+                "instruction": "Turn left onto 3/Nord-Østerdalsveien. Continue on 3."
+              },
+              {
+                "type": 26,
+                "begin_shape_index": 509,
+                "end_shape_index": 516,
+                "time": 7.456,
+                "length": 0.047,
+                "instruction": "Enter the roundabout and take the 2nd exit onto 3/Nord-Østerdalsveien."
+              },
+              {
+                "type": 27,
+                "begin_shape_index": 516,
+                "end_shape_index": 533,
+                "time": 23.292,
+                "length": 0.436,
+                "street_names": [
+                  "3"
+                ],
+                "instruction": "Exit the roundabout onto 3/Nord-Østerdalsveien. Continue on 3."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 533,
+                "end_shape_index": 540,
+                "time": 34.972,
+                "length": 0.067,
+                "street_names": [
+                  "Steigjelen"
+                ],
+                "instruction": "Turn right onto Steigjelen."
+              },
+              {
+                "type": 15,
+                "begin_shape_index": 540,
+                "end_shape_index": 542,
+                "time": 26.174,
+                "length": 0.047,
+                "instruction": "Turn left."
+              },
+              {
+                "type": 10,
+                "begin_shape_index": 542,
+                "end_shape_index": 548,
+                "time": 55.633,
+                "length": 0.123,
+                "instruction": "Turn right."
+              },
+              {
+                "type": 5,
+                "begin_shape_index": 548,
+                "end_shape_index": 548,
+                "time": 0,
+                "length": 0,
+                "instruction": "Your destination is on the right."
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "has_time_restrictions": false,
+          "has_toll": false,
+          "has_highway": false,
+          "has_ferry": false,
+          "min_lat": 62.108754,
+          "min_lon": 10.606349,
+          "max_lat": 62.275694,
+          "max_lon": 10.780694,
+          "time": 1742.194,
+          "length": 24.57,
+          "cost": 1745.874
+        }
+      }
+    }
+  ]
+}

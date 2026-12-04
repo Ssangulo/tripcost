@@ -1,0 +1,70 @@
+{
+  "id": "stavanger-bergen",
+  "from": {
+    "name": "Stavanger sentrum (Domkirken)",
+    "lat": 58.96998,
+    "lon": 5.73311
+  },
+  "to": {
+    "name": "Bergen sentrum (Torgallmenningen)",
+    "lat": 60.39299,
+    "lon": 5.32415
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Two ferries (Mortavika–Arsvågen, Halhjem–Sandvikvåg), Nord-Jæren and the Bergen ring; Vegvesen sums without the hour rule.",
+  "recordedSummary": {
+    "valhallaKm": [209.479],
+    "vegvesenKm": [208.8],
+    "vegvesenTollSmall": [208]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 208,
+          "knownDifferences": [
+            {
+              "stationId": 906727257,
+              "side": "vegvesen-only",
+              "kind": "vegvesen-free-direction-listing",
+              "reason": "Vegvesen lists Tastatorget at 0 kr: it is charged eastbound only (NVDB name \"mot Øst\"; chargedHeading 81.4°) and the line passes it heading 261°. No effect on the total."
+            },
+            {
+              "stationId": 1013148191,
+              "side": "vegvesen-only",
+              "kind": "vegvesen-wrong-direction",
+              "reason": "Mosvatnet is charged northbound only (NVDB name \"mot Nord - Stavanger sentrum\"; our chargedHeading 11.3°). Vegvesen's own line passes it 11.9 m away heading 188° (southbound) and Vegvesen charges 30 kr; on the northbound kristiansand-stavanger line it omits it. Vegvesen v2 has this station's direction inverted."
+            }
+          ],
+          "suspectedMatcherBugs": [],
+          "unresolved": [],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [
+      [
+        "1013:Arsvågen-Mortavika",
+        "1018:Halhjem-Sandvikvåg"
+      ]
+    ],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 134,
+          "tollsUnknown": 0,
+          "ferries": 354,
+          "ferriesUnknown": 0,
+          "stationIds": [1016429812,919262155,141140381,82559836]
+        }
+      ]
+    }
+  }
+}

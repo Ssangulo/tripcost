@@ -1,0 +1,140 @@
+{
+  "id": "bergen-sogndal",
+  "from": {
+    "name": "Bergen sentrum (Torgallmenningen)",
+    "lat": 60.39299,
+    "lon": 5.32415
+  },
+  "to": {
+    "name": "Sogndal sentrum",
+    "lat": 61.22955,
+    "lon": 7.10085
+  },
+  "recorded": "2026-12-04",
+  "purpose": "Sognefjord ferry (Lavik–Oppedal or Hella–Vangsnes, whichever the router takes).",
+  "recordedSummary": {
+    "valhallaKm": [219.324,277.065],
+    "vegvesenKm": [234.9,252.6,319.5],
+    "vegvesenTollSmall": [38,50,95]
+  },
+  "expected": {
+    "departure": "2026-12-08T11:00:00+01:00",
+    "vegvesen": {
+      "note": "Station sets on Vegvesen's own geometry. knownDifferences = verified differences (asserted to persist); suspectedMatcherBugs and unresolved = open issues (tolerated, tracked by a TODO test that wants them gone).",
+      "routes": [
+        {
+          "tollSmall": 38,
+          "knownDifferences": [
+            {
+              "stationId": 919262153,
+              "side": "vegvesen-only",
+              "kind": "vegvesen-wrong-direction",
+              "reason": "Arnavegen is charged north-westbound only (NVDB name \"E16 Arnavegen, mot nord-vest\"; chargedHeading 315.2°; Ferde: \"Innkreving en retning\"). Vegvesen's line passes it 16.4 m away heading 135° (south-east, out of Bergen) and Vegvesen charges 38 kr."
+            }
+          ],
+          "suspectedMatcherBugs": [],
+          "unresolved": [
+            {
+              "stationId": 919262158,
+              "side": "ours-only",
+              "kind": "direction-unverified",
+              "reason": "Småstrandgaten is one-way (with, chargedHeading 294.6°, axis 114.6°, NVDB lanes \"2\" i.e. against its link while Innkrevningsretning + metering give 294.6°: one of the 6 lane-check disagreements in docs/data-reports/tolls.md; rutepris agrees with 294.6°). Vegvesen's line drives Småstrandgaten itself (directions: \"Continue on Småstrandgaten\", 232–363 m) and passes the gantry 334 m along, 5.3 m from the station point and 3.9 m from its link point (level road), heading 293° (the charged direction by our heading; the neighbouring 919262159 \"Fv555 Strandkaien, mot vest\", 291.3°, agrees), but Vegvesen does not list it. Ferde's Bypakke Bergen page (checked 2026-12-04) only says \"Innkreving en retning\" and names no direction per station, so neither side is verified."
+            }
+          ],
+          "collapsedDuplicates": [
+            {
+              "kept": 1017518896,
+              "dropped": [1017518894],
+              "reason": "Two unnamed Rv5 objects 12 m apart on the same link (384037), same project reference, no name, price or direction; Vegvesen lists 1017518896. Kept by link distance (0.2 m each) then station-point distance (6.1 vs 6.7 m)."
+            }
+          ]
+        },
+        {
+          "tollSmall": 50,
+          "knownDifferences": [
+            {
+              "stationId": 1017518893,
+              "side": "ours-only",
+              "kind": "indistinguishable-duplicate",
+              "reason": "Data: 1017518892 and 1017518893 are two NVDB objects for one Rv13 charging point, 12 m apart on link 384103, with identical properties (no name, no price, no direction, project reference \"E9354 2023-02 2D 040.000\"). Both sides report exactly one passing there, at 0 kr / price unknown; we keep 1017518893 (0.3 m from its link point, the other 0.7 m), Vegvesen lists 1017518892. No property tells them apart, so the id is arbitrary."
+            },
+            {
+              "stationId": 1017518892,
+              "side": "vegvesen-only",
+              "kind": "indistinguishable-duplicate",
+              "reason": "Twin of 1017518893, see there: collapsed into one passing on our side."
+            }
+          ],
+          "suspectedMatcherBugs": [],
+          "unresolved": [
+            {
+              "stationId": 919262158,
+              "side": "ours-only",
+              "kind": "direction-unverified",
+              "reason": "Småstrandgaten is one-way (with, chargedHeading 294.6°, axis 114.6°, NVDB lanes \"2\" i.e. against its link while Innkrevningsretning + metering give 294.6°: one of the 6 lane-check disagreements in docs/data-reports/tolls.md; rutepris agrees with 294.6°). Vegvesen's line drives Småstrandgaten itself (directions: \"Continue on Småstrandgaten\", 232–363 m) and passes the gantry 334 m along, 5.3 m from the station point and 3.9 m from its link point (level road), heading 293° (the charged direction by our heading; the neighbouring 919262159 \"Fv555 Strandkaien, mot vest\", 291.3°, agrees), but Vegvesen does not list it. Ferde's Bypakke Bergen page (checked 2026-12-04) only says \"Innkreving en retning\" and names no direction per station, so neither side is verified."
+            }
+          ],
+          "collapsedDuplicates": [
+            {
+              "kept": 1017518893,
+              "dropped": [1017518892],
+              "reason": "Two unnamed Rv13 objects 12 m apart on the same link (384103), same project reference, no name, price or direction. Kept by link distance (0.3 vs 0.7 m); Vegvesen lists the other one (see knownDifferences)."
+            }
+          ]
+        },
+        {
+          "tollSmall": 95,
+          "knownDifferences": [
+            {
+              "stationId": 738960539,
+              "side": "vegvesen-only",
+              "kind": "vegvesen-free-direction-listing",
+              "reason": "Vegvesen lists Bruland at 0 kr: it is one-way (chargedHeading 352.2°, northbound) and the line passes it 0.1 m away heading 173°. No effect on the total."
+            }
+          ],
+          "suspectedMatcherBugs": [],
+          "unresolved": [
+            {
+              "stationId": 919262158,
+              "side": "ours-only",
+              "kind": "direction-unverified",
+              "reason": "Småstrandgaten is one-way (with, chargedHeading 294.6°, axis 114.6°, NVDB lanes \"2\" i.e. against its link while Innkrevningsretning + metering give 294.6°: one of the 6 lane-check disagreements in docs/data-reports/tolls.md; rutepris agrees with 294.6°). Vegvesen's line drives Småstrandgaten itself (directions: \"Continue on Småstrandgaten\", 232–363 m) and passes the gantry 334 m along, 5.3 m from the station point and 3.9 m from its link point (level road), heading 293° (the charged direction by our heading; the neighbouring 919262159 \"Fv555 Strandkaien, mot vest\", 291.3°, agrees), but Vegvesen does not list it. Ferde's Bypakke Bergen page (checked 2026-12-04) only says \"Innkreving en retning\" and names no direction per station, so neither side is verified."
+            }
+          ],
+          "collapsedDuplicates": []
+        }
+      ]
+    },
+    "ferries": [
+      [
+        "1046:Hella-Vangsnes"
+      ],
+      [
+        "1045:Lavik-Oppedal"
+      ]
+    ],
+    "snapshot": {
+      "departure": "2026-12-08T11:00:00+01:00",
+      "fuel": "diesel",
+      "tag": false,
+      "vehicleClass": "AP1",
+      "ferryDiscount": "none",
+      "routes": [
+        {
+          "tolls": 38,
+          "tollsUnknown": 1,
+          "ferries": 75,
+          "ferriesUnknown": 0,
+          "stationIds": [919262158,1017518893]
+        },
+        {
+          "tolls": 108,
+          "tollsUnknown": 0,
+          "ferries": 81,
+          "ferriesUnknown": 0,
+          "stationIds": [919262158,1012954140,1012954136,738960538]
+        }
+      ]
+    }
+  }
+}
