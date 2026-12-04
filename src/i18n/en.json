@@ -1,7 +1,7 @@
 {
   "app.name": "Tripcost",
   "app.title": "What does this trip really cost?",
-  "app.lede": "Fuel is only part of it. Tyres, wear and the car itself add to every kilometre.",
+  "app.lede": "Fuel is only part of it.",
   "app.car": "Car",
   "lang.label": "Language",
   "theme.label": "Theme",

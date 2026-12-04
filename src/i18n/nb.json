@@ -1,7 +1,7 @@
 {
   "app.name": "Tripcost",
   "app.title": "Hva koster turen egentlig?",
-  "app.lede": "Drivstoff er bare en del av det. Dekk, slitasje og selve bilen koster også for hver kilometer.",
+  "app.lede": "Drivstoff er bare en del av det.",
   "app.car": "Bil",
   "lang.label": "Språk",
   "theme.label": "Tema",
