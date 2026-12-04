@@ -32,6 +32,11 @@ Separate price and life for summer, studless and studded sets. The season switch
 Add a manifest and service worker so the page installs with an icon and works offline. Then wrap it
 for the Play Store as a Trusted Web Activity or with Capacitor.
 
+## B-06 Route planner: tolls and ferries from the route, on a map (D-030 to D-036)
+Full plan, research and phases R0–R4: `docs/ROUTE_PLAN.md`. Next: R0 (data foundations) in its
+own Plan Mode session. Waiting on Daniel: the two emails (Vegvesen route API credentials, AutoPASS
+ferry data permission) and the D-034 / D-035 flags.
+
 ## B-05 Wear study (from A-07, D-013)
 Replace the wear placeholder with a per-item table for the Passat. This needs its own Plan Mode
 session with agents.

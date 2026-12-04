@@ -267,3 +267,72 @@ Format of an entry:
   preset still lives in `data/cars/` and is described in the repo docs. Subtitle and link-preview
   text are just "Fuel is only part of it." in every language.
 - Why: the tool should read as a general product, not as one person's car.
+
+### D-030 Route planner: Valhalla live, Statens vegvesen as the offline reference
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel's answer in the route-planner planning session, 2026-12-04 (routing: "Both")
+- Decision: the live page routes with the free FOSSGIS Valhalla server (no key, works from GitHub
+  Pages, 2–3 alternatives, toll/ferry flags per step; at most 1 request per second). Statens
+  vegvesen's route planner API (v3, credentials by email) is used only offline: recorded reference
+  routes in the tests check our toll and ferry totals. Credentials never enter the repo.
+- Why: keeps the site on GitHub Pages with no server, while an official source still checks the sums.
+
+### D-031 Map: custom vector style that matches the app
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel's answer in the route-planner planning session, 2026-12-04 ("Custom style,
+  matches the app")
+- Decision: MapLibre GL (copied into `vendor/`) on OpenFreeMap vector tiles, restyled with the
+  app's tokens: quiet greys, light and dark, route and toll colours from the data palette.
+- Why: the map should look like part of the product, including the dark mode.
+
+### D-032 Toll prices: NVDB rules + own sourced tables for the big city rings
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel's answer in the route-planner planning session, 2026-12-04 ("Base prices + own
+  city tables")
+- Decision: all toll stations, base prices, rush hours, hour rule and charging direction come from
+  NVDB (object type 45, NLOD). For Oslo, Bergen, Trondheim, Nord-Jæren and Kristiansand we keep our
+  own price tables taken from each operator's price page (fuel type, AutoPASS discount, valid-from
+  date, source URL). A price that rests on NVDB alone is labelled "estimate".
+- Why: NVDB is open and complete for locations and rules, but its prices are stale in places (Oslo)
+  and carry no fuel-type split.
+
+### D-033 Ferry prices: copy the AutoPASS price list in, ask for permission in parallel
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel's answer in the route-planner planning session, 2026-12-04 ("Copy it in, ask
+  for permission")
+- Decision: a scheduled GitHub job copies the price list published on autopassferje.no/priser into
+  `data/ferries/` with source and date, joined to NVDB ferry routes (object type 770). Daniel emails
+  Statens vegvesen / AutoPASS asking for permission or an official file. Routes without price data
+  show "price unknown", never 0.
+- Why: it is the only per-route, per-vehicle-class price list; it states no licence, so the
+  question is asked openly instead of ignored.
+
+### D-034 Map attribution line (flagged against D-025)
+- Date: 2026-12-04
+- Status: proposed
+- Decision: the map shows one small attribution line (OpenStreetMap/OpenFreeMap, Statens vegvesen
+  NLOD, Kartverket). Nothing else about method or sources appears in the interface.
+- Why: those licences require visible attribution. D-025 (confirmed) keeps method and sources text
+  out of the UI, so this needs Daniel's OK before it ships.
+
+### D-035 Return trip with a route: price the reverse route (amends D-017 for route mode)
+- Date: 2026-12-04
+- Status: proposed
+- Decision: when tolls and ferries come from a route and the return switch is on, the way back is
+  fetched as its own route and priced, instead of reusing the outbound amounts. Hand-entered
+  extras keep D-017's behaviour.
+- Why: one-way toll stations and rush hours make the way back cost a different amount.
+
+### D-036 Route planner architecture and phases
+- Date: 2026-12-04
+- Status: proposed
+- Decision: plan in `docs/ROUTE_PLAN.md`. Pure pricing engines in `src/model/route/` (no fetch),
+  generated datasets in `data/tolls/` and `data/ferries/` with dataset-level sources and a weekly
+  refresh job, network adapters in `src/route/`, UI in `src/ui/map.js` + `src/ui/route.js`.
+  `compute()` stays unchanged; every alternative route gets its full trip cost. Built in phases
+  R0–R4, each its own Plan Mode session with agents (D-006).
+- Why: same separation as Phase 1 (D-011, D-012), so the route layer plugs into the existing model.

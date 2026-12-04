@@ -41,8 +41,11 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - Formulas: `docs/METHODS.md`. Assumptions + how to fix each: `docs/ASSUMPTIONS.md`. Pending work: `docs/BACKLOG.md`. Defaults + sources:
   `docs/SOURCES.md` is GENERATED, so after any change in `data/` run `node scripts/sources.mjs` (a test fails otherwise). Design rules: `DESIGN.md` (use the installed `frontend-design` plugin for UI work). Defaults + sources: `data/` (never hardcode a number in UI code).
 - Link-preview image `og.png`: regenerate by screenshotting `scripts/og.html` at 1200×630 (see its header).
-- Next big task: the per-item wear study for the Passat (D-013), in its own Plan Mode session with agents.
-  It replaces the placeholder in `data/cars/passat_b6_bkc.json` → `wear.items`.
+- Big tasks, each in its own Plan Mode session with agents:
+  - **Route planner** (tolls + ferries from the route, map): plan in `docs/ROUTE_PLAN.md`, phases
+    R0–R4. Next: R0 (data foundations).
+  - **Wear study** for the Passat (D-013): replaces the placeholder in `data/cars/passat_b6_bkc.json`
+    → `wear.items`.
 
 ## Decided by Daniel
 - **Phase 1 first:** a "simple" calculator built for Daniel's car, a 2006 VW Passat B6 Variant 1.9 TDI (BKC engine) in Norway. [D-001]
@@ -65,6 +68,10 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Share card:** Share button → card image + text + link (native share / copy / download). [D-027]
 - **No car name in the UI:** the preset stays in `data/cars/`, but header, share card and source notes never name the car. [D-029]
 - **Hosting:** public GitHub repo `tripcost`, served by GitHub Pages from `main`. [D-023]
+- **Routing:** FOSSGIS Valhalla on the live page; the Statens vegvesen route API only offline, as a test reference. [D-030]
+- **Map:** custom vector style matching the app (MapLibre + OpenFreeMap), light and dark. [D-031]
+- **Toll prices:** NVDB stations and rules + our own sourced price tables for the big city rings; NVDB-only prices are labelled "estimate". [D-032]
+- **Ferry prices:** the AutoPASS price list is copied in with source and date while permission is requested; no data = "price unknown", never 0. [D-033]
 - **Assumptions:** one tyre life for all sets in Phase 1 (per-type wear is Phase 2); every assumption is listed in `docs/ASSUMPTIONS.md` with how to fix it. [D-022]
 
 ## Phase 2 and beyond (end goal, not now)
