@@ -11,8 +11,8 @@
 // }
 import { decodePolyline, cumulativeM, utm33ToWgs84 } from './geo.js';
 
-/** Spread `seconds` over vertices from..to of the line, in proportion to segment length. */
-function spreadTime(cumM, cumS, from, to, seconds) {
+/** Spread `seconds` over vertices from..to of the line, in proportion to segment length (cumS[from] must be set). Shared with trace.js. */
+export function spreadTime(cumM, cumS, from, to, seconds) {
   const len = cumM[to] - cumM[from];
   for (let i = from + 1; i <= to; i++) {
     const share = len > 0 ? (cumM[i] - cumM[from]) / len : (i - from) / Math.max(1, to - from);
