@@ -6,7 +6,10 @@
   <title>Tripcost: what does this trip really cost?</title>
   <meta name="description" content="The true cost of a road trip: fuel, tyres, wear and ownership, with every number sourced.">
   <meta name="color-scheme" content="light dark">
-  <link rel="preload" href="vendor/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="vendor/barlow/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/barlow/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="src/ui/tokens.css">
   <link rel="stylesheet" href="src/ui/app.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231c2024'/%3E%3Cpath d='M6 17 L10 7 M18 17 L14 7 M12 8v2M12 12v2M12 16v1' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -17,7 +20,7 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand" aria-label="Tripcost">
+    <div class="brand">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M6 17 L10 7 M18 17 L14 7 M12 8v2M12 12v2M12 16v1" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round"/></svg>
       <span data-i18n="app.name">Tripcost</span>
     </div>
@@ -27,21 +30,18 @@
     <button class="icon-btn" id="theme" type="button"></button>
   </header>
 
-  <section class="intro">
-    <h1 data-i18n="app.title">What does this trip really cost?</h1>
-    <p data-i18n="app.lede"></p>
-  </section>
-
   <main class="layout">
-    <div class="controls" id="controls"></div>
-    <aside class="result-col" aria-live="polite">
-      <div class="result" id="result"></div>
+    <div class="controls">
+      <div class="intro">
+        <h1 data-i18n="app.title">What does this trip really cost?</h1>
+        <p data-i18n="app.lede"></p>
+      </div>
+      <div id="controls"></div>
+    </div>
+    <aside class="result-col">
+      <section class="result" id="result" aria-live="polite"></section>
     </aside>
   </main>
-
-  <section class="method" id="method"></section>
-
-  <footer id="footer"></footer>
 
   <div class="mini" id="mini" aria-hidden="true"></div>
 

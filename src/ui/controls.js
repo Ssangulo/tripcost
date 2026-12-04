@@ -29,20 +29,18 @@ const fromT = (p, x) => {
 };
 const snap = (p, v) => Number((Math.round(v / p.step) * p.step).toFixed(decimalsOf(p.step)));
 
-/** Source disclosure for a data node. */
-export function sourceBlock(node) {
-  const d = h('details', { class: 'src' });
-  d.append(h('summary', {}, t('ctl.source')));
-  const p = h('p');
-  p.textContent = node.source.text;
+let srcSeq = 0;
+/** Source text for a data node, hidden until its badge is pressed. */
+function sourceText(node) {
+  const p = h('p', { class: 'src-text', id: `src-${++srcSeq}`, hidden: true });
+  p.textContent = node.source.text.replace(/\s*\[A-\d{2}\]\s*/g, ' ').trim();
   if (node.source.url) {
     p.append(' ');
     const a = h('a', { href: node.source.url, target: '_blank', rel: 'noopener' });
     a.textContent = new URL(node.source.url).hostname;
     p.append(a);
   }
-  d.append(p);
-  return d;
+  return p;
 }
 
 /**
@@ -57,9 +55,12 @@ export function slider(param, node, value, onChange) {
   const head = h('div', { class: 'ctl-head' });
   const label = h('label', { class: 'ctl-label', for: id });
   label.textContent = t(`param.${param.key}`);
-  const badge = h('span', { class: 'badge' });
+  // Example defaults (e.g. trip distance) are the user's own input: no badge, notch, reset or source.
+  const sourced = node.source.kind !== 'example';
+  const badge = h('button', { class: 'badge', type: 'button', 'aria-expanded': 'false' });
   const reset = h('button', { class: 'ctl-reset', type: 'button', hidden: true }, RESET_ICON);
-  head.append(label, h('span', { class: 'spacer' }), badge, reset);
+  head.append(label, h('span', { class: 'spacer' }));
+  if (sourced) head.append(reset, badge);
 
   const val = h('div', { class: 'ctl-value' });
   const input = h('input', {
@@ -75,19 +76,23 @@ export function slider(param, node, value, onChange) {
     class: 'ctl-range', type: 'range', min: 0, max: P, step: 1, tabindex: 0,
     'aria-label': t(`param.${param.key}`),
   });
-  const tick = h('span', { class: 'ctl-tick' });
+  const tick = h('span', { class: 'ctl-tick', hidden: !sourced });
   track.append(tick, range);
-
-  const scale = h('div', { class: 'ctl-scale', 'aria-hidden': 'true' });
-  el.append(head, val, track, scale);
+  el.append(head, val, track);
   const hintKey = `param.${param.key}.hint`;
   if (t(hintKey) !== hintKey) {
     const hint = h('p', { class: 'ctl-hint' });
     hint.textContent = t(hintKey);
     el.append(hint);
   }
-  let src = sourceBlock(node);
-  el.append(src);
+  let src = sourceText(node);
+  if (sourced) el.append(src);
+  badge.setAttribute('aria-controls', src.id);
+  badge.addEventListener('click', () => {
+    const open = badge.getAttribute('aria-expanded') !== 'true';
+    badge.setAttribute('aria-expanded', String(open));
+    src.hidden = !open;
+  });
 
   let cur = value;
   let def = node;
@@ -108,19 +113,14 @@ export function slider(param, node, value, onChange) {
     const changed = Math.abs(cur - def.value) > 1e-9;
     badge.dataset.kind = changed ? 'custom' : def.source.kind;
     badge.textContent = t(`kind.${badge.dataset.kind}`);
-    reset.hidden = !changed;
+    badge.title = t('ctl.source');
+    reset.hidden = !changed || !sourced;
     reset.title = t('ctl.reset', { v: `${num(def.value, digits)} ${unit(param.unit)}` });
     reset.setAttribute('aria-label', reset.title);
   };
   const paintDefault = () => {
     tick.style.left = `${toT(param, def.value) * 100}%`;
     tick.title = t('ctl.default', { v: num(def.value, digits) });
-    scale.innerHTML = '';
-    for (const v of [param.min, param.max]) {
-      const s = h('span');
-      s.textContent = num(v, 0);
-      scale.append(s);
-    }
   };
   const commit = (v, fromInput = false) => {
     cur = v;
@@ -162,7 +162,16 @@ export function slider(param, node, value, onChange) {
   return {
     el,
     set(v) { cur = v; paint(); },
-    setNode(n) { def = n; const s = sourceBlock(n); src.replaceWith(s); src = s; paintDefault(); paint(); },
+    setNode(n) {
+      def = n;
+      const s = sourceText(n);
+      s.id = src.id;
+      s.hidden = src.hidden;
+      src.replaceWith(s);
+      src = s;
+      paintDefault();
+      paint();
+    },
   };
 }
 

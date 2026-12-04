@@ -1,6 +1,6 @@
 import { compute, range, relativeBounds } from '../model/cost.js';
 import { PARAMS, PARAM, defaultNodes } from '../model/defaults.js';
-import { t, loadStrings, setLocale, money, num, unit, decimalsOf } from './format.js';
+import { t, loadStrings, setLocale, money, moneyRange, num } from './format.js';
 import { slider, toggle, stepper, segmented } from './controls.js';
 
 const CAR_URL = 'data/cars/passat_b6_bkc.json';
@@ -128,7 +128,7 @@ const GROUPS = [
   { id: 'tyres', comp: 'tyres' },
   { id: 'wear', comp: 'wear' },
   { id: 'extras', comp: 'extras' },
-  { id: 'ownership', comp: 'ownership' },
+  { id: 'ownership', comp: null }, // not part of the trip bar (D-008)
 ];
 
 function onChange(key, value) {
@@ -151,11 +151,10 @@ const groupRate = {};
 function renderControls() {
   const root = $('#controls');
   root.innerHTML = '';
-  GROUPS.forEach((g, i) => {
+  GROUPS.forEach((g) => {
     const sec = h('section', 'group');
     sec.setAttribute('aria-labelledby', `g-${g.id}`);
     const head = h('div', 'group-head');
-    head.append(h('span', 'group-num', String(i + 1).padStart(2, '0')));
     const title = h('h2', 'group-title');
     title.id = `g-${g.id}`;
     if (g.comp) {
@@ -164,12 +163,10 @@ function renderControls() {
       title.append(sw);
     }
     title.append(t(`group.${g.id}.title`));
-    head.append(title);
     const rate = h('span', 'group-rate');
     groupRate[g.id] = rate;
-    head.append(rate);
-    head.append(h('p', 'group-desc', t(`group.${g.id}.desc`)));
-    sec.append(head);
+    head.append(title, h('span', 'spacer'), rate);
+    sec.append(head, h('p', 'group-desc', t(`group.${g.id}.desc`)));
 
     const body = h('div', 'group-body');
     const keys = PARAMS.filter((p) => p.group === g.id && !p.advanced).map((p) => p.key);
@@ -191,14 +188,14 @@ function renderControls() {
       rates.append(makeControl('workshopRate').el, makeControl('diyRate').el);
       body.append(rates);
       body.append(makeControl('wearPartsPerKm').el);
+      const line = h('div', 'calc-line');
+      line.id = 'wear-line';
+      body.append(line);
       const adv = document.createElement('details');
       adv.className = 'adv';
       adv.append(h('summary', null, t('advanced')));
       adv.append(makeControl('wearLabourHoursPer1000Km').el);
       body.append(adv);
-      const line = h('div', 'calc-line');
-      line.id = 'wear-line';
-      body.append(line);
       if (car.wear.items.length === 0) body.append(h('p', 'note', t('wear.placeholder')));
       paintWearRate();
     } else {
@@ -253,20 +250,19 @@ function tween(el, to) {
 
 function renderResultShell() {
   const r = $('#result');
+  r.setAttribute('aria-label', t('result.heading'));
   r.innerHTML = `
     <p class="result-heading"></p>
-    <p class="hero num" id="hero"></p>
-    <div class="hero-sub" id="hero-sub"></div>
-    <div class="range" id="range"></div>
-    <div class="per-person" id="per-person"></div>
+    <p class="hero" id="hero"></p>
+    <p class="thesis" id="thesis"></p>
     <div class="bar" id="bar" role="img"></div>
     <ul class="receipt" id="receipt"></ul>
+    <dl class="figures" id="figures"></dl>
     <div class="own">
       <span class="own-label"></span>
       <span class="own-amt" id="own-amt"></span>
       <span class="own-note" id="own-note"></span>
-    </div>
-    <p class="insight" id="insight"></p>`;
+    </div>`;
   r.querySelector('.result-heading').textContent = t('result.heading');
   r.querySelector('.own-label').textContent = t('result.withOwnership');
   shown = 0;
@@ -294,31 +290,35 @@ function update() {
   setRate('wear', `<b class="num">${pk(r.perKm.wear)}</b>/km`);
   setRate('extras', `<b class="num">${money(r.trip.extras)}</b>`);
   setRate('ownership', `<b class="num">${pk(r.perKm.ownership)}</b>/km`);
-  setRate('trip', `<b class="num">${num(r.km)}</b> km`);
   const wl = $('#wear-line');
   if (wl) wl.innerHTML = `= ${t('wear.rateLine', { rate: `<b class="num">${pk(r.perKm.wear)}</b>`, labour: money(r.labourRate) })}`;
 
-  // Hero
+  // Hero + thesis: what the pump shows vs what the trip costs
   tween($('#hero'), r.marginal);
-  const sub = $('#hero-sub');
-  sub.innerHTML = '';
-  sub.append(h('span', 'num', t('result.perKm', { v: pk(r.perKm.marginal) })));
-  sub.append(h('span', 'num', t(v.roundTrip ? 'result.return' : 'result.oneWay', { km: `${num(r.km)} km` })));
-
-  const rgEl = $('#range');
-  const spread = rg.high.marginal - rg.low.marginal > 0.5;
-  rgEl.hidden = !spread;
-  if (spread) {
-    rgEl.innerHTML = '';
-    const bar = h('span', 'range-bar');
-    const txt = h('span', 'num', t('result.range', { lo: money(rg.low.marginal), hi: money(rg.high.marginal) }));
-    rgEl.title = t('result.range.why');
-    rgEl.append(bar, txt);
+  const th = $('#thesis');
+  th.hidden = !(r.fuelOnly > 0);
+  if (r.fuelOnly > 0) {
+    th.innerHTML = '';
+    const [before, after] = t('result.thesis', { x: '\u0000', fuel: '\u0001' }).split('\u0000');
+    const [mid, end] = after.split('\u0001');
+    th.append(before, h('strong', 'num', `${num(r.marginal / r.fuelOnly, 1)}×`), mid, h('span', 'pump num', money(r.fuelOnly)), end);
   }
 
-  const pp = $('#per-person');
-  pp.hidden = r.people < 2;
-  pp.textContent = r.people > 1 ? t('result.perPerson', { v: money(r.perPerson.marginal), n: r.people }) : '';
+  // Key figures as labelled values
+  const fig = $('#figures');
+  fig.innerHTML = '';
+  const item = (label, value, note) => {
+    const d = h('div');
+    const dd = h('dd', null, value);
+    if (note) dd.append(h('small', null, note));
+    d.append(h('dt', null, label), dd);
+    fig.append(d);
+  };
+  item(t('result.fig.distance'), `${num(r.km)} km`, t(v.roundTrip ? 'result.return' : 'result.oneWay'));
+  if (r.people > 1) item(t('result.fig.perPerson'), money(r.perPerson.marginal), t('result.fig.people', { n: r.people }));
+  if (rg.high.marginal - rg.low.marginal > 0.5) {
+    item(t('result.fig.range'), moneyRange(rg.low.marginal, rg.high.marginal), t('result.fig.rangeWhy'));
+  }
 
   renderBar(r);
   renderReceipt(r);
@@ -326,11 +326,6 @@ function update() {
   // Ownership: beside, never mixed in (D-008)
   $('#own-amt').textContent = money(r.total);
   $('#own-note').textContent = t('result.withOwnership.note', { own: money(r.ownership), km: `${num(v.annualKm)} km` });
-
-  // Insight: the point of the whole tool
-  const ins = $('#insight');
-  ins.hidden = !(r.fuelOnly > 0);
-  if (r.fuelOnly > 0) ins.textContent = t('result.fuelOnly', { fuel: money(r.fuelOnly), x: num(r.marginal / r.fuelOnly, 1) });
 
   // Mini bar (mobile)
   const mini = $('#mini');
@@ -351,13 +346,13 @@ function renderBar(r) {
     const share = val / total;
     const seg = h('div', 'seg-part');
     seg.dataset.comp = c;
-    seg.style.setProperty('--c', `var(--c-${c})`);
+    seg.style.setProperty('--c', `var(--p-${c})`);
     seg.style.flex = `${share} 1 0`;
     seg.tabIndex = 0;
     seg.setAttribute('aria-label', `${t(`comp.${c}`)}: ${money(val)}, ${num(share * 100)} %`);
     if (share * width > 40) seg.textContent = `${num(share * 100)}%`;
     const show = () => {
-      tip.innerHTML = `<b>${t(`comp.${c}`)}</b> · ${money(val)} · ${num(share * 100)}%`;
+      tip.innerHTML = `<b>${t(`comp.${c}`)}</b>&ensp;${money(val)}&ensp;${num(share * 100)}%`;
       tip.hidden = false;
       tip.style.left = `${seg.offsetLeft + seg.offsetWidth / 2}px`;
       bar.querySelectorAll('.seg-part').forEach((s) => s.classList.toggle('dim', s !== seg));
@@ -377,15 +372,11 @@ function renderReceipt(r) {
   ul.innerHTML = '';
   const placeholder = car.wear.items.length === 0;
   for (const c of COMPONENTS) {
-    const li = h('li');
+    const li = h('li', r.trip[c] > 0 ? null : 'zero');
     const sw = h('span', 'swatch');
-    sw.style.setProperty('--c', `var(--c-${c})`);
+    sw.style.setProperty('--c', `var(--p-${c})`);
     const name = h('span', 'name', t(`comp.${c}`));
-    if (c === 'wear' && placeholder) {
-      const b = h('span', 'badge', t('kind.placeholder'));
-      b.dataset.kind = 'placeholder';
-      name.append(b);
-    }
+    if (c === 'wear' && placeholder) name.append(h('span', 'tag', t('kind.placeholder')));
     const pk = h('span', 'pk', c === 'extras' ? '' : `${money(r.perKm[c], 2)}/km`);
     li.append(sw, name, h('span', 'lead'), pk, h('span', 'amt', money(r.trip[c])));
     ul.append(li);
@@ -393,56 +384,6 @@ function renderReceipt(r) {
   const tot = h('li', 'total');
   tot.append(h('span'), h('span', 'name', t('result.total')), h('span', 'lead'), h('span', 'pk', `${money(r.perKm.marginal, 2)}/km`), h('span', 'amt', money(r.marginal)));
   ul.append(tot);
-}
-
-/* ---------------- method & sources ---------------- */
-
-function renderMethod() {
-  const m = $('#method');
-  m.innerHTML = '';
-  m.append(h('h2', null, t('method.title')));
-  m.append(h('p', null, t('method.lede')));
-  const ul = h('ul', 'formulas');
-  for (const k of ['trip', 'fuel', 'tyres', 'wear', 'ownership', 'range']) ul.append(h('li', null, t(`method.${k}`)));
-  m.append(ul);
-  m.append(h('h3', null, t('method.sources')));
-  const table = h('table', 'src-table');
-  table.innerHTML = `<thead><tr><th>${t('method.col.input')}</th><th>${t('method.col.value')}</th><th></th><th>${t('method.col.basis')}</th></tr></thead>`;
-  const tb = h('tbody');
-  for (const p of PARAMS) {
-    const n = nodes[p.key];
-    if (p.type === 'bool' || n.source.kind === 'example') continue;
-    const tr = h('tr');
-    const d = decimalsOf(p.step);
-    tr.append(h('td', null, t(`param.${p.key}`)));
-    const bnd = n.low !== undefined ? ` (${num(n.low, d)}–${num(n.high, d)})` : '';
-    tr.append(h('td', 'v', `${num(n.value, d)} ${unit(p.unit)}${bnd}`));
-    const k = h('td');
-    const b = h('span', 'badge', t(`kind.${n.source.kind}`));
-    b.dataset.kind = n.source.kind;
-    k.append(b);
-    tr.append(k);
-    const txt = h('td', 't', n.source.text);
-    if (n.source.url) {
-      txt.append(' ');
-      const a = h('a', null, new URL(n.source.url).hostname);
-      a.href = n.source.url; a.target = '_blank'; a.rel = 'noopener';
-      txt.append(a);
-    }
-    tr.append(txt);
-    tb.append(tr);
-  }
-  table.append(tb);
-  m.append(table);
-
-  const f = $('#footer');
-  f.innerHTML = '';
-  f.append(h('span', null, t('footer.text')));
-  for (const [k, href] of [['footer.methods', 'docs/METHODS.md'], ['footer.decisions', 'docs/DECISIONS.md']]) {
-    const a = h('a', null, t(k));
-    a.href = href;
-    f.append(a);
-  }
 }
 
 /* ---------------- mobile mini bar ---------------- */
@@ -460,7 +401,6 @@ function renderAll() {
   renderControls();
   renderResultShell();
   update();
-  renderMethod();
   watchHero();
 }
 

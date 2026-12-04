@@ -30,6 +30,12 @@ const nf = (opts) => {
 export const money = (v, digits = 0) =>
   nf({ style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
 
+/** A money range written the locale's way: "kr 1,054–1,787" (en) / "1 054–1 787 kr" (nb). */
+export function moneyRange(lo, hi) {
+  const f = nf({ style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
+  return typeof f.formatRange === 'function' ? f.formatRange(lo, hi) : `${f.format(lo)}–${f.format(hi)}`;
+}
+
 export const num = (v, digits = 0) => nf({ minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
 
 /** Plain number for an editable field: no grouping, locale decimal sign. */

@@ -38,7 +38,8 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - Repo: https://github.com/Ssangulo/tripcost (public). Live: https://ssangulo.github.io/tripcost/ ; GitHub Pages
   redeploys ~1 min after every push to `main`. `gh` is logged in as Ssangulo on this server.
 - Test: `node --test` (model maths, every data value has a source, en/nb/es keys in sync, decision log).
-- Formulas: `docs/METHODS.md`. Assumptions + how to fix each: `docs/ASSUMPTIONS.md`. Design rules: `DESIGN.md`. Defaults + sources: `data/` (never hardcode a number in UI code).
+- Formulas: `docs/METHODS.md`. Assumptions + how to fix each: `docs/ASSUMPTIONS.md`. Defaults + sources:
+  `docs/SOURCES.md` is GENERATED, so after any change in `data/` run `node scripts/sources.mjs` (a test fails otherwise). Design rules: `DESIGN.md` (use the installed `frontend-design` plugin for UI work). Defaults + sources: `data/` (never hardcode a number in UI code).
 - Next big task: the per-item wear study for the Passat (D-013), in its own Plan Mode session with agents.
   It replaces the placeholder in `data/cars/passat_b6_bkc.json` → `wear.items`.
 
@@ -58,6 +59,7 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Result:** marginal cost (what the trip adds) is the headline; cost including ownership is shown beside it, never mixed. [D-008]
 - **Languages:** English, Norwegian (bokmål) and Spanish from day one. [D-009]
 - **Car defaults:** Daniel's own figures where he has them; anything else is a labelled, sourced estimate. [D-010]
+- **No method/sources text in the UI:** formulas, sources and assumptions live in `docs/`; example inputs (distance) show no source. [D-025]
 - **Hosting:** public GitHub repo `tripcost`, served by GitHub Pages from `main`. [D-023]
 - **Assumptions:** one tyre life for all sets in Phase 1 (per-type wear is Phase 2); every assumption is listed in `docs/ASSUMPTIONS.md` with how to fix it. [D-022]
 

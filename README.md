@@ -30,12 +30,14 @@ Tests (Node 20+): `node --test`
 | `src/i18n/` | English, Norwegian (bokmål), Spanish strings |
 | `data/cars/`, `data/countries/` | presets; every number carries a `source` |
 | `docs/METHODS.md` | the formulas |
+| `docs/SOURCES.md` | every default and its source (generated: `node scripts/sources.mjs`) |
+| `docs/ASSUMPTIONS.md` | every assumption, its impact, and how to replace it |
 | `docs/DECISIONS.md` | decision log (what, why, when, confirmed or not) |
 | `DESIGN.md` | design system |
-| `vendor/` | self-hosted Inter font + third-party licences |
+| `vendor/` | self-hosted Barlow fonts + third-party licences |
 
 ## Licences
 
-Code: MIT (`LICENSE`). Data and documentation: CC BY 4.0. Inter: SIL OFL 1.1
-(`vendor/inter/OFL.txt`). Colour values from Radix Colors and easing values from Open Props: MIT
+Code: MIT (`LICENSE`). Data and documentation: CC BY 4.0. Barlow: SIL OFL 1.1
+(`vendor/barlow/OFL.txt`). Colour values from Radix Colors and easing values from Open Props: MIT
 (`vendor/`).

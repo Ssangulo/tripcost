@@ -19,3 +19,12 @@ test('all languages have the same keys and placeholders as English', () => {
 test('every parameter has a label', () => {
   for (const p of PARAMS) assert.ok(langs.en[`param.${p.key}`], `missing param.${p.key}`);
 });
+
+test('every literal key the UI asks for exists', async () => {
+  const { readdirSync } = await import('node:fs');
+  const dir = new URL('../src/ui/', import.meta.url);
+  const code = readdirSync(dir).filter((f) => f.endsWith('.js')).map((f) => readFileSync(new URL(f, dir), 'utf8')).join('\n');
+  const used = new Set([...code.matchAll(/\bt\('([a-z][\w.]*)'/g)].map((m) => m[1]));
+  used.delete('key'); // doc-comment example in format.js
+  for (const k of used) assert.ok(k in langs.en, `UI uses missing key ${k}`);
+});

@@ -1,69 +1,81 @@
-/* Design tokens (D-014). See DESIGN.md for the reasoning.
+/* Design tokens (D-014, revised in D-024). Reasoning in DESIGN.md.
    Greys: Radix Colors "slate" scale (MIT, vendor/RADIX_COLORS_LICENSE), values copied.
-   Easing: Open Props easing curves (MIT, vendor/OPEN_PROPS_LICENSE), values copied.
-   Data series: validated categorical palette (adjacent-pair CVD dE >= 11, both modes). */
+   Easing: Open Props curves (MIT, vendor/OPEN_PROPS_LICENSE), values copied.
+   Type: Barlow / Barlow Semi Condensed (OFL, vendor/barlow/OFL.txt), a grotesk drawn from
+   public road signage. */
 
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('../../vendor/inter/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
-    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
-    U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url('../../vendor/inter/inter-latin-wght-normal.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../../vendor/barlow/barlow-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../../vendor/barlow/barlow-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('../../vendor/barlow/barlow-latin-ext-500-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('../../vendor/barlow/barlow-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('../../vendor/barlow/barlow-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('../../vendor/barlow/barlow-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Barlow Semi Condensed'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('../../vendor/barlow/barlow-semi-condensed-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Barlow Semi Condensed'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('../../vendor/barlow/barlow-semi-condensed-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   color-scheme: light dark;
 
-  /* Surfaces & ink (light value, dark value) */
-  --bg:        light-dark(#f9f9fb, #111113); /* slate-2 / slate-1 dark */
-  --panel:     light-dark(#ffffff, #18191b); /* white / slate-2 dark */
-  --sunken:    light-dark(#f0f0f3, #212225); /* slate-3 */
-  --hover:     light-dark(#e8e8ec, #272a2d); /* slate-4 */
-  --hairline:  light-dark(#e0e1e6, #2e3135); /* slate-5 */
-  --line:      light-dark(#cdced6, #43484e); /* slate-7 */
+  /* Page (controls) */
+  --bg:          light-dark(#f5f6f8, #111113);
+  --sunken:      light-dark(#eceef2, #1a1b1e);
+  --hover:       light-dark(#e2e4ea, #26282c);
+  --hairline:    light-dark(#dfe1e7, #2b2e33);
+  --line:        light-dark(#cdced6, #43484e); /* slate-7 */
   --line-strong: light-dark(#b9bbc6, #5a6169); /* slate-8 */
-  --faint:     light-dark(#8b8d98, #696e77); /* slate-9 */
-  --muted:     light-dark(#60646c, #b0b4ba); /* slate-11 */
-  --ink:       light-dark(#1c2024, #edeef0); /* slate-12 */
-  --on-ink:    light-dark(#ffffff, #111113);
+  --faint:       light-dark(#80838d, #777b84); /* slate-10 */
+  --muted:       light-dark(#60646c, #b0b4ba); /* slate-11 */
+  --ink:         light-dark(#1c2024, #edeef0); /* slate-12 */
+  --on-ink:      light-dark(#ffffff, #111113);
 
-  /* Data series: fixed order, colour follows the component (never its rank) */
+  /* Data colours on the page (group swatches): fixed order, colour follows the component */
   --c-fuel:   light-dark(#257de0, #338ced);
   --c-tyres:  light-dark(#f47230, #e76624);
   --c-wear:   light-dark(#00b894, #00a888);
   --c-extras: light-dark(#f2a600, #d28e05);
-  --c-ownership: var(--line-strong);
 
-  /* Type */
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fs-xs: 12px;
-  --fs-sm: 13px;
-  --fs-md: 15px;
+  /* Result panel: a dark "pump display" in both themes */
+  --panel:        light-dark(#1c2024, #202226);
+  --panel-line:   rgb(255 255 255 / 0.10);
+  --panel-ink:    #f1f2f4;
+  --panel-muted:  #a9adb4;
+  --panel-faint:  #7d828b;
+  /* Data colours inside the panel: the dark-surface steps (validated on #1c2024 and #212327) */
+  --p-fuel:   #338ced;
+  --p-tyres:  #e76624;
+  --p-wear:   #00a888;
+  --p-extras: #d28e05;
+
+  /* Type: Barlow for text, Barlow Semi Condensed for figures that must read from afar */
+  --sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  /* Scale ~1.2 (minor third) from 15px */
+  --fs-xs: 12.5px;
+  --fs-sm: 13.5px;
+  --fs-md: 15.5px;
   --fs-lg: 18px;
-  --fs-xl: 24px;
-  --fs-hero: clamp(52px, 8vw, 76px);
+  --fs-xl: 22px;
+  --fs-2xl: 30px;
+  --fs-h1: clamp(34px, 4.2vw, 48px);
+  --fs-hero: clamp(64px, 7.4vw, 92px);
 
   /* Space (4px grid) */
   --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
   --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
 
-  /* Shape & depth */
+  /* Shape: small radius for controls, large only for the one panel */
   --r-sm: 6px;
   --r-md: 10px;
-  --r-lg: 16px;
-  --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.2), 0 2px 8px rgb(0 0 0 / 0.12);
+  --r-lg: 18px;
+  --shadow-thumb: 0 1px 2px rgb(0 0 0 / 0.2), 0 2px 6px rgb(0 0 0 / 0.12);
 
   /* Motion (Open Props ease-3 / ease-out-3) */
   --ease: cubic-bezier(.25, 0, .3, 1);
@@ -73,13 +85,6 @@
 
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark']  { color-scheme: dark; }
-
-/* light-dark() cannot hold a shadow list in every engine; set the dark shadow explicitly. */
-:root { --shadow-panel: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -8px rgb(16 24 40 / 0.10); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --shadow-panel: 0 0 0 1px rgb(255 255 255 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.6); }
-}
-:root[data-theme='dark'] { --shadow-panel: 0 0 0 1px rgb(255 255 255 / 0.04), 0 8px 24px -8px rgb(0 0 0 / 0.6); }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --dur: 0ms; }
