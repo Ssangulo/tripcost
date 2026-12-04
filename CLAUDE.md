@@ -56,6 +56,7 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Result:** marginal cost (what the trip adds) is the headline; cost including ownership is shown beside it, never mixed. [D-008]
 - **Languages:** English, Norwegian (bokmål) and Spanish from day one. [D-009]
 - **Car defaults:** Daniel's own figures where he has them; anything else is a labelled, sourced estimate. [D-010]
+- **Hosting:** public GitHub repo `tripcost`, served by GitHub Pages from `main`. [D-023]
 - **Assumptions:** one tyre life for all sets in Phase 1 (per-type wear is Phase 2); every assumption is listed in `docs/ASSUMPTIONS.md` with how to fix it. [D-022]
 
 ## Phase 2 and beyond (end goal, not now)

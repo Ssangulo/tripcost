@@ -198,3 +198,12 @@ Format of an entry:
   is a Phase 2 feature. Every assumption is recorded in `docs/ASSUMPTIONS.md` with its impact and how
   to replace it; data values cite their assumption id, enforced by `tests/assumptions.test.js`.
 - Why: keep Phase 1 small without hiding what is guessed.
+
+### D-023 Public GitHub repo "tripcost", hosted on GitHub Pages
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel's answers, 2026-12-04 (visibility "Public", name "tripcost")
+- Decision: the code lives in a public GitHub repo named `tripcost`; the page is served by GitHub
+  Pages from `main`, repository root (`.nojekyll` so files are served as-is).
+- Why: free hosting, and public fits the "reproducible and transparent" rule (D-005). The brand,
+  data and any future app remain Daniel's; revisit before monetising.
