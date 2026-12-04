@@ -35,6 +35,8 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 
 ## Working on the code
 - Run: `python3 -m http.server 8765` in this folder, open http://localhost:8765 (no build step).
+- Repo: https://github.com/Ssangulo/tripcost (public). Live: https://ssangulo.github.io/tripcost/ ; GitHub Pages
+  redeploys ~1 min after every push to `main`. `gh` is logged in as Ssangulo on this server.
 - Test: `node --test` (model maths, every data value has a source, en/nb/es keys in sync, decision log).
 - Formulas: `docs/METHODS.md`. Assumptions + how to fix each: `docs/ASSUMPTIONS.md`. Design rules: `DESIGN.md`. Defaults + sources: `data/` (never hardcode a number in UI code).
 - Next big task: the per-item wear study for the Passat (D-013), in its own Plan Mode session with agents.
