@@ -20,7 +20,7 @@ Formulas are in `docs/METHODS.md`.
 | Insurance | 8,000 NOK/yr | owner | Daniel's yearly premium. [A-03] Assumed to include trafikkforsikringsavgift (collected with the premium); not yet confirmed. |
 | Depreciation | 1,000 NOK/yr (0–3,000) | assumption | [A-05] Daniel: bought for 34,000 NOK, keeping it long term, assume very little depreciation. 1,000 NOK/yr is a placeholder in that spirit. Fix: docs/ASSUMPTIONS.md. |
 | Other fixed costs | 1,500 NOK/yr (1,000–3,000) | assumption | [A-06] Daniel's rough estimate: about 1,500 NOK/yr for EU-kontroll (every 2nd year), parking, washing and yearly rust spraying. Not itemised. Fix: docs/ASSUMPTIONS.md. |
-| Kilometres per year | 13,500 km/yr | owner | [A-04] ~13,500 km/yr as stated in the owner's Passat service records. The odometer span 163,000 km (15 Feb 2025) to 185,060 km (15 Nov 2026) gives ~12,600 km/yr; not yet resolved. |
+| Kilometres per year | 13,500 km/yr | owner | [A-04] ~13,500 km/yr as stated in the owner's service records. The odometer span 163,000 km (15 Feb 2025) to 185,060 km (15 Nov 2026) gives ~12,600 km/yr; not yet resolved. |
 | Consumption (winter) | 6.5 L/100 km | owner | Daniel: winter use goes up to about 6.5. |
 
 ## Exchange rates

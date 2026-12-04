@@ -63,6 +63,7 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **No method/sources text in the UI:** formulas, sources and assumptions live in `docs/`; example inputs (distance) show no source. [D-025]
 - **Currency:** NOK/EUR display switch at a fixed official rate; the model always computes in NOK; daily auto-update pending (B-01). [D-026]
 - **Share card:** Share button → card image + text + link (native share / copy / download). [D-027]
+- **No car name in the UI:** the preset stays in `data/cars/`, but header, share card and source notes never name the car. [D-029]
 - **Hosting:** public GitHub repo `tripcost`, served by GitHub Pages from `main`. [D-023]
 - **Assumptions:** one tyre life for all sets in Phase 1 (per-type wear is Phase 2); every assumption is listed in `docs/ASSUMPTIONS.md` with how to fix it. [D-022]
 

@@ -258,3 +258,12 @@ Format of an entry:
   previews with one generic card (`og.png`, rendered from `scripts/og.html`): a static site can't
   produce a preview per trip (BACKLOG B-02).
 - Why: works on GitHub Pages with no server; the image looks like the product.
+
+### D-029 The interface does not name the car
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-04 ("remove any reference to passat in the calculator tool")
+- Decision: no car model appears anywhere a user sees: header, share card, source notes. The car
+  preset still lives in `data/cars/` and is described in the repo docs. Subtitle and link-preview
+  text are just "Fuel is only part of it." in every language.
+- Why: the tool should read as a general product, not as one person's car.

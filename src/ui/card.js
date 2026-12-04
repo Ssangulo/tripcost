@@ -50,8 +50,7 @@ export async function loadCardFonts() {
 }
 
 /**
- * d = { brand, site, heading, total, thesis: {strong, rest}, parts: [{label, amount, share, color}],
- *       meta, car }
+ * d = { brand, site, heading, total, thesis: {strong, rest}, parts: [{label, amount, share, color}], meta }
  */
 export function drawTripCard(canvas, d) {
   canvas.width = CARD_W;
@@ -61,11 +60,6 @@ export function drawTripCard(canvas, d) {
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
   brand(ctx, d.brand);
-  ctx.font = `400 24px ${SANS}`;
-  ctx.fillStyle = C.muted;
-  ctx.textAlign = 'right';
-  ctx.fillText(d.car, CARD_W - PAD, PAD);
-  ctx.textAlign = 'left';
 
   // Heading + hero figure
   ctx.font = `500 30px ${SANS}`;

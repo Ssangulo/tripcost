@@ -128,8 +128,6 @@ const THEME_ICONS = {
 function renderHeader() {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.title = `${t('app.name')}: ${t('app.title')}`;
-  $('#car-chip').textContent = car.name;
-  $('#car-chip').title = `${t('app.car')}: ${car.name}`;
 
   const lang = $('#lang');
   lang.setAttribute('aria-label', t('lang.label'));
@@ -355,7 +353,6 @@ function share() {
     card: {
       brand: t('app.name'),
       site: location.host + location.pathname.replace(/\/$/, ''),
-      car: car.name,
       heading: t('result.heading'),
       total: money(r.marginal),
       thesis: { strong: `${thesis[0]}${x}`.trim(), rest: thesis[1].trim() },

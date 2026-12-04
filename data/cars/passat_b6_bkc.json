@@ -19,7 +19,7 @@
       "unit": "km",
       "source": {
         "kind": "owner",
-        "text": "VCDS auto-scan, 15 Nov 2026 (owner's Passat service records).",
+        "text": "VCDS auto-scan, 15 Nov 2026 (owner's service records).",
         "date": "2026-11-15"
       }
     }
@@ -131,7 +131,7 @@
       "unit": "km/yr",
       "source": {
         "kind": "owner",
-        "text": "[A-04] ~13,500 km/yr as stated in the owner's Passat service records. The odometer span 163,000 km (15 Feb 2025) to 185,060 km (15 Nov 2026) gives ~12,600 km/yr; not yet resolved.",
+        "text": "[A-04] ~13,500 km/yr as stated in the owner's service records. The odometer span 163,000 km (15 Feb 2025) to 185,060 km (15 Nov 2026) gives ~12,600 km/yr; not yet resolved.",
         "date": "2026-11-30"
       }
     }

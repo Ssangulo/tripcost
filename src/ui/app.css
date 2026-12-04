@@ -23,10 +23,6 @@ button { font: inherit; color: inherit; }
 }
 .brand { display: flex; align-items: center; gap: var(--s-2); font-weight: 600; font-size: var(--fs-lg); letter-spacing: 0.005em; }
 .brand svg { width: 24px; height: 24px; }
-.car-chip {
-  font-size: var(--fs-sm); color: var(--muted); padding-left: var(--s-4); border-left: 1px solid var(--hairline);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
-}
 .top .spacer { flex: 1; }
 
 /* Segmented control (language, season) */
@@ -291,8 +287,7 @@ details.adv > summary:hover { color: var(--ink); }
   .result-col { position: static; order: -1; }
   #controls { order: 0; }
   .top { padding: var(--s-4); }
-  .car-chip { display: none; }
-  .result { padding: var(--s-6) var(--s-5) var(--s-5); }
+    .result { padding: var(--s-6) var(--s-5) var(--s-5); }
   .mini { display: flex; }
   .mini.show { transform: none; }
 }

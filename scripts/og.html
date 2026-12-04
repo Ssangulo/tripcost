@@ -11,7 +11,7 @@ await loadCardFonts();
 const c = document.getElementById('c');
 if (location.search.includes('trip')) {
   drawTripCard(c, {
-    brand: 'Tripcost', site: 'ssangulo.github.io/tripcost', car: 'VW Passat B6 Variant 1.9 TDI (BKC), 2006',
+    brand: 'Tripcost', site: 'ssangulo.github.io/tripcost',
     heading: 'This trip costs you', total: 'kr 1,477',
     thesis: { strong: '1.9×', rest: 'what you pay at the pump (kr 777).' },
     parts: [
@@ -24,7 +24,7 @@ if (location.search.includes('trip')) {
   });
 } else {
   drawGenericCard(c, { brand: 'Tripcost', site: 'ssangulo.github.io/tripcost', title: 'What does this trip really cost?',
-    lede: 'Fuel is only part of it. Tyres, wear and the car itself add up.' });
+    lede: 'Fuel is only part of it.' });
 }
 document.body.dataset.ready = '1';
 </script></body></html>
