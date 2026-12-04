@@ -48,7 +48,7 @@ function sourceText(node) {
  * `onChange(key, value, { reset })` (reset: true when the reset button restored the node's value).
  * Returns { el, set(value), setNode(node), setHint(text|null) }.
  * A node of kind 'example' shows no badge, notch, reset or source; `setNode` can switch a slider
- * between example and sourced (e.g. a 'route' node, D-053), so all of them are built up front.
+ * between example and sourced (e.g. a 'route' node, D-054), so all of them are built up front.
  */
 export function slider(param, node, value, onChange) {
   const id = `in-${param.key}`;
