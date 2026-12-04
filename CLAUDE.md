@@ -83,6 +83,8 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Places:** Norway only for now; more countries are coming, so keep the country filter easy to widen. [D-048]
 - **Uncertain prices:** each toll/ferry item carries a small tag (estimate / price unknown / price list ended), no summary line. [D-050]
 - **AutoPASS:** a tick box "I have an AutoPASS tag" in route planning; it sets tag prices for tolls and the with-tag price for ferries; unticked by default, remembered between visits. [D-051]
+- **Route first:** From/To lead the Trip group, no route/by-hand switch (the route's × clears it); the map sits in the left column inside Trip, a full-screen-able strip on phones. [D-052]
+- **Unknown in a total:** a card's toll/ferry total carries the "price unknown" tag when an item was left out of it. [D-053]
 
 ## Phase 2 and beyond (end goal, not now)
 - Calculate bom (road tolls) and ferje (ferries) automatically from the route.

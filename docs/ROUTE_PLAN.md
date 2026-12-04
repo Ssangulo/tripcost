@@ -719,7 +719,7 @@ PROJECT_TABLES = ['bergen','kristiansand','nord-jaeren','oslo','trondheim']
 loadRouteData({ readJson }) -> { stations, tables, crossings }   // readJson injected: fetch in browser, fs in Node
 // src/route/plan.js
 planTrip({ from, to, withReturn, valhalla, data, priceOpts, onUpdate, signal }) -> { out: [Alt], back: [Alt] }
-reprice(plan, priceOpts) -> plan                      // departure/fuel/tag changes: no network
+reprice(plan, data, priceOpts) -> plan                // departure/fuel/tag changes: no network (corrected in R3: data is the 2nd argument)
 Alt = { tripIdx, route, priced, timing, gantryCheck: 'ok'|'pending'|'unavailable'|'partial' }
 // tolls.js (extended)
 matchStationsDetailed(route, stations, opts) -> { passings, gantries: [{ alongM, lonlat, status, stationId? }] }
@@ -865,3 +865,208 @@ matchStationsDetailed(route, stations, opts) -> { passings, gantries: [{ alongM,
   prints both directions' alternatives, timing `edge`, the gantry check `ok`, and totals within a few
   kr of the R1 receipt. Geocoder "Steinkjer" → the town first.
 - Network politeness: in the queue test, and in the smoke run's request log, no two Valhalla requests are less than 1.1 s apart.
+
+---
+
+# Phase R3 plan (as approved 2026-12-04)
+
+### Context
+R0 (data), R1 (pure pricing engine) and R2 (network layer in `src/route/`) are done; the page still
+takes tolls/ferries by hand. R3 puts the route planner into the calculator: From/To with
+autocomplete, a departure time, AutoPASS tick box, alternatives on a custom-styled map with toll and
+ferry markers, route cards that each show the full trip cost, and the chosen route filling distance,
+tolls and ferries. All text en/nb/es. Built on `planTrip`, `reprice(plan, data, priceOpts)` (note:
+data is the 2nd argument; the R2 contract text in ROUTE_PLAN is wrong and gets fixed),
+`createGeocoder`/`createAutocomplete`, `createValhalla({queue: createQueue()})`, `loadRouteDataOnce`.
+
+**Daniel's answers this session (log as `confirmed`):**
+- Route first: From/To sit at the top of the Trip group on first visit. No "route / by hand" switch:
+  sliders below stay editable, the route's × clears back to hand-entered values.
+- Desktop map sits in the left column inside Trip (≈340 px high); result panel stays sticky right.
+  Phones: ≈260 px strip with an expand-to-full-screen button.
+- A card's Tolls/Ferries total also carries the "price unknown" tag when an item was left out of it
+  (extends D-050).
+
+### Conflicts found in existing code (fixed in step 0)
+1. `renderAll()` wipes `#controls` on every language/currency change → the route block is one
+   persistent element owned by `route.js`, re-inserted by `renderControls`; the map node moves with it.
+2. `slider()` decides once whether it has a badge (`controls.js:66`, `example` kind) → build badge,
+   reset and notch always, show/hide per repaint; reset calls `onChange(key, v, {reset:true})`;
+   add `setHint()` to `slider()` and `toggle()`.
+3. `backDeparture` (`plan.js:28`) uses `out[0]` → the UI passes
+   `returnDeparture = departure + selectedOut.durationS` itself in "on arrival" mode.
+4. `priceFerries` falls back to full price when the chosen discount isn't offered → accept an array,
+   order `[agreement, 'tag10', 'none']` (Moss–Horten, private50 + tag → 273.6 not 304).
+5. Valhalla cache hits ignore the abort signal → UI-side plan id; stale snapshots dropped.
+6. Error code lists not exported → export `ROUTE_ERROR_CODES` (`http.js`), `GEO_ERROR_CODES` (`geocode.js`).
+7. Matrikkel addresses ("115/66") rank like real ones → hidden in search unless the query looks
+   like gnr/bnr; last in `reverse()`.
+8. Theme button fires no event → dispatch `tripcost:theme`.
+9. Copy now wrong: `group.extras.desc` ("Entered by hand for now"), return-switch hint in route mode.
+
+### Design
+- **Trip group top:** From / To comboboxes (ARIA 1.2 combobox, keyboard, live result count), swap,
+  clear (×). Once both are set: departure (`datetime-local`, default now rounded up to 15 min),
+  return switch (existing `roundTrip`) + way-back choice "On arrival | Pick a time", "I have an AutoPASS
+  tag" tick box (unticked, `localStorage tripcost.autopass`), and under it, only while ticked, a ferry
+  agreement select: none / private 50 % / business 40 % / Moss–Horten 30 % (`tripcost.ferryAgreement`).
+  Before both places are set the map area is a quiet placeholder; MapLibre and route data are
+  imported on first focus of From/To (head start, D-049 spirit), never for a visitor who doesn't touch them.
+- **Times** are Norwegian clock time (Europe/Oslo, DST-safe), note shown only if the browser zone differs.
+- **Out | Back tabs** (only with return): alternatives picked per direction; map and cards follow the
+  tab. Each card: via-road names, km, duration, Tolls and Ferries sums (with tags), and its full trip
+  cost = `compute()` of this alt + the selected alt of the other direction. Selected card expands an
+  itemised list sorted along the route: toll (time, name, price, tags estimate / price unknown /
+  price list ended, hour-rule note), ferry (name, price, tags, free), "possible toll not identified"
+  warnings (D-046). While `gantryCheck` is pending: quiet "Refining times…". Timing type and
+  `unavailable` are not shown.
+- **Fill:** selected route sets `distanceKm`, `tolls`, `ferries` with a "From route" badge (new
+  badge kind `route`). Return: `distanceKm = (outKm+backKm)/2` with roundTrip on, so `compute().km`
+  is exactly out+back and `compute()` stays unchanged; hint "Average of 494 km out and 496 km back"
+  when they differ ≥0.5 km. Tolls/ferries = out + back. A field typed over joins `state.own` and stays
+  until its reset button; clearing the route restores the pre-route values.
+- **Receipt:** indented Tolls / Ferries / Parking sub-rows under extras when extras > 0 (both modes).
+  Share card footer gains "Trondheim → Oslo" (capped ~48 chars).
+- **Map (D-031/D-034):** `mapstyle.js` builds the style in code on OpenFreeMap's `openmaptiles`
+  source (positron-like layer set, quiet greys, light + dark from `--map-*` tokens; labels in the
+  tiles' Noto Sans, the only glyphs offered). Alternatives grey, selected ink with casing, ferry legs
+  dashed. DOM markers in Barlow, tabular figures: toll price at passing time (extras colour, dashed if
+  uncertain), ferries, warning markers at unmatched gantries — selected route only. Draggable
+  From/To pins route from the dragged point (A-23); label from `reverse()`. Click a grey line to
+  select. `cooperativeGestures` so the page scrolls on phones. Theme follows OS + `data-theme`
+  (`setStyle(…, {diff:true})`, overlays kept). One attribution line:
+  "OpenFreeMap © OpenMapTiles · Data © OpenStreetMap · Statens vegvesen NLOD · Kartverket".
+  No WebGL → `map-unavailable` message, cards still work.
+- **URL:** `from=lat,lon,label`, `to=…` (5 dp), `alt=idx:km`, `balt=idx:km`, `dep=YYYY-MM-DDTHH:mm`,
+  `ret=arrive|time`, `tag=0|1`, `fdisc=…`, `own=distanceKm,tolls`. URL wins for that view but never
+  overwrites stored preferences. A shared link plans once; stored alt matched by index if km within
+  max(0.5 km, 1 %), else closest within tolerance, else route 1 + visible note "the shared route has
+  changed". `distanceKm`/`tolls`/`ferries` stay in the URL, so a link still shows its numbers offline.
+- **Errors:** one localised message per code + "Try again"; `aborted` never shown; own codes `data`
+  and `map-unavailable`; way back failing keeps the way out with a message; manual inputs always work (A-24).
+
+### Contracts (written into ROUTE_PLAN "Phase R3 plan" before agents start)
+- `src/ui/routeview.js` (pure, Node-tested): `ROUTE_KEYS`, `AGREEMENTS`, `osloWallToDate`,
+  `dateToOsloWall`, `defaultDeparture`, `encodePlace/decodePlace`, `encodeAlt/decodeAlt`, `pickAlt`,
+  `readRouteQuery/writeRouteQuery`, `discountChain`, `priceOptsFor`, `fillValues`, `items(alt)`,
+  `cardModel`, `viaNames`, `mapView`, `errorKey`, `isMatrikkel`.
+- `src/ui/mapstyle.js` (pure): `ATTRIBUTION`, `TILES`, `FONTS`, `PALETTE{light,dark}`,
+  `overlayData(lines)`, `buildStyle(theme, overlays)` — same layer ids in both themes.
+- `src/ui/map.js` (DOM): `effectiveTheme()`, `createMap(container, {labels, onSelect, onDrag})` →
+  `{show(view,{fit}), select(idx), setLabels, resize, destroy}`; lazy-imports `vendor/maplibre/`.
+- `src/ui/route.js` (DOM): `createRoute({car, getValues, onFill, onChange})` →
+  `{el, relabel, readQuery, writeQuery, setRoundTrip, valuesChanged, active, title}`; owns geocoder,
+  valhalla, data loader, plan + plan id, selection, times, tag/agreement storage.
+- DOM class contract for the design agent: `.route .place[data-end] .combo .combo-list .combo-opt
+  .route-swap .route-when .route-opts .check .route-msg[data-tone] .map-wrap(.full) .map-expand
+  .route-dirs .route-cards .route-card[aria-checked] .rc-items .rc-item[data-kind] .tag[data-tag]
+  .mk-toll .mk-ferry .mk-warn .mk-pin[data-uncertain|data-muted]`.
+
+### Work order
+**0. Me, first (one commit each):** contracts in ROUTE_PLAN; `format.js` `clock`, `weekdayClock`,
+`duration`; error-code exports; matrikkel handling + tests; ferry discount fallback + tests
+(`route-ferries`); `controls.js` badge/reset/`setHint` changes; full i18n key list as stubs in en.
+
+**1. Three agents in parallel, disjoint files:**
+- **Design agent** (uses the `frontend-design` skill): `DESIGN.md` route section (map style, cards,
+  markers, mobile), `src/ui/app.css` route section, `src/ui/tokens.css` `--map-*` + marker tokens
+  (delivers the map palette first; CVD/contrast check like the data colours).
+- **Map agent:** `vendor/maplibre/` (maplibre-gl 6.21.0 `.mjs`, CSS, LICENSE, VERSION note; check
+  whether the ESM build needs a worker URL and that `.mjs` is served as JS by Pages and
+  `http.server`), `src/ui/mapstyle.js`, `src/ui/map.js`, `tests/mapstyle.test.js`.
+- **Route UI agent:** `src/ui/routeview.js`, `src/ui/route.js`, `src/i18n/{en,nb,es}.json` (all
+  keys: route.*, map.*, tag.*, kind.route, dur.*, rewritten group.extras.desc), `tests/route-ui.test.js`
+  (includes existence checks for variable-part keys the literal-key test can't see).
+
+**2.** Map agent second pass: `PALETTE` synced with the design tokens (test compares them).
+
+**3. Me:** `app.js` (`state.own`, `routeNodes`, `onFill`, route URL keys, receipt sub-rows, share
+footer, `tripcost:theme` event, init order readUrl → createRoute → setLang → route.readQuery),
+`index.html`; review the agents' work; browser checks; docs. Commits per logical step on `main`, then push (Pages redeploys).
+
+### Docs and decisions
+- DECISIONS (new entries): Daniel's three answers as `confirmed` (route first, no switch, map in Trip;
+  card-total tag). `proposed`: "From route" badge + override rules; return distance as average;
+  per-direction selection, "on arrival" follows selected way out; ferry agreement select + fallback
+  order (resolves D-051's open point); URL format + changed-route note; Norwegian clock time; map
+  interaction (style in code, Noto labels, Barlow DOM markers, cooperative gestures, draggable pins);
+  matrikkel hidden; receipt itemised + share footer; stale-update guard.
+- CLAUDE.md "Decided by Daniel": add the confirmed ones with their ids.
+- ASSUMPTIONS: A-25 routes through Sweden/Finland priced for Norwegian tolls/ferries only; A-26 same
+  fuel consumption on every alternative; A-27 stored alternative identified by index + km.
+- ROUTE_PLAN "Phase R3: done" + plan as approved; fix the `reprice` signature; BACKLOG B-06; README
+  attribution row for MapLibre (BSD-3) and OpenFreeMap; `node scripts/sources.mjs` if `data/` changes.
+
+### Verification
+- `node --test`: everything existing passes, plus `route-ui` (URL round trips incl. commas/"Ålesund",
+  `pickAlt`, Oslo time across 2026-03-29 and 2026-10-25 independent of TZ, `fillValues` km = out+back,
+  items/tags on Stavanger–Bergen, unknown never 0, selected card = big total, `viaNames` separates the
+  Trondheim–Oslo alternatives, every key exists in en/nb/es), `mapstyle` (same layers both themes,
+  Noto only, palette = tokens, exact attribution), ferry fallback, matrikkel filtering.
+- Browser (`python3 -m http.server 8765`), checked by me with screenshots:
+  1. Trondheim → Oslo: 3 routes, "refining" then final prices.
+  2. 07:30 vs 11:00 changes the Oslo/Trondheim ring prices.
+  3. Return: Back tab prices the reverse route; "on arrival" follows the selected way out.
+  4. Bergen → Stavanger ferries with tags; Moss–Horten agreement fallback.
+  5. AutoPASS tick reprices with zero requests, survives reload, writes `tag=1`.
+  6. Router blocked: message, sliders still work; shared link offline shows its numbers.
+  7. Network: router requests ≥1.1 s apart; no map/data download if From/To never focused.
+  8. en/nb/es switch with a route showing: map, inputs, selection survive.
+  9. Light/dark/theme button: map restyles, routes kept.
+  10. 375 px: cards fit, full-screen map opens/closes, page scroll not captured, pins drag.
+  11. Keyboard only + screen-reader announcements; shared link reproduces route and total.
+
+### Detailed contracts (agents build against these)
+```js
+// src/ui/routeview.js — pure: no DOM, no fetch. Imports src/model/cost.js and format.js only for numbers.
+export const ROUTE_KEYS = ['distanceKm', 'tolls', 'ferries'];
+export const AGREEMENTS = ['none', 'private50', 'company40', 'agreement30'];   // ferry agreement select
+export const TAGS = ['estimate', 'unknown', 'ended'];                          // D-050 item tags
+export function osloWallToDate(s /* 'YYYY-MM-DDTHH:mm', Oslo clock */) -> Date  // DST-safe, any host TZ
+export function dateToOsloWall(d) -> 'YYYY-MM-DDTHH:mm'
+export function defaultDeparture(now = new Date()) -> string                   // rounded UP to 15 min, Oslo
+export function encodePlace({ lat, lon, label }) -> 'lat,lon,label' (5 dp);  decodePlace(s) -> Place|null
+export function encodeAlt({ idx, km }) -> 'idx:km';  decodeAlt(s) -> { idx, km }|null
+export function pickAlt(alts, wanted) -> { idx, matched }   // same idx if km within max(0.5 km, 1 %), else closest within, else 0 + matched:false
+export function readRouteQuery(URLSearchParams) -> RouteUrl|null;  writeRouteQuery(URLSearchParams, RouteUrl|null)
+//   RouteUrl = { from, to, dep, ret: 'arrive'|wallString, alt, balt, tag: boolean|null, fdisc: string|null, own: string[] }
+export function discountChain({ tag, agreement }) -> string[]   // tag off: ['none']; tag on: [agreement?, 'tag10', 'none']
+export function priceOptsFor({ car, dep, ret, tag, agreement }, outAlt) -> PriceOpts
+//   { departure, returnDeparture (= departure + outAlt.route.durationS when ret==='arrive'), fuel: car.fuel,
+//     tag, ferryDiscount: discountChain(..), lengthM: car.lengthM.value }
+export function fillValues(plan, sel /* {out, back} */, roundTrip) -> { distanceKm, tolls, ferries, legs: { outKm, backKm|null } }
+//   roundTrip && back: distanceKm = (outKm+backKm)/2; tolls/ferries = out + back. Else the out route alone.
+export function items(alt) -> Item[]   // tolls + ferries + 'possible toll' warnings, sorted by alongM
+//   Item = { kind: 'toll'|'ferry'|'warning', name, time: Date|null, price: number|null, counted: boolean,
+//            tags: ('estimate'|'unknown'|'ended')[], note: 'hour-rule'|'free'|null, lonlat: [lon,lat], alongM }
+export function sumTags(alt) -> { tolls: tags[], ferries: tags[] }  // 'unknown' when an item was left out of that sum (D-053)
+export function cardModel(alt, { otherAlt, values, roundTrip }) -> { idx, dir, via: string[], km, durationS,
+          tolls, ferries, tags, total /* compute().marginal for this alt + otherAlt */, refining, selected }
+export function viaNames(alts) -> string[][]   // road names that tell the alternatives apart (from trip maneuvers)
+export function mapView(plan, dir, sel) -> MapView
+export function errorKey(err) -> 'route.err.<code>'   // unknown codes -> 'route.err.unavailable'; aborted -> null
+
+// src/ui/mapstyle.js — pure
+export const ATTRIBUTION = 'OpenFreeMap © OpenMapTiles · Data © OpenStreetMap · Statens vegvesen NLOD · Kartverket';
+export const TILES = { url: 'https://tiles.openfreemap.org/planet', glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf' };
+export const FONTS = ['Noto Sans Regular', 'Noto Sans Bold', 'Noto Sans Italic'];
+export const PALETTE = { light: {...}, dark: {...} };      // mirrors tokens.css --map-* (a test compares)
+export function overlayData(lines) -> { routes: FeatureCollection, ferries: FeatureCollection }
+export function buildStyle(theme, overlays = overlayData([])) -> StyleSpecification
+//   same layer ids/order in both themes; tc-routes-alt, tc-routes-casing, tc-routes-sel, tc-ferries below the first symbol layer
+
+// src/ui/map.js — DOM, lazy-imports vendor/maplibre/
+export function effectiveTheme() -> 'light'|'dark'       // data-theme override, else OS
+export async function createMap(container, { labels, onSelect(idx), onDrag(end: 'from'|'to', { lon, lat }) }) -> MapApi
+//   rejects { code: 'map-unavailable' } without WebGL; listens to matchMedia + document 'tripcost:theme'
+MapApi = { show(view, { fit = true }), select(idx), setLabels(labels), resize(), destroy() }
+MapView = { lines: [{ idx, coords, ferries: [[fromIdx, toIdx]], selected }],
+            markers: [{ kind: 'toll'|'ferry'|'warning', lonlat, text, title, uncertain, muted }],
+            from: Place|null, to: Place|null }
+
+// src/ui/route.js — DOM
+export function createRoute({ car, getValues, onFill, onChange }) -> RouteApi
+//   onFill(fill|null): fill = fillValues(..) for the current selection; null = route cleared
+//   onChange(): route state changed, app rewrites the URL
+RouteApi = { el, relabel(), readQuery(q), writeQuery(q), setRoundTrip(on), valuesChanged(), active(), title() }
+```

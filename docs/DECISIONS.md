@@ -531,3 +531,119 @@ Format of an entry:
   like the other inputs. The prepaid ferry agreements (30/40/50 %) are not part of this tick box;
   whether to offer them as a separate optional choice is left to the R3 plan (Claude's call).
 - Why: the tag changes most toll and ferry prices, and the user knows whether they have one.
+
+### D-052 Route planning comes first, with no mode switch; the map sits inside Trip
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel in the R3 planning session, 2026-12-04: chose "Route mode first", "Left,
+  inside Trip" for the desktop map, and "No switch, × clears" when asked whether to keep a
+  "Plan a route | Enter by hand" switch.
+- Decision: From/To sit at the top of the Trip group on every visit. There is no route/by-hand
+  switch: the distance, toll and ferry sliders stay below and editable, and the route's × clears
+  it back to the hand-entered values. On desktop the map sits in the left (controls) column inside
+  Trip, about 340 px high, with the route cards under it; the result panel stays sticky on the
+  right. On phones the map is a strip about 260 px high that can expand to full screen. The map
+  library and route data load only once someone starts using From/To (extends D-049).
+- Why: the route is the most accurate way to get distance, tolls and ferries, so it leads; a mode
+  switch would add a state without adding meaning, since the badges already show where each value
+  comes from.
+
+### D-053 A card's toll or ferry total carries the "price unknown" tag when an item was left out
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel in the R3 planning session, 2026-12-04: "Yes, tag the total too".
+- Decision: extends D-050. When a route has a toll or ferry whose price is unknown (left out of the
+  sum, never 0), the route card's Tolls or Ferries total shows the same small "price unknown" tag as
+  the item itself. Still a tag on a number, never a summary line.
+- Why: otherwise the card's total looks complete when it is not.
+
+### D-054 Route values fill distance, tolls and ferries, marked "From route"
+- Date: 2026-12-04
+- Status: proposed
+- Decision: the selected route sets `distanceKm`, `tolls` and `ferries`, each with a "From route"
+  badge. Typing over one keeps the typed value (badge "Changed") until its reset button, which
+  restores the route value; picking another route, changing the time or the AutoPASS box updates
+  only the fields not typed over. Clearing the route restores the values from before the route.
+  The URL stores which fields were typed over (`own`).
+- Why: the plan's Integration rule ("editing one by hand overrides it") with a way back.
+
+### D-055 A return trip's distance is the average of the two legs; compute() unchanged
+- Date: 2026-12-04
+- Status: proposed
+- Decision: with a return trip, `distanceKm = (out km + back km) / 2` with the return switch on, so
+  the model's trip km equals out + back exactly; tolls and ferries are the out + back sums (D-035).
+  The distance hint shows both legs when they differ by 0.5 km or more.
+- Why: keeps `compute()` and the URL format unchanged (D-036) at no loss of accuracy.
+
+### D-056 Routes are chosen per direction; "on arrival" follows the chosen way out
+- Date: 2026-12-04
+- Status: proposed
+- Decision: with a return trip, Out | Back tabs switch the cards and the map. Each direction has its
+  own selected alternative. A card's total is the full trip cost with this route plus the selected
+  route of the other direction. When the way back leaves "on arrival" (D-047), its departure is the
+  chosen way-out route's arrival, not route 1's.
+- Why: the user may take a different road home, and the tolls depend on which.
+
+### D-057 Ferry agreements: an optional choice under the AutoPASS box, with a fallback order
+- Date: 2026-12-04
+- Status: proposed
+- Decision: resolves D-051's open point. While "I have an AutoPASS tag" is ticked, a select offers
+  the prepaid ferry agreements: none (default), private 50 %, business 40 %, Moss–Horten 30 %. It is
+  remembered between visits. A crossing that does not offer the chosen agreement is priced at the
+  tag price, then the full price (`priceFerries` takes a fallback order), flagged
+  `discount-not-offered`.
+- Why: regular ferry users on the west coast pay half; without a fallback, an agreement user would
+  be charged the full price where the agreement doesn't apply (Moss–Horten 304 kr instead of 273.6).
+
+### D-058 Departure and return times are Norwegian clock time
+- Date: 2026-12-04
+- Status: proposed
+- Decision: the departure defaults to now, rounded up to 15 minutes. Times typed and shown in the
+  route planner are Europe/Oslo time whatever the browser's zone; a note says so only when the
+  browser's zone differs. The way back is "on arrival" or a picked time.
+- Why: rush hours and price periods are Norwegian clock time.
+
+### D-059 Route state in the URL
+- Date: 2026-12-04
+- Status: proposed
+- Decision: `from`/`to` = `lat,lon,label` (5 decimals), `alt`/`balt` = `index:km`, `dep`, `ret`
+  (`arrive` or a time), `tag`, `fdisc`, `own`. The URL wins for that page view but never overwrites
+  the visitor's stored AutoPASS/agreement choice. A shared link plans the route once; the stored
+  alternative is matched by index when its km is within max(0.5 km, 1 %), else the closest within
+  that, else route 1 with a visible note that the shared route has changed. Distance, tolls and
+  ferries stay in the URL, so a link still shows its numbers when routing is down.
+- Why: links reproduce the sender's trip; OSM changes can reorder alternatives.
+
+### D-060 Map: style built in code, price markers in Barlow, page-friendly gestures
+- Date: 2026-12-04
+- Status: proposed
+- Decision: implements D-031. `src/ui/mapstyle.js` builds the style on OpenFreeMap's OpenMapTiles
+  source from the app's `--map-*` tokens, light and dark (base-map labels use the tiles' Noto Sans,
+  the only glyphs served). Alternatives grey, the selected route ink, ferry legs dashed. Toll, ferry
+  and warning markers are HTML markers (Barlow, tabular figures), shown for the selected route only.
+  Two-finger (cooperative) gestures so the page scrolls on phones. From/To pins can be dragged; the
+  route then starts from the dragged point (A-23). The map follows the OS theme and the theme button.
+- Why: a map that reads as part of the product, and a long form that is never trapped by the map.
+
+### D-061 Matrikkel addresses are hidden from search
+- Date: 2026-12-04
+- Status: proposed
+- Decision: search drops gnr/bnr addresses ("115/66") unless the query looks like one; reverse lookup
+  prefers a street address, then a settlement, then a matrikkel address.
+- Why: they mean nothing to most users and crowded out real places (open point from R2).
+
+### D-062 The receipt itemises tolls, ferries and parking; the share card names the route
+- Date: 2026-12-04
+- Status: proposed
+- Decision: when extras are above 0, the receipt shows indented Tolls / Ferries / Parking rows under
+  the extras row (zero rows left out). The share card's footer adds "From → To" when a route is set,
+  capped at about 48 characters. No car name anywhere (D-029).
+- Why: with real tolls and ferries the single extras row hides what the route costs.
+
+### D-063 The route UI ignores stale plan updates
+- Date: 2026-12-04
+- Status: proposed
+- Decision: every plan gets an id and its own cancel; updates from an older plan are dropped, and a
+  snapshot made with older price options (e.g. the AutoPASS box ticked mid-plan) is repriced before
+  it is shown.
+- Why: cached routes answer without checking a cancel, so a replaced plan could still report.

@@ -119,7 +119,7 @@ function basisOf(c) {
  * @param matches  output of matchFerries
  * @param opts     { date: Date, vehicleClass: 'AP1'|'AP2'|'MC'|null, fuel, discount }
  *   discount: one discount, or a fallback order such as ['private50', 'tag10', 'none']: the first
- *   one the crossing offers is used, then the full price (D-051 + R3 ferry agreements). A
+ *   one the crossing offers is used, then the full price (D-057). A
  *   prepaid agreement needs an AutoPASS tag, so 'tag10' is the natural second choice.
  *   date: the day of travel (its Oslo calendar date is checked against each price period).
  *   vehicleClass null (e.g. a vehicle over 8 m) → every paid crossing is unknown.
