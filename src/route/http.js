@@ -25,6 +25,9 @@
 /** Delay before the single retry (D-044). */
 export const RETRY_DELAY_MS = 2000;
 
+/** Every RouteError code, for the UI's localised messages (R3). */
+export const ROUTE_ERROR_CODES = ['offline', 'timeout', 'aborted', 'rate-limited', 'unavailable', 'no-route', 'bad-location', 'too-far', 'bad-response'];
+
 /** Valhalla `error_code` -> RouteError code. */
 export const VALHALLA_CODES = { 442: 'no-route', 171: 'bad-location', 154: 'too-far' };
 

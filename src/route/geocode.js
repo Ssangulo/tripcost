@@ -69,6 +69,15 @@ export const NATURE_TYPES = new Set([
 ]);
 
 const ERROR_CODES = ['aborted', 'offline', 'unavailable', 'bad-response'];
+/** Every geocoder error code, for the UI's localised messages (R3). */
+export const GEO_ERROR_CODES = [...ERROR_CODES];
+
+/**
+ * Matrikkel addresses ("115/66": gnr/bnr, no street) mean nothing to most users. Search hides
+ * them unless the query itself looks like one; reverse lookup uses them only as a last resort.
+ */
+export const isMatrikkel = (r) => r.kind === 'address' && r.type === 'Matrikkeladresse';
+export const looksLikeMatrikkel = (q) => /\d+\s*\/\s*\d+/.test(q ?? '');
 
 // ---------------------------------------------------------------- small pure helpers
 
@@ -436,7 +445,8 @@ export function createGeocoder({ fetchImpl = globalThis.fetch, limit = 8, cacheS
     }
     if (signal?.aborted) throw geoError('aborted', 'aborted');
     const [addresses, places] = ok.map((a) => (a ? a.results : []));
-    const ranked = rankResults(text, [...places, ...addresses]).slice(0, limit);
+    const shown = looksLikeMatrikkel(text) ? addresses : addresses.filter((r) => !isMatrikkel(r));
+    const ranked = rankResults(text, [...places, ...shown]).slice(0, limit);
     if (!errors.some(Boolean)) remember(cacheKey, ranked);
     return ranked;
   }
@@ -452,7 +462,11 @@ export function createGeocoder({ fetchImpl = globalThis.fetch, limit = 8, cacheS
     const here = { lon: Number(lon), lat: Number(lat) };
     const nearest = (list) => list.reduce((best, r) => (!best || dist(here, r) < dist(here, best) ? r : best), null);
     const [addresses, places] = ok;
-    return nearest(addresses ?? []) ?? nearest((places ?? []).filter(isSettlement)) ?? null;
+    const adr = addresses ?? [];
+    return nearest(adr.filter((r) => !isMatrikkel(r)))
+      ?? nearest((places ?? []).filter(isSettlement))
+      ?? nearest(adr.filter(isMatrikkel))
+      ?? null;
   }
 
   return { search, reverse };

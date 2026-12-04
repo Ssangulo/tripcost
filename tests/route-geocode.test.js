@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import {
   parseAddresses, parsePlaces, rankResults, parseCoordinates, createGeocoder, createAutocomplete, debounce,
-  titleCase, normalizeName, round5, searchUrls, PLACE_HITS,
+  titleCase, normalizeName, round5, searchUrls, PLACE_HITS, isMatrikkel, looksLikeMatrikkel, GEO_ERROR_CODES,
 } from '../src/route/geocode.js';
 
 const DIR = new URL('./fixtures/geocode/', import.meta.url);
@@ -530,4 +530,39 @@ test('debounce: passes args + an AbortSignal, aborts the previous call, cancel()
   run.cancel();
   clock.tick(500);
   assert.equal(seen.length, 2);
+});
+
+// ---------------------------------------------------------------- matrikkel addresses (R3)
+
+test('search hides matrikkel addresses ("115/66") unless the query looks like gnr/bnr', async () => {
+  const all = parseAddresses(body('addresses-lillehamer-fuzzy'));
+  assert.ok(all.some(isMatrikkel), 'fixture holds a matrikkel address');
+  const r = await createGeocoder({ fetchImpl: fakeFetch(), limit: 50 }).search('Lillehamer');
+  assert.equal(r.filter(isMatrikkel).length, 0);
+  assert.equal(r[0].label, 'Lillehammer');
+  assert.ok(looksLikeMatrikkel('115/66') && looksLikeMatrikkel('115 / 66 Lillehammer'));
+  assert.ok(!looksLikeMatrikkel('Kongens gate 1') && !looksLikeMatrikkel(''));
+});
+
+test('reverse: a real address, then a settlement, then a matrikkel address', async () => {
+  const adr = (text, objtype, lat) => ({
+    adressetekst: text, objtype, poststed: 'X', postnummer: '1', kommunenavn: 'X', adresseid: text,
+    representasjonspunkt: { lat, lon: 9.0 },
+  });
+  const town = { navneobjekttype: 'Tettsted', representasjonspunkt: { nord: 62.002, øst: 9.0 },
+    stedsnavn: [{ navnestatus: 'hovednavn', skrivemåte: 'Grenda' }], stedsnummer: 1, meterFraPunkt: 220 };
+  const fetchFor = (adresser, navn) => async (url) => ({
+    ok: true, status: 200, json: async () => (url.includes(ADDR_HOST) ? { adresser } : { navn }),
+  });
+  const g = (a, n) => createGeocoder({ fetchImpl: fetchFor(a, n) });
+  // The matrikkel address is nearer, but the street address wins.
+  assert.equal((await g([adr('1/2', 'Matrikkeladresse', 62.0001), adr('Vegen 3', 'Vegadresse', 62.001)], [town]).reverse(9.0, 62.0)).label, 'Vegen 3');
+  // Only a matrikkel address: the settlement wins.
+  assert.equal((await g([adr('1/2', 'Matrikkeladresse', 62.0001)], [town]).reverse(9.0, 62.0)).label, 'Grenda');
+  // Nothing else: the matrikkel address is still better than nothing.
+  assert.equal((await g([adr('1/2', 'Matrikkeladresse', 62.0001)], []).reverse(9.0, 62.0)).label, '1/2');
+});
+
+test('GEO_ERROR_CODES lists every code the geocoder throws', () => {
+  assert.deepEqual([...GEO_ERROR_CODES].sort(), ['aborted', 'bad-response', 'offline', 'unavailable']);
 });
