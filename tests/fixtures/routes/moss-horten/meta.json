@@ -51,6 +51,29 @@
           "stationIds": []
         }
       ]
+    },
+    "gantries": {
+      "note": "OpenStreetMap toll gantries on the Valhalla routes (trace.json; D-046), matched at expected.departure (else 2026-12-08 11:00). One entry per Valhalla trip: gantry counts by status, then every rescued station, every unmatched gantry and every ferry-terminal gantry with its verified explanation. Hand-maintained: UPDATE_SNAPSHOTS does not rewrite it.",
+      "trips": [
+        {
+          "counts": {
+            "explained": 0,
+            "rescued": 0,
+            "in-ferry": 1,
+            "ignored": 0,
+            "unmatched": 0
+          },
+          "rescued": [],
+          "unmatched": [],
+          "ferryTerminal": [
+            {
+              "lonlat": [10.65342,59.43199],
+              "osmNode": 13255365327,
+              "reason": "Ferry check-in gantry on the queue lanes of \"Moss fergekai\" (OSM way 1220155576), 322 m before the Moss–Horten leg: one of three highway=toll_gantry nodes (13113055867, 13113055876, 13255365327) added 2025-10-25. The charge is the crossing price, not a road toll; no NVDB station within 20 km. Checked 2026-12-04: https://www.openstreetmap.org/node/13255365327"
+            }
+          ]
+        }
+      ]
     }
   }
 }

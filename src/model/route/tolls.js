@@ -15,7 +15,7 @@
 // - Takstgruppe 2 (vehicles over 3,500 kg) and every other vehicle class: only takstgruppe 1
 //   ("small") prices are used.
 // - Discounts other than the AutoPASS tag discount (e.g. local passes, exemptions).
-import { segmentsNear, angleDiff } from './geo.js';
+import { segmentsNear, angleDiff, haversineM } from './geo.js';
 import { timeAt } from './normalize.js';
 import { osloParts, isNorwegianPublicHoliday, isRushException, inWindows } from './calendar.js';
 
@@ -62,8 +62,9 @@ export const AXIS_TOL_DEG = 45;
  * (NVDB holds duplicate objects for some gantries: one per carriageway, or an older-price twin, 4–26 m
  * apart). Distinct charge points on one route are far further apart (the closest pair Vegvesen lists on
  * the reference routes is several hundred metres apart); a ramp gantry next to a main-line gantry cannot
- * both be driven through. Kept: a station with a price, then one with a known direction/axis, then the
- * closest to its link point, then to its station point, then the lower id.
+ * both be driven through. Kept: a station with a price, then one not rescued by a toll gantry (D-046),
+ * then one with a known direction/axis, then the closest to its link point, then to its station point,
+ * then the lower id.
  */
 export const CLUSTER_GAP_M = 50;
 /** The link point is searched for this far along the route either side of the station-point hit. */
@@ -93,6 +94,80 @@ const validOnStation = (r, ymd) => r.validFrom <= ymd && (r.validTo == null || y
 const validOnPeriod = (p, ymd) => p.validFrom <= ymd && (p.validTo == null || ymd <= p.validTo);
 
 /**
+ * Direction rules of one station hit (D-037, D-043), shared by normal matching and gantry rescue.
+ * A one-way station needs the heading of travel within HEADING_TOL_DEG of its charged heading; any
+ * other station needs the route along its road axis (AXIS_TOL_DEG, either way) where the axis is known.
+ * Returns { ok, reason ('free-direction'|'off-axis'|null), headingDiff|null, axisDiff|null, flags[] }.
+ */
+export function directionCheck(record, hit) {
+  const dir = record.direction || { kind: 'unknown', chargedHeading: null };
+  const flags = [];
+  let headingDiff = null;
+  let axisDiff = null;
+  let reason = null;
+  if ((dir.kind === 'with' || dir.kind === 'against') && dir.chargedHeading != null) {
+    headingDiff = angleDiff(hit.bearing, dir.chargedHeading);
+    if (headingDiff > HEADING_TOL_DEG) reason = 'free-direction'; // driving the free direction
+  } else {
+    if (dir.kind !== 'both') flags.push('direction-unknown');
+    if (dir.axisHeading != null) {
+      const d = angleDiff(hit.bearing, dir.axisHeading);
+      axisDiff = Math.min(d, 180 - d);
+      if (axisDiff > AXIS_TOL_DEG) reason = 'off-axis'; // crossing the station's road, not driving along it
+    } else flags.push('axis-unknown');
+  }
+  return { ok: reason === null, reason, headingDiff, axisDiff, flags };
+}
+
+/** Distance from the route to the station's link point within LINK_WINDOW_M of the hit, or null. */
+function linkDistance(route, link, hit, tol) {
+  const near = segmentsNear(route, [link.lon, link.lat], tol).filter((h) => Math.abs(h.alongM - hit.alongM) <= LINK_WINDOW_M);
+  return near.length ? Math.min(...near.map((h) => h.distM)) : null;
+}
+
+/**
+ * One pass of the route by one station: its outcome and, when it is or could be a passing, the passing.
+ * outcome: 'accepted' | 'link' (rejected ONLY by the link check: a gantry may rescue it) |
+ * 'free-direction' | 'off-axis' | 'not-in-operation' | 'ferry-collection-point'.
+ */
+function evaluatePass(route, id, records, hit, departure) {
+  const time = new Date(departure.getTime() + Math.round(timeAt(route, hit.alongM) * 1000));
+  const { ymd } = osloParts(time);
+  const record = records.find((r) => validOnStation(r, ymd));
+  const base = { stationId: id, hit, time, record: record || null };
+  if (!record) return { ...base, outcome: 'not-in-operation' };
+  // Ferry collection point: its charge is inside the ferry price.
+  if (record.type === 'ferry') return { ...base, outcome: 'ferry-collection-point' };
+  // Road link: the route must pass close to the station's position on its own link.
+  let linkDistM = null;
+  let linkOk = true;
+  const link = record.link;
+  if (link && link.lat != null && link.lon != null) {
+    linkDistM = linkDistance(route, link, hit, link.level === 'road' ? LINK_DIST_ROAD_M : LINK_DIST_CARRIAGEWAY_M);
+    linkOk = linkDistM != null; // otherwise a ramp, side road or parallel road (or OSM strays from NVDB)
+  }
+  const dc = directionCheck(record, hit);
+  if (!dc.ok) return { ...base, outcome: dc.reason, linkOk };
+  const flags = [...dc.flags];
+  if (!link) flags.push('axis-unknown');
+  const passing = {
+    stationId: id,
+    record,
+    name: record.name,
+    alongM: hit.alongM,
+    distM: hit.distM,
+    linkDistM,
+    bearing: hit.bearing,
+    headingDiff: dc.headingDiff,
+    axisDiff: dc.axisDiff,
+    time,
+    flags: [...new Set(flags)],
+    collapsed: [],
+  };
+  return { ...base, outcome: linkOk ? 'accepted' : 'link', passing };
+}
+
+/**
  * Every toll passing along the route, in route order.
  * stations: the stations.json object or its `stations` array. departure: Date of leaving.
  * Geometry is matched once per station id; the record used for each passing is the one valid on
@@ -101,7 +176,30 @@ const validOnPeriod = (p, ymd) => p.validFrom <= ymd && (p.validTo == null || ym
  * axisDiff|null, time, flags[], collapsed[] } where collapsed lists the duplicate passings merged into
  * this one ({ stationId, name, alongM, distM, linkDistM }).
  */
-export function matchStations(route, stations, { departure } = {}) {
+export function matchStations(route, stations, opts = {}) {
+  return matchStationsDetailed(route, stations, opts).passings;
+}
+
+/**
+ * matchStations plus the toll-gantry check (D-046). route.gantries = [{ idx, alongM, lonlat }] are the
+ * OpenStreetMap toll_gantry nodes the route drives through (Valhalla /trace_attributes, trace.js
+ * applyTrace); absent, or route.gantryCheck 'unavailable' = not checked, and then the passings are
+ * exactly matchStations'. Returns { passings, gantries } where gantries is null when not checked, else
+ * one entry per gantry, in route order:
+ *   { idx, alongM, lonlat, status, stationId?, reason? } with status
+ *   'in-ferry'   inside a ferry leg, or (reason 'ferry-terminal') unexplained and at most
+ *                FERRY_TERMINAL_M before one: a ferry check-in reader; skipped;
+ *   'explained'  a station point was hit within GANTRY_ALONG_M along the route, whatever its outcome
+ *                (reason = that outcome: accepted, free-direction, off-axis, not-in-operation,
+ *                ferry-collection-point, link-accepted-elsewhere, rescued); adds nothing;
+ *   'ignored'    on IGNORED_GANTRIES (verified stale OSM gantry); reason from the list;
+ *   'rescued'    the best station within GANTRY_ALONG_M rejected ONLY by the link check (same
+ *                direction rules) becomes a passing flagged 'rescued-by-gantry'; one per gantry;
+ *   'unmatched'  nothing above: a possible toll we cannot identify. A warning only, never a price.
+ * Rescued passings are added before the 50 m clustering, so they cluster, collapse and price like
+ * any other passing.
+ */
+export function matchStationsDetailed(route, stations, { departure } = {}) {
   if (!(departure instanceof Date) || Number.isNaN(departure.getTime())) {
     throw new TypeError('matchStations: options.departure must be a valid Date');
   }
@@ -111,6 +209,7 @@ export function matchStations(route, stations, { departure } = {}) {
     byId.get(r.id).push(r);
   }
   const out = [];
+  const candidates = [];
   for (const [id, records] of byId) {
     const { lon, lat } = records[0];
     if (lon == null || lat == null) continue;
@@ -126,60 +225,103 @@ export function matchStations(route, stations, { departure } = {}) {
       lastAlong = h.alongM;
     }
     for (const hit of passes) {
-      const time = new Date(departure.getTime() + Math.round(timeAt(route, hit.alongM) * 1000));
-      const { ymd } = osloParts(time);
-      const record = records.find((r) => validOnStation(r, ymd));
-      if (!record) continue; // not in operation on that day
-      if (record.type === 'ferry') continue; // ferry collection point: charge is inside the ferry price
-      const flags = [];
-      const dir = record.direction || { kind: 'unknown', chargedHeading: null };
-      // Road link: the route must pass close to the station's position on its own link.
-      let linkDistM = null;
-      const link = record.link;
-      if (link && link.lat != null && link.lon != null) {
-        const tol = link.level === 'road' ? LINK_DIST_ROAD_M : LINK_DIST_CARRIAGEWAY_M;
-        const near = segmentsNear(route, [link.lon, link.lat], tol).filter((h) => Math.abs(h.alongM - hit.alongM) <= LINK_WINDOW_M);
-        if (near.length === 0) continue; // a ramp, side road or parallel road
-        linkDistM = Math.min(...near.map((h) => h.distM));
-      }
-      let headingDiff = null;
-      let axisDiff = null;
-      if ((dir.kind === 'with' || dir.kind === 'against') && dir.chargedHeading != null) {
-        headingDiff = angleDiff(hit.bearing, dir.chargedHeading);
-        if (headingDiff > HEADING_TOL_DEG) continue; // driving the free direction
-      } else {
-        if (dir.kind !== 'both') flags.push('direction-unknown');
-        if (dir.axisHeading != null) {
-          const d = angleDiff(hit.bearing, dir.axisHeading);
-          axisDiff = Math.min(d, 180 - d);
-          if (axisDiff > AXIS_TOL_DEG) continue; // crossing the station's road, not driving along it
-        } else flags.push('axis-unknown');
-      }
-      if (!link) flags.push('axis-unknown');
-      out.push({
-        stationId: id,
-        record,
-        name: record.name,
-        alongM: hit.alongM,
-        distM: hit.distM,
-        linkDistM,
-        bearing: hit.bearing,
-        headingDiff,
-        axisDiff,
-        time,
-        flags: [...new Set(flags)],
-        collapsed: [],
-      });
+      const c = evaluatePass(route, id, records, hit, departure);
+      candidates.push(c);
+      if (c.outcome === 'accepted') out.push(c.passing);
     }
   }
+  // No trace, or a trace whose shape could not be trusted (trace.js gantryCheck 'unavailable'): no check.
+  const traced = Array.isArray(route.gantries) && route.gantryCheck !== 'unavailable';
+  const gantries = traced ? checkGantries(route, route.gantries, candidates, out) : null;
   out.sort((a, b) => a.alongM - b.alongM);
-  return collapseClusters(out);
+  return { passings: collapseClusters(out), gantries };
+}
+
+/**
+ * Toll gantries along the route (OpenStreetMap toll_gantry nodes) are matched to station hits within
+ * this many metres along the route. Evidence (trace fixtures, 2026-12-04): every gantry next to a
+ * matched station lay 0–42 m from it along the route, except E6 Lodalen at 73 m (a second NVDB object of the same
+ * gantry); distinct charge points on one route are several hundred metres apart.
+ */
+export const GANTRY_ALONG_M = 100;
+/**
+ * A gantry no station explains, this many metres or less along the route BEFORE a ferry leg starts, is
+ * the ferry's check-in reader (its charge is inside the ferry price): status 'in-ferry', reason
+ * 'ferry-terminal', not a warning. Evidence (2026-12-04): the only two unexplained gantries on the 23
+ * traced reference trips are ferry-lane gantries 370 m before the Mortavika leg (OSM node 7355086897,
+ * beside the toll_booth "Boknafjordsambandet", operator Fjord1) and 322 m before the Moss leg (OSM node
+ * 13255365327, on the queue lanes of "Moss fergekai"). Checked only after the rescue step, so it never
+ * hides a station the link check rejected.
+ */
+export const FERRY_TERMINAL_M = 500;
+/** An ignore-list entry matches a gantry within this many metres. */
+export const GANTRY_IGNORE_M = 30;
+/**
+ * OpenStreetMap toll gantries verified to charge nothing (e.g. left over from an ended toll project).
+ * Each entry: { lonlat: [lon, lat], reason, source, checked }. A listed gantry is reported as
+ * 'ignored' instead of 'unmatched'; it never removes or adds a passing.
+ */
+export const IGNORED_GANTRIES = [];
+
+/** Classifies each gantry; pushes rescued passings onto `accepted` (mutates it). */
+function checkGantries(route, gantries, candidates, accepted) {
+  const acceptedIds = new Set(accepted.map((p) => p.stationId));
+  const rescued = new Set();
+  const ferries = route.ferries || [];
+  const out = [];
+  for (const g of [...gantries].sort((a, b) => a.alongM - b.alongM)) {
+    const base = { idx: g.idx, alongM: g.alongM, lonlat: g.lonlat };
+    if (ferries.some((f) => g.idx >= f.fromIdx && g.idx <= f.toIdx)) {
+      out.push({ ...base, status: 'in-ferry' });
+      continue;
+    }
+    // Station hits near the gantry: nearest along the route first (to the metre), then nearest to the
+    // route, then the lower id.
+    const gap = (c) => Math.round(Math.abs(c.hit.alongM - g.alongM));
+    const near = candidates
+      .filter((c) => Math.abs(c.hit.alongM - g.alongM) <= GANTRY_ALONG_M)
+      .sort((a, b) => gap(a) - gap(b) || a.hit.distM - b.hit.distM || a.stationId - b.stationId);
+    // Reported: a station charged here (accepted or already rescued) if any, else the nearest other.
+    const explainedBy = near.find((c) => c.outcome === 'accepted' || rescued.has(c)) ||
+      near.find((c) => c.outcome !== 'link' || acceptedIds.has(c.stationId));
+    if (explainedBy) {
+      const reason = explainedBy.outcome !== 'link' ? explainedBy.outcome
+        : rescued.has(explainedBy) ? 'rescued' : 'link-accepted-elsewhere';
+      out.push({ ...base, status: 'explained', stationId: explainedBy.stationId, reason });
+      continue;
+    }
+    const ignored = IGNORED_GANTRIES.find((x) => haversineM(x.lonlat, g.lonlat) <= GANTRY_IGNORE_M);
+    if (ignored) {
+      out.push({ ...base, status: 'ignored', reason: ignored.reason });
+      continue;
+    }
+    if (near.length) {
+      // Every candidate left was rejected only by the link check and passes the direction rules.
+      const c = near[0];
+      rescued.add(c);
+      const link = c.record.link;
+      accepted.push({
+        ...c.passing,
+        linkDistM: linkDistance(route, link, c.hit, LINK_WINDOW_M), // measured, for the record
+        flags: [...c.passing.flags, 'rescued-by-gantry'],
+      });
+      out.push({ ...base, status: 'rescued', stationId: c.stationId });
+      continue;
+    }
+    if (ferries.some((f) => g.idx <= f.fromIdx && route.cumM[f.fromIdx] - g.alongM <= FERRY_TERMINAL_M)) {
+      out.push({ ...base, status: 'in-ferry', reason: 'ferry-terminal' });
+      continue;
+    }
+    out.push({ ...base, status: 'unmatched', reason: 'no-station-nearby' });
+  }
+  return out;
 }
 
 const UNCERTAIN = new Set(['direction-unknown', 'axis-unknown']);
 /** Sort key for choosing the passing kept from a cluster (see CLUSTER_GAP_M); lower is better. */
 const rank = (p) => [
   p.record.prices?.small == null ? 1 : 0,
+  p.flags.includes('rescued-by-gantry') ? 1 : 0, // a station that passed every check beats a rescued one
   p.flags.some((f) => UNCERTAIN.has(f)) ? 1 : 0,
   p.linkDistM ?? Infinity,
   p.distM,

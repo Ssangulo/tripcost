@@ -65,6 +65,29 @@
           "stationIds": [1016429812,919262155,141140381,82559836]
         }
       ]
+    },
+    "gantries": {
+      "note": "OpenStreetMap toll gantries on the Valhalla routes (trace.json; D-046), matched at expected.departure (else 2026-12-08 11:00). One entry per Valhalla trip: gantry counts by status, then every rescued station, every unmatched gantry and every ferry-terminal gantry with its verified explanation. Hand-maintained: UPDATE_SNAPSHOTS does not rewrite it.",
+      "trips": [
+        {
+          "counts": {
+            "explained": 4,
+            "rescued": 0,
+            "in-ferry": 1,
+            "ignored": 0,
+            "unmatched": 0
+          },
+          "rescued": [],
+          "unmatched": [],
+          "ferryTerminal": [
+            {
+              "lonlat": [5.59309,59.13766],
+              "osmNode": 7355086897,
+              "reason": "Ferry check-in gantry at Mortavika ferry terminal, 370 m before the Mortavika–Arsvågen leg: OSM highway=toll_gantry (v2, 2022-04-02) on the ferry queue lanes beside the toll_booth node 30415798 \"Boknafjordsambandet\", operator Fjord1. The ferry charge is the crossing price (1013:Arsvågen-Mortavika), not a road toll; no NVDB station within 16 km. Not stale, not a missing toll. Checked 2026-12-04: https://www.openstreetmap.org/node/7355086897, https://www.openstreetmap.org/node/30415798"
+            }
+          ]
+        }
+      ]
     }
   }
 }

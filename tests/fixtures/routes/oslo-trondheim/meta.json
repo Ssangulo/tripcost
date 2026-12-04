@@ -75,6 +75,47 @@
           "stationIds": [1004721908,929790716,305830577,305830476,579090246,522556498,1008998435,1009718219,1025249144,920506370,487415246,264832270]
         }
       ]
+    },
+    "gantries": {
+      "note": "OpenStreetMap toll gantries on the Valhalla routes (trace.json; D-046), matched at expected.departure (else 2026-12-08 11:00). One entry per Valhalla trip: gantry counts by status, then every rescued station, every unmatched gantry and every ferry-terminal gantry with its verified explanation. Hand-maintained: UPDATE_SNAPSHOTS does not rewrite it.",
+      "trips": [
+        {
+          "counts": {
+            "explained": 10,
+            "rescued": 0,
+            "in-ferry": 0,
+            "ignored": 0,
+            "unmatched": 0
+          },
+          "rescued": [],
+          "unmatched": [],
+          "ferryTerminal": []
+        },
+        {
+          "counts": {
+            "explained": 10,
+            "rescued": 0,
+            "in-ferry": 0,
+            "ignored": 0,
+            "unmatched": 0
+          },
+          "rescued": [],
+          "unmatched": [],
+          "ferryTerminal": []
+        },
+        {
+          "counts": {
+            "explained": 10,
+            "rescued": 0,
+            "in-ferry": 0,
+            "ignored": 0,
+            "unmatched": 0
+          },
+          "rescued": [],
+          "unmatched": [],
+          "ferryTerminal": []
+        }
+      ]
     }
   }
 }
