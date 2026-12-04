@@ -660,6 +660,8 @@ I write `geo.js` and `normalize.js` first: the `Route` shape is the contract bet
   arrival unless the user picks a time, D-047), and the error codes in en/nb/es. Uncertain prices
   get a tag on each item: estimate / price unknown / price list ended (D-050). Places: Norway only
   for now (D-048).
+- **AutoPASS tick box (D-051):** tag prices for tolls + the with-tag ferry price; reprices without
+  a request. Its default (proposed: unticked) and whether to offer the ferry agreements are open.
 - **URL state:** store the 5-decimal points plus the label. An alternative's index can change when
   OSM changes, so store the index + km and check them.
 - **Search results:** matrikkel addresses ("115/66") appear in search results; demote or hide them.

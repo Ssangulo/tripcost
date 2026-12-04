@@ -516,3 +516,18 @@ Format of an entry:
   per route. The tag text is localised in en/nb/es (D-009).
 - Why: the tag sits next to the number it qualifies, so the user sees which item is uncertain
   without a separate explanation, and no method text enters the UI (D-025).
+
+### D-051 An "I have an AutoPASS tag" tick box when planning a route
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-04: "Make a tick box whether you have AutoPASS or not when
+  planning the route for the user."
+- Decision: the route planner (R3) shows one tick box, "I have an AutoPASS tag". Ticked:
+  - tolls use the tag prices (the city table's agreement column, otherwise 20 % off, D-040);
+  - ferries use the AutoPASS "with tag" price (`tag10`).
+  Changing it reprices every route without a new request (`reprice`, D-047). The prepaid ferry
+  agreements (30/40/50 %) are not part of this tick box. Proposed, not yet confirmed:
+  - the box starts unticked, which errs high, as elsewhere in the model;
+  - the choice is remembered between visits, like the other inputs;
+  - R3 decides whether to offer the ferry agreements as a separate optional choice.
+- Why: the tag changes most toll and ferry prices, and the user knows whether they have one.
