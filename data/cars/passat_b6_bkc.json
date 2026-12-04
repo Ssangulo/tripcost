@@ -1,0 +1,139 @@
+{
+  "_comment": "Car preset. Every number has a source. kind = owner | official | assumption | placeholder | missing. 'low'/'high' are documented bounds used for the result range (only for estimates).",
+  "id": "passat_b6_bkc",
+  "name": "VW Passat B6 Variant 1.9 TDI (BKC), 2006",
+  "country": "no",
+  "fuel": "diesel",
+  "context": {
+    "purchasePrice": {
+      "value": 34000,
+      "unit": "NOK",
+      "source": {
+        "kind": "owner",
+        "text": "Bought Feb 2025 at ~163,000 km.",
+        "date": "2026-12-04"
+      }
+    },
+    "odometer": {
+      "value": 185060,
+      "unit": "km",
+      "source": {
+        "kind": "owner",
+        "text": "VCDS auto-scan, 15 Nov 2026 (owner's Passat service records).",
+        "date": "2026-11-15"
+      }
+    }
+  },
+  "consumption": {
+    "summer": {
+      "value": 5.7,
+      "unit": "L/100 km",
+      "source": {
+        "kind": "owner",
+        "text": "Daniel's measured average, summer.",
+        "date": "2026-12-04"
+      }
+    },
+    "winter": {
+      "value": 6.5,
+      "unit": "L/100 km",
+      "source": {
+        "kind": "owner",
+        "text": "Daniel: winter use goes up to about 6.5.",
+        "date": "2026-12-04"
+      }
+    }
+  },
+  "tyres": {
+    "setPrice": {
+      "value": 6000,
+      "unit": "NOK",
+      "source": {
+        "kind": "owner",
+        "text": "Daniel: budget tyres, about 6,000 NOK per set of four (confirmed per set).",
+        "date": "2026-12-04"
+      }
+    },
+    "setLifeKm": {
+      "value": 40000,
+      "low": 25000,
+      "high": 55000,
+      "unit": "km",
+      "source": {
+        "kind": "assumption",
+        "text": "[A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
+        "date": "2026-12-04"
+      }
+    }
+  },
+  "wear": {
+    "_comment": "Phase 1 slot. 'items' (parts + labour hours per interval, D-013) is filled by the dedicated wear session. Until then 'interim' is used: a PLACEHOLDER, not an estimate.",
+    "items": [],
+    "interim": {
+      "partsPerKm": {
+        "value": 0.5,
+        "low": 0.25,
+        "high": 1.0,
+        "unit": "NOK/km",
+        "source": {
+          "kind": "placeholder",
+          "text": "[A-07] Placeholder until the wear study (D-013). Not an estimate. Bounds 0.5x to 2x. Fix: docs/ASSUMPTIONS.md.",
+          "date": "2026-12-04"
+        }
+      },
+      "labourHoursPer1000Km": {
+        "value": 0.3,
+        "low": 0.15,
+        "high": 0.6,
+        "unit": "h/1000 km",
+        "source": {
+          "kind": "placeholder",
+          "text": "[A-07] Placeholder until the wear study (D-013). Not an estimate. Bounds 0.5x to 2x. Fix: docs/ASSUMPTIONS.md.",
+          "date": "2026-12-04"
+        }
+      }
+    }
+  },
+  "ownership": {
+    "insurancePerYear": {
+      "value": 8000,
+      "unit": "NOK/yr",
+      "source": {
+        "kind": "owner",
+        "text": "Daniel's yearly premium. [A-03] Assumed to include trafikkforsikringsavgift (collected with the premium); not yet confirmed.",
+        "date": "2026-12-04"
+      }
+    },
+    "depreciationPerYear": {
+      "value": 1000,
+      "low": 0,
+      "high": 3000,
+      "unit": "NOK/yr",
+      "source": {
+        "kind": "assumption",
+        "text": "[A-05] Daniel: bought for 34,000 NOK, keeping it long term, assume very little depreciation. 1,000 NOK/yr is a placeholder in that spirit. Fix: docs/ASSUMPTIONS.md.",
+        "date": "2026-12-04"
+      }
+    },
+    "otherPerYear": {
+      "value": 1500,
+      "low": 1000,
+      "high": 3000,
+      "unit": "NOK/yr",
+      "source": {
+        "kind": "assumption",
+        "text": "[A-06] Daniel's rough estimate: about 1,500 NOK/yr for EU-kontroll (every 2nd year), parking, washing and yearly rust spraying. Not itemised. Fix: docs/ASSUMPTIONS.md.",
+        "date": "2026-12-04"
+      }
+    },
+    "annualKm": {
+      "value": 13500,
+      "unit": "km/yr",
+      "source": {
+        "kind": "owner",
+        "text": "[A-04] ~13,500 km/yr as stated in the owner's Passat service records. The odometer span 163,000 km (15 Feb 2025) to 185,060 km (15 Nov 2026) gives ~12,600 km/yr; not yet resolved.",
+        "date": "2026-11-30"
+      }
+    }
+  }
+}

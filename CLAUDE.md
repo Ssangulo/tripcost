@@ -1,0 +1,79 @@
+# CLAUDE.md: True trip cost calculator
+
+## What this is
+A calculator that answers one question: **how much does a trip (road trip) really cost the car owner?**
+People usually count only fuel, but there are many more costs behind it. The goal is a calculation that is as accurate as possible.
+
+This is Daniel's personal project, built with care in case other people find it useful.
+
+## How to use this document
+This is a living document, and you may edit it as the project moves forward. Always keep two things apart:
+- **Decided by Daniel**: these do not change without his explicit confirmation.
+- **Open**: you propose and decide, and you give your reasoning.
+
+**Safeguard against drift.** Design and implement a mechanism of your own that leaves a record of every decision: what was decided, why, when, and whether Daniel confirmed it. In addition:
+- Never move anything to "Decided" without Daniel's confirmation.
+- If a new decision contradicts an earlier one, flag it before changing anything.
+
+This file contains no data. The car data for Phase 1 will come in a separate file.
+
+**Decision log: `docs/DECISIONS.md`** (the drift safeguard). Every decision gets an entry there with
+date, reasoning and status (`proposed` / `confirmed` / `superseded-by`). Each bullet under "Decided by
+Daniel" cites its entry, e.g. `[D-007]`, and only `confirmed` entries may be cited. `node --test`
+checks this (`tests/decisions.test.js`). New proposals go into the log as `proposed`; they are not
+added to the section below until Daniel confirms.
+
+## Car data source (Phase 1)
+Daniel's Passat project lives in `/home/daniel/Passat/` (a separate VCDS diagnostics project). It is
+large; **do not scan it, and never open `raw/`**. For costs, read only:
+- `car.json`: specs, purchase date/km, home, modifications.
+- `service_log.csv`: every job with date, km, interval, `cost_nok` (mostly blank), parts.
+- `costs.csv`: running costs (empty as of 2026-12-04).
+- `issues.csv`: open faults/symptoms (hints at upcoming repairs).
+- `CLAUDE.md` there: driving profile (~13,500 km/yr, Steinkjer/Trondheim, salted winters, towing).
+Treat that folder as read-only from this project; copy figures into `data/` with a `source` instead.
+
+## Working on the code
+- Run: `python3 -m http.server 8765` in this folder, open http://localhost:8765 (no build step).
+- Test: `node --test` (model maths, every data value has a source, en/nb/es keys in sync, decision log).
+- Formulas: `docs/METHODS.md`. Assumptions + how to fix each: `docs/ASSUMPTIONS.md`. Design rules: `DESIGN.md`. Defaults + sources: `data/` (never hardcode a number in UI code).
+- Next big task: the per-item wear study for the Passat (D-013), in its own Plan Mode session with agents.
+  It replaces the placeholder in `data/cars/passat_b6_bkc.json` → `wear.items`.
+
+## Decided by Daniel
+- **Phase 1 first:** a "simple" calculator built for Daniel's car, a 2006 VW Passat B6 Variant 1.9 TDI (BKC engine) in Norway. [D-001]
+- **Built to grow:** everything must be built so it extends to Phase 2 easily, without rewriting. [D-002]
+- **Adjustable variables in Phase 1:** [D-003]
+  1. Fuel consumption (L/100 km).
+  2. Fuel price.
+  3. Tyre cost: an editable default value (low priority).
+  4. Added cost from wear and use (oil and filters, timing belt, brakes, …). In Phase 1 this is one conservative number that you estimate from the context and the car data. Later, the idea is to estimate it per car model.
+  5. Optional: total cost per km, which adds ownership costs (insurance, depreciation, …).
+- **Format:** design it as a web page (HTML) first. Later, possibly a Play Store app. [D-004]
+- **GitHub repository:** all calculations and models must be reproducible and transparent. [D-005]
+- **How to work:** split large tasks, above all estimating wear per car model, into individual sessions in **Plan Mode** and spread them across agents. The goal is to avoid shortcuts and lazy estimates. [D-006]
+- **Labour:** workshop hourly rate by default; a DIY switch sets labour to 0, and a slider + number field allows any rate. The wear table keeps parts and labour hours separate. [D-007]
+- **Result:** marginal cost (what the trip adds) is the headline; cost including ownership is shown beside it, never mixed. [D-008]
+- **Languages:** English, Norwegian (bokmål) and Spanish from day one. [D-009]
+- **Car defaults:** Daniel's own figures where he has them; anything else is a labelled, sourced estimate. [D-010]
+- **Assumptions:** one tyre life for all sets in Phase 1 (per-type wear is Phase 2); every assumption is listed in `docs/ASSUMPTIONS.md` with how to fix it. [D-022]
+
+## Phase 2 and beyond (end goal, not now)
+- Calculate bom (road tolls) and ferje (ferries) automatically from the route.
+- Distinguish tyre types: summer, piggfri (studless winter) and piggdekk (studded).
+- Presets per car model.
+- Other factors, such as a roof box.
+
+## Open (you propose and decide)
+Everything else, for example: stack, repo structure, mathematical model, UI, hosting, tests, licence, and how to package the Android app.
+Current proposals are logged in `docs/DECISIONS.md` (D-011 onwards, status `proposed`).
+
+Ideas that came up in conversation and are **not decided**:
+- Enter tolls, ferries and parking by hand in Phase 1.
+- Split the cost between passengers.
+- Count unplanned repairs as well as maintenance.
+- Show an uncertainty range instead of a single number.
+
+## Principles
+- An accurate result matters more than a simple one. No assumption stays hidden, and every default value has a documented source.
+- If you don't know something, say so. Ask Daniel before making anything up.

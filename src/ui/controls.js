@@ -1,0 +1,244 @@
+// Input controls. Each slider pairs a large inline-editable value with a custom track
+// (Baymard: always pair a slider with a typed value). Type any value; the track covers the usual range.
+
+import { t, plain, num, unit, parse, decimalsOf } from './format.js';
+
+const RESET_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.5"/><path d="M3 2.5V5h2.5"/></svg>';
+const MINUS = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const PLUS = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
+const h = (tag, attrs = {}, html = '') => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v == null) continue;
+    el.setAttribute(k, v === true ? '' : v);
+  }
+  if (html) el.innerHTML = html;
+  return el;
+};
+
+const P = 1000; // slider positions
+
+const toT = (p, v) => {
+  const x = Math.min(1, Math.max(0, (v - p.min) / (p.max - p.min)));
+  return p.scale === 'sqrt' ? Math.sqrt(x) : x;
+};
+const fromT = (p, x) => {
+  const y = p.scale === 'sqrt' ? x * x : x;
+  return snap(p, p.min + y * (p.max - p.min));
+};
+const snap = (p, v) => Number((Math.round(v / p.step) * p.step).toFixed(decimalsOf(p.step)));
+
+/** Source disclosure for a data node. */
+export function sourceBlock(node) {
+  const d = h('details', { class: 'src' });
+  d.append(h('summary', {}, t('ctl.source')));
+  const p = h('p');
+  p.textContent = node.source.text;
+  if (node.source.url) {
+    p.append(' ');
+    const a = h('a', { href: node.source.url, target: '_blank', rel: 'noopener' });
+    a.textContent = new URL(node.source.url).hostname;
+    p.append(a);
+  }
+  d.append(p);
+  return d;
+}
+
+/**
+ * Slider + inline number. `param` from PARAMS; `node` = default data node; `onChange(key, value)`.
+ * Returns { el, set(value), setNode(node) }.
+ */
+export function slider(param, node, value, onChange) {
+  const id = `in-${param.key}`;
+  const digits = decimalsOf(param.step);
+  const el = h('div', { class: 'ctl', 'data-key': param.key });
+
+  const head = h('div', { class: 'ctl-head' });
+  const label = h('label', { class: 'ctl-label', for: id });
+  label.textContent = t(`param.${param.key}`);
+  const badge = h('span', { class: 'badge' });
+  const reset = h('button', { class: 'ctl-reset', type: 'button', hidden: true }, RESET_ICON);
+  head.append(label, h('span', { class: 'spacer' }), badge, reset);
+
+  const val = h('div', { class: 'ctl-value' });
+  const input = h('input', {
+    class: 'ctl-num', id, type: 'text', inputmode: digits ? 'decimal' : 'numeric',
+    autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'done',
+  });
+  const u = h('span', { class: 'ctl-unit' });
+  u.textContent = unit(param.unit);
+  val.append(input, u);
+
+  const track = h('div', { class: 'ctl-track' });
+  const range = h('input', {
+    class: 'ctl-range', type: 'range', min: 0, max: P, step: 1, tabindex: 0,
+    'aria-label': t(`param.${param.key}`),
+  });
+  const tick = h('span', { class: 'ctl-tick' });
+  track.append(tick, range);
+
+  const scale = h('div', { class: 'ctl-scale', 'aria-hidden': 'true' });
+  el.append(head, val, track, scale);
+  const hintKey = `param.${param.key}.hint`;
+  if (t(hintKey) !== hintKey) {
+    const hint = h('p', { class: 'ctl-hint' });
+    hint.textContent = t(hintKey);
+    el.append(hint);
+  }
+  let src = sourceBlock(node);
+  el.append(src);
+
+  let cur = value;
+  let def = node;
+
+  // Size the field to its text. Modern engines do it in CSS (field-sizing); otherwise measure.
+  const fit = () => {
+    if (CSS.supports?.('field-sizing', 'content')) return;
+    input.style.width = `${Math.max(2, input.value.length) * 0.62 + 0.3}em`;
+  };
+  const paint = (fromInput = false) => {
+    const x = toT(param, cur);
+    el.style.setProperty('--t', x);
+    range.value = Math.round(x * P);
+    range.setAttribute('aria-valuetext', `${num(cur, digits)} ${unit(param.unit)}`);
+    // Grouped digits when reading (13,500), plain while typing (13500).
+    if (!fromInput) input.value = document.activeElement === input ? plain(cur, digits) : num(cur, digits);
+    fit();
+    const changed = Math.abs(cur - def.value) > 1e-9;
+    badge.dataset.kind = changed ? 'custom' : def.source.kind;
+    badge.textContent = t(`kind.${badge.dataset.kind}`);
+    reset.hidden = !changed;
+    reset.title = t('ctl.reset', { v: `${num(def.value, digits)} ${unit(param.unit)}` });
+    reset.setAttribute('aria-label', reset.title);
+  };
+  const paintDefault = () => {
+    tick.style.left = `${toT(param, def.value) * 100}%`;
+    tick.title = t('ctl.default', { v: num(def.value, digits) });
+    scale.innerHTML = '';
+    for (const v of [param.min, param.max]) {
+      const s = h('span');
+      s.textContent = num(v, 0);
+      scale.append(s);
+    }
+  };
+  const commit = (v, fromInput = false) => {
+    cur = v;
+    paint(fromInput);
+    onChange(param.key, v);
+  };
+
+  range.addEventListener('input', () => commit(fromT(param, range.value / P)));
+  // Keyboard moves by one real step (shift = 10 steps), not by slider positions.
+  range.addEventListener('keydown', (e) => {
+    const big = e.shiftKey || e.key === 'PageUp' || e.key === 'PageDown' ? 10 : 1;
+    const dir = { ArrowUp: 1, ArrowRight: 1, PageUp: 1, ArrowDown: -1, ArrowLeft: -1, PageDown: -1 }[e.key];
+    if (dir) {
+      e.preventDefault();
+      commit(Math.max(param.min, snap(param, cur + dir * big * param.step)));
+    } else if (e.key === 'Home' || e.key === 'End') {
+      e.preventDefault();
+      commit(e.key === 'Home' ? param.min : param.max);
+    }
+  });
+  input.addEventListener('input', () => {
+    const v = parse(input.value);
+    fit();
+    if (Number.isFinite(v) && v >= 0) commit(v, true);
+  });
+  input.addEventListener('blur', () => paint());
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') input.blur();
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      commit(Math.max(0, snap(param, cur + (e.key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 10 : 1) * param.step)));
+    }
+  });
+  input.addEventListener('focus', () => { input.value = plain(cur, digits); fit(); input.select(); });
+  reset.addEventListener('click', () => commit(def.value));
+
+  paintDefault();
+  paint();
+  return {
+    el,
+    set(v) { cur = v; paint(); },
+    setNode(n) { def = n; const s = sourceBlock(n); src.replaceWith(s); src = s; paintDefault(); paint(); },
+  };
+}
+
+/** On/off switch with a label and optional hint. */
+export function toggle(param, value, onChange) {
+  const id = `in-${param.key}`;
+  const el = h('div', { class: 'switch-row' });
+  const txt = h('div', { class: 'txt' });
+  const label = h('label', { class: 'ctl-label', for: id });
+  label.textContent = t(`param.${param.key}`);
+  txt.append(label);
+  const hintKey = `param.${param.key}.hint`;
+  if (t(hintKey) !== hintKey) {
+    const hint = h('p', { class: 'ctl-hint' });
+    hint.textContent = t(hintKey);
+    txt.append(hint);
+  }
+  const btn = h('button', { class: 'switch', id, type: 'button', role: 'switch', 'aria-checked': String(!!value) });
+  btn.addEventListener('click', () => {
+    const v = btn.getAttribute('aria-checked') !== 'true';
+    btn.setAttribute('aria-checked', String(v));
+    onChange(param.key, v);
+  });
+  el.append(txt, btn);
+  return { el, set(v) { btn.setAttribute('aria-checked', String(!!v)); } };
+}
+
+/** − n + stepper for small integers. */
+export function stepper(param, value, onChange) {
+  const el = h('div', { class: 'stepper' });
+  const txt = h('div', { class: 'txt' });
+  const label = h('span', { class: 'ctl-label', id: `lbl-${param.key}` });
+  label.textContent = t(`param.${param.key}`);
+  txt.append(label);
+  const box = h('div', { class: 'step-box', role: 'group', 'aria-labelledby': `lbl-${param.key}` });
+  const dec = h('button', { type: 'button', 'aria-label': t('ctl.decrease') }, MINUS);
+  const out = h('output', { 'aria-live': 'polite' });
+  const inc = h('button', { type: 'button', 'aria-label': t('ctl.increase') }, PLUS);
+  box.append(dec, out, inc);
+  el.append(txt, box);
+  let cur = value;
+  const paint = () => {
+    out.textContent = num(cur);
+    dec.disabled = cur <= param.min;
+    inc.disabled = cur >= param.max;
+  };
+  const go = (d) => { cur = Math.min(param.max, Math.max(param.min, cur + d)); paint(); onChange(param.key, cur); };
+  dec.addEventListener('click', () => go(-1));
+  inc.addEventListener('click', () => go(1));
+  paint();
+  return { el, set(v) { cur = v; paint(); } };
+}
+
+/** Segmented single-choice control. options = [{value, label}]. */
+export function segmented(options, value, onChange, ariaLabel) {
+  const el = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': ariaLabel });
+  const btns = options.map((o) => {
+    const b = h('button', { type: 'button', role: 'radio', 'aria-checked': String(o.value === value) });
+    b.textContent = o.label;
+    b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      onChange(o.value);
+    });
+    el.append(b);
+    return b;
+  });
+  // Arrow keys move the selection (radio group pattern).
+  el.addEventListener('keydown', (e) => {
+    const i = btns.findIndex((b) => b === document.activeElement);
+    if (i < 0) return;
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const n = btns[(i + d + btns.length) % btns.length];
+    n.focus();
+    n.click();
+  });
+  return { el };
+}

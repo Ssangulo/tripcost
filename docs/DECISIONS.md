@@ -1,0 +1,200 @@
+# Decision log
+
+Append-only. Every decision that shapes the calculator gets one entry here, so nothing drifts
+silently. Rules:
+
+- Never edit the substance of an old entry. To change a decision, add a NEW entry and set the old
+  one's status to `superseded-by D-###`. If the new one contradicts a confirmed decision, flag it to
+  Daniel BEFORE changing anything.
+- Status is one of: `proposed` (Claude's call, open to change), `confirmed` (Daniel said yes —
+  quote or describe where), `superseded-by D-###`.
+- `CLAUDE.md` → "Decided by Daniel" may only cite `confirmed` entries. `tests/decisions.test.js`
+  enforces this (run `node --test`).
+
+Format of an entry:
+
+```
+### D-### Title
+- Date: YYYY-MM-DD
+- Status: proposed | confirmed | superseded-by D-###
+- Confirmed: how/where Daniel confirmed it (only when confirmed)
+- Decision: …
+- Why: …
+```
+
+---
+
+### D-001 Phase 1 = calculator for Daniel's own car
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: written by Daniel in the original CLAUDE.md
+- Decision: Phase 1 is a "simple" calculator for a 2006 VW Passat B6 Variant 1.9 TDI (BKC) in Norway.
+- Why: start narrow, with a car whose history is fully known (Daniel's Passat project).
+
+### D-002 Built to grow
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: written by Daniel in the original CLAUDE.md
+- Decision: everything must extend to Phase 2 (more cars, countries, route tolls/ferries) without rewriting.
+- Why: the long-term goal is a product (possibly monetised), not a one-off.
+
+### D-003 Phase 1 adjustable variables
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: written by Daniel in the original CLAUDE.md
+- Decision: (1) fuel consumption L/100 km, (2) fuel price, (3) tyre cost, editable default, low
+  priority, (4) wear and use cost, one conservative estimate for Phase 1, (5) optional total cost per
+  km including ownership.
+- Why: these are the costs people forget besides fuel.
+
+### D-004 Web page first, app later
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: written by Daniel in the original CLAUDE.md
+- Decision: an HTML web page first; possibly a Play Store app later.
+- Why: fastest to build and share; an app can wrap the same code.
+
+### D-005 Public GitHub repo, reproducible and transparent
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: written by Daniel in the original CLAUDE.md
+- Decision: all calculations and models live in a GitHub repository, reproducible and transparent.
+- Why: trust: every number must be checkable.
+
+### D-006 Large tasks split into Plan Mode sessions with agents
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: written by Daniel in the original CLAUDE.md
+- Decision: big tasks, above all the per-model wear estimate, are split into individual Plan Mode
+  sessions spread across agents.
+- Why: avoid shortcuts and lazy estimates.
+
+### D-007 Labour: workshop rate by default, DIY switch + adjustable rate
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel's answer in the planning session, 2026-12-04 ("use workshop rate as default, but
+  introduce a switch option for DIY … leave the option to be entered a value as a slide bar")
+- Decision: wear and repair costs count labour at a workshop hourly rate by default. A DIY switch sets
+  labour to 0, and a slider plus a number field allows any rate in between.
+- Why: the workshop rate is what a typical owner pays; DIY owners like Daniel can switch.
+  Consequence: the wear table stores parts cost and labour hours SEPARATELY per item.
+
+### D-008 Result: marginal cost first, "including ownership" beside it
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel's answer in the planning session, 2026-12-04 ("Both, marginal first")
+- Decision: the headline figure is what the trip adds (fuel, tyres, wear, plus trip extras). The
+  cost including ownership (insurance, depreciation, …) is shown next to it. The two are never mixed.
+- Why: answers both "should I take the car?" and "what does driving really cost me?".
+
+### D-009 Languages: English, Norwegian (bokmål), Spanish from day one
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel's answer in the planning session, 2026-12-04
+- Decision: all UI text lives in one strings file per language (`src/i18n/{en,nb,es}.json`).
+- Why: Norway now, Spain next; retrofitting translation is expensive.
+
+### D-010 Car defaults come from Daniel's own figures where he has them
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel's answer in the planning session, 2026-12-04 ("I'll give them next message")
+- Decision: fuel use, tyre costs, job costs, purchase price and insurance come from Daniel. Anything
+  he can't supply is a researched estimate, labelled as such with its source.
+- Why: CLAUDE.md principle: no invented numbers.
+
+### D-011 Stack: static HTML + vanilla JS modules, no build step
+- Date: 2026-12-04
+- Status: proposed
+- Decision: `index.html` + ES modules; calculation model as pure functions in `src/model/`, tested
+  with `node --test`; car/country data as JSON where every number carries a `source`; hosting on
+  GitHub Pages; later an installable PWA, wrapped for the Play Store via TWA or Capacitor.
+- Why: no toolchain to rot; the same files work offline, on the web and inside an app wrapper.
+
+### D-012 Cost model structure
+- Date: 2026-12-04
+- Status: proposed
+- Decision: cost per km = sum of independent components (fuel, tyres, wear, later more), each with its
+  own defaults and a documented low/high. Trip marginal cost = km × marginal rate + manual tolls/ferries/
+  parking. Ownership cost per km = fixed yearly costs ÷ annual km. The result shows a low–high range.
+- Why: new components (roof box, tyre types, route tolls) plug in without touching the others; a range
+  is honest about uncertainty and cheap to build now.
+
+### D-013 Wear model = component table, researched in its own session
+- Date: 2026-12-04
+- Status: proposed
+- Decision: wear = Σ (parts + labour hours × rate) / interval_km over a per-model component table,
+  plus an allowance for unplanned repairs. The Passat table is researched in a separate Plan Mode
+  session with agents (D-006). Until then the UI shows a clearly marked placeholder.
+- Why: satisfies D-006 and D-007; the per-item table is what makes "per car model" possible later.
+
+### D-014 Design system
+- Date: 2026-12-04
+- Status: proposed
+- Decision: plain CSS custom properties (scales/easing from Open Props, grey/accent steps from Radix
+  Colors, values copied into the repo), light/dark via `light-dark()`, self-hosted Inter with tabular
+  figures, all assets vendored (no CDN). Our own `DESIGN.md`. Layout: sticky result card, one stacked
+  breakdown bar, every input = slider + number field, "assumptions & sources" disclosure per value.
+- Why: no build step, offline-capable, ports unchanged into an app; licences are MIT/OFL.
+
+### D-015 Licences
+- Date: 2026-12-04
+- Status: proposed
+- Decision: MIT for code; CC BY 4.0 for data and documentation.
+- Why: open and reusable while requiring attribution. Revisit before any commercial launch.
+
+### D-016 Drift safeguard = this log + a test
+- Date: 2026-12-04
+- Status: proposed
+- Decision: this append-only file is the record of decisions; `tests/decisions.test.js` fails if
+  CLAUDE.md's "Decided by Daniel" cites a decision that is missing, unconfirmed or superseded, or if
+  that section holds a bullet without a decision id.
+- Why: CLAUDE.md asked for a mechanism that leaves a record and prevents silent drift.
+
+### D-017 Trip inputs in Phase 1: return trip, people sharing, manual tolls/ferries/parking
+- Date: 2026-12-04
+- Status: proposed
+- Decision: the trip group has distance, a return-trip switch (doubles distance-based costs, not the
+  fixed extras), people sharing the cost (per-person figure), and hand-entered tolls, ferries and
+  parking. These three are fixed amounts per trip, part of the marginal cost.
+- Why: cheap to build, and they answer the real questions ("what do we each owe?"). Phase 2 fills
+  tolls and ferries from the route into the same fields.
+
+### D-018 The range only reflects values marked Assumption or Placeholder
+- Date: 2026-12-04
+- Status: proposed
+- Decision: values Daniel supplied or that come from an official source are treated as exact. Each
+  estimate has a documented low/high. When the user moves it, the same relative spread follows the
+  new value.
+- Why: inventing a ± on numbers Daniel measured himself would be fake precision in the other direction.
+
+### D-019 Season switch presets consumption
+- Date: 2026-12-04
+- Status: proposed
+- Decision: Summer/Winter switch sets consumption to the car's seasonal figure (5.7 / 6.5 for the
+  Passat); the slider stays free. Phase 2 tyre types (summer/studless/studded) can hang off the same switch.
+- Why: Daniel's consumption differs clearly by season.
+
+### D-020 Working name "Tripcost"
+- Date: 2026-12-04
+- Status: proposed
+- Decision: "Tripcost" as a working name in the UI only.
+- Why: needed something on screen. A real name (and domain/trademark check) is a business decision for Daniel.
+
+### D-021 Interim wear placeholder: 0.50 NOK/km parts + 0.3 labour hours per 1,000 km
+- Date: 2026-12-04
+- Status: proposed
+- Decision: until the wear study (D-013) delivers the component table, the Passat uses these two
+  placeholder values (0.89 NOK/km at the workshop rate, 0.50 DIY), labelled "Placeholder" everywhere
+  and bounded 0.5x to 2x in the range.
+- Why: the page must show a number for wear (D-003) and keep parts and labour separate (D-007). These
+  are stand-ins, not estimates, and are meant to be thrown away.
+
+### D-022 Tyre wear by tyre type deferred; assumptions get a register
+- Date: 2026-12-04
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-04 ("winter tires last less? something to implement in the future not
+  now. record your assumptions clearly and how to fix them in the future")
+- Decision: Phase 1 uses one tyre life for all sets. Different wear for summer/winter/studded tyres
+  is a Phase 2 feature. Every assumption is recorded in `docs/ASSUMPTIONS.md` with its impact and how
+  to replace it; data values cite their assumption id, enforced by `tests/assumptions.test.js`.
+- Why: keep Phase 1 small without hiding what is guessed.

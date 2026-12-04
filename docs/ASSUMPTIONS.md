@@ -1,0 +1,106 @@
+# Assumptions register
+
+Every number in the calculator that is NOT measured by Daniel or taken from an official source is
+listed here: what was assumed, why, how much it matters, and exactly how to replace it. The ids
+(`[A-01]` …) also appear in the `source.text` of the data value, and `tests/assumptions.test.js`
+fails if a data file cites an id that is missing here, or an Assumption/Placeholder value cites none.
+
+To fix one: change the value in the named file, set `source.kind` to `owner` (or `official`, with
+a link) when it is no longer a guess, set the status here to `resolved` with the date, and run
+`node --test`.
+
+| id | status |
+|---|---|
+| A-01 tyre life | open |
+| A-02 same tyre life in summer and winter | open, deferred to Phase 2 (D-022) |
+| A-03 insurance includes trafikkforsikringsavgift | open |
+| A-04 km per year | open |
+| A-05 depreciation | open |
+| A-06 other fixed costs | open |
+| A-07 wear placeholder | open, replaced by the wear study (D-013) |
+| A-08 national average fuel price | accepted limitation |
+| A-09 one consumption figure per season | accepted limitation |
+| A-10 tyre ageing not modelled | open, Phase 2 |
+
+---
+
+### A-01 Tyre life: 40,000 km per set (bounds 25,000–55,000)
+- **Where:** `data/cars/passat_b6_bkc.json` → `tyres.setLifeKm`
+- **Why assumed:** Daniel doesn't know how long a set lasts (2026-12-04). The price, 6,000 NOK per
+  set, is his confirmed figure.
+- **Impact:** tyres/km = 6,000 ÷ life → 0.15 NOK/km at 40,000 km, 0.24 at 25,000, 0.11 at 55,000.
+  Small next to fuel (~1.55 NOK/km), so low priority.
+- **How to fix:** at the next tyre change, note km fitted and km removed per set (tread at legal
+  minimum: 1.6 mm summer, 3 mm winter in Norway). Better still, record tread depth once a season
+  and extrapolate. Put the result in `setLifeKm` (kind `owner`).
+
+### A-02 Summer and winter sets assumed to last equally long
+- **Where:** same field; the model has one `setLifeKm` for all sets.
+- **Why assumed:** Daniel expects winter tyres (especially studded) to wear faster, but splitting by
+  tyre type is a Phase 2 feature (CLAUDE.md, confirmed as deferred in D-022).
+- **Impact:** if winter sets wear faster, the true tyre cost is higher in winter and lower in summer;
+  the yearly average is roughly right if 40,000 km is the average life.
+- **How to fix (Phase 2):** give each tyre type its own `setPrice`/`setLifeKm` under `tyres` and let the
+  season switch (D-019) pick the set: summer / piggfri / piggdekk. The model function
+  `tyresPerKm` stays the same; only the defaults change.
+
+### A-03 Insurance (8,000 NOK/yr) assumed to include trafikkforsikringsavgift
+- **Where:** `ownership.insurancePerYear`
+- **Why assumed:** in Norway the road-traffic insurance tax is collected together with the premium,
+  but Daniel hasn't confirmed his 8,000 includes it.
+- **Impact:** if it is NOT included, ownership cost is understated by that tax for the year.
+- **How to fix:** check the insurance invoice; if the tax is separate, add it to
+  `insurancePerYear` or as its own item.
+
+### A-04 Km per year: 13,500 (odometer data says ~12,600)
+- **Where:** `ownership.annualKm`
+- **Why assumed:** 13,500 is the figure in Daniel's Passat notes; the odometer span 163,000 km
+  (15 Feb 2025) → 185,060 km (15 Nov 2026) gives ~12,600 km/yr. Not yet resolved.
+- **Impact:** only the "including ownership" figure. 12,600 instead of 13,500 raises ownership/km by ~7%.
+- **How to fix:** Daniel picks one; or compute from the latest odometer reading each year.
+
+### A-05 Depreciation: 1,000 NOK/yr (bounds 0–3,000)
+- **Where:** `ownership.depreciationPerYear`
+- **Why assumed:** Daniel bought the car for 34,000 NOK, keeps it long term and asked for "very,
+  very little" depreciation. 1,000 NOK/yr is a placeholder in that spirit, not a market estimate.
+- **Impact:** small (0.07 NOK/km).
+- **How to fix:** compare current market value (finn.no listings of similar B6 1.9 TDI Variants by
+  year and km) with the purchase price and the scrap value; divide the expected loss by the years
+  you plan to keep the car.
+
+### A-06 Other fixed costs: 1,500 NOK/yr (bounds 1,000–3,000)
+- **Where:** `ownership.otherPerYear`
+- **Why assumed:** Daniel's rough estimate (2026-12-04) for EU-kontroll (every 2nd year), parking,
+  washing and the yearly rust spraying, not itemised. The bounds are Claude's: the lower end is below
+  his estimate, while the upper end allows for spray products and a more expensive EU-kontroll year.
+- **Impact:** small (0.11 NOK/km).
+- **How to fix:** log the real costs in the Passat project's `costs.csv` for a year and sum them.
+
+### A-07 Wear & maintenance: placeholder 0.50 NOK/km parts + 0.3 labour h per 1,000 km
+- **Where:** `wear.interim` (both fields)
+- **Why assumed:** the per-item wear estimate is a separate, larger task (D-006, D-013). Until it is
+  done these are stand-ins, labelled Placeholder in the UI (D-021). They are NOT an estimate.
+- **Impact:** large. At workshop rate it is 0.89 NOK/km, a third of the trip cost, and the main
+  reason the "likely" range is wide.
+- **How to fix:** the wear study fills `wear.items` with one row per job (parts cost, labour
+  hours, interval km, sources), using the Passat project's `service_log.csv` (see CLAUDE.md) for this car's actual
+  history. As soon as `items` is non-empty the model uses it and the placeholder disappears.
+
+### A-08 Fuel price is a national monthly average
+- **Where:** `data/countries/no.json` → `fuelPrice.diesel` (SSB table 09654, October 2026)
+- **Why:** the best official, citable figure; local and day-to-day prices differ by a few NOK.
+- **Impact:** the user can always set the pump price; the default only needs to be close.
+- **How to fix:** update monthly from SSB (next release 21 Dec 2026). Phase 2: fetch automatically.
+
+### A-09 One consumption figure per season
+- **Where:** `consumption.summer` / `consumption.winter` (Daniel's own: 5.7 / 6.5 L/100 km)
+- **Why:** speed, load, mountain driving and towing all change consumption; Phase 1 leaves that to
+  the slider.
+- **How to fix (later):** add presets or multipliers (towing, roof box, motorway vs mixed), each
+  with its own source. Roof box is already a Phase 2 item.
+
+### A-10 Tyre ageing not modelled
+- **Why:** rubber hardens with age, so a low-mileage set may need replacing on age, not tread.
+  With three sets in rotation, each set covers only part of the year's km.
+- **Impact:** if sets are retired on age, the real cost/km is higher than price ÷ km.
+- **How to fix (Phase 2):** tyre cost per km = price ÷ min(life km, max age × km per year on that set).

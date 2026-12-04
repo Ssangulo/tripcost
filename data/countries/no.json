@@ -1,0 +1,52 @@
+{
+  "_comment": "Country-level defaults. Every number has a source. kind = owner | official | assumption | placeholder | missing.",
+  "id": "no",
+  "currency": "NOK",
+  "locales": {
+    "en": "en-GB",
+    "nb": "nb-NO",
+    "es": "es-ES"
+  },
+  "fuelPrice": {
+    "diesel": {
+      "value": 27.26,
+      "unit": "NOK/L",
+      "source": {
+        "kind": "official",
+        "text": "SSB table 09654: average pump price incl. taxes, taxable diesel ('avgiftspliktig diesel'), October 2026. Published 19 Nov 2026; next update 21 Dec 2026. [A-08] National monthly average; local and day-to-day prices differ.",
+        "url": "https://www.ssb.no/statbank/table/09654",
+        "date": "2026-10"
+      }
+    },
+    "petrol95": {
+      "value": 25.67,
+      "unit": "NOK/L",
+      "source": {
+        "kind": "official",
+        "text": "SSB table 09654: average pump price incl. taxes, unleaded 95, October 2026. Published 19 Nov 2026.",
+        "url": "https://www.ssb.no/statbank/table/09654",
+        "date": "2026-10"
+      }
+    }
+  },
+  "labourRate": {
+    "workshop": {
+      "value": 1300,
+      "unit": "NOK/h",
+      "source": {
+        "kind": "owner",
+        "text": "Daniel: realistic independent-workshop hourly rate, Trøndelag.",
+        "date": "2026-12-04"
+      }
+    },
+    "diy": {
+      "value": 0,
+      "unit": "NOK/h",
+      "source": {
+        "kind": "owner",
+        "text": "DIY: own time counted as free unless you set a value (D-007).",
+        "date": "2026-12-04"
+      }
+    }
+  }
+}
