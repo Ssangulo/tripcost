@@ -521,13 +521,13 @@ Format of an entry:
 - Date: 2026-12-04
 - Status: confirmed
 - Confirmed: Daniel in chat, 2026-12-04: "Make a tick box whether you have AutoPASS or not when
-  planning the route for the user."
+  planning the route for the user." Then: "leave the box unticked by default. Make the choice have
+  memory. And use your logic for the ferry agreements."
 - Decision: the route planner (R3) shows one tick box, "I have an AutoPASS tag". Ticked:
   - tolls use the tag prices (the city table's agreement column, otherwise 20 % off, D-040);
   - ferries use the AutoPASS "with tag" price (`tag10`).
-  Changing it reprices every route without a new request (`reprice`, D-047). The prepaid ferry
-  agreements (30/40/50 %) are not part of this tick box. Proposed, not yet confirmed:
-  - the box starts unticked, which errs high, as elsewhere in the model;
-  - the choice is remembered between visits, like the other inputs;
-  - R3 decides whether to offer the ferry agreements as a separate optional choice.
+  Changing it reprices every route without a new request (`reprice`, D-047). The box starts
+  unticked, which errs high, as elsewhere in the model, and the choice is remembered between visits,
+  like the other inputs. The prepaid ferry agreements (30/40/50 %) are not part of this tick box;
+  whether to offer them as a separate optional choice is left to the R3 plan (Claude's call).
 - Why: the tag changes most toll and ferry prices, and the user knows whether they have one.
