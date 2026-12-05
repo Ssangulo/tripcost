@@ -87,8 +87,8 @@ The summary node's kind is the weakest of its inputs (D-079); its low/high come 
 | Phase | Content | Status |
 |---|---|---|
 | W0 | This plan, decisions D-066 to D-081, CLAUDE.md, BACKLOG B-07 | done 2026-12-05 |
-| W1 | Season removal + old-link compat; new source kinds; `wear.js`; sources registry + README block; reference-car item skeleton | this session |
-| W2 | UI: Car group, reference line, `combo.js`, "Use my own numbers" box, en/nb/es, DESIGN.md | this session |
+| W1 | Season removal + old-link compat; new source kinds; `wear.js`; sources registry + README block; reference-car item skeleton | done 2026-12-05 |
+| W2 | UI: Car group, reference line, `combo.js`, "Use my own numbers" box, en/nb/es, DESIGN.md | done 2026-12-05 (picker searches `data/catalogue/index.json`; until W3 builds it the picker says the list is not available yet) |
 | W3 | Catalogue: EEA check (stop condition), build script, `data/catalogue/`, `car.js`, tests; picker behind `?picker=1` | **blocked 2026-12-05**: the stop condition hit (see below); own session |
 | W4 | Reference-car wear study (skeleton of 14 items from the owner's log is in `data/cars/passat_b6_bkc.json`; W4 also settles the full item list, e.g. shock absorbers, wipers, and whether the cabin filter and battery are km or time items): VW intervals (cited edition), parts prices (dated retailer pages), workshop fixed prices → hours. Agents per item group (engine/service, brakes, driveline, electrical) | own session |
 | W5 | Archetype tables (fuel × size class from catalogue mass quantiles), tyre price + life per size class, mapping rule. **Picker goes public** | own session, an agent per archetype |
@@ -124,6 +124,18 @@ report if any of these holds:
 - the endpoint still fails;
 - there are no Norwegian rows;
 - make, commercial name, fuel, mass, cc or CO2 is missing.
+
+## Contracts left for W3/W5
+- `src/model/car.js` searches the index format above (`searchIndex`, `findEntry`, `yearsOf`), tested on
+  `tests/fixtures/catalogue-index.json`. W3 adds the per-make variant files and
+  `consumptionFor(variant, gap)`.
+- A picked car (`state.car` in `src/ui/app.js`, URL `car` + `yr`) changes only the labels today.
+  W5 turns it into figures: build a car object with the reference car's shape (consumption, tyres,
+  wear, `lengthM: null` → ferry class AP1), swap `nodes` with `defaultNodes(pickedCar, country)`,
+  call `ctl[k].setNode` like the old season switch did, and pass `getCar` to `createRoute` so
+  fuel and length follow the pick.
+- The route's From/To fields keep their own combobox (`route.js makeCombo`); `src/ui/combo.js` is
+  the generic copy. Merging them is optional, only if `tests/route-ui.test.js` stays green.
 
 ## Needs Daniel
 - Fill `cost_nok` in the Passat project's `service_log.csv` from receipts, and find the dealer

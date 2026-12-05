@@ -1,0 +1,13 @@
+{
+  "_comment": "Test fixture in the W3 index format, for search and picker tests only. The year ranges are made up for testing and are NOT data; the real index is built from the EEA dataset in CAR_PLAN W3.",
+  "source": { "ref": "eea-co2-cars", "retrieved": "2026-12-05" },
+  "columns": ["id", "make", "model", "fuels", "yearFrom", "yearTo", "makeFile"],
+  "rows": [
+    ["toyota-corolla", "Toyota", "Corolla", ["petrol"], 2010, 2024, "toyota.json"],
+    ["toyota-corolla-touring-sports", "Toyota", "Corolla Touring Sports", ["petrol"], 2019, 2024, "toyota.json"],
+    ["skoda-octavia", "Škoda", "Octavia", ["petrol", "diesel"], 2010, 2024, "skoda.json"],
+    ["volkswagen-golf", "Volkswagen", "Golf", ["petrol", "diesel"], 2010, 2024, "volkswagen.json"],
+    ["citroen-c3", "Citroën", "C3", ["petrol"], 2012, 2023, "citroen.json"],
+    ["kia-ceed", "Kia", "Ceed", ["petrol", "diesel"], 2012, 2024, "kia.json"]
+  ]
+}

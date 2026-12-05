@@ -47,7 +47,7 @@ export const PARAMS = [
   { key: 'tyreSetLifeKm', group: 'tyres', unit: 'km', min: 5000, max: 100000, step: 1000,
     def: (car) => car.tyres.setLifeKm },
   // Wear & maintenance
-  { key: 'diy', group: 'wear', type: 'bool', def: () => ex(false, 'Workshop rate by default (D-007).') },
+  { key: 'diy', group: 'car', type: 'bool', def: () => ex(false, 'Workshop rate by default (D-007).') },
   { key: 'workshopRate', group: 'wear', unit: 'money/h', min: 0, max: 2500, step: 10,
     def: (_car, country) => country.labourRate.workshop },
   { key: 'diyRate', group: 'wear', unit: 'money/h', min: 0, max: 1500, step: 10,

@@ -91,7 +91,8 @@ button { font: inherit; color: inherit; }
 }
 button.badge { cursor: pointer; transition: color var(--dur) var(--ease), background var(--dur) var(--ease); }
 button.badge:hover, button.badge[aria-expanded='true'] { color: var(--ink); background: var(--hover); }
-.badge[data-kind='assumption'], .badge[data-kind='placeholder'], .badge[data-kind='missing'] {
+.badge[data-kind='assumption'], .badge[data-kind='placeholder'], .badge[data-kind='missing'],
+.badge[data-kind='estimate'], .badge[data-kind='typical'] {
   background: transparent; border: 1px dashed var(--line-strong);
 }
 .badge[data-kind='custom'] { background: var(--ink); color: var(--on-ink); }
@@ -197,6 +198,61 @@ details.adv > summary::before {
 }
 details.adv[open] > summary::before { transform: rotate(45deg); }
 details.adv > summary:hover { color: var(--ink); }
+
+/* ---------- Car group (CAR_PLAN W2, DESIGN.md "Car group and own-numbers box") ---------- */
+.car-pick {
+  display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; column-gap: var(--s-3);
+  align-items: end; padding: var(--s-3) 0 var(--s-1);
+}
+.car-pick .ctl-label { display: block; margin-bottom: 6px; }
+.car-pick .combo-input { padding-right: 40px; text-overflow: ellipsis; }
+.car-pick .select:disabled { color: var(--faint); background: var(--sunken); cursor: default; }
+.car-basis { padding: var(--s-3) 0 var(--s-1); }
+.car-line { margin: 0; color: var(--muted); font-size: var(--fs-md); text-wrap: pretty; }
+.car-line strong { color: var(--ink); font-weight: 600; }
+.car-basis .ctl-hint { margin-top: 2px; max-width: 60ch; }
+
+/* ---------- "Use my own numbers" ----------
+   Closed, the summary carries the result bar's legend in miniature (swatch + rate per km), so the
+   box says what it holds without opening. Open, the groups' own headers show the same rates. */
+.ownbox { border-top: 1px solid var(--hairline); }
+.ownbox > summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center; column-gap: var(--s-4); row-gap: var(--s-2); padding: var(--s-6) 0 var(--s-5);
+}
+.ownbox > summary::-webkit-details-marker { display: none; }
+.ownbox-title {
+  font: 600 var(--fs-xl)/1.2 var(--display); display: flex; align-items: center; gap: 12px; white-space: nowrap;
+}
+.ownbox-title::before {
+  content: ''; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform var(--dur) var(--ease); flex: none;
+}
+.ownbox:not([open]) .ownbox-title::before { transform: rotate(-45deg); }
+.ownbox > summary:hover .ownbox-title { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.ownbox-legend {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-1) var(--s-4);
+  font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.ownbox-legend .lg { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ownbox-legend .lg-v { white-space: nowrap; }
+.ownbox-legend b { color: var(--ink); font-weight: 600; }
+.ownbox[open] .ownbox-legend { visibility: hidden; }
+.ownbox-changed {
+  font: 500 11.5px/1 var(--sans); padding: 4px 7px; border-radius: 5px; letter-spacing: 0.01em;
+  background: var(--ink); color: var(--on-ink); white-space: nowrap;
+}
+.ownbox-tools { display: flex; align-items: center; gap: var(--s-4); padding: 0 0 var(--s-3); }
+.ownbox-intro { margin: 0; flex: 1; color: var(--muted); font-size: var(--fs-sm); max-width: 52ch; }
+.ownbox-tools .ownbox-reset { flex: none; padding: 8px 14px; font-size: var(--fs-sm); }
+.ownbox-tools .ownbox-reset:disabled { opacity: 0.45; cursor: default; background: var(--sunken); }
+@media (max-width: 560px) {
+  .ownbox > summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .ownbox-legend { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+  .ownbox[open] .ownbox-legend { display: none; }
+  .car-pick { grid-template-columns: minmax(0, 1fr) 6.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ownbox-title::before { transition: none; } }
 
 /* ---------- Result panel: the pump display ---------- */
 .result {
@@ -354,17 +410,19 @@ dialog.share[open] { animation: share-in 180ms var(--ease-out); }
 .route .ctl-label { display: block; margin-bottom: 6px; }
 
 /* Shared field look: comboboxes, datetime, select. 44px tall, page surface, ink focus. */
-.route .combo-input, .route .route-time, .route .select {
+.route .combo-input, .route .route-time, .route .select, .car-pick .combo-input, .car-pick .select {
   width: 100%; height: 44px; margin: 0; padding: 0 12px;
   font: 400 var(--fs-md)/1.2 var(--sans); color: var(--ink);
   background: light-dark(#ffffff, #18191b); border: 1px solid var(--line); border-radius: 9px;
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
-.route .combo-input:hover, .route .route-time:hover, .route .select:hover { border-color: var(--line-strong); }
-.route .combo-input:focus, .route .route-time:focus, .route .select:focus {
+.route .combo-input:hover, .route .route-time:hover, .route .select:hover,
+.car-pick .combo-input:hover, .car-pick .select:hover:not(:disabled) { border-color: var(--line-strong); }
+.route .combo-input:focus, .route .route-time:focus, .route .select:focus,
+.car-pick .combo-input:focus, .car-pick .select:focus {
   outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink);
 }
-.route .combo-input::placeholder { color: var(--faint); opacity: 1; }
+.route .combo-input::placeholder, .car-pick .combo-input::placeholder { color: var(--faint); opacity: 1; }
 
 /* From / To: side by side with the swap between; stacked on phones (below) */
 .route-places {
@@ -435,7 +493,7 @@ dialog.share[open] { animation: share-in 180ms var(--ease-out); }
 
 .route-opts { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-2) var(--s-6); }
 .route-agree { flex: 1 1 220px; max-width: 300px; }
-.route .select {
+.route .select, .car-pick .select {
   appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 34px;
   background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
   background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;

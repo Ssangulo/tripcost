@@ -84,6 +84,28 @@ dark: selected 94, ferry 68, alternative 49, water 16, land 9 (≥ 18 L\* betwee
 stay apart under CVD). Marker text: ink on surface 16.4 / 13.6, muted 5.9 / 7.6. `--mk-surface`,
 `--mk-line`, `--mk-shadow` are marker-only tokens.
 
+## Car group and own-numbers box (CAR_PLAN W2, D-066 to D-077)
+Page chrome, like the route block: the pump panel stays the one bold element.
+- **Order:** Trip → Your car → Tolls, ferries & parking → "Use my own numbers". The car comes
+  before the figures it sets; the trip's extras stay next to the trip.
+- **Your car.** Behind `?picker=1` (D-076): make/model combobox (the route fields' look: 44 px,
+  page surface, ink focus; no pin mark) beside a narrow year select, disabled until a model is
+  picked. Under it one sentence says whose figures these are, the car in ink 600: "Figures for a
+  reference car: **diesel estate, 2006**" (built from i18n + `car.descriptor`, never `car.name`,
+  D-068), or "Your car: **Škoda Octavia, 2015**". A dashed note (the estimate vocabulary) says when
+  a picked car's own figures are not in yet. The DIY switch lives here: it is about the owner, not
+  a number.
+- **"Use my own numbers"** is a `<details>` with the group-title type and a chevron. Closed, its
+  summary carries the result bar's legend in miniature: the fuel, tyres and wear swatches with
+  their rate per km, so the box says what it holds and the colours keep meaning "feeds that
+  slice". Open, the legend hides (the groups' own headers carry the rates). The "{n} changed"
+  chip uses the ink "Changed" badge look; "Reset all" sits beside a one-line intro and is disabled
+  at zero. A link carrying own numbers opens the box (D-081).
+- **Ownership for a picked car** (D-077): the panel's amount is left out and the line asks for
+  insurance and depreciation instead; no number until both are entered.
+- **Badges:** `estimate` and `typical` are dashed like assumption; `published` is solid like
+  official; `owner` now reads "Owner's figure" (the reference car's owner, not the visitor).
+
 ## Tokens
 | role | light | dark |
 |---|---|---|
@@ -111,6 +133,9 @@ once the panel scrolls away.
 - v1 (2026-12-04): Inter + slate, white result card with shadow, numbered groups 01–06, middle-dot
   meta line, "fuel alone is…" note at the bottom, method + sources section on the page.
   Read as a generic SaaS calculator. Replaced by v2 above.
+- W2 (2026-12-05): car group and own-numbers box. Considered a number-plate frame for the car
+  name (road vernacular) but it competed with the pump panel and read as decoration; a plain
+  sentence with the name in ink won.
 - R3 (2026-12-05): route planner styled (map palette, markers, radio cards, tick box). Tried a
   graph-paper grid for the empty map: read as a chart, replaced by a faint dot grid. Hover-lift on
   cards left out (motion only answers an action).

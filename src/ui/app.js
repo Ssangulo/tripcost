@@ -3,11 +3,15 @@ import { PARAMS, PARAM, defaultNodes, wearNodes } from '../model/defaults.js';
 import { t, loadStrings, setLocale, money, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
 import { slider, toggle, stepper } from './controls.js';
-import { valuesFromQuery, writeValues } from './urlstate.js';
+import { valuesFromQuery, writeValues, changedKeys } from './urlstate.js';
+import { createCombo } from './combo.js';
+import { searchIndex, findEntry, yearsOf } from '../model/car.js';
 import { createRoute } from './route.js';
 import { ROUTE_KEYS } from './routeview.js';
 
-const CAR_URL = 'data/cars/passat_b6_bkc.json';
+const CAR_URL = 'data/cars/passat_b6_bkc.json'; // the reference car: never named in the UI (D-068)
+const CATALOGUE_URL = 'data/catalogue/index.json'; // built in CAR_PLAN W3
+const BOX_GROUPS = ['fuel', 'tyres', 'wear', 'ownership']; // inside "Use my own numbers" (D-066)
 const LANGS = ['en', 'nb', 'es'];
 const COMPONENTS = ['fuel', 'tyres', 'wear', 'extras']; // fixed order = fixed colour slots
 
@@ -19,7 +23,13 @@ const h = (tag, cls, text) => {
   return el;
 };
 
-const state = { lang: 'en', values: {}, theme: 'auto', currency: 'NOK', own: new Set() };
+const state = {
+  lang: 'en', values: {}, theme: 'auto', currency: 'NOK', own: new Set(),
+  picker: false, // the car picker is reachable with ?picker=1 until archetype tables exist (D-076)
+  car: null, // the user's picked car: { id, make, model, fuels, yearFrom, yearTo, year } (D-068)
+  carNote: null, // 'notFound' | 'loadError' for a shared car link that could not be resolved
+  boxOpen: false,
+};
 let car, country, nodes;
 const ctl = {}; // key -> control API
 
@@ -59,6 +69,9 @@ function readUrl() {
   const q = new URLSearchParams(location.search);
   nodes = defaultNodes(car, country);
   state.values = valuesFromQuery(q, PARAMS, nodes, car);
+  state.picker = q.get('picker') === '1';
+  // A link that carries own numbers opens the box, so the reader sees what was changed (D-081).
+  state.boxOpen = changedKeys(boxParams(), nodes, state.values).length > 0;
   for (const k of (q.get('own') || '').split(',')) if (ROUTE_KEYS.includes(k)) state.own.add(k);
 }
 
@@ -67,6 +80,8 @@ function stateQuery() {
   const q = new URLSearchParams();
   q.set('lang', state.lang);
   if (state.currency !== country.currency) q.set('cur', state.currency);
+  if (state.picker) q.set('picker', '1');
+  if (state.car) { q.set('car', state.car.id); q.set('yr', String(state.car.year)); }
   writeValues(q, PARAMS, nodes, state.values);
   if (route?.active()) {
     route.writeQuery(q);
@@ -87,6 +102,7 @@ async function init() {
   state.lang = pickLang();
   state.currency = pickCurrency();
   readUrl();
+  await readCarLink();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
   route = createRoute({ car, getValues: () => state.values, onFill, onChange: writeUrl });
   const q = new URLSearchParams(location.search);
@@ -127,6 +143,36 @@ function setCurrency(cur) {
   renderAll();
   writeUrl();
 }
+
+/* ---------------- car catalogue (CAR_PLAN W2/W3) ---------------- */
+
+let catalogue;
+/** The make/model index, fetched once, on first use (D-049 style). */
+const loadCatalogue = () => (catalogue ??= fetch(CATALOGUE_URL).then((r) => {
+  if (!r.ok) throw new Error(`catalogue ${r.status}`);
+  return r.json();
+}));
+
+/** A shared link's `car`/`yr`: resolved against the catalogue, else the reference car with a note. */
+async function readCarLink() {
+  const q = new URLSearchParams(location.search);
+  const id = q.get('car');
+  if (!state.picker || !id) return;
+  try {
+    const e = findEntry(await loadCatalogue(), id);
+    if (!e) { state.carNote = 'notFound'; return; }
+    const yr = Number(q.get('yr'));
+    state.car = { ...e, year: yr >= e.yearFrom && yr <= e.yearTo ? yr : e.yearTo };
+  } catch {
+    state.carNote = 'loadError';
+  }
+}
+
+const carSource = { async search(q) { return searchIndex(await loadCatalogue(), q); } };
+const carName = (c) => `${c.make} ${c.model}`;
+
+/** The inputs that live in "Use my own numbers". */
+const boxParams = () => PARAMS.filter((p) => BOX_GROUPS.includes(p.group));
 
 /* ---------------- header ---------------- */
 
@@ -184,14 +230,15 @@ function renderHeader() {
 
 /* ---------------- controls ---------------- */
 
-const GROUPS = [
-  { id: 'trip', comp: null },
-  { id: 'fuel', comp: 'fuel' },
-  { id: 'tyres', comp: 'tyres' },
-  { id: 'wear', comp: 'wear' },
-  { id: 'extras', comp: 'extras' },
-  { id: 'ownership', comp: null }, // not part of the trip bar (D-008)
-];
+const GROUPS = {
+  trip: { id: 'trip', comp: null },
+  car: { id: 'car', comp: null },
+  extras: { id: 'extras', comp: 'extras' },
+  fuel: { id: 'fuel', comp: 'fuel' },
+  tyres: { id: 'tyres', comp: 'tyres' },
+  wear: { id: 'wear', comp: 'wear' },
+  ownership: { id: 'ownership', comp: null }, // not part of the trip bar (D-008)
+};
 
 function onChange(key, value, { reset = false } = {}) {
   state.values[key] = value;
@@ -249,55 +296,170 @@ function makeControl(key) {
 
 const groupRate = {};
 
+let carCombo = null;
+
+/** One control group: heading (swatch, title, live rate), description, body. */
+function groupSection(g) {
+  const sec = h('section', 'group');
+  sec.dataset.group = g.id;
+  sec.setAttribute('aria-labelledby', `g-${g.id}`);
+  const head = h('div', 'group-head');
+  const title = h('h2', 'group-title');
+  title.id = `g-${g.id}`;
+  if (g.comp) {
+    const sw = h('span', 'swatch');
+    sw.style.setProperty('--c', `var(--c-${g.comp})`);
+    title.append(sw);
+  }
+  title.append(t(`group.${g.id}.title`));
+  const rate = h('span', 'group-rate');
+  groupRate[g.id] = rate;
+  head.append(title, h('span', 'spacer'), rate);
+  sec.append(head, h('p', 'group-desc', t(`group.${g.id}.desc`)));
+
+  const body = h('div', 'group-body');
+  const keys = PARAMS.filter((p) => p.group === g.id && !p.advanced).map((p) => p.key);
+
+  if (g.id === 'car') {
+    renderCar(body);
+  } else if (g.id === 'wear') {
+    const rates = h('div');
+    rates.id = 'wear-rates';
+    rates.append(makeControl('workshopRate').el, makeControl('diyRate').el);
+    body.append(rates);
+    body.append(makeControl('wearPartsPerKm').el);
+    const line = h('div', 'calc-line');
+    line.id = 'wear-line';
+    body.append(line);
+    const adv = document.createElement('details');
+    adv.className = 'adv';
+    adv.append(h('summary', null, t('advanced')));
+    adv.append(makeControl('wearLabourHoursPer1000Km').el);
+    body.append(adv);
+    if (wearNodes(car).status !== 'complete') body.append(h('p', 'note', t('wear.placeholder')));
+  } else {
+    const multi = ['extras', 'ownership', 'tyres'].includes(g.id);
+    if (multi) body.classList.add('two');
+    if (g.id === 'trip' && route) body.append(route.el); // persistent: survives every re-render (D-052)
+    for (const k of keys) body.append(makeControl(k).el);
+  }
+  sec.append(body);
+  return sec;
+}
+
+/** "Use my own numbers": the sliders behind the car's figures (D-066). */
+function ownBox() {
+  const box = document.createElement('details');
+  box.className = 'ownbox';
+  box.open = state.boxOpen;
+  box.addEventListener('toggle', () => { state.boxOpen = box.open; });
+  const sum = h('summary', 'ownbox-sum');
+  const title = h('span', 'ownbox-title', t('own.title'));
+  const legend = h('span', 'ownbox-legend');
+  legend.id = 'own-legend';
+  const changed = h('span', 'ownbox-changed');
+  changed.id = 'own-changed';
+  sum.append(title, legend, changed);
+  const tools = h('div', 'ownbox-tools');
+  const reset = h('button', 'btn ownbox-reset', t('own.resetAll'));
+  reset.type = 'button';
+  reset.id = 'own-reset';
+  reset.addEventListener('click', resetBox);
+  tools.append(h('p', 'ownbox-intro', t('own.intro')), reset);
+  box.append(sum, tools, ...BOX_GROUPS.map((id) => groupSection(GROUPS[id])));
+  return box;
+}
+
+/** Every input in the box back to its default. */
+function resetBox() {
+  for (const p of boxParams()) {
+    state.values[p.key] = nodes[p.key].value;
+    ctl[p.key]?.set(state.values[p.key]);
+  }
+  paintWearRate();
+  update();
+  writeUrl();
+}
+
+/** Car group: the picker (behind ?picker=1, D-076), which car the figures are for, the DIY switch. */
+function renderCar(body) {
+  carCombo?.destroy();
+  carCombo = null;
+  if (state.picker) {
+    const row = h('div', 'car-pick');
+    carCombo = createCombo({
+      id: 'car-q',
+      label: t('car.search.label'),
+      placeholder: t('car.search.placeholder'),
+      source: carSource,
+      option: (e) => ({ label: carName(e), sub: `${e.fuels.map((f) => t(`fuel.${f}`)).join(' / ')}, ${e.yearFrom}–${e.yearTo}` }),
+      onPick: (e) => { state.car = { ...e, year: e.yearTo }; carChanged(); $('#car-yr')?.focus(); },
+      onClear: () => { state.car = null; carChanged(); },
+      onFocus: () => { loadCatalogue().catch(() => {}); },
+      texts: {
+        noResults: t('car.noResults'), error: () => t('car.loadError'),
+        count: (n) => t('car.count', { n }), clear: t('car.clear'),
+      },
+    });
+    if (state.car) carCombo.setChosen(state.car);
+    const yf = h('div', 'car-year');
+    const yl = h('label', 'ctl-label', t('car.year'));
+    yl.htmlFor = 'car-yr';
+    const ys = h('select', 'select');
+    ys.id = 'car-yr';
+    ys.addEventListener('change', () => { state.car.year = Number(ys.value); carChanged(); });
+    yf.append(yl, ys);
+    row.append(carCombo.el, yf);
+    body.append(row);
+  }
+  const basis = h('div', 'car-basis');
+  basis.id = 'car-basis';
+  body.append(basis);
+  body.append(makeControl('diy').el);
+}
+
+/** The year list and the line saying which car the figures are for. */
+function paintCar() {
+  const ys = $('#car-yr');
+  if (ys) {
+    ys.innerHTML = '';
+    ys.disabled = !state.car;
+    if (!state.car) ys.append(h('option', null, '–')); // nothing to choose until a model is picked
+    for (const y of state.car ? yearsOf(state.car) : []) {
+      const o = h('option', null, String(y));
+      o.value = String(y);
+      o.selected = y === state.car.year;
+      ys.append(o);
+    }
+  }
+  const basis = $('#car-basis');
+  if (!basis) return;
+  basis.innerHTML = '';
+  const line = h('p', 'car-line');
+  if (state.car) {
+    line.append(t('car.yours.before'), h('strong', null, `${carName(state.car)}, ${state.car.year}`));
+    basis.append(line, h('p', 'note', t('car.pending')));
+  } else {
+    const d = car.descriptor;
+    line.append(t('car.ref.before'), h('strong', null, t('car.ref', { kind: t(`car.kind.${d.fuel}.${d.body}`), year: d.year })));
+    basis.append(line, h('p', 'ctl-hint', t(state.picker ? 'car.ref.pick' : 'car.ref.hint')));
+  }
+  if (state.carNote) basis.append(h('p', 'note', t(`car.${state.carNote}`)));
+}
+
+function carChanged() {
+  state.carNote = null;
+  paintCar();
+  update();
+  writeUrl();
+}
+
 function renderControls() {
   const root = $('#controls');
   root.innerHTML = '';
-  GROUPS.forEach((g) => {
-    const sec = h('section', 'group');
-    sec.setAttribute('aria-labelledby', `g-${g.id}`);
-    const head = h('div', 'group-head');
-    const title = h('h2', 'group-title');
-    title.id = `g-${g.id}`;
-    if (g.comp) {
-      const sw = h('span', 'swatch');
-      sw.style.setProperty('--c', `var(--c-${g.comp})`);
-      title.append(sw);
-    }
-    title.append(t(`group.${g.id}.title`));
-    const rate = h('span', 'group-rate');
-    groupRate[g.id] = rate;
-    head.append(title, h('span', 'spacer'), rate);
-    sec.append(head, h('p', 'group-desc', t(`group.${g.id}.desc`)));
-
-    const body = h('div', 'group-body');
-    const keys = PARAMS.filter((p) => p.group === g.id && !p.advanced).map((p) => p.key);
-
-    if (g.id === 'wear') {
-      body.append(makeControl('diy').el);
-      const rates = h('div');
-      rates.id = 'wear-rates';
-      rates.append(makeControl('workshopRate').el, makeControl('diyRate').el);
-      body.append(rates);
-      body.append(makeControl('wearPartsPerKm').el);
-      const line = h('div', 'calc-line');
-      line.id = 'wear-line';
-      body.append(line);
-      const adv = document.createElement('details');
-      adv.className = 'adv';
-      adv.append(h('summary', null, t('advanced')));
-      adv.append(makeControl('wearLabourHoursPer1000Km').el);
-      body.append(adv);
-      if (wearNodes(car).status !== 'complete') body.append(h('p', 'note', t('wear.placeholder')));
-      paintWearRate();
-    } else {
-      const multi = ['extras', 'ownership', 'tyres'].includes(g.id);
-      if (multi) body.classList.add('two');
-      if (g.id === 'trip' && route) body.append(route.el); // persistent: survives every re-render (D-052)
-      for (const k of keys) body.append(makeControl(k).el);
-    }
-    sec.append(body);
-    root.append(sec);
-  });
+  root.append(groupSection(GROUPS.trip), groupSection(GROUPS.car), groupSection(GROUPS.extras), ownBox());
+  paintCar();
+  paintWearRate();
   paintRouteHints();
 }
 
@@ -375,6 +537,7 @@ function share() {
   if (r.people > 1) text += t('share.perPerson', { n: r.people, pp: money(r.perPerson.marginal) });
   const dir = t(state.values.roundTrip ? 'result.return' : 'result.oneWay');
   const meta = [`${km} ${dir}`];
+  if (state.car) meta.unshift(`${carName(state.car)} ${state.car.year}`); // the user's own pick (D-068)
   const via = route?.title();
   if (via) meta.unshift(via.length > 48 ? `${via.slice(0, 47)}…` : via);
   if (r.people > 1) meta.push(t('card.each', { pp: money(r.perPerson.marginal), n: r.people }));
@@ -447,9 +610,34 @@ function update() {
   renderBar(r);
   renderReceipt(r);
 
-  // Ownership: beside, never mixed in (D-008)
-  $('#own-amt').textContent = money(r.total);
-  $('#own-note').textContent = t('result.withOwnership.note', { own: money(r.ownership), km: `${num(v.annualKm)} km` });
+  // Ownership: beside, never mixed in (D-008). A picked car has no sourced insurance or
+  // depreciation, so the figure waits until the user enters both (D-077).
+  const ownKnown = !state.car || changedKeys([PARAM.insurancePerYear, PARAM.depreciationPerYear], nodes, v).length === 2;
+  $('#own-amt').hidden = !ownKnown;
+  $('#own-amt').textContent = ownKnown ? money(r.total) : '';
+  $('#own-note').textContent = ownKnown
+    ? t('result.withOwnership.note', { own: money(r.ownership), km: `${num(v.annualKm)} km` })
+    : t('result.withOwnership.missing');
+
+  // "Use my own numbers": the closed box still shows what it holds, as the bar's own legend.
+  const legend = $('#own-legend');
+  if (legend) {
+    legend.innerHTML = '';
+    for (const c of ['fuel', 'tyres', 'wear']) {
+      const item = h('span', 'lg');
+      const sw = h('span', 'swatch');
+      sw.style.setProperty('--c', `var(--c-${c})`);
+      const val = h('span', 'lg-v');
+      val.append(h('b', 'num', pk(r.perKm[c])), '/km');
+      item.append(sw, h('span', 'sr-only', `${t(`comp.${c}`)} `), val);
+      legend.append(item);
+    }
+  }
+  const n = changedKeys(boxParams(), nodes, v).length;
+  const ch = $('#own-changed');
+  if (ch) { ch.hidden = n === 0; ch.textContent = t('own.changed', { n }); }
+  const rb = $('#own-reset');
+  if (rb) rb.disabled = n === 0;
 
   // Mini bar (mobile)
   const mini = $('#mini');

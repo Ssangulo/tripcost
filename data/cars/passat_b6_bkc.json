@@ -4,6 +4,12 @@
   "name": "VW Passat B6 Variant 1.9 TDI (BKC), 2006",
   "country": "no",
   "fuel": "diesel",
+  "descriptor": {
+    "_comment": "How the interface describes this car without naming it (D-068): i18n keys car.kind.<fuel>.<body> + year.",
+    "fuel": "diesel",
+    "body": "estate",
+    "year": 2006
+  },
   "lengthM": {
     "value": 4.774,
     "low": 4.774,
