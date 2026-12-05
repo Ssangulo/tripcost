@@ -1063,6 +1063,22 @@
       "status": "not used",
       "usedFor": "looked at: OE wiper set number 3C1998002 (475/600 mm, Passat Variant from 2006), MSRP 42 USD; set aside, no NOK price",
       "files": []
+    },
+    {
+      "id": "vegvesen-kjoretoy-api",
+      "title": "API for tekniske kjøretøyopplysninger (single lookup by plate)",
+      "publisher": "Statens vegvesen",
+      "url": "https://www.vegvesen.no/kjoretoy/kjop-og-salg/kjoretoyopplysninger/api-er-for-tekniske-kjoretoyopplysninger/api-for-tekniske-kjoretoyopplysninger/",
+      "licence": "API key per user; terms for use on a public site asked by email (D-091)",
+      "licenceUrl": "https://www.vegvesen.no/kjoretoy/kjop-og-salg/kjoretoyopplysninger/om-utlevering-av-kjoretoyopplysninger/",
+      "attribution": "Statens vegvesen",
+      "retrieved": "2026-12-05",
+      "status": "planned",
+      "usedFor": "plate lookup (Norway): make, model, year, engine, fuel, official consumption/CO2, kerb mass, length, tyre size; through proxy/",
+      "files": [
+        "proxy/trim.js",
+        "proxy/worker.js"
+      ]
     }
   ]
 }

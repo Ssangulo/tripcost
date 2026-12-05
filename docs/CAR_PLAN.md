@@ -239,7 +239,16 @@ proxy.
 - CORS allows only the live site; a simple per-IP rate limit; no logging and no storage.
 - Tests use one recorded response with the plate and VIN removed.
 
-**Before any code (Daniel):**
+**Checked 2026-12-05** (API description and OpenAPI spec at `akfell-datautlevering.atlas.vegvesen.no`):
+- The key goes in the header `SVV-Authorization: Apikey <key>`; the limit is 50,000 lookups per key per day.
+- The reply holds official consumption and CO₂ (`forbrukBlandetKjoring`, `co2BlandetKjoring`) and
+  the test method (`malemetode`, NEDC/WLTP). It also holds engine code, cc, kW, fuel, kerb mass,
+  length, tyre size, used-import flag and first-registration dates.
+- The API sends no CORS headers, so a browser cannot call it: the proxy is needed.
+- **Built:** `proxy/` (Worker + `trim.js`; the Cloudflare dry-run build passes),
+  `tests/plate-proxy.test.js`, `scripts/plate-check.mjs`. Not deployed.
+
+**Before going live (Daniel):**
 1. Order an API key on vegvesen.no with BankID (free for private persons).
 2. Email api-kjoretoy@vegvesen.no. Ask whether a free, public, non-commercial site may let users
    look up a plate through our proxy, showing the result without storing or republishing it.
@@ -249,12 +258,12 @@ proxy.
 
 If Vegvesen says no, drop this plan; the EU-list search stands.
 
-**Build (one session, after the yes and the key):**
-1. Read the API's Swagger spec once: field names and the auth header.
-2. Worker plus a fixture test.
+**Remaining build (after the yes):**
+1. Deploy (`proxy/README.md`).
+2. One real lookup on the reference car to confirm the trimmed fields.
 3. Plate field in `src/ui/app.js` plus en/nb/es texts.
 4. Map the fields into a car object (CAR_PLAN "Contracts left for W3/W5").
-5. Add a registry entry (D-078).
+5. Set the registry entry `vegvesen-kjoretoy-api` to "used" (D-078).
 
 **Depends on W5 for wear.** Until the archetype tables exist, a plate lookup can drive fuel,
 length and the label. Wear stays behind `?picker=1` (D-076).
