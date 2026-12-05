@@ -90,7 +90,7 @@ The summary node's kind is the weakest of its inputs (D-079); its low/high come 
 | W1 | Season removal + old-link compat; new source kinds; `wear.js`; sources registry + README block; reference-car item skeleton | done 2026-12-05 |
 | W2 | UI: Car group, reference line, `combo.js`, "Use my own numbers" box, en/nb/es, DESIGN.md | done 2026-12-05 (picker searches `data/catalogue/index.json`; until W3 builds it the picker says the list is not available yet) |
 | W3 | Catalogue: EEA check (stop condition), build script, `data/catalogue/`, `car.js`, tests; picker behind `?picker=1` | **blocked 2026-12-05**: the stop condition hit (see below); own session |
-| W4 | Reference-car wear study (skeleton of 14 items from the owner's log is in `data/cars/passat_b6_bkc.json`; W4 also settles the full item list, e.g. shock absorbers, wipers, and whether the cabin filter and battery are km or time items): VW intervals (cited edition), parts prices (dated retailer pages), workshop fixed prices → hours. Agents per item group (engine/service, brakes, driveline, electrical) | own session |
+| W4 | Reference-car wear study: 17 items + 6 not counted, VW-based intervals, Thansen/Prisradar parts prices, published labour times at 1,300 NOK/h (D-082 to D-090) | **done 2026-12-05**, see below |
 | W5 | Archetype tables (fuel × size class from catalogue mass quantiles), tyre price + life per size class, mapping rule. **Picker goes public** | own session, an agent per archetype |
 | W6 | Repairs allowance by age/km (ownership), odometer default (SSB km by age) | own session, after permission replies |
 | W7 | Release: METHODS, ASSUMPTIONS, README, browser checks (en/nb/es, light/dark, phone) | own session |
@@ -162,12 +162,49 @@ report if any of these holds:
 - The route's From/To fields keep their own combobox (`route.js makeCombo`); `src/ui/combo.js` is
   the generic copy. Merging them is optional, only if `tests/route-ui.test.js` stays green.
 
+## Result of W4 (2026-12-05)
+- **Item list** (D-086):
+  - km items (14): oil service; fuel, air and cabin filters; timing-belt kit + water pump;
+    serpentine belt + tensioner; glow plugs; front pads; front discs; rear pads; rear discs;
+    clutch + dual-mass flywheel; front shocks; rear shocks.
+  - Time items (3): brake fluid, battery, wiper blades.
+  - Not counted (6):
+    - coolant (no change interval, only a check);
+    - gearbox oil (0A4: level check only);
+    - calipers and guide pins (repairs, W6);
+    - bulbs;
+    - A/C service (the A/C is dead).
+- **Agents:** four ran in parallel, one per group (engine service, brakes, driveline/chassis,
+  electrical/body). Each wrote a JSON draft with notes; drafts are not kept in the repo.
+  - Every price, plus the Gates and LuK figures, was checked again on the live page or PDF before
+    merging.
+  - Five bounds were dropped because the cited part did not fit this car, was a smaller job, or
+    was a temporary price:
+    - shocks' low bound, front and rear;
+    - serpentine belt's low bound;
+    - budget oil;
+    - brake fluid's campaign price.
+- **Labour:**
+  - No Norwegian chain publishes a rate or open fixed prices (Mekonomen, Snap Drive, Vianor and
+    Autoexperten checked), so D-073's method could not run.
+  - Daniel set 1,300 NOK/h as a general estimate (D-090, A-30). Hours come from published
+    workshop times instead.
+- **Result:** wear 0.57 NOK/km at 1,300 NOK/h (0.25 parts + 0.24 h per 1,000 km), against the
+  0.89 placeholder; DIY 0.25.
+  - Time items add about 2,390 NOK/yr to ownership.
+  - Default 500 km trip: 1,189 NOK (was 1,351).
+- **Open:**
+  - No VW original price could be cited, so no part has a high bound (A-31).
+  - Shock prices exclude top mounts.
+  - Cabin filter and oil are counted per km although the time limit comes first at 13,500 km/yr
+    (A-32).
+  - Wiper life uses the 9-month middle of 6–12 months.
+
 ## Needs Daniel
-- Fill `cost_nok` in the Passat project's `service_log.csv` from receipts, and find the dealer
-  invoice for the timing-belt interval (W4).
+- Optional: fill `cost_nok` in the Passat project's `service_log.csv` from receipts; your own figures
+  would replace the published ones (kind owner, A-31).
 - Email DTU (TERESA) and Statens vegvesen (V712) asking permission to reuse their per-km vehicle
   cost tables (W6).
-- Decide in W4: oil interval, VW's 15,000 km or your own 7,000–11,000 km.
 - Decide in W6: convert Argonne's USD figures, or wait for TERESA/V712.
 - Decide in W5:
   - Should SUVs be detected by mass only, or by Wikidata body type?

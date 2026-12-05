@@ -187,6 +187,7 @@ button.badge:hover, button.badge[aria-expanded='true'] { color: var(--ink); back
 }
 .calc-line { font-size: var(--fs-sm); color: var(--muted); padding-top: var(--s-2); font-variant-numeric: tabular-nums; }
 .calc-line b { color: var(--ink); font-weight: 600; }
+.group-body.two > .calc-line { grid-column: 1 / -1; }
 details.adv > summary {
   cursor: pointer; font-size: var(--fs-sm); color: var(--faint); padding: var(--s-2) 0; width: max-content;
   list-style: none; display: flex; align-items: center; gap: 6px;

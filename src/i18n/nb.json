@@ -43,7 +43,7 @@
   "param.annualKm": "Kilometer per år",
   "wear.placeholder": "Plassholder. Et slitasjeestimat del for del for denne bilen er neste steg. Til da er disse verdiene grove stedfortredere, ikke et estimat.",
   "wear.rateLine": "{rate} per km ved {labour} per time",
-  "own.serviceLine": "Inkluderer {amount} i året for service som forfaller etter tid (bremsevæske, kjølevæske, batteri, vindusviskere).",
+  "own.serviceLine": "Inkluderer {amount} i året for service som forfaller etter tid (bremsevæske, batteri, vindusviskere).",
   "advanced": "Avansert",
   "kind.owner": "Eierens tall",
   "kind.official": "Offisiell",

@@ -43,7 +43,7 @@
   "param.annualKm": "Kilómetros al año",
   "wear.placeholder": "Valor provisional. El siguiente paso es estimar el desgaste pieza a pieza para este coche. Hasta entonces, estos valores son aproximaciones, no una estimación.",
   "wear.rateLine": "{rate} por km a {labour} por hora",
-  "own.serviceLine": "Incluye {amount} al año de mantenimiento que vence por tiempo (líquido de frenos, refrigerante, batería, escobillas).",
+  "own.serviceLine": "Incluye {amount} al año de mantenimiento que vence por tiempo (líquido de frenos, batería, escobillas).",
   "advanced": "Avanzado",
   "kind.owner": "Dato del dueño",
   "kind.official": "Oficial",

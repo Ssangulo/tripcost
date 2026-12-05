@@ -45,6 +45,26 @@ A summed value takes the weakest source kind of its inputs (owner, official, pub
 typical, assumption, placeholder, missing: D-079). Its low end pairs every low price and hour
 count with the longest interval, its high end the reverse.
 
+### Where a table's values come from (D-086, D-087, D-090; reference car: CAR_PLAN W4)
+
+- **Interval:** VW's schedule for the engine and model year, as restated by a dated source (a
+  Gates interval table, Haynes' maintenance plan, a published VW interval list). The value is
+  cited; the text is never copied.
+- **Life of parts that wear out** (pads, discs, clutch + dual-mass flywheel, shock absorbers,
+  glow plugs, serpentine belt, battery, wiper blades): VW gives none. The value is the middle of
+  the ranges published by at least two parts makers or motoring bodies; low/high are the outer
+  ends. Kind `estimate`.
+- **Parts:** a mid-range brand at a Norwegian web shop, incl. VAT, for this exact car type
+  (D-083). The low bound is a budget brand when one could be cited; the high bound would be the
+  VW original part. Fluids are counted per litre used (oil 4.3 L, brake fluid 1.15 L), not per can.
+- **Labour hours:** published workshop times for the job on this or a closely related car,
+  value = the mean of the sources' midpoints, bounds = their spread (±25 % when there is one
+  source). Kind `estimate`. The rate they are priced at is the user's labour rate, by default
+  1,300 NOK/h, a general Norwegian estimate (A-30). A disc item's hours are only the time added on
+  top of the pad job, so a disc change (which always includes pads) is not counted twice.
+- **Not counted:** jobs left out on purpose are listed in `wear.notCounted` with the reason
+  (lifetime fills, repairs, negligible items).
+
 ## Consumption (D-067)
 
 One figure per car. The reference car's is the owner's summer and winter figures weighted by the

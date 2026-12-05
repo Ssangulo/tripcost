@@ -49,9 +49,9 @@ Treat that folder as read-only from this project; copy figures into `data/` with
     Check a route's prices by eye: `node scripts/route-receipt.mjs <fixture-id> --at=2026-12-11T07:30 [--trace]`.
     Tests never touch the network; fixtures are re-recorded by hand (`scripts/record-*.mjs`, 1 req/1.5 s).
   - **Car picker + wear study** (D-013, D-066 to D-081): plan in `docs/CAR_PLAN.md`, phases W0–W7.
-    W0–W2 done (picker UI behind `?picker=1`, box, registry, table skeleton); W3 (EEA catalogue) blocked
-    by EEA outage 2026-12-05, retry when `https://discodata.eea.europa.eu/` answers 200; then W4–W7.
-    Reference-car table = `data/cars/passat_b6_bkc.json` → `wear.items` (partial until W4).
+    W0–W2 and W4 done (W4: reference-car table complete, 17 items, wear 0.57 kr/km; CAR_PLAN "Result of W4").
+    W3 (EEA catalogue) blocked by EEA outage 2026-12-05, retry when `https://discodata.eea.europa.eu/`
+    answers 200; then W5–W7. Reference-car table = `data/cars/passat_b6_bkc.json` → `wear.items`.
     Browser checks: playwright-core (not in the repo) driving `~/.cache/ms-playwright/chromium-1134`
     with `--no-sandbox --disable-gpu --disable-dev-shm-usage`, `waitUntil: 'domcontentloaded'`.
 

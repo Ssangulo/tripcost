@@ -45,6 +45,5 @@ Folded into B-07 (2026-12-05): the reference-car table is phase W4 of `docs/CAR_
 ## B-07 Car picker and wear study (D-066 to D-081)
 Full plan, research and phases W0–W7: `docs/CAR_PLAN.md`. Make/model/year picker with sourced
 consumption, wear and tyres; archetype tables for cars without their own table; repairs and
-time-only service on the ownership side. Waiting on Daniel: receipt costs in the Passat
-`service_log.csv`, the timing-belt invoice, permission emails to DTU (TERESA) and Statens vegvesen
-(V712).
+time-only service on the ownership side. W4 (reference-car table) done 2026-12-05. Waiting on Daniel: permission emails to DTU (TERESA) and
+Statens vegvesen (V712). Optional: receipt costs in the Passat `service_log.csv`.
