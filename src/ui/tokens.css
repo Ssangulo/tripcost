@@ -54,6 +54,31 @@
   --p-wear:   #00a888;
   --p-extras: #d28e05;
 
+  /* Map (R3, D-031). Hex light-dark() pairs ONLY: src/ui/mapstyle.js mirrors them (a test parses
+     this block). A quiet grey base that sits with the page; the selected route is the only ink
+     line, alternatives a mid grey, ferry legs a muted slate blue. Contrast in DESIGN.md. */
+  --map-bg:            light-dark(#eceef1, #18191c);
+  --map-water:         light-dark(#cbd5df, #1d2835);
+  --map-park:          light-dark(#e2e7e1, #1a1e1b);
+  --map-wood:          light-dark(#dbe1da, #1b201c);
+  --map-building:      light-dark(#e1e3e8, #202125);
+  --map-boundary:      light-dark(#b9bbc6, #4a4f57);
+  --map-road-minor:    light-dark(#fafbfc, #232529);
+  --map-road-major:    light-dark(#ffffff, #2b2e33);
+  --map-road-motorway: light-dark(#ffffff, #363a41);
+  --map-road-casing:   light-dark(#d6d8df, #111113);
+  --map-label:         light-dark(#60646c, #8e929b);
+  --map-label-halo:    light-dark(#eceef1, #18191c);
+  --map-route-alt:     light-dark(#878a94, #6f747d);
+  --map-route-sel:     light-dark(#1c2024, #edeef0);
+  --map-route-casing:  light-dark(#ffffff, #111113);
+  --map-ferry:         light-dark(#3e5f80, #8fa9c4);
+
+  /* Map markers (HTML, map.js): page surface + ink, tolls keep the extras swatch */
+  --mk-surface: light-dark(#ffffff, #212327);
+  --mk-line:    light-dark(rgb(28 32 36 / 0.14), rgb(255 255 255 / 0.14));
+  --mk-shadow:  0 1px 2px rgb(0 0 0 / 0.16), 0 2px 8px rgb(0 0 0 / 0.12);
+
   /* Type: Barlow for text, Barlow Semi Condensed for figures that must read from afar */
   --sans: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;

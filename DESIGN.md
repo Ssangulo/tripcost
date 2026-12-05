@@ -35,6 +35,55 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
 - **Currency** (D-026): NOK/EUR sits beside the language switch. Codes, not symbols, because "kr" is
   also SEK/DKK. The panel states the rate and its date whenever EUR is shown.
 
+## Route planner (R3)
+Markup + class contract: `docs/ROUTE_PLAN.md` "Phase R3 plan". Styles: the "Route planner (R3)"
+section of `app.css`. The pump panel stays the one bold element; the route block is page chrome.
+- **Map = the page, flattened.** A quiet grey base one step darker than the page, water a muted
+  grey-blue, parks and woods barely tinted. Ordered by lightness so every route class survives any
+  colour-vision deficiency: selected route (ink, white casing) > ferry legs (slate blue, dashed) >
+  alternatives (mid grey) > water > land. No hue for roads; colour on the map is data only.
+- **Markers are the receipt in miniature.** Toll pills: page surface, extras swatch, Barlow 600
+  tabular price. Uncertain = dashed outline and muted text (the badge vocabulary); charged 0 (hour
+  rule, free) = faded. Ferries: same pill with a ferry glyph. "Possible toll" = small dashed "?" disc.
+  From/To pins are the only round solid marks: hollow ink ring = From, filled ink dot = To; the
+  same marks sit inside the From/To fields, so field and pin read as one thing. 44 px drag grip.
+- **Fields.** 44 px, white (dark: `#18191b`) on the page, 9 px radius like the segmented controls,
+  ink border + ring on focus. From/To side by side with the swap (⇄) between; under 560 px stacked
+  with the swap (⇅) at the right. Tick box = the switch's language (ink when on), 44 px row.
+- **Route cards** are radio cards: hairline border, selected = 2 px ink border on the white surface
+  with a filled radio mark. Total in Barlow Semi Condensed 22 px tabular, top right; muted while
+  times are refining. Tolls/Ferries sums carry the extras swatch (they feed that slice). The
+  selected card lists its items as a receipt: time, name, tag, dotted leader, price on the right.
+- **Tags** (D-050): the receipt's dashed tag redrawn for the page; "price unknown" a step stronger
+  (ink text), because that number is left out of the sum.
+- **Messages** use no colour: info = sunken fill; warn = dashed border + "!" ring; error = solid
+  border + filled "!" disc.
+- **Map box.** 340 px (260 px under 960 px), 10 px radius. Before a route: the bare base with a faint
+  dot grid and one line of direction. Phones get an expand button; full screen is a fixed overlay
+  that clears the safe areas and locks page scroll. MapLibre's attribution is one small quiet line
+  (D-034), its controls redrawn on the marker surface.
+- **Receipt sub-rows** (D-062): Tolls / Ferries / Parking indented under extras, smaller and muted,
+  no swatch. **"From route" badge:** solid outline, ink text (computed, not a default).
+
+| map token | light | dark | contrast against |
+|---|---|---|---|
+| `--map-bg` | `#eceef1` | `#18191c` | |
+| `--map-water` | `#cbd5df` | `#1d2835` | bg 1.28 / 1.18 (texture, not information) |
+| `--map-park` / `--map-wood` | `#e2e7e1` / `#dbe1da` | `#1a1e1b` / `#1b201c` | |
+| `--map-building` / `--map-boundary` | `#e1e3e8` / `#b9bbc6` | `#202125` / `#4a4f57` | |
+| `--map-road-minor` / `-major` / `-motorway` | `#fafbfc` / `#ffffff` / `#ffffff` | `#232529` / `#2b2e33` / `#363a41` | |
+| `--map-road-casing` | `#d6d8df` | `#111113` | |
+| `--map-label` / `--map-label-halo` | `#60646c` / `#eceef1` | `#8e929b` / `#18191c` | bg 5.1 / 5.6 |
+| `--map-route-sel` | `#1c2024` | `#edeef0` | bg 14.1 / 15.1; alt 4.8 / 4.1 |
+| `--map-route-alt` | `#878a94` | `#6f747d` | bg 3.0 / 3.7; white road 3.5 |
+| `--map-route-casing` | `#ffffff` | `#111113` | |
+| `--map-ferry` | `#3e5f80` | `#8fa9c4` | water 4.5 / 6.1; bg 5.7 / 7.2 |
+
+CIE L\* of the route classes, light: selected 12, ferry 39, alternative 58, water 85, land 94;
+dark: selected 94, ferry 68, alternative 49, water 16, land 9 (≥ 18 L\* between classes, so they
+stay apart under CVD). Marker text: ink on surface 16.4 / 13.6, muted 5.9 / 7.6. `--mk-surface`,
+`--mk-line`, `--mk-shadow` are marker-only tokens.
+
 ## Tokens
 | role | light | dark |
 |---|---|---|
@@ -62,3 +111,6 @@ once the panel scrolls away.
 - v1 (2026-12-04): Inter + slate, white result card with shadow, numbered groups 01–06, middle-dot
   meta line, "fuel alone is…" note at the bottom, method + sources section on the page.
   Read as a generic SaaS calculator. Replaced by v2 above.
+- R3 (2026-12-05): route planner styled (map palette, markers, radio cards, tick box). Tried a
+  graph-paper grid for the empty map: read as a chart, replaced by a faint dot grid. Hover-lift on
+  cards left out (motion only answers an action).
