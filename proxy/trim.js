@@ -44,7 +44,7 @@ export function trimVehicle(reply) {
     euroClass: code(td.miljodata?.euroKlasse),
     kerbMassKg: num(td.vekter?.egenvekt),
     lengthMm: num(td.dimensjoner?.lengde),
-    tyre: axle?.dekkdimensjon ?? null,
+    tyre: axle?.dekkdimensjon?.trim() || null,
     consumption,
     source: { ref: 'vegvesen-kjoretoy-api' },
   };

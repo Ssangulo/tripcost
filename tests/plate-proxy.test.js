@@ -26,7 +26,7 @@ const reply = {
           karosseriOgLasteplan: { karosseritype: kv('AC', 'Stasjonsvogn') },
           vekter: { egenvekt: 1540 },
           dimensjoner: { lengde: 4774 },
-          dekkOgFelg: { akselDekkOgFelgKombinasjon: [{ akselDekkOgFelg: [{ dekkdimensjon: '215/55R16' }] }] },
+          dekkOgFelg: { akselDekkOgFelgKombinasjon: [{ akselDekkOgFelg: [{ dekkdimensjon: '215/55R16 ' }] }] },
         },
       },
     },
