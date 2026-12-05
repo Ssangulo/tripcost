@@ -276,6 +276,36 @@
       "status": "not used",
       "usedFor": "nothing: terms conflict with CC BY redistribution (EVs are a later phase, D-070)",
       "files": []
+    },
+    {
+      "id": "verkstedtjenester-rates",
+      "title": "Bilreparasjon pris 2026: Hva koster det å reparere bilen?",
+      "publisher": "Verkstedtjenester.no",
+      "url": "https://www.verkstedtjenester.no/blogg/bilreparasjon-pris",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.verkstedtjenester.no/",
+      "attribution": "Verkstedtjenester.no",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "workshop hourly rate bounds (900–1,500 NOK/h incl. VAT, published 28 Sep 2026)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "fleeti-rates",
+      "title": "Hva koster bilreparasjon? Priser 2026",
+      "publisher": "Fleeti",
+      "url": "https://www.fleeti.no/pris/reparasjon",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.fleeti.no/",
+      "attribution": "Fleeti",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "workshop hourly rate bounds (1,000–1,800 NOK/h incl. VAT, 2026)",
+      "files": [
+        "data/countries/no.json"
+      ]
     }
   ]
 }

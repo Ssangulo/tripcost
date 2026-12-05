@@ -37,6 +37,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-24 the free routing server can be down | accepted limitation, route planner (D-030, D-044) |
 | A-28 one year-round consumption figure for the reference car | open (D-067) |
 | A-29 reference-car intervals from the owner's service log | open, replaced in CAR_PLAN W4 |
+| A-30 one general Norwegian workshop rate | open (D-090) |
 
 ---
 
@@ -328,3 +329,15 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **How to fix:** CAR_PLAN phase W4 cites VW's service schedule (edition and page) for each interval,
   and the dealer invoice for the timing belt; Daniel decides whether the oil interval follows VW or
   his own 7,000–11,000 km.
+
+### A-30 Workshop labour rate: 1,300 NOK/h for all of Norway (bounds 900–1,800)
+- **Where:** `data/countries/no.json` → `labourRate.workshop`
+- **Why assumed:** Daniel's general rule (D-090). No Norwegian workshop chain publishes its hourly
+  rate (checked 2026-12-05). Two published price guides give the spread, both incl. VAT: 900–1,500
+  NOK/h for most workshops (verkstedtjenester.no, 28 Sep 2026) and 1,000–1,800 NOK/h (fleeti.no,
+  2026). Brand workshops and big cities sit at the top; the rate differs by region.
+- **Impact:** every labour hour in the wear table is priced at this rate. ±300 NOK/h moves the
+  labour part of wear by about ±23 %. The DIY switch sets labour to 0, and the slider takes any
+  rate.
+- **How to fix:** a dated quote from your own workshop; put its rate in `labourRate.workshop`
+  with kind `owner`.

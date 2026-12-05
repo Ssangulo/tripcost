@@ -1,5 +1,5 @@
 import { compute } from '../model/cost.js';
-import { PARAMS, PARAM, defaultNodes, wearNodes } from '../model/defaults.js';
+import { PARAMS, PARAM, defaultNodes, wearNodes, serviceInputs } from '../model/defaults.js';
 import { t, loadStrings, setLocale, money, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
 import { slider, toggle, stepper } from './controls.js';
@@ -89,6 +89,14 @@ function stateQuery() {
   }
   return q;
 }
+/**
+ * Model inputs: the user's values plus the time-only service of the car's table (D-088). Not a
+ * slider or URL key. A picked car has no table of its own yet, so it adds nothing (D-077).
+ */
+const modelValues = () => ({
+  ...state.values,
+  ...(state.car ? { servicePartsPerYear: 0, serviceHoursPerYear: 0 } : serviceInputs(car)),
+});
 const shareUrl = () => `${location.origin}${location.pathname}?${stateQuery()}`;
 
 let urlTimer;
@@ -104,7 +112,7 @@ async function init() {
   readUrl();
   await readCarLink();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
-  route = createRoute({ car, getValues: () => state.values, onFill, onChange: writeUrl });
+  route = createRoute({ car, getValues: modelValues, onFill, onChange: writeUrl });
   const q = new URLSearchParams(location.search);
   await setLang(state.lang);
   // A shared route link: clearing it later goes back to the defaults, not to the link's numbers.
@@ -342,6 +350,12 @@ function groupSection(g) {
     if (multi) body.classList.add('two');
     if (g.id === 'trip' && route) body.append(route.el); // persistent: survives every re-render (D-052)
     for (const k of keys) body.append(makeControl(k).el);
+    if (g.id === 'ownership') {
+      const line = h('p', 'calc-line');
+      line.id = 'service-line';
+      line.hidden = true;
+      body.append(line);
+    }
   }
   sec.append(body);
   return sec;
@@ -569,7 +583,8 @@ function share() {
 
 function update() {
   const v = state.values;
-  const r = compute(v);
+  const mv = modelValues();
+  const r = compute(mv);
   last = r;
   const pk = (x) => moneyPerKm(x);
 
@@ -618,6 +633,14 @@ function update() {
   $('#own-note').textContent = ownKnown
     ? t('result.withOwnership.note', { own: money(r.ownership), km: `${num(v.annualKm)} km` })
     : t('result.withOwnership.missing');
+
+  // Time-only service (D-088): one read-only line in the ownership group, at the current rate.
+  const sl = $('#service-line');
+  if (sl) {
+    const perYear = mv.servicePartsPerYear + mv.serviceHoursPerYear * r.labourRate;
+    sl.hidden = !(perYear > 0);
+    sl.innerHTML = perYear > 0 ? t('own.serviceLine', { amount: `<b class="num">${money(perYear)}</b>` }) : '';
+  }
 
   // "Use my own numbers": the closed box still shows what it holds, as the bar's own legend.
   const legend = $('#own-legend');

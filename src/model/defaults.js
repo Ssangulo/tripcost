@@ -19,6 +19,22 @@ export function wearNodes(car) {
 }
 
 /**
+ * Service due by time only (D-075, D-088): parts and labour hours per year from the table's
+ * time items, for `ownershipPerYear()`. Null until the table is complete (a partial table adds
+ * nothing, D-080) or when it has no time items.
+ */
+export function serviceNodes(car) {
+  const s = summariseItems(car.wear?.items ?? []);
+  return s.status === 'complete' ? s.time : null;
+}
+
+/** The two ownership inputs `compute()` takes from `serviceNodes()`; zeros when there are none. */
+export function serviceInputs(car) {
+  const t = serviceNodes(car);
+  return { servicePartsPerYear: t?.partsPerYear.value ?? 0, serviceHoursPerYear: t?.hoursPerYear.value ?? 0 };
+}
+
+/**
  * Each entry: key (model input name), group, unit, min/max/step for the control, `scale`
  * ('linear' | 'sqrt': sqrt gives fine control at the low end of wide ranges),
  * and `def(car, country)` returning the data node {value, low?, high?, source}.

@@ -34,11 +34,15 @@
   "labourRate": {
     "workshop": {
       "value": 1300,
+      "low": 900,
+      "high": 1800,
       "unit": "NOK/h",
       "source": {
-        "kind": "owner",
-        "text": "Daniel: realistic independent-workshop hourly rate, Trøndelag.",
-        "date": "2026-12-04"
+        "kind": "estimate",
+        "text": "[A-30] Estimate: a general Norwegian workshop rate of 1,300 NOK/h incl. VAT (Daniel's rule, D-090). Bounds from two published price guides, both incl. VAT: most workshops charge 900–1,500 NOK/h (verkstedtjenester.no, 28 Sep 2026); a workshop hour typically costs 1,000–1,800 NOK/h in 2026 (fleeti.no). Brand workshops and large cities sit at the top. Fix: docs/ASSUMPTIONS.md.",
+        "url": "https://www.verkstedtjenester.no/blogg/bilreparasjon-pris",
+        "date": "2026-12-05",
+        "ref": "verkstedtjenester-rates"
       }
     },
     "diy": {

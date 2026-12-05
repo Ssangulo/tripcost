@@ -900,3 +900,31 @@ Format of an entry:
   labour). They are not sliders or URL keys; the ownership group shows one line, "Service due by
   time: N per year". A picked car without a table adds nothing (D-077).
 - Why: D-075 puts these costs in ownership; a read-only line keeps the box from growing.
+
+### D-089 Reference-car labour hours: fixed prices the owner looks up with his registration number
+- Date: 2026-12-05
+- Status: superseded-by D-090
+- Confirmed: Daniel, 2026-12-05: chose "You fetch quotes" after the W4 scout found no chain
+  publishing an hourly rate or a fixed price without a registration-number lookup.
+- Decision: amends D-073 for the reference car. The fixed prices come from Norwegian chains'
+  booking pages (e.g. Mekonomen, Snap Drive), which show them only after a registration number is
+  entered; Daniel looks them up and sends the figures with the date. Hours = (fixed price − parts
+  at that chain, when shown) ÷ the chain's hourly rate, when quoted. Kind owner, dated. Until the
+  quotes arrive every `labourHours` stays `missing` and the table stays partial (D-080).
+- Why: no Norwegian chain publishes the figures openly (checked 2026-12-05: Mekonomen, Snap
+  Drive, Vianor, Autoexperten publish neither; Bilxtra, Biltema, AD and Bilfiks pages failed to
+  load). The plate is the owner's, so the owner does the lookup.
+
+### D-090 Labour: 1,300 NOK/h as a general Norwegian estimate; hours from published labour times
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-05: "Use a labour rate of 1300 NOK/hour as a general rule in
+  norway. Put a disclaimer that is an estimation."; then chose "Published labour times" for the
+  hours.
+- Decision: supersedes D-089 and amends D-073. The workshop rate is 1,300 NOK/h for Norway, kind
+  estimate (shown with the Estimate badge), bounds 900–1,800 NOK/h from two published price guides
+  (both incl. VAT). A job's labour hours come from published repair-time sources for the car
+  (at least two where possible), kind estimate, low/high from their spread; they are not derived
+  from fixed prices. No plate lookups.
+- Why: no Norwegian chain publishes a rate or fixed prices openly (D-089); a general rate and
+  published job times are checkable and need nothing from the owner.

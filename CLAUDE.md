@@ -110,6 +110,7 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Parts prices:** mid-range brands by default; budget = low bound, VW original = high bound. [D-083]
 - **Clutch + dual-mass flywheel:** a km item in the trip cost. [D-084]
 - **No tyre-swap item.** [D-085]
+- **Labour:** 1,300 NOK/h as a general Norwegian rate, shown as an estimate; job hours from published labour times (amends D-073). [D-090]
 
 ## Phase 2 and beyond (end goal, not now)
 - Calculate bom (road tolls) and ferje (ferries) automatically from the route.

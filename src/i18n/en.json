@@ -43,6 +43,7 @@
   "param.annualKm": "Kilometres per year",
   "wear.placeholder": "Placeholder. A part-by-part wear estimate for this car is the next step. Until then these values are rough stand-ins, not an estimate.",
   "wear.rateLine": "{rate} per km at {labour} per hour",
+  "own.serviceLine": "Includes {amount} a year for service due by time only (brake fluid, coolant, battery, wiper blades).",
   "advanced": "Advanced",
   "kind.owner": "Owner's figure",
   "kind.official": "Official",
