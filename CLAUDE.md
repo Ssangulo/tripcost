@@ -37,9 +37,9 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - Run: `python3 -m http.server 8765` in this folder, open http://localhost:8765 (no build step).
 - Repo: https://github.com/Ssangulo/tripcost (public). Live: https://ssangulo.github.io/tripcost/ ; GitHub Pages
   redeploys ~1 min after every push to `main`. `gh` is logged in as Ssangulo on this server.
-- Test: `node --test` (model maths, every data value has a source, en/nb/es keys in sync, decision log).
+- Test: `node --test` (model maths, every data value has a source, en/nb/es keys in sync, decision log, source registry + README block, no car name in the UI).
 - Formulas: `docs/METHODS.md`. Assumptions + how to fix each: `docs/ASSUMPTIONS.md`. Pending work: `docs/BACKLOG.md`. Defaults + sources:
-  `docs/SOURCES.md` is GENERATED, so after any change in `data/` run `node scripts/sources.mjs` (a test fails otherwise). Design rules: `DESIGN.md` (use the installed `frontend-design` plugin for UI work). Defaults + sources: `data/` (never hardcode a number in UI code).
+  `docs/SOURCES.md` and the README's source table are GENERATED from `data/` + `data/sources.json`, so after any change there run `node scripts/sources.mjs` (a test fails otherwise). Design rules: `DESIGN.md` (use the installed `frontend-design` plugin for UI work). Defaults + sources: `data/` (never hardcode a number in UI code).
 - Link-preview image `og.png`: regenerate by screenshotting `scripts/og.html` at 1200×630 (see its header).
 - Big tasks, each in its own Plan Mode session with agents:
   - **Route planner** (tolls + ferries from the route, map): plan in `docs/ROUTE_PLAN.md`, phases
@@ -49,7 +49,11 @@ Treat that folder as read-only from this project; copy figures into `data/` with
     Check a route's prices by eye: `node scripts/route-receipt.mjs <fixture-id> --at=2026-12-11T07:30 [--trace]`.
     Tests never touch the network; fixtures are re-recorded by hand (`scripts/record-*.mjs`, 1 req/1.5 s).
   - **Car picker + wear study** (D-013, D-066 to D-081): plan in `docs/CAR_PLAN.md`, phases W0–W7.
+    W0–W2 done (picker UI behind `?picker=1`, box, registry, table skeleton); W3 (EEA catalogue) blocked
+    by EEA outage 2026-12-05, retry when `https://discodata.eea.europa.eu/` answers 200; then W4–W7.
     Reference-car table = `data/cars/passat_b6_bkc.json` → `wear.items` (partial until W4).
+    Browser checks: playwright-core (not in the repo) driving `~/.cache/ms-playwright/chromium-1134`
+    with `--no-sandbox --disable-gpu --disable-dev-shm-usage`, `waitUntil: 'domcontentloaded'`.
 
 ## Decided by Daniel
 - **Phase 1 first:** a "simple" calculator built for Daniel's car, a 2006 VW Passat B6 Variant 1.9 TDI (BKC engine) in Norway. [D-001]

@@ -125,6 +125,31 @@ report if any of these holds:
 - there are no Norwegian rows;
 - make, commercial name, fuel, mass, cc or CO2 is missing.
 
+## Result of the first session (2026-12-05)
+- **Done:**
+  - W0, W1 and W2.
+  - One consumption figure: 6.1 L/100 km (A-28).
+  - Old `season=winter` links open at 6.5.
+  - `wear.js` sums a component table into the existing wear inputs.
+  - Time-only service goes to ownership.
+  - Source registry, with a README table.
+  - Reference-car table skeleton: 14 items, still partial.
+  - Your car group; "Use my own numbers" box.
+  - Picker behind `?picker=1`.
+- **Tests:** 423 pass, offline.
+- **Browser checks** (headless Chromium, playwright-core in the scratchpad):
+  - Default page: kr 1,351 for 500 km. The box legend shows 1.66 / 0.15 / 0.89 kr per km.
+  - Changing a value gives "1 changed"; "Reset all" clears the URL.
+  - `season=winter&distanceKm=320` opens at 6.5 with the box open; the URL is rewritten without
+    `season`.
+  - Picker, served the fixture index: keyboard and mouse pick, year select, `car`/`yr` in the URL,
+    ownership hidden until insurance and depreciation are entered, × back to the reference car.
+  - Shared link and language switch keep the pick; an unknown car id shows a note.
+  - Without a catalogue: "The car list is not available yet".
+  - Checked in en/nb/es, light/dark, 1280 px and 375 px. No console errors.
+- **Not done:** W3 (EEA down, see above). The live page is unchanged for anyone not using `?picker=1`,
+  apart from the new layout and the 6.1 figure.
+
 ## Contracts left for W3/W5
 - `src/model/car.js` searches the index format above (`searchIndex`, `findEntry`, `yearsOf`), tested on
   `tests/fixtures/catalogue-index.json`. W3 adds the per-make variant files and
