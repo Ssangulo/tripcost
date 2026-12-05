@@ -97,411 +97,1118 @@
     }
   },
   "wear": {
-    "_comment": "Component table (D-013, D-080): one item per scheduled job. basis 'km' items count in the trip cost; basis 'time' items (due by time only) in ownership (D-075). Every value is a data node; 'missing' = not researched yet (W4), which keeps the table partial so the interim placeholder below still drives the result. Rust spraying is NOT an item: it is inside ownership.otherPerYear [A-06]. Unplanned repairs are not items either (D-074): see repairHistory.",
+    "_comment": "Component table (D-013, D-080, researched in CAR_PLAN W4, 2026-12-05): one item per scheduled job. basis 'km' items count in the trip cost; basis 'time' items (due by time only) in ownership (D-075, D-088). Every value is a data node; partsDetail lists the cited parts behind each price (tier mid = the default, D-083; budget = the low bound). notCounted lists jobs deliberately left out, with the reason. Rust spraying is NOT an item: it is inside ownership.otherPerYear [A-06]. Unplanned repairs are not items either (D-074): see repairHistory. interim is the old placeholder (D-021), unused while the table is complete.",
     "items": [
       {
         "id": "oil-service",
-        "what": "Engine oil 5W-40 (VW 505 01) + oil filter",
+        "what": "Engine oil 5W-40 (VW 505 01), 4.3 L, + oil filter",
         "basis": "km",
         "intervalKm": {
           "value": 15000,
           "unit": "km",
           "source": {
-            "kind": "owner",
-            "text": "[A-29] Interval logged in the owner's service_log.csv (Passat project): 'VW fixed service for PD engines'. The owner's actual intervals so far were about 7,000–11,000 km. VW's schedule is not cited yet.",
-            "date": "2026-12-05"
+            "kind": "published",
+            "text": "VW fixed service (QG0/QG2/QG3) for the 1.9 TDI BKC: oil and oil filter every 15,000 km or 12 months, as restated in Haynes' Passat Mk6 maintenance plan (1.9 TDI BKC table) and the vwmanual.ru Passat B6 service-interval table.",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-passat-mk6-2005-2011",
+            "date": "2026-12-05",
+            "ref": "haynes-uk"
           }
         },
         "intervalMonths": {
           "value": 12,
           "unit": "months",
           "source": {
-            "kind": "owner",
-            "text": "[A-29] Logged with the oil interval in the owner's service_log.csv (Passat project) (15,000 km / 1 year).",
-            "date": "2026-12-05"
+            "kind": "published",
+            "text": "Same VW fixed-service row: 15,000 km or 12 months, whichever first (Haynes Passat Mk6 BKC plan; vwmanual.ru Passat B6 table). At ~13,500 km/yr the km limit and the 12-month limit nearly coincide.",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-passat-mk6-2005-2011",
+            "date": "2026-12-05",
+            "ref": "haynes-uk"
           }
         },
         "parts": {
-          "value": null,
+          "value": 1194,
+          "low": 1144,
+          "unit": "NOK",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "published",
+            "text": "4.3 L Castrol Magnatec Diesel 5W-40 DPF (VW 505 01 listed; Thansen, 1,099 NOK per 5 L = 219.80 NOK/L) + Bosch oil filter 1 457 429 192 (249 NOK) = 1,194 NOK. Low: the same oil with Thansen's own-brand QP filter (199 NOK); no budget oil with VW 505 01 could be cited. No VW original price found (no high bound).",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2230/pn258698",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
           }
         },
         "labourHours": {
-          "value": null,
+          "value": 0.75,
+          "low": 0.5,
+          "high": 1.0,
+          "unit": "h",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "Workshop labour time: ClickMechanic gives 0-1 h for an engine oil and filter change on a 2006 Passat 1.9 (based on official VW repair times; midpoint 0.5 h); Haynes' Passat oil-filter guide gives 0h30-1h30 (midpoint 1.0 h, all Passat engines, not BKC-specific). Value = mean of the two midpoints; bounds = the two midpoints.",
+            "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/passat/engine-oil-and-filter-change?p=1",
+            "date": "2026-12-05",
+            "ref": "clickmechanic"
           }
         },
+        "partsDetail": [
+          {
+            "what": "Engine oil 5W-40, VW 505 01 (per litre, 4.3 L used)",
+            "brand": "Castrol Magnatec Diesel 5W-40 DPF",
+            "partNo": "thansen 990002660172 (5 L can)",
+            "qty": 4.3,
+            "unitNok": 219.8,
+            "url": "https://www.thansen.no/bil/olje-og-kjemi/motorolje/castrol-magnatec-diesel-5w-40-dpf-5l/n412/pn1377119",
+            "tier": "mid"
+          },
+          {
+            "what": "Oil filter element",
+            "brand": "Bosch",
+            "partNo": "1 457 429 192 (VW 071 115 562 C)",
+            "qty": 1,
+            "unitNok": 249,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2230/pn258698",
+            "tier": "mid"
+          },
+          {
+            "what": "Oil filter element",
+            "brand": "QP Filter",
+            "partNo": "thansen 999605903433 (Bosch 1 457 429 192 equivalent)",
+            "qty": 1,
+            "unitNok": 199,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2230/pn1240412",
+            "tier": "budget"
+          }
+        ],
         "log": "service_log.csv rows 4, 20, 24 (oil); row 5 (filters)"
       },
       {
+        "id": "fuel-filter",
+        "what": "Diesel fuel filter",
+        "basis": "km",
+        "intervalKm": {
+          "value": 90000,
+          "unit": "km",
+          "source": {
+            "kind": "published",
+            "text": "VW interval for all Passat B6 diesels running on EN 590 diesel: every 90,000 km (30,000 km if the diesel is not EN 590), vwmanual.ru Passat B6 filter-interval table. Norwegian road diesel is taken as EN 590 (Wikipedia's EN 590 article: Scandinavian winter diesel must meet EN 590 arctic class 2; no official Norwegian source cited). Haynes' BKC plan lists no fuel-filter renewal.",
+            "url": "https://www.vwmanual.ru/en/passat/b6/main/maintenance/intervaly-zameny-filtrov",
+            "date": "2026-12-05",
+            "ref": "vwmanual-ru"
+          }
+        },
+        "parts": {
+          "value": 359,
+          "low": 249,
+          "unit": "NOK",
+          "source": {
+            "kind": "published",
+            "text": "Bosch fuel filter 1 457 070 008 (VW 3C0 127 434), NOK 359 at thansen.no, listed for Passat B6 Variant 1.9 TDI 77 kW. Low = QP Filter equivalent, NOK 249. No OE price in NOK found.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2200/pn254359",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
+          }
+        },
+        "labourHours": {
+          "value": 0.75,
+          "low": 0.5,
+          "high": 1.0,
+          "unit": "h",
+          "source": {
+            "kind": "estimate",
+            "text": "Workshop labour time: ClickMechanic gives 0-1 h for a diesel fuel filter on a 2006 Passat 1.9 (official VW repair times; midpoint 0.5 h); Haynes' Passat fuel-filter guide gives 0h30-1h30 (midpoint 1.0 h, all Passat engines). Value = mean of midpoints; bounds = the two midpoints.",
+            "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/passat/diesel-fuel-filter-replacement?p=1",
+            "date": "2026-12-05",
+            "ref": "clickmechanic"
+          }
+        },
+        "partsDetail": [
+          {
+            "what": "Fuel filter element",
+            "brand": "Bosch",
+            "partNo": "1 457 070 008 (VW 3C0 127 434)",
+            "qty": 1,
+            "unitNok": 359,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2200/pn254359",
+            "tier": "mid"
+          },
+          {
+            "what": "Fuel filter element",
+            "brand": "QP Filter",
+            "partNo": "thansen 999605604010",
+            "qty": 1,
+            "unitNok": 249,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2200/pn1264227",
+            "tier": "budget"
+          }
+        ],
+        "log": "service_log.csv rows 5, 25"
+      },
+      {
+        "id": "air-filter",
+        "what": "Engine air filter",
+        "basis": "km",
+        "intervalKm": {
+          "value": 90000,
+          "unit": "km",
+          "source": {
+            "kind": "published",
+            "text": "VW: air filter every 90,000 km or 6 years (vwmanual.ru Passat B6 filter table: all engines; Haynes Passat Mk6 BKC plan: renew at 90,000 km / 72 months).",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-passat-mk6-2005-2011",
+            "date": "2026-12-05",
+            "ref": "haynes-uk"
+          }
+        },
+        "intervalMonths": {
+          "value": 72,
+          "unit": "months",
+          "source": {
+            "kind": "published",
+            "text": "Same VW row: or every 6 years (72 months), whichever first (vwmanual.ru; Haynes BKC plan). At ~13,500 km/yr, 6 years = ~81,000 km, so the time limit comes first.",
+            "url": "https://www.vwmanual.ru/en/passat/b6/main/maintenance/intervaly-zameny-filtrov",
+            "date": "2026-12-05",
+            "ref": "vwmanual-ru"
+          }
+        },
+        "parts": {
+          "value": 259,
+          "low": 219,
+          "unit": "NOK",
+          "source": {
+            "kind": "published",
+            "text": "Bosch air filter 1 987 429 404 (VW 3C0 129 620 A / 1K0 129 620 D), NOK 259 at thansen.no, listed for Passat B6 Variant 1.9 TDI 77 kW. Low = QP Filter equivalent, NOK 219. No OE price in NOK found.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2220/pn256281",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
+          }
+        },
+        "labourHours": {
+          "value": 0.75,
+          "low": 0.56,
+          "high": 0.94,
+          "unit": "h",
+          "source": {
+            "kind": "estimate",
+            "text": "Only one source: Haynes' Passat air-filter guide gives 0h30-1h00 (all Passat engines; the same page says the job itself takes 5-10 minutes). Value = midpoint; bounds = +/-25 % (single source).",
+            "url": "https://uk.haynes.com/pages/repair-guides-change-air-filter-car-volkswagen-passat",
+            "date": "2026-12-05",
+            "ref": "haynes-uk"
+          }
+        },
+        "partsDetail": [
+          {
+            "what": "Air filter element",
+            "brand": "Bosch",
+            "partNo": "1 987 429 404",
+            "qty": 1,
+            "unitNok": 259,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2220/pn256281",
+            "tier": "mid"
+          },
+          {
+            "what": "Air filter element",
+            "brand": "QP Filter",
+            "partNo": "thansen 999605807797",
+            "qty": 1,
+            "unitNok": 219,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2220/pn1240406",
+            "tier": "budget"
+          }
+        ],
+        "log": "service_log.csv row 5"
+      },
+      {
+        "id": "cabin-filter",
+        "what": "Cabin (dust and pollen) filter",
+        "basis": "km",
+        "intervalKm": {
+          "value": 60000,
+          "unit": "km",
+          "source": {
+            "kind": "published",
+            "text": "VW schedules the dust and pollen filter by km AND time: every 60,000 km or 24 months (Haynes Passat Mk6 1.9 TDI BKC plan, 'additional operations'; vwmanual.ru Passat B6 filter table: all engines, 60,000 km or 2 years).",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-passat-mk6-2005-2011",
+            "date": "2026-12-05",
+            "ref": "haynes-uk"
+          }
+        },
+        "intervalMonths": {
+          "value": 24,
+          "unit": "months",
+          "source": {
+            "kind": "published",
+            "text": "Same VW rule: or every 24 months, whichever first. At ~13,500 km/yr the 24-month limit (~27,000 km) always comes first.",
+            "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-passat-mk6-2005-2011",
+            "date": "2026-12-05",
+            "ref": "haynes-uk"
+          }
+        },
+        "parts": {
+          "value": 199,
+          "low": 179,
+          "unit": "NOK",
+          "source": {
+            "kind": "published",
+            "text": "Bosch pollen filter 1 987 432 097 (VW 1K0 819 644), NOK 199 at thansen.no, listed for Passat B6 Variant 1.9 TDI 77 kW. Low = QP Filter equivalent, NOK 179. (Activated-carbon version Bosch 1 987 432 397 / VW 1K1 819 653 is NOK 249.) No OE price in NOK found.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2240/pn260076",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
+          }
+        },
+        "labourHours": {
+          "value": 0.5,
+          "low": 0.38,
+          "high": 0.63,
+          "unit": "h",
+          "source": {
+            "kind": "estimate",
+            "text": "Only one source: Haynes' Passat cabin-filter guide gives 0h30 (all Passat engines). Value = 0.5 h; bounds = +/-25 % (single source).",
+            "url": "https://uk.haynes.com/pages/repair-guides-change-cabin-filter-car-volkswagen-passat",
+            "date": "2026-12-05",
+            "ref": "haynes-uk"
+          }
+        },
+        "partsDetail": [
+          {
+            "what": "Cabin filter (pollen)",
+            "brand": "Bosch",
+            "partNo": "1 987 432 097 (VW 1K0 819 644)",
+            "qty": 1,
+            "unitNok": 199,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2240/pn260076",
+            "tier": "mid"
+          },
+          {
+            "what": "Cabin filter (pollen)",
+            "brand": "QP Filter",
+            "partNo": "thansen 999606003417",
+            "qty": 1,
+            "unitNok": 179,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/filter/t18728/g3200-2240/pn1241501",
+            "tier": "budget"
+          }
+        ],
+        "log": "service_log.csv row 5"
+      },
+      {
         "id": "timing-belt",
-        "what": "Timing belt + water pump",
+        "what": "Timing belt kit (belt, tensioner, idler) + water pump",
         "basis": "km",
         "intervalKm": {
           "value": 120000,
           "unit": "km",
           "source": {
-            "kind": "owner",
-            "text": "[A-29] Logged in the owner's service_log.csv (Passat project) as 'a typical figure for PD engines, NOT verified for this car'; the dealer invoice should give the real one.",
-            "date": "2026-12-05"
-          }
-        },
-        "intervalMonths": {
-          "value": 60,
-          "unit": "months",
-          "source": {
-            "kind": "owner",
-            "text": "[A-29] Logged with the belt interval in the owner's service_log.csv (Passat project) (120,000 km / 5 years), same caveat.",
-            "date": "2026-12-05"
+            "kind": "published",
+            "text": "VW interval for the BKC (model year 2006): belt every 120,000 km, tensioner every 240,000 km. Three concordant sources: Gates Technical Bulletin TB020 (09/11/07), p. 3, row 'Passat 2006 ->' incl. BKC (and Golf V row, p. 2); vwmanual.ru Passat B6 timing-belt table (BKC, MY2006); Haynes Passat Mk6 BKC plan. NB: vwmanual.ru gives 150,000 km for BKC/BXE/BLS from model year 2007.",
+            "url": "https://www.techtips.ie/Gates/vag-timing-system-replacement-intervals.pdf",
+            "date": "2026-12-05",
+            "ref": "gates-tb020"
           }
         },
         "parts": {
-          "value": null,
+          "value": 2299,
+          "low": 1949,
+          "unit": "NOK",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "published",
+            "text": "Bosch water pump + timing belt kit 1 987 946 398 (120 teeth, 30 mm), NOK 2,299 at thansen.no, listed for Passat B6 Variant 1.9 TDI 77 kW (VW OE refs incl. 038 109 119 L, 045 121 011 H). Low = the other Bosch pump+belt kit listed for the same vehicle (thansen 999622200512), NOK 1,949 outlet price (regular 2,199). No budget brand and no OE price in NOK found.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/reimer--multi-kile-register-/t18728/g3300-2210/pn1303416",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
           }
         },
         "labourHours": {
-          "value": null,
+          "value": 2.75,
+          "low": 2.5,
+          "high": 3.0,
+          "unit": "h",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "Workshop labour time: ClickMechanic gives 2-3 h for timing belt and water pump on a 2006 Passat 1.9 (official VW repair times; midpoint 2.5 h); bildeler.no's timing-belt guide gives 2-4 h for experienced mechanics (generic, all cars; midpoint 3.0 h). Value = mean of midpoints; bounds = the two midpoints.",
+            "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/passat/timing-belt-and-water-pump-replacement?p=1",
+            "date": "2026-12-05",
+            "ref": "clickmechanic"
           }
         },
+        "partsDetail": [
+          {
+            "what": "Water pump + timing belt kit",
+            "brand": "Bosch",
+            "partNo": "1 987 946 398 (thansen 999622201020)",
+            "qty": 1,
+            "unitNok": 2299,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/reimer--multi-kile-register-/t18728/g3300-2210/pn1303416",
+            "tier": "mid"
+          },
+          {
+            "what": "Water pump + timing belt kit",
+            "brand": "Bosch",
+            "partNo": "1 987 948 5xx (thansen 999622200512; outlet price)",
+            "qty": 1,
+            "unitNok": 1949,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/reimer--multi-kile-register-/t18728/g3300-2210/pn1051577",
+            "tier": "budget"
+          }
+        ],
         "log": "service_log.csv row 3 (dealer, Feb 2025, ~163,000 km)"
       },
       {
-        "id": "fuel-filter",
-        "what": "Fuel filter",
-        "basis": "km",
-        "intervalKm": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "parts": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "labourHours": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "log": "service_log.csv rows 5, 25"
-      },
-      {
-        "id": "air-filter",
-        "what": "Air filter",
-        "basis": "km",
-        "intervalKm": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "parts": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "labourHours": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "log": "service_log.csv row 5"
-      },
-      {
-        "id": "cabin-filter",
-        "what": "Cabin (pollen) filter",
-        "basis": "km",
-        "intervalKm": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "parts": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "labourHours": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "log": "service_log.csv row 5"
-      },
-      {
-        "id": "gearbox-oil",
-        "what": "Gearbox oil (5-speed manual)",
-        "basis": "km",
-        "intervalKm": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "parts": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "labourHours": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "log": "service_log.csv row 6"
-      },
-      {
         "id": "serpentine-belt",
-        "what": "Serpentine (auxiliary) belt",
+        "what": "Auxiliary (serpentine) belt 6PK1050 + tensioner",
         "basis": "km",
         "intervalKm": {
-          "value": null,
+          "value": 90000,
+          "low": 60000,
+          "high": 120000,
+          "unit": "km",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "VW gives no replacement interval for the BKC ribbed belt (none in Haynes' BKC plan). Wear life from two published sources: Haynes Passat accessory-belt guide 60,000-120,000 km (or 4-6 years); ContiTech: replace at 120,000 km at the latest (The Machinist, 7 Dec 2015). Value = middle of the combined 60,000-120,000 km range.",
+            "url": "https://uk.haynes.com/pages/repair-guides-change-accessory-belt-car-volkswagen-passat",
+            "date": "2026-12-05",
+            "ref": "haynes-uk"
           }
         },
         "parts": {
-          "value": null,
+          "value": 748,
+          "unit": "NOK",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "published",
+            "text": "Continental 6PK1050 belt (A/C cars, VW 03G 903 137 B), NOK 199 + INA tensioner 534 0151 10 (model year 2006 on, VW 03G 903 315 C), NOK 549, both thansen.no, listed for Passat B6 Variant 1.9 TDI 77 kW: 748. Tensioner included because Haynes says to replace tensioner and idlers with the belt. Low = belt only (NOK 199), as the owner did (row 12). No OE price in NOK found. No low bound: the cheapest cited price (199 NOK) was the belt alone, a smaller job than belt + tensioner.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/reimer--multi-kile-register-/t18728/g3300-2200/pn343362",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
           }
         },
         "labourHours": {
-          "value": null,
+          "value": 1.3,
+          "low": 1.1,
+          "high": 1.5,
+          "unit": "h",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "Workshop labour time: ClickMechanic gives 1-2 h for the alternator drive belt on a 2005 Passat 1.9 (2006-2009 not priced; official VW repair times; midpoint 1.5 h); Haynes' Passat accessory-belt guide gives 0h45-1h30 with standard suspension (midpoint 1.125 h, all Passat engines). Value = mean of midpoints (1.31); bounds = the two midpoints.",
+            "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/passat/alternator-drive-belt-replacement?p=1",
+            "date": "2026-12-05",
+            "ref": "clickmechanic"
           }
         },
+        "partsDetail": [
+          {
+            "what": "Ribbed belt 6PK1050 (cars with A/C)",
+            "brand": "Continental",
+            "partNo": "6PK1050 (VW 03G 903 137 B)",
+            "qty": 1,
+            "unitNok": 199,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/reimer--multi-kile-register-/t18728/g3300-2200/pn343362",
+            "tier": "mid"
+          },
+          {
+            "what": "Belt tensioner (MY2006 on)",
+            "brand": "INA",
+            "partNo": "534 0151 10 (VW 03G 903 315 C)",
+            "qty": 1,
+            "unitNok": 549,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/reimer--multi-kile-register-/t18728/g3300-2205/pn304240",
+            "tier": "mid"
+          }
+        ],
         "log": "service_log.csv row 12"
       },
       {
         "id": "glow-plugs",
-        "what": "Glow plugs (4)",
+        "what": "Glow plugs (set of 4)",
         "basis": "km",
         "intervalKm": {
-          "value": null,
+          "value": 120000,
+          "low": 80000,
+          "high": 160000,
+          "unit": "km",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "VW gives no glow-plug interval (none in Haynes' BKC plan). Wear life from two published sources: Bosch glow-plug brochure (p. 6): check at regular intervals of 80,000-100,000 km; Haynes Passat glow-plug guide: plugs generally last 80,000-160,000 km. Value = middle of the combined 80,000-160,000 km range.",
+            "url": "https://www.boschaftermarket.com/xrm/media/images/country_specific/sg/services_and_support_6/downloads_18/glow_plugs.pdf",
+            "date": "2026-12-05",
+            "ref": "bosch-glow-plugs"
           }
         },
         "parts": {
-          "value": null,
+          "value": 1196,
+          "low": 796,
+          "unit": "NOK",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "published",
+            "text": "4 x Bosch Duraterm High Speed 0 250 402 005 (VW N 105 916 02), NOK 299 each at thansen.no, listed for Passat B6 Variant 1.9 TDI 77 kW = 1,196. Low = 4 x dezpina plug with the same VW references, NOK 199 each = 796. No OE price in NOK found.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/tenningsdeler/t18728/g2700-2000/pn330015",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
           }
         },
         "labourHours": {
-          "value": null,
+          "value": 0.94,
+          "low": 0.5,
+          "high": 1.38,
+          "unit": "h",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "Workshop labour time: ClickMechanic gives 0-1 h for all glow plugs on a 2006 Passat 1.9 (official VW repair times; midpoint 0.5 h); Haynes' Passat glow-plug guide gives 0h45-2h00 (midpoint 1.375 h, all Passat diesels). Value = mean of midpoints; bounds = the two midpoints.",
+            "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/passat/pre-heat-glow-plugs-all-replacement?p=1",
+            "date": "2026-12-05",
+            "ref": "clickmechanic"
           }
         },
+        "partsDetail": [
+          {
+            "what": "Glow plug",
+            "brand": "Bosch Duraterm High Speed",
+            "partNo": "0 250 402 005 (VW N 105 916 02)",
+            "qty": 4,
+            "unitNok": 299,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/tenningsdeler/t18728/g2700-2000/pn330015",
+            "tier": "mid"
+          },
+          {
+            "what": "Glow plug",
+            "brand": "dezpina",
+            "partNo": "thansen 999600067364",
+            "qty": 4,
+            "unitNok": 199,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/tenningsdeler/t18728/g2700-2000/pn1329764",
+            "tier": "budget"
+          }
+        ],
         "log": "service_log.csv row 16 (Bosch)"
       },
       {
-        "id": "brakes-front",
-        "what": "Front brake discs + pads",
+        "id": "front-pads",
+        "what": "Front brake pads, axle set (Teves/ATE caliper, 312 mm disc)",
         "basis": "km",
         "intervalKm": {
-          "value": null,
+          "value": 38750,
+          "low": 25000,
+          "high": 50000,
+          "unit": "km",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "No VW interval (wear part). Brembo says front pads are replaced every 25,000-50,000 km; Bertel O. Steen (Norwegian VW-group workshop) says pads last about 30,000-50,000 km. Value = mean of the two midpoints (37,500 and 40,000); bounds = the widest published figures (25,000 and 50,000).",
+            "url": "https://www.bremboparts.com/europe/da/support/maintenance/hvordan-kan-jeg-vide-om-mine-bremseklodser-er-slidte-335458",
+            "date": "2026-12-05",
+            "ref": "bremboparts"
           }
         },
         "parts": {
-          "value": null,
+          "value": 799,
+          "low": 549,
+          "unit": "NOK",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "published",
+            "text": "Bosch 0 986 424 797 front pad set (155 x 66 x 20 mm, ATE, PR 1LH/1ZG), NOK 799 at thansen.no, listed for Passat B6 Variant 1.9 TDI 105 hk. Low = Vector (Thansen own brand, GDB1550 equivalent) NOK 549. No VW original (OE) price in NOK could be cited (no Norwegian VW dealer web shop found; skruvat.no, autodoc.no, oemvwshop.com refused automated access), so no high bound.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2601/pn220500",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
           }
         },
         "labourHours": {
-          "value": null,
+          "value": 0.5,
+          "low": 0.375,
+          "high": 0.625,
+          "unit": "h",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "Workshop labour time 0-1 h for front brake pads on a 2006 Passat 1.9 (ClickMechanic price table); value = midpoint 0.5 h. Only one pads-only source, so bounds = +/-25 %. Repareo's 0.9 h for front discs + pads together is a ceiling for pads alone.",
+            "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/passat/front-brake-pads-replacement?p=2",
+            "date": "2026-12-05",
+            "ref": "clickmechanic"
           }
         },
+        "partsDetail": [
+          {
+            "what": "Front brake pad set (axle)",
+            "brand": "Bosch",
+            "partNo": "0 986 424 797",
+            "qty": 1,
+            "unitNok": 799,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2601/pn220500",
+            "tier": "mid"
+          },
+          {
+            "what": "Front brake pad set (axle)",
+            "brand": "Vector (thansen own brand)",
+            "partNo": "thansen 999600907597 (GDB1550 equivalent)",
+            "qty": 1,
+            "unitNok": 549,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2601/pn223430",
+            "tier": "budget"
+          }
+        ],
         "log": "service_log.csv row 32 (Biltema parts)"
       },
       {
-        "id": "brakes-rear",
-        "what": "Rear brake pads (+ discs when due)",
+        "id": "front-discs",
+        "what": "Front brake discs, pair (312 x 25 mm vented)",
         "basis": "km",
         "intervalKm": {
-          "value": null,
+          "value": 77500,
+          "low": 38750,
+          "high": 120000,
+          "unit": "km",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "No VW interval (wear part, VW wear limit 22 mm). Bertel O. Steen: discs often last twice the pad life or more, so 2 x 38,750 = 77,500 km (every second pad change). Low = one pad life (ADAC and NAF: on modern cars pads and discs are usually renewed together). High = 120,000 km (auto zeitung: discs due at the latest after 120,000 km).",
+            "url": "https://www.bos.no/bilverksted/skifte-bremseklosser",
+            "date": "2026-12-05",
+            "ref": "bos-no"
           }
         },
         "parts": {
-          "value": null,
+          "value": 1678,
+          "low": 1478,
+          "unit": "NOK",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "published",
+            "text": "2 x Bosch 0 986 479 932 (312 x 25 mm vented, OE 1K0 615 301 AA; sold as a single disc), NOK 839 each at thansen.no, listed for Passat B6 Variant 1.9 TDI 105 hk = 1,678. Low = 2 x Vector DF4464S (Thansen own brand, single) NOK 739 = 1,478. No VW original (OE) price in NOK could be cited (no Norwegian VW dealer web shop found; skruvat.no, autodoc.no, oemvwshop.com refused automated access), so no high bound.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2601/pn212868",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
           }
         },
         "labourHours": {
-          "value": null,
+          "value": 0.5,
+          "low": 0.3,
+          "high": 0.9,
+          "unit": "h",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "Extra time for discs on top of the pad job (pads are counted in front-pads). Front discs + pads together: 0.9 h (repareo.de, manufacturer-based table for front-wheel-drive Passat 3C2/3C5) and 1-1.25 h per axle (repareo.de, Passat 2.0 TDI 2009 example); mean 1.0 h, minus the 0.5 h pad job = 0.5 h. Bounds = 0.9 - 0.625 and 1.25 - 0.375.",
+            "url": "https://www.repareo.de/bremsen-wechseln-vw-passat-b6/",
+            "date": "2026-12-05",
+            "ref": "repareo-de"
           }
         },
+        "partsDetail": [
+          {
+            "what": "Front brake disc 312 x 25 mm vented (single)",
+            "brand": "Bosch",
+            "partNo": "0 986 479 932",
+            "qty": 2,
+            "unitNok": 839,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2601/pn212868",
+            "tier": "mid"
+          },
+          {
+            "what": "Front brake disc 312 x 25 mm vented (single)",
+            "brand": "Vector (thansen own brand)",
+            "partNo": "DF4464S (thansen 999600808181)",
+            "qty": 2,
+            "unitNok": 739,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2601/pn216581",
+            "tier": "budget"
+          }
+        ],
+        "log": "service_log.csv row 32 (Biltema parts)"
+      },
+      {
+        "id": "rear-pads",
+        "what": "Rear brake pads, axle set (TRW caliper with electric parking brake, 282 mm disc)",
+        "basis": "km",
+        "intervalKm": {
+          "value": 77500,
+          "low": 50000,
+          "high": 100000,
+          "unit": "km",
+          "source": {
+            "kind": "estimate",
+            "text": "No VW interval (wear part). Brembo: rear pads can last twice as long as the front (front 25,000-50,000 km); EBC Brakes: rear brakes normally last about twice as long as the fronts. Value = 2 x the front-pad value 38,750; bounds = 2 x 25,000 and 2 x 50,000.",
+            "url": "https://www.bremboparts.com/europe/da/support/maintenance/hvordan-kan-jeg-vide-om-mine-bremseklodser-er-slidte-335458",
+            "date": "2026-12-05",
+            "ref": "bremboparts"
+          }
+        },
+        "parts": {
+          "value": 649,
+          "low": 479,
+          "unit": "NOK",
+          "source": {
+            "kind": "published",
+            "text": "Bosch 0 986 494 344 rear pad set (106 x 56 x 17 mm, for cars with electric parking brake, 282 mm disc, PR 1KU), NOK 649 at thansen.no, listed for Passat B6 Variant 1.9 TDI 105 hk. Low = Vector (Thansen own brand, GDB1763 equivalent) NOK 479. No VW original (OE) price in NOK could be cited (no Norwegian VW dealer web shop found; skruvat.no, autodoc.no, oemvwshop.com refused automated access), so no high bound.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2602/pn220468",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
+          }
+        },
+        "labourHours": {
+          "value": 0.5,
+          "low": 0.375,
+          "high": 0.625,
+          "unit": "h",
+          "source": {
+            "kind": "estimate",
+            "text": "Workshop labour time 0-1 h for rear brake pads on a 2006 Passat 1.9 (ClickMechanic price table); value = midpoint 0.5 h. Only one source, so bounds = +/-25 %. The EPB piston must be wound back with a diagnostic tool (repareo.de procedure).",
+            "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/passat/rear-brake-pads-replacement?p=2",
+            "date": "2026-12-05",
+            "ref": "clickmechanic"
+          }
+        },
+        "partsDetail": [
+          {
+            "what": "Rear brake pad set (axle), EPB",
+            "brand": "Bosch",
+            "partNo": "0 986 494 344",
+            "qty": 1,
+            "unitNok": 649,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2602/pn220468",
+            "tier": "mid"
+          },
+          {
+            "what": "Rear brake pad set (axle), EPB",
+            "brand": "Vector (thansen own brand)",
+            "partNo": "thansen 999600907632 (GDB1763 equivalent)",
+            "qty": 1,
+            "unitNok": 479,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2602/pn223463",
+            "tier": "budget"
+          }
+        ],
+        "log": "service_log.csv row 11"
+      },
+      {
+        "id": "rear-discs",
+        "what": "Rear brake discs, pair (282 x 12 mm solid)",
+        "basis": "km",
+        "intervalKm": {
+          "value": 77500,
+          "low": 50000,
+          "high": 120000,
+          "unit": "km",
+          "source": {
+            "kind": "estimate",
+            "text": "No VW interval (wear part, VW wear limit 10 mm). Value = the rear-pad life 77,500 km: ADAC says pads and discs are usually renewed together on modern cars, and NAF warns that rear discs collect rust that light rear braking does not wear off, so they often need renewing early (salted Norwegian winters). Low = rear-pad low 50,000; high = 120,000 km (auto zeitung: discs at the latest after 120,000 km).",
+            "url": "https://www.adac.de/rund-ums-fahrzeug/reparatur-pflege-wartung/wartung-inspektion/bremsbelaege-bremsscheiben/",
+            "date": "2026-12-05",
+            "ref": "adac-de"
+          }
+        },
+        "parts": {
+          "value": 1098,
+          "low": 958,
+          "unit": "NOK",
+          "source": {
+            "kind": "published",
+            "text": "2 x Bosch 0 986 479 247 (282 x 12 mm solid, OE 3C0 615 601, PR 1KU/1KW; sold as a single disc), NOK 549 each at thansen.no, listed for Passat B6 Variant 1.9 TDI 105 hk = 1,098. Low = 2 x Vector DF4558 (Thansen own brand) NOK 479 = 958. No VW original (OE) price in NOK could be cited (no Norwegian VW dealer web shop found; skruvat.no, autodoc.no, oemvwshop.com refused automated access), so no high bound.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2602/pn212858",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
+          }
+        },
+        "labourHours": {
+          "value": 0.8,
+          "low": 0.4,
+          "high": 1.6,
+          "unit": "h",
+          "source": {
+            "kind": "estimate",
+            "text": "Extra time for discs on top of the rear pad job (pads are counted in rear-pads). Rear discs: 1-2 h (ClickMechanic, 2006 Passat 1.9) and 1-1.25 h per axle for discs + pads (repareo.de, Passat 2.0 TDI 2009); mean of midpoints 1.31 h, minus the 0.5 h pad job = 0.8 h. Bounds = 1.0 - 0.625 and 2.0 - 0.375.",
+            "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/passat/rear-brake-discs-replacement?p=2",
+            "date": "2026-12-05",
+            "ref": "clickmechanic"
+          }
+        },
+        "partsDetail": [
+          {
+            "what": "Rear brake disc 282 x 12 mm solid (single)",
+            "brand": "Bosch",
+            "partNo": "0 986 479 247",
+            "qty": 2,
+            "unitNok": 549,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2602/pn212858",
+            "tier": "mid"
+          },
+          {
+            "what": "Rear brake disc 282 x 12 mm solid (single)",
+            "brand": "Vector (thansen own brand)",
+            "partNo": "DF4558 (thansen 999600808180)",
+            "qty": 2,
+            "unitNok": 479,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2602/pn216580",
+            "tier": "budget"
+          }
+        ],
         "log": "service_log.csv row 11"
       },
       {
         "id": "clutch-dmf",
-        "what": "Clutch kit + dual-mass flywheel",
+        "what": "Clutch kit (pressure plate, disc, release bearing, bolts) + dual-mass flywheel, 5-speed manual 0A4",
         "basis": "km",
         "intervalKm": {
-          "value": null,
+          "value": 125000,
+          "low": 80000,
+          "high": 160000,
+          "unit": "km",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "Wear-limited, no VW interval. Published clutch life: carwow 50,000-100,000 miles average (80,000-161,000 km); AUTO BILD lining designed for at least 100,000 km; LuK (Schaeffler) counts failures after 150,000 km as normal wear. Value = mean of the three central figures (120,700, 100,000, 150,000 = 123,600), rounded to 125,000; low/high = carwow's range rounded (80,000-160,000). The DMF is replaced with the clutch (FDM) and has no fixed life (80,000 to over 300,000 km, Kfz-Meisterbetrieb Dietrich), so the job follows the clutch. Towing shortens clutch life (LuK, carwow, AUTO BILD); not adjusted for.",
+            "url": "https://www.phoenixfriction.com/images/LuK%20Failure%20Guide.pdf",
+            "date": "2026-12-05",
+            "ref": "luk-failure-diagnosis"
           }
         },
         "parts": {
-          "value": null,
+          "value": 3931,
+          "unit": "NOK",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "published",
+            "text": "LuK RepSet DMF 600 0016 00 (clutch kit + dual-mass flywheel + release bearing + bolts; fits Passat B6 3C2/3C5 1.9 TDI BKC per Winparts), lowest Norwegian shop price 3,930.98 NOK at Autodeler (also 3,931 at mekster.no and Autodoc No; 4,496 eurodel.no; 4,518-4,756 skruvat.no), via Prisradar. Low: no budget kit+DMF with a confirmed fit and NOK price was found. High: no VW original price found (OE numbers 03G 105 266 AL/BA DMF, 03G 141 025 E pressure plate, 03G 141 031 K disc, 02A 141 165 M bearing).",
+            "url": "https://prisradar.no/produkter/clutchsett-luk-600-0016-00",
+            "date": "2026-12-05",
+            "ref": "prisradar-no"
           }
         },
         "labourHours": {
-          "value": null,
+          "value": 5.5,
+          "low": 5.0,
+          "high": 6.0,
+          "unit": "h",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "Workshop labour time for clutch kit + flywheel together: 5.4 h (repareo, VW Touran 1.9 TDI 77 kW 2009, same engine family and 0A4-type gearbox), 5.5 h (repareo, Passat B6 2.0 TDI 2009) and 5-6 h (ClickMechanic, Passat 1.9 2006 flywheel replacement). Value = 5.5 (middle); low/high = the spread of the cited times (5.0-6.0).",
+            "url": "https://www.repareo.de/kupplung-wechseln-vw-touran",
+            "date": "2026-12-05",
+            "ref": "repareo-de"
           }
         },
+        "partsDetail": [
+          {
+            "what": "Clutch kit + dual-mass flywheel + release bearing + bolts (RepSet DMF)",
+            "brand": "LuK",
+            "partNo": "600 0016 00",
+            "qty": 1,
+            "unitNok": 3930.98,
+            "url": "https://prisradar.no/produkter/clutchsett-luk-600-0016-00",
+            "tier": "mid"
+          },
+          {
+            "what": "Clutch kit with dual-mass flywheel (FULLPACK DMF), alternative; fit to Passat 3C5 1.9 TDI listed by Der Ersatzteileprofi only",
+            "brand": "Valeo",
+            "partNo": "837073",
+            "qty": 1,
+            "unitNok": 4136,
+            "url": "https://prisradar.no/produkter/clutchsett-valeo-837073",
+            "tier": "mid"
+          }
+        ],
         "log": "service_log.csv row 35 (planned)"
       },
       {
+        "id": "shock-absorbers-front",
+        "what": "Front shock absorbers / strut inserts (axle pair)",
+        "basis": "km",
+        "intervalKm": {
+          "value": 100000,
+          "low": 80000,
+          "high": 120000,
+          "unit": "km",
+          "source": {
+            "kind": "estimate",
+            "text": "Wear-limited, no VW interval. KYB: replace after 80,000 km; Monroe: replace every 50,000 miles (80,500 km); AUTO BILD: rough rule 80,000-120,000 km, condition decides. Value = middle of the published span (80,000-120,000) = 100,000; low/high = 80,000 / 120,000. Same life assumed front and rear (no source separates them).",
+            "url": "https://kyb-europe.com/safety/",
+            "date": "2026-12-05",
+            "ref": "kyb-europe-safety"
+          }
+        },
+        "parts": {
+          "value": 1418,
+          "unit": "NOK",
+          "source": {
+            "kind": "published",
+            "text": "Pair of Sachs 317 578 front dampers (gas, twin-tube, 55 mm; cross-referenced to Passat OE 3C0 413 031 via Spareto), 709 NOK each at skruvat.no via Prisradar = 1,418. Low = pair of KYB Excel-G 335808 (same cross-reference), 451 NOK each at skruvat.no = 902; no own-brand part found. High: no VW original price found. Top mounts are NOT in this figure: KYB and Monroe say they are always replaced with the dampers, but no price for this car could be cited. No low bound: the cheapest cited dampers were not confirmed to fit this car.",
+            "url": "https://prisradar.no/produkter/stotdemper-sachs-317-578",
+            "date": "2026-12-05",
+            "ref": "prisradar-no"
+          }
+        },
+        "labourHours": {
+          "value": 2.5,
+          "low": 2.0,
+          "high": 3.0,
+          "unit": "h",
+          "source": {
+            "kind": "estimate",
+            "text": "Workshop labour time for the front pair: 2-3 h (ClickMechanic, VW Passat 1.9 2006). Only one source; value = middle 2.5, low/high = ClickMechanic's own range (2-3 h). The 2006 row does not say whether it is a B5.5 or B6.",
+            "url": "https://clickmechanic.com/price-estimates/table/volkswagen/passat/front-shock-absorbers-pair-replacement?p=2",
+            "date": "2026-12-05",
+            "ref": "clickmechanic"
+          }
+        },
+        "partsDetail": [
+          {
+            "what": "Front damper (strut insert), gas",
+            "brand": "Sachs",
+            "partNo": "317 578",
+            "qty": 2,
+            "unitNok": 709,
+            "url": "https://prisradar.no/produkter/stotdemper-sachs-317-578",
+            "tier": "mid"
+          }
+        ],
+        "log": "none (new item; no shock absorber job in the owner's log)"
+      },
+      {
+        "id": "shock-absorbers-rear",
+        "what": "Rear shock absorbers (axle pair)",
+        "basis": "km",
+        "intervalKm": {
+          "value": 100000,
+          "low": 80000,
+          "high": 120000,
+          "unit": "km",
+          "source": {
+            "kind": "estimate",
+            "text": "Wear-limited, no VW interval. KYB: replace after 80,000 km; Monroe: every 50,000 miles (80,500 km); AUTO BILD: rough rule 80,000-120,000 km. Value = middle of 80,000-120,000 = 100,000; low/high = 80,000 / 120,000.",
+            "url": "https://kyb-europe.com/safety/",
+            "date": "2026-12-05",
+            "ref": "kyb-europe-safety"
+          }
+        },
+        "parts": {
+          "value": 1543,
+          "unit": "NOK",
+          "source": {
+            "kind": "published",
+            "text": "Pair of Sachs 311 346 rear dampers (cross-referenced to Passat OE 3C0 513 049 via Spareto), 771.68 NOK each at Autodeler via Prisradar = 1,543. Low = pair of Monroe G1057 (same cross-reference), 397.18 NOK each at Autodeler = 794. High: no VW original price found. Rear upper mounts not included (no price cited). No low bound: the cheapest cited dampers were not confirmed to fit this car.",
+            "url": "https://prisradar.no/produkter/stotdemper-sachs-311-346",
+            "date": "2026-12-05",
+            "ref": "prisradar-no"
+          }
+        },
+        "labourHours": {
+          "value": 1.5,
+          "low": 1.0,
+          "high": 2.0,
+          "unit": "h",
+          "source": {
+            "kind": "estimate",
+            "text": "Workshop labour time for the rear pair: 1-2 h (ClickMechanic, VW Passat 1.9 2006). Only one source; value = middle 1.5, low/high = its own range (1-2 h).",
+            "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/passat/rear-shock-absorbers-pair-replacement?p=1",
+            "date": "2026-12-05",
+            "ref": "clickmechanic"
+          }
+        },
+        "partsDetail": [
+          {
+            "what": "Rear damper, gas",
+            "brand": "Sachs",
+            "partNo": "311 346",
+            "qty": 2,
+            "unitNok": 771.68,
+            "url": "https://prisradar.no/produkter/stotdemper-sachs-311-346",
+            "tier": "mid"
+          }
+        ],
+        "log": "none (new item; no shock absorber job in the owner's log)"
+      },
+      {
         "id": "brake-fluid",
-        "what": "Brake fluid",
+        "what": "Brake fluid DOT 4 flush (1.15 L)",
         "basis": "time",
         "intervalMonths": {
           "value": 24,
           "unit": "months",
           "source": {
-            "kind": "owner",
-            "text": "[A-29] Logged in the owner's service_log.csv (Passat project): 'VW: every 2 years'.",
-            "date": "2026-12-05"
+            "kind": "published",
+            "text": "VW prescribes a brake-fluid change every two years (FairGarage, VW brake-fluid page); cararac's Passat 3C table gives 24 months, DOT 4 for the 1.9 TDI 77 kW. Matches the owner's log ('VW: every 2 years').",
+            "url": "https://www.fairgarage.com/de-de/bremsfluessigkeit-wechseln-vw",
+            "date": "2026-12-05",
+            "ref": "fairgarage"
           }
         },
         "parts": {
-          "value": null,
+          "value": 194,
+          "unit": "NOK",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "published",
+            "text": "1.15 L DOT 4 for a flush (cararac, Passat 3C 1.9 TDI) x Bosch DOT 4 brake fluid, 1 L can, 169 NOK (Thansen) = 194 NOK, counted per litre like the oil. No low bound: the cheaper TRW price was a temporary campaign price and out of stock. No VW original price found.",
+            "url": "https://www.thansen.no/bil/olje-og-kjemi/bremsevaeske-og-rens/bosch-bremsevaeske-dot-4-1-liter/n423/pn1337864",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
           }
         },
         "labourHours": {
-          "value": null,
+          "value": 1.0,
+          "low": 0.5,
+          "high": 1.5,
+          "unit": "h",
           "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+            "kind": "estimate",
+            "text": "Workshop labour time: Bosch Car Service says a brake-fluid replacement takes about 30-90 minutes; Kwik Fit up to 1 h 30 min including a brake check. Neither is model-specific. Value = midpoint 1.0 h; bounds = 0.5 and 1.5 h.",
+            "url": "https://www.boschcarservice.com/gb/en/services/brake-service/brake-fluid-change/",
+            "date": "2026-12-05",
+            "ref": "bosch-car-service"
           }
         },
+        "partsDetail": [
+          {
+            "what": "Brake fluid DOT 4, 1 L",
+            "brand": "Bosch",
+            "partNo": "Thansen 990000809864",
+            "qty": 1.15,
+            "unitNok": 169,
+            "url": "https://www.thansen.no/bil/olje-og-kjemi/bremsevaeske-og-rens/bosch-bremsevaeske-dot-4-1-liter/n423/pn1337864",
+            "tier": "mid"
+          }
+        ],
         "log": "service_log.csv row 7"
       },
       {
-        "id": "coolant",
-        "what": "Coolant (G12 family)",
+        "id": "battery",
+        "what": "12 V starter battery (flooded lead-acid, 74 Ah / 680 A EN class, 278 x 175 x 190 mm, + right, B13)",
         "basis": "time",
         "intervalMonths": {
           "value": 60,
+          "low": 36,
+          "high": 84,
           "unit": "months",
           "source": {
-            "kind": "owner",
-            "text": "[A-29] Logged in the owner's service_log.csv (Passat project) as 'a common conservative choice for G12-family coolant (verify)'.",
+            "kind": "estimate",
+            "text": "Wear-limited life, no VW interval: NAF gives about 5-7 years for a starter battery and about 5 years in a 2021 press release; Bosch Car Service says most batteries weaken after 3-5 years (capacity falls after about 4-5); AAA gives 3-5 years, 5 or more in cooler northern climates. Value = 5 years, the middle of the combined 3-7 year span; low = 3 years (Bosch), high = 7 years (NAF).",
+            "url": "https://www.naf.no/bilverksted-og-tester/batterikontroll-elbil",
+            "date": "2026-12-05",
+            "ref": "naf-no"
+          }
+        },
+        "parts": {
+          "value": 2199,
+          "low": 1599,
+          "unit": "NOK",
+          "source": {
+            "kind": "published",
+            "text": "Exide Premium 77 Ah / 760 A (Thansen item 999702000035), listed by Thansen for the Passat B6 Variant 1.9 TDI 105 hk, 1 x 2,199 NOK; low = Exide Classic EC700 70 Ah / 640 A (item 999701100007) on the same list, 1,599 NOK; no Norwegian price for a genuine VW battery found, so no high bound.",
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/batterier/t18728/g2100",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
+          }
+        },
+        "labourHours": {
+          "value": 0.75,
+          "low": 0.5,
+          "high": 1.0,
+          "unit": "h",
+          "source": {
+            "kind": "estimate",
+            "text": "Workshop labour time for a battery swap: RAC says a VW battery replacement usually takes 30-60 minutes (coding can add time); ClickMechanic lists 0-1 h for the Passat 1.9 (2007-2009). Value = middle of RAC's 0.5-1.0 h, which sits inside ClickMechanic's range; bounds = RAC's figures. Neither is an OE book time.",
+            "url": "https://www.rac.co.uk/car-care/car-service/cost-guide/car-battery/volkswagen",
+            "date": "2026-12-05",
+            "ref": "rac-co-uk"
+          }
+        },
+        "partsDetail": [
+          {
+            "what": "Battery 12 V 77 Ah 760 A EN, 278x175x190, + right, B13",
+            "brand": "Exide Premium",
+            "partNo": "Thansen 999702000035 (EAN 3661024034241)",
+            "qty": 1,
+            "unitNok": 2199,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/batterier/t18728/g2100-1000/pn11587",
+            "tier": "mid"
+          },
+          {
+            "what": "Battery 12 V 77 Ah 780 A EN, 278x175x190, + right (alternative mid-range)",
+            "brand": "Bosch",
+            "partNo": "Thansen 999600500014 (EAN 4047023479617)",
+            "qty": 1,
+            "unitNok": 2499,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/batterier/t18728/g2100-1000/pn209763",
+            "tier": "mid"
+          },
+          {
+            "what": "Battery 12 V 70 Ah 640 A EN, 278x175x190, + right (below the 680 A OE-equivalent rating)",
+            "brand": "Exide Classic EC700",
+            "partNo": "Thansen 999701100007 (EAN 3661024034821)",
+            "qty": 1,
+            "unitNok": 1599,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/batterier/t18728/g2100-1000/pn344819",
+            "tier": "budget"
+          }
+        ],
+        "log": "service_log.csv row 17"
+      },
+      {
+        "id": "wiper-blades",
+        "what": "Wiper blades: front flat-blade pair 600 + 475 mm and rear blade 280 mm (Passat B6 Variant)",
+        "basis": "time",
+        "intervalMonths": {
+          "value": 9,
+          "low": 6,
+          "high": 12,
+          "unit": "months",
+          "source": {
+            "kind": "estimate",
+            "text": "Wear-limited life, no VW interval: Bosch recommends replacing wiper blades every 6-12 months depending on use and weather; NAF says replace them once a year (more often if you drive a lot); A-Katsastus (Finland) says about once a year, about every six months if driven a lot. Value = 9 months, the middle of the shared 6-12 month range; bounds = 6 and 12 months.",
+            "url": "https://www.boschautoparts.com/spark-plugs2/-/asset_publisher/rodyfaqs/content/primeactive-frequency-changing-of-blades",
+            "date": "2026-12-05",
+            "ref": "bosch-auto-parts-us"
+          }
+        },
+        "parts": {
+          "value": 758,
+          "low": 608,
+          "unit": "NOK",
+          "source": {
+            "kind": "published",
+            "text": "Bosch Aerotwin A979S front set 600/475 mm (Thansen 999700400162, 499 NOK) + Bosch Rear Aerotwin A281H 280 mm (Thansen 999700400063, 259 NOK), both listed by Thansen for the Passat B6 Variant 1.9 TDI 105 hk = 758 NOK; low = Wipez Pro WBS056047 front set (349 NOK regular) + the same Bosch rear blade (no cheaper rear listed) = 608 NOK; no Norwegian price for the genuine VW set 3C1998002 found, so no high bound.",
+            "url": "https://thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/vindusviskere/t18728/g2000-2012",
+            "date": "2026-12-05",
+            "ref": "thansen-no"
+          }
+        },
+        "labourHours": {
+          "value": 0,
+          "low": 0,
+          "high": 0,
+          "unit": "h",
+          "source": {
+            "kind": "assumption",
+            "text": "[A-31] Fitted by hand in minutes; no workshop labour counted.",
             "date": "2026-12-05"
           }
         },
-        "parts": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+        "partsDetail": [
+          {
+            "what": "Front wiper blade set 600 + 475 mm, flat blade",
+            "brand": "Bosch Aerotwin",
+            "partNo": "A979S (Thansen 999700400162, EAN 3165144053057)",
+            "qty": 1,
+            "unitNok": 499,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/vindusviskere/t18728/g2000-2012/pn344224",
+            "tier": "mid"
+          },
+          {
+            "what": "Rear wiper blade 280 mm (cross-ref VW 3C9955425)",
+            "brand": "Bosch Rear Aerotwin",
+            "partNo": "A281H (Thansen 999700400063, EAN 4047024141520)",
+            "qty": 1,
+            "unitNok": 259,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/vindusviskere/t18728/g2000-2012/pn344131",
+            "tier": "mid"
+          },
+          {
+            "what": "Front wiper blade set 600 + 475 mm (regular price; 244.30 NOK on sale on 2026-12-05)",
+            "brand": "Wipez Pro",
+            "partNo": "WBS056047 (Thansen 999700401286, EAN 5710247676214)",
+            "qty": 1,
+            "unitNok": 349,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/vindusviskere/t18728/g2000-2012/pn1532602",
+            "tier": "budget"
+          },
+          {
+            "what": "Rear wiper blade 280 mm (used in the budget total too; no budget rear blade listed)",
+            "brand": "Bosch Rear Aerotwin",
+            "partNo": "A281H (Thansen 999700400063)",
+            "qty": 1,
+            "unitNok": 259,
+            "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/vindusviskere/t18728/g2000-2012/pn344131",
+            "tier": "budget"
           }
-        },
-        "labourHours": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "log": "service_log.csv row 8"
-      },
-      {
-        "id": "battery",
-        "what": "12 V battery",
-        "basis": "time",
-        "intervalMonths": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "parts": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "labourHours": {
-          "value": null,
-          "source": {
-            "kind": "missing",
-            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
-          }
-        },
-        "log": "service_log.csv row 17"
+        ],
+        "log": "none (new item)"
       }
     ],
     "repairHistory": {
@@ -582,7 +1289,76 @@
           "date": "2026-12-04"
         }
       }
-    }
+    },
+    "notCounted": [
+      {
+        "id": "coolant",
+        "what": "Coolant change (G12+ factory fill)",
+        "reason": "VW sets no change interval for the B6's G12+ coolant: Haynes' Passat Mk6 1.9 TDI BKC plan has only a cooling-system check (leaks, level, antifreeze strength) every 60,000 km / 48 months and no renewal; a Passat B6 service-information page states the factory fill is 'for life' (G12 plus to 2007). So it is not a scheduled item. The owner's 5-year interval (row 8) is his own conservative choice. If Daniel wants it counted anyway, it would be a time item (ownership); capacity ~8 L per the same page (not verified against VW).",
+        "source": {
+          "kind": "published",
+          "text": "Haynes Passat Mk6 maintenance plan, 1.9 TDI BKC (no coolant renewal task); Passat B6 service information page (coolant 'for life').",
+          "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-passat-mk6-2005-2011",
+          "date": "2026-12-05",
+          "ref": "haynes-uk"
+        }
+      },
+      {
+        "id": "brake-calipers",
+        "what": "Brake calipers (owner replaced the left rear EPB caliper, row 11)",
+        "reason": "A repair, not a scheduled wear part: belongs in the age/km repair allowance (D-074, W6). Thansen lists a rear EPB caliper for this car at NOK 3,199-4,099 + NOK 749 deposit for reference.",
+        "source": {
+          "kind": "published",
+          "text": "Thansen list for Passat B6 Variant 1.9 TDI 105 hk: TRW rear caliper with EPB motor NOK 4,099 (offer 3,199) + NOK 749 deposit.",
+          "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2601",
+          "date": "2026-12-05",
+          "ref": "thansen-no"
+        }
+      },
+      {
+        "id": "caliper-guide-pins",
+        "what": "Caliper guide pins / slide kit (owner replaced front guide pins with row 32)",
+        "reason": "Small extra bought only when worn or seized; not a published scheduled item. Thansen lists Frenkit guide-sleeve kits at NOK 69.95-179 for this car if the coordinator wants an add-on.",
+        "source": {
+          "kind": "published",
+          "text": "Thansen list for this car: Frenkit guide-sleeve kits NOK 149 (8 mm) and 179 (12 mm), front caliper repair kit with guide pins NOK 449.",
+          "url": "https://www.thansen.no/bil/vw-passat-b6-variant-1-9-tdi-105hk/bremsedeler/t18728/g1600-2601",
+          "date": "2026-12-05",
+          "ref": "thansen-no"
+        }
+      },
+      {
+        "id": "gearbox-oil",
+        "what": "Gearbox oil, 5-speed manual 0A4 (G 052 171 / G50 75W-90, 1.9 L)",
+        "reason": "No change interval: the VW schedule for the 0A4 manual gearbox has an oil-level check only, no renewal (restated by Haynes for the Golf V with the same 0A4; a Passat B6 service-information page restating VW's booklet says there is no service recommendation for the manual gearbox). Treated as a lifetime fill. The owner flushed it once in March 2025 (service_log.csv row 6) after buying the car with no history; that was a one-off, not a schedule. VW's own document was not found.",
+        "source": {
+          "kind": "published",
+          "text": "Haynes Golf/Golf Plus/Jetta 2003-2009 routine maintenance guide: manual transmission oil level check, no renewal interval; 0A4 capacity 1.9 L, VW G50 75W-90. Passat B6 service information page: no service recommendation for the manual gearbox.",
+          "url": "https://uk.haynes.com/blogs/tips-tutorials/volkswagen-golf-golf-plus-and-jetta-routine-maintenance-guide-2003-to-2009-petrol-and-diesel-engines",
+          "date": "2026-12-05",
+          "ref": "haynes-golf5-maintenance"
+        },
+        "log": "service_log.csv row 6"
+      },
+      {
+        "id": "bulbs",
+        "what": "Light bulbs",
+        "reason": "Replaced only as they fail, in small amounts; negligible against the other items.",
+        "source": {
+          "kind": "assumption",
+          "text": "Project judgement: bulbs are replaced as they fail and cost little, so they are left out of the wear table."
+        }
+      },
+      {
+        "id": "ac-service",
+        "what": "A/C service (refrigerant regas, leak check)",
+        "reason": "The car's A/C does not work, so no A/C service is done.",
+        "source": {
+          "kind": "owner",
+          "text": "Owner's issues.csv I09: A/C compressor regulating valve N280 fault, A/C not working."
+        }
+      }
+    ]
   },
   "ownership": {
     "insurancePerYear": {

@@ -17,7 +17,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-04 km per year | open |
 | A-05 depreciation | open |
 | A-06 other fixed costs | open |
-| A-07 wear placeholder | open, replaced by the wear study (D-013) |
+| A-07 wear placeholder | resolved 2026-12-05: replaced by the reference car's component table (W4) |
 | A-08 national average fuel price | accepted limitation |
 | A-09 one consumption figure per season | superseded 2026-12-05 by A-28 (no season switch, D-067) |
 | A-10 tyre ageing not modelled | open, Phase 2 |
@@ -36,8 +36,10 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-23 a searched place is joined to the nearest road | accepted limitation, route planner |
 | A-24 the free routing server can be down | accepted limitation, route planner (D-030, D-044) |
 | A-28 one year-round consumption figure for the reference car | open (D-067) |
-| A-29 reference-car intervals from the owner's service log | open, replaced in CAR_PLAN W4 |
+| A-29 reference-car intervals from the owner's service log | resolved 2026-12-05: intervals now cited from VW-based sources (W4) |
 | A-30 one general Norwegian workshop rate | open (D-090) |
+| A-31 reference-car wear lives, labour times and price bounds | open (W4, D-087) |
+| A-32 km items with a time limit counted per km | open (D-082) |
 
 ---
 
@@ -341,3 +343,34 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   rate.
 - **How to fix:** a dated quote from your own workshop; put its rate in `labourRate.workshop`
   with kind `owner`.
+
+### A-31 Reference-car wear lives, labour times and price bounds
+- **Where:** `data/cars/passat_b6_bkc.json` → `wear.items[]` (every node of kind `estimate`, and
+  the wiper blades' labour)
+- **Why assumed:** VW gives no interval for parts that wear out (pads, discs, clutch and
+  dual-mass flywheel, shock absorbers, glow plugs, serpentine belt, battery, wiper blades). Their
+  lives are the middle of ranges published by parts makers and motoring bodies, and their bounds
+  are the outer ends of those ranges. Labour hours are published workshop times for this or a
+  closely related car (ClickMechanic, Haynes, repareo); several jobs rest on one source, with
+  ±25 % bounds. A disc item's hours are only the time added on top of the pad job. Wiper blades
+  count no labour. Parts prices are mid-range brands at Thansen and Prisradar on 2026-12-05. The
+  low bound is a budget brand where one could be cited. No VW original price could be cited, so no
+  part has a high bound. The shock absorbers' prices are for the dampers only: top mounts are
+  not priced, so they run low.
+- **Impact:** together the km items give 0.25 NOK/km in parts and 0.24 labour hours per 1,000 km,
+  so 0.57 NOK/km at 1,300 NOK/h. The largest items are the oil service (0.15), the clutch and
+  flywheel (0.09) and the timing belt (0.05). A life at the short end of its range raises an item
+  in proportion.
+- **How to fix:** the owner's receipts (`cost_nok` in the service log) for parts and labour, and the
+  km at which parts actually wore out; enter them with kind `owner`.
+
+### A-32 Items with both a km and a time limit are counted per km
+- **Where:** `data/cars/passat_b6_bkc.json` → `wear.items[]` `oil-service` (15,000 km / 12 months),
+  `cabin-filter` (60,000 km / 24 months), `air-filter` (90,000 km / 72 months)
+- **Why assumed:** the trip cost is marginal: each km uses a share of the job at the km interval
+  (D-082). At ~13,500 km a year the time limit comes first for the oil (an oil service every 13,500
+  km, not 15,000) and the cabin filter (every ~27,000 km, not 60,000).
+- **Impact:** the yearly cost of those two jobs is about 11 % (oil) and 2.2× (cabin filter) higher
+  than the per-km figure: together about 0.03 NOK/km more at 13,500 km a year.
+- **How to fix:** if the time limit should govern, count these items per `min(interval km, annual km
+  × months ÷ 12)`; that needs a decision (it would make wear depend on the annual km).

@@ -75,7 +75,8 @@ function itemsSection(car) {
   const cell = (n, u = '') => {
     if (!n) return '–';
     if (n.value == null) return '*missing*';
-    const b = n.low !== undefined && (n.low !== n.value || n.high !== n.value) ? ` (${fmt2(n.low)}–${fmt2(n.high)})` : '';
+    const has = n.low !== undefined || n.high !== undefined;
+    const b = has && (n.low !== n.value || n.high !== n.value) ? ` (${n.low === undefined ? '–' : fmt2(n.low)}–${n.high === undefined ? '–' : fmt2(n.high)})` : '';
     return `${fmt2(n.value)}${u}${b} ${n.source.kind}`;
   };
   const fmt2 = (v) => (typeof v === 'number' ? v.toLocaleString('en-GB') : String(v));

@@ -306,6 +306,763 @@
       "files": [
         "data/countries/no.json"
       ]
+    },
+    {
+      "id": "thansen-no",
+      "title": "Thansen web shop (parts prices)",
+      "publisher": "Thansen",
+      "url": "https://www.thansen.no/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.thansen.no/",
+      "attribution": "Thansen",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "parts prices: oil filter, fuel filter, air filter, cabin filter, timing belt kit + water pump, ribbed belt + tensioner, glow plugs, engine oil (Passat B6 Variant 1.9 TDI 77 kW, vehicle type t18728); parts prices: brake pads and discs (Bosch mid, Vector budget), vehicle list for Passat B6 Variant 1.9 TDI 105 hk (TecDoc type 18728) with PR codes; parts prices: 12 V battery, wiper blades",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "biltema-no",
+      "title": "Biltema web shop (budget engine oil price)",
+      "publisher": "Biltema",
+      "url": "https://www.biltema.no/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.biltema.no/",
+      "attribution": "Biltema",
+      "retrieved": "2026-12-05",
+      "status": "not used",
+      "usedFor": "nothing: product pages refuse automated reading (HTTP 403), so no Biltema price could be checked",
+      "files": []
+    },
+    {
+      "id": "vwmanual-ru",
+      "title": "VWmanual.ru: Volkswagen Passat B6 (2005-2010) maintenance tables",
+      "publisher": "VWmanual.ru",
+      "url": "https://www.vwmanual.ru/en/passat/b6/main/maintenance",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.vwmanual.ru/en/passat/b6/main/maintenance",
+      "attribution": "VWmanual.ru",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "intervals: oil/fixed service, air, fuel and cabin filters, timing belt by model year (VW tables restated)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "haynes-uk",
+      "title": "Haynes UK: Passat Mk6 maintenance plan (1.9 TDI BKC) and Passat repair guides",
+      "publisher": "Haynes",
+      "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-passat-mk6-2005-2011",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-passat-mk6-2005-2011",
+      "attribution": "Haynes",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "intervals (BKC plan: oil, air, cabin filter, timing belt, coolant check only); wear life (glow plugs, accessory belt); labour times (repair guides)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "gates-tb020",
+      "title": "Gates Technical Bulletin TB020: VAG timing system replacement intervals (09/11/07)",
+      "publisher": "Gates",
+      "url": "https://www.techtips.ie/Gates/vag-timing-system-replacement-intervals.pdf",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.techtips.ie/Gates/vag-timing-system-replacement-intervals.pdf",
+      "attribution": "Gates",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "interval: BKC timing belt 120,000 km, tensioner 240,000 km (OE recommendation restated)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "welchesoel-de",
+      "title": "WelchesÖl.de: Welches Öl für 1.9 TDI?",
+      "publisher": "WelchesÖl.de",
+      "url": "https://welchesoel.de/welches-ol-fur-1-9-tdi/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://welchesoel.de/welches-ol-fur-1-9-tdi/",
+      "attribution": "WelchesÖl.de",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "oil capacity: 4.3 L incl. filter for BKC/BXE/BRU; VW 505 01",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "workshop-manuals-com",
+      "title": "workshop-manuals.com: SEAT Leon Mk2 1.9 TDI engine mechanics (oil specs and oil capacity)",
+      "publisher": "workshop-manuals.com",
+      "url": "https://workshop-manuals.com/seat/leon-mk2/power_unit/4_cylinder_tdi_engine_(1.9l_engine_mechanics)/engine_lubrication/cooling_system_components_removing_and_installing./oil_capacity/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://workshop-manuals.com/seat/leon-mk2/power_unit/4_cylinder_tdi_engine_(1.9l_engine_mechanics)/engine_lubrication/cooling_system_components_removing_and_installing./oil_capacity/",
+      "attribution": "workshop-manuals.com",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "oil capacity 4.3 L with filter (same 1.9 TDI engine manual; BKC oil norm VW 505 01)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "mymotorlist",
+      "title": "MyMotorList: Engine Volkswagen BKC",
+      "publisher": "MyMotorList",
+      "url": "https://mymotorlist.com/engines/volkswagen/bkc/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://mymotorlist.com/engines/volkswagen/bkc/",
+      "attribution": "MyMotorList",
+      "retrieved": "2026-12-05",
+      "status": "not used",
+      "usedFor": "conflicting oil capacity (3.8 L, filter not stated); not used for the value",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "clickmechanic",
+      "title": "ClickMechanic price estimates: Volkswagen Passat (UK)",
+      "publisher": "ClickMechanic",
+      "url": "https://www.clickmechanic.com/price-estimates/volkswagen/passat/timing-belt-or-chain-replacement",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.clickmechanic.com/price-estimates/volkswagen/passat/timing-belt-or-chain-replacement",
+      "attribution": "ClickMechanic",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "labour times by job for a 2006 Passat 1.9 (based on official VW repair times); labour time buckets for a 2006 Passat 1.9: front pads 0-1 h, rear pads 0-1 h, rear discs 1-2 h; labour time: Passat 1.9 2006 flywheel replacement 5-6 h; front shock absorbers (pair) 2-3 h; rear shock absorbers (pair) 1-2 h; labour time: Passat 1.9 (2007-2009) battery replacement 0-1 h",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "bildeler-no",
+      "title": "Bildeler.no: Hvordan bytte registerreim",
+      "publisher": "Bildeler.no",
+      "url": "https://www.bildeler.no/slik-gjor-du-det-selv/hvordan-bytte-registerreim",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.bildeler.no/slik-gjor-du-det-selv/hvordan-bytte-registerreim",
+      "attribution": "Bildeler.no",
+      "retrieved": "2026-12-05",
+      "status": "not used",
+      "usedFor": "nothing in the end: its DOT 4 page states no container size and its price was a temporary campaign; Thansen used instead",
+      "files": []
+    },
+    {
+      "id": "bosch-glow-plugs",
+      "title": "Bosch: Glow plugs Duraterm, Duraterm High Speed and DuraSpeed (brochure)",
+      "publisher": "Bosch",
+      "url": "https://www.boschaftermarket.com/xrm/media/images/country_specific/sg/services_and_support_6/downloads_18/glow_plugs.pdf",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.boschaftermarket.com/xrm/media/images/country_specific/sg/services_and_support_6/downloads_18/glow_plugs.pdf",
+      "attribution": "Bosch",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "wear: glow plugs checked every 80,000-100,000 km (p. 6)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "contitech-machinist",
+      "title": "The Machinist: ContiTech offers high-quality elastic belts (7 Dec 2015)",
+      "publisher": "The Machinist",
+      "url": "https://themachinist.in/news/1531/contitech-offers-quality-elastic-belts/page/2",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://themachinist.in/news/1531/contitech-offers-quality-elastic-belts/page/2",
+      "attribution": "The Machinist",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "wear: ContiTech replace multi-V belts at 120,000 km at the latest",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "mapco-catalogue",
+      "title": "MAPCO parts catalogue (vehicle list: Passat B6 Variant 3C5 1.9 TDI engine codes)",
+      "publisher": "MAPCO",
+      "url": "https://www.mapco.com/en/carparts/36580/mapco-22896-fuel-pump/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.mapco.com/en/carparts/36580/mapco-22896-fuel-pump/",
+      "attribution": "MAPCO",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "fitment: Passat B6 Variant (3C5) 1.9 TDI 77 kW 08/2005-11/2010 = engine codes BLS, BKC, BXE (matches thansen vehicle type t18728)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "passat-b6-service-info",
+      "title": "Passat B6 service information (private site)",
+      "publisher": "1810martin (Google Sites)",
+      "url": "https://www.sites.google.com/site/1810martin/passat-b6-service-information",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.sites.google.com/site/1810martin/passat-b6-service-information",
+      "attribution": "1810martin (Google Sites)",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "coolant: G12+ factory fill 'for life'; no VW time interval for the cam belt; consulted only: lists rear 286 x 12 / 310 x 22 and front 312 / 345 discs, no PR codes; conflicts noted, not used; gearbox oil: no service recommendation for the B6 manual gearbox",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "repareo-de",
+      "title": "repareo.de: VW Passat Zahnriemenwechsel",
+      "publisher": "repareo",
+      "url": "https://www.repareo.de/zahnriemenwechsel-vw-passat/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.repareo.de/zahnriemenwechsel-vw-passat/",
+      "attribution": "repareo",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "workshop labour times (clutch + flywheel, brake discs); corroboration of the 120,000 km timing-belt interval",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "wikipedia-en590",
+      "title": "Wikipedia: EN 590",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/EN_590",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://en.wikipedia.org/wiki/EN_590",
+      "attribution": "Wikipedia",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "fuel: Scandinavian winter diesel meets EN 590 arctic class 2 (supports the EN 590 fuel-filter branch)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "bremboparts",
+      "title": "Brembo parts catalogue and support pages",
+      "publisher": "Brembo",
+      "url": "https://www.bremboparts.com/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.bremboparts.com/",
+      "attribution": "Brembo",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "brake sizes for Passat B6 Variant 1.9 TDI (312 x 25 front, 282 x 12 rear, PR codes); pad life (front 25,000-50,000 km, rear up to twice as long)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "bos-no",
+      "title": "Bertel O. Steen workshop: skifte bremseklosser",
+      "publisher": "Bertel O. Steen",
+      "url": "https://www.bos.no/bilverksted/skifte-bremseklosser",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.bos.no/bilverksted/skifte-bremseklosser",
+      "attribution": "Bertel O. Steen",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "pad life 30,000-50,000 km; discs often twice the pad life or more",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "ebc-brakes",
+      "title": "EBC Brakes: brake wear article",
+      "publisher": "EBC Brakes",
+      "url": "https://www.ebcbrakes.com/?p=26803",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.ebcbrakes.com/?p=26803",
+      "attribution": "EBC Brakes",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "rear brakes last about twice as long as the fronts",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "adac-de",
+      "title": "ADAC: Bremsbeläge und Bremsscheiben (cost/wear page)",
+      "publisher": "ADAC",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/reparatur-pflege-wartung/wartung-inspektion/bremsbelaege-bremsscheiben/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.adac.de/rund-ums-fahrzeug/reparatur-pflege-wartung/wartung-inspektion/bremsbelaege-bremsscheiben/",
+      "attribution": "ADAC",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "pads and discs usually renewed together on modern cars; brake life 40,000-120,000 km (context)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "naf-no",
+      "title": "NAF: slitte bremseklosser og bremseskiver",
+      "publisher": "NAF",
+      "url": "https://www.naf.no/bilhold/kostnader/slitte-bremseklosser-og-bremseskiver",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.naf.no/bilhold/kostnader/slitte-bremseklosser-og-bremseskiver",
+      "attribution": "NAF",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "rear discs rust and often need renewing early; pads and discs renewed together; 12 V battery life (5-7 years); wiper blade life (once a year)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "autozeitung",
+      "title": "auto zeitung: Bremsscheiben wechseln",
+      "publisher": "auto zeitung",
+      "url": "https://www.autozeitung.de/bremsscheiben-wechseln-205007.html",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.autozeitung.de/bremsscheiben-wechseln-205007.html",
+      "attribution": "auto zeitung",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "disc life at the latest 120,000 km (upper bound)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "fairgarage",
+      "title": "FairGarage: Bremsflüssigkeit wechseln beim VW",
+      "publisher": "FairGarage",
+      "url": "https://www.fairgarage.com/de-de/bremsfluessigkeit-wechseln-vw",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.fairgarage.com/de-de/bremsfluessigkeit-wechseln-vw",
+      "attribution": "FairGarage",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "VW brake-fluid interval: every two years",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "cararac",
+      "title": "cararac: recommended brake fluid for VW Passat",
+      "publisher": "cararac",
+      "url": "https://cararac.com/brake_oil/volkswagen/passat.html",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://cararac.com/brake_oil/volkswagen/passat.html",
+      "attribution": "cararac",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "Passat 3C 1.9 TDI 77 kW: DOT 4, 1.15 L, 24 months",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "bosch-car-service",
+      "title": "Bosch Car Service UK: brake fluid change",
+      "publisher": "Bosch Car Service",
+      "url": "https://www.boschcarservice.com/gb/en/services/brake-service/brake-fluid-change/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.boschcarservice.com/gb/en/services/brake-service/brake-fluid-change/",
+      "attribution": "Bosch Car Service",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "brake-fluid change labour 30-90 minutes",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "kwik-fit",
+      "title": "Kwik Fit: brake fluid change",
+      "publisher": "Kwik Fit",
+      "url": "https://www.kwik-fit.com/brakes/brake-fluid-change",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.kwik-fit.com/brakes/brake-fluid-change",
+      "attribution": "Kwik Fit",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "brake-fluid change up to 1 h 30 min (upper bound)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "spareto",
+      "title": "Spareto parts catalogue",
+      "publisher": "Spareto",
+      "url": "https://spareto.com/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://spareto.com/",
+      "attribution": "Spareto",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "check that Bosch 0 986 479 932 and 0 986 479 247 are single discs, and their OE numbers; fitment and cross-references: Bilstein 22-151056 front / 19-151069 rear dampers to Sachs, KYB, Monroe and VW OE numbers; LuK 600 0016 00 OE numbers",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "ersatzteile-profi",
+      "title": "Der Ersatzteile-Profi (parts catalogue)",
+      "publisher": "Der Ersatzteile-Profi",
+      "url": "https://www.der-ersatzteile-profi.de/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.der-ersatzteile-profi.de/",
+      "attribution": "Der Ersatzteile-Profi",
+      "retrieved": "2026-12-05",
+      "status": "not used",
+      "usedFor": "consulted only: a rear caliper listing gives 286 x 12 mm disc criteria for Passat 1.9 TDI BKC; conflict noted, not used; fitment: clutch kits listed for Passat Variant 3C5 1.9 TDI 77 kW; 5-speed gearbox codes HNV/KBM on a Valeo listing",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "prisradar-no",
+      "title": "Prisradar price comparison (Norwegian parts shops: Autodeler, mekster.no, Autodoc No, eurodel.no, skruvat.no, Bilxtra.no)",
+      "publisher": "Prisradar",
+      "url": "https://prisradar.no/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://prisradar.no/",
+      "attribution": "Prisradar",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "parts prices (NOK incl. VAT): clutch kit + DMF, front and rear shock absorbers",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "vw-0a4-manual-toc",
+      "title": "VW workshop manual '5-speed manual gearbox 0A4' (table of contents, as listed by The Car Repair Shop / clonck)",
+      "publisher": "Volkswagen AG (listed by home.clonck.com)",
+      "url": "https://home.clonck.com/en/manuals/5-speed_manual_gearbox_0A4-1K1%2C5M%2C5K1%2C521-309/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://home.clonck.com/en/manuals/5-speed_manual_gearbox_0A4-1K1%2C5M%2C5K1%2C521-309/",
+      "attribution": "Volkswagen AG (listed by home.clonck.com)",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "gearbox identification: the 0A4 5-speed manual is fitted to Passat / Passat Variant 2005-2008",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "haynes-golf5-maintenance",
+      "title": "Haynes: VW Golf, Golf Plus and Jetta routine maintenance guide 2003-2009 (petrol and diesel)",
+      "publisher": "Haynes",
+      "url": "https://uk.haynes.com/blogs/tips-tutorials/volkswagen-golf-golf-plus-and-jetta-routine-maintenance-guide-2003-to-2009-petrol-and-diesel-engines",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://uk.haynes.com/blogs/tips-tutorials/volkswagen-golf-golf-plus-and-jetta-routine-maintenance-guide-2003-to-2009-petrol-and-diesel-engines",
+      "attribution": "Haynes",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "gearbox oil: 0A4 manual gearbox has a level check only, no renewal interval; G50 75W-90, 1.9 L",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "luk-failure-diagnosis",
+      "title": "LuK Failure Diagnosis: Guidelines for Evaluating Clutch System Malfunctions (Feb 2017)",
+      "publisher": "Schaeffler Automotive Aftermarket GmbH & Co. KG",
+      "url": "https://www.phoenixfriction.com/images/LuK%20Failure%20Guide.pdf",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.phoenixfriction.com/images/LuK%20Failure%20Guide.pdf",
+      "attribution": "Schaeffler Automotive Aftermarket GmbH & Co. KG",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "clutch life: failures after 150,000 km count as normal wear (p. 6); trailer/caravan driving is high clutch loading",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "carwow-clutch",
+      "title": "carwow: How often should you replace the clutch? (S. Doyle, 4 Apr 2026)",
+      "publisher": "carwow",
+      "url": "https://www.carwow.co.uk/editorial/owning-a-car/maintenance-repair-and-care/how-often-should-you-replace-the-clutch",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.carwow.co.uk/editorial/owning-a-car/maintenance-repair-and-care/how-often-should-you-replace-the-clutch",
+      "attribution": "carwow",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "clutch life: average 50,000-100,000 miles; towing shortens it",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "autobild-clutch",
+      "title": "AUTO BILD: Kupplung wechseln - Kosten, Lebensdauer, Funktion und Schaeden (H. Dieckmann, 30 Apr 2025)",
+      "publisher": "AUTO BILD",
+      "url": "https://www.autobild.de/artikel/kupplung-wechseln---kosten-lebensdauer-funktion-und-schaeden-8562101.html",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.autobild.de/artikel/kupplung-wechseln---kosten-lebensdauer-funktion-und-schaeden-8562101.html",
+      "attribution": "AUTO BILD",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "clutch life: lining designed for at least 100,000 km; trailer loads add strain",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "kfz-dietrich-zms",
+      "title": "Kfz-Meisterbetrieb Dietrich: ZMS mittauschen? Entscheidungsbaum (19 May 2026, upd. 29 Oct 2026)",
+      "publisher": "Kfz-Meisterbetrieb Dietrich",
+      "url": "https://kfz-dietrich.com/blog/zms-mittauschen-entscheidungsbaum/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://kfz-dietrich.com/blog/zms-mittauschen-entscheidungsbaum/",
+      "attribution": "Kfz-Meisterbetrieb Dietrich",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "DMF life: no fixed life, 80,000 to over 300,000 km",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "fdm-svinghjul",
+      "title": "FDM: Dyrt at reparere bilens svinghjul (20 May 2025)",
+      "publisher": "FDM (Danish motoring club)",
+      "url": "https://fdm.dk/guides/vedligeholdelse-af-bil/dyrt-at-reparere-bilens-svinghjul",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://fdm.dk/guides/vedligeholdelse-af-bil/dyrt-at-reparere-bilens-svinghjul",
+      "attribution": "FDM (Danish motoring club)",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "DMF: a flywheel repair normally replaces the flywheel together with the clutch",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "kyb-europe-safety",
+      "title": "KYB Europe: Safety (shock absorbers, mounting and protection kits)",
+      "publisher": "KYB Europe",
+      "url": "https://kyb-europe.com/safety/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://kyb-europe.com/safety/",
+      "attribution": "KYB Europe",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "shock life: replace after 80,000 km as an axle pair; mounting and protection kits always replaced with the shocks",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "pmm-monroe",
+      "title": "Professional Motor Mechanic: Monroe offers best practice advice (4 Aug 2022) and Monroe's guide to shock absorbers (13 Apr 2023)",
+      "publisher": "Professional Motor Mechanic (PMM) / Monroe",
+      "url": "https://pmmonline.co.uk/article/monroe-offers-best-practice-advice/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://pmmonline.co.uk/article/monroe-offers-best-practice-advice/",
+      "attribution": "Professional Motor Mechanic (PMM) / Monroe",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "shock life: Monroe recommends replacement every 50,000 miles, pairs, with new mounting and protection kits",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "autobild-shocks",
+      "title": "AUTO BILD: Defekte Stossdaempfer wechseln (B. Volkens, 21 Oct 2026)",
+      "publisher": "AUTO BILD",
+      "url": "https://www.autobild.de/artikel/defekte-stossdaempfer-wechseln-2782822.html",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": "https://www.autobild.de/artikel/defekte-stossdaempfer-wechseln-2782822.html",
+      "attribution": "AUTO BILD",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "shock life: rough rule 80,000-120,000 km; check top mounts and replace if worn",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "baterias-com",
+      "title": "Batteries for the VW Passat B6 Variant 1.9 TDI 77 kW",
+      "publisher": "baterias.com",
+      "url": "https://baterias.com/gb/car-batteries/volkswagen/passat-b6-variant-3c5/19-tdi-77-kw-105cv",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "baterias.com",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "battery spec: OE-equivalent Varta E11 74 Ah / 680 A, 278x175x190, conventional (no start-stop battery needed)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "bilxtra-no",
+      "title": "BilXtra web shop (battery prices)",
+      "publisher": "BilXtra",
+      "url": "https://www.bilxtra.no/utstyr/bilelektro/bilbatteri",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "BilXtra",
+      "retrieved": "2026-12-05",
+      "status": "not used",
+      "usedFor": "looked at: Exide EB740 74 Ah/680 A on sale 1,312.50 NOK (normal 2,680); set aside because it is a temporary sale and the page names no vehicle",
+      "files": []
+    },
+    {
+      "id": "ntb-naf-2021-07",
+      "title": "NAF press release: Pass opp for flatt bilbatteri om sommeren (19 July 2021)",
+      "publisher": "NAF via NTB Kommunikasjon",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/17911878/naf---pass-opp-for-flatt-bilbatteri-om-sommeren",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "NAF",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "12 V battery life (about 5 years)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "bosch-car-service-battery",
+      "title": "Bosch Car Service: Battery check (UK)",
+      "publisher": "Bosch Car Service",
+      "url": "https://www.boschcarservice.com/gb/en/services/electronic-services/battery-check/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "Bosch",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "12 V battery life (weakens after 3-5 years; capacity falls after about 4-5)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "aaa-battery-life",
+      "title": "AAA: How long do car batteries last?",
+      "publisher": "AAA",
+      "url": "https://www.aaa.com/autorepair/articles/how-long-do-car-batteries-last",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "AAA",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "12 V battery life (3-5 years; 5+ in cooler northern climates)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "varta-faq",
+      "title": "VARTA Automotive: battery knowledge FAQ",
+      "publisher": "VARTA (Clarios)",
+      "url": "https://www.varta-automotive.com/knowledge/faq",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "VARTA",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "why battery life is a time item (depends on condition, use, maintenance, depth of discharge; no year figure given)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "vis4vag-passat-b6",
+      "title": "vis4vag diagnostics: Passat B6 (3C), 61 Battery control, battery replacement",
+      "publisher": "vis4vag",
+      "url": "https://diagnostics.vis4vag.com/en/vw/passat-b6-3c/61-battery-control-batt-regelung/battery-replacement",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "vis4vag",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "note only: battery adaptation in control unit 61 after replacement (equipment-dependent)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "rac-co-uk",
+      "title": "RAC: How much does it cost to replace a Volkswagen car battery?",
+      "publisher": "RAC",
+      "url": "https://www.rac.co.uk/car-care/car-service/cost-guide/car-battery/volkswagen",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "RAC",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "labour time: VW battery replacement 30-60 minutes",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "bosch-auto-parts-us",
+      "title": "Bosch Auto Parts FAQ: frequency of changing wiper blades",
+      "publisher": "Robert Bosch LLC",
+      "url": "https://www.boschautoparts.com/spark-plugs2/-/asset_publisher/rodyfaqs/content/primeactive-frequency-changing-of-blades",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "Bosch",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "wiper blade life (6-12 months)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "a-katsastus-wipers",
+      "title": "A-Katsastus FAQ: reasonable interval for replacing wiper blades",
+      "publisher": "A-Katsastus",
+      "url": "https://www.a-katsastus.fi/en/frequently-asked-questions/what-is-the-reasonable-interval-for-replacing-the-wiper-blades/",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "A-Katsastus",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "wiper blade life (about yearly; about 6 months if driven a lot)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "winparts-co-uk",
+      "title": "Winparts: Bosch value pack A979S + A281H",
+      "publisher": "Winparts",
+      "url": "https://www.winparts.co.uk/windscreens-accessories/wiper-blades/c469/bosch-wiper-blades-value-pack-a979s-a281h/p1543452.html",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "Winparts",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "second source for wiper sizes 600/475 + 280 mm on the Passat B6 Estate (3C5, 08.2005-10.2011)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "oemwolf",
+      "title": "oemwolf: VAG part 3C1998002 (aero wiper blade set)",
+      "publisher": "oemwolf.com",
+      "url": "https://oemwolf.com/oem-parts/3c1998002.html",
+      "licence": "facts cited by hand, no copying",
+      "licenceUrl": null,
+      "attribution": "oemwolf.com",
+      "retrieved": "2026-12-05",
+      "status": "not used",
+      "usedFor": "looked at: OE wiper set number 3C1998002 (475/600 mm, Passat Variant from 2006), MSRP 42 USD; set aside, no NOK price",
+      "files": []
     }
   ]
 }
