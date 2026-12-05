@@ -800,7 +800,8 @@ Format of an entry:
 
 ### D-079 New source kinds: published, estimate, typical
 - Date: 2026-12-05
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-05: "OK to D-079, D-080 and D-081"
 - Decision: besides owner / official / assumption / placeholder / missing / example:
   - `published`: a figure from a dated public page (a retailer's price, a manufacturer's
     schedule), with URL and date;
@@ -812,7 +813,8 @@ Format of an entry:
 
 ### D-080 A component table feeds the two wear inputs; a partial table never reaches the result
 - Date: 2026-12-05
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-05: "OK to D-079, D-080 and D-081"
 - Decision: wear = Σ (parts + labour hours × rate) ÷ interval km is linear in the rate, so a table
   gives exact defaults for the existing inputs: parts/km = Σ parts ÷ interval, labour h per
   1,000 km = Σ hours ÷ interval × 1,000. `compute()`, the URL keys and the user's overrides stay as
@@ -822,7 +824,8 @@ Format of an entry:
 
 ### D-081 URL keys for the car; the box opens when the link holds own numbers
 - Date: 2026-12-05
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-05: "OK to D-079, D-080 and D-081"
 - Decision: the URL gains `car` (a catalogue variant id), `yr` (year) and `odo` (odometer); old
   links without them load the reference car. "Use my own numbers" opens by itself when the link
   carries a value that differs from its default. `picker=1` turns the picker on (D-076).

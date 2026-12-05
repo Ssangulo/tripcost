@@ -103,6 +103,9 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Picker behind `?picker=1`** until archetype tables exist; no picked car shows wear as 0 or a guess. [D-076]
 - **Picked car ownership:** hidden until the user enters insurance/depreciation. [D-077]
 - **Sources registry:** `data/sources.json` lists every dataset/page (licence, date, use); rendered into `docs/SOURCES.md` and the README. [D-078]
+- **Source kinds:** owner, official, published, estimate, typical, assumption, placeholder, missing; a computed value takes its weakest input's kind; estimate/typical carry low/high. [D-079]
+- **Component tables** feed the two wear inputs (parts/km, labour h per 1,000 km); an incomplete table never reaches the result: the placeholder stays, tagged. [D-080]
+- **Car URL keys:** `car`, `yr`, `odo`, `picker=1`; "Use my own numbers" opens by itself when a link carries changed values. [D-081]
 
 ## Phase 2 and beyond (end goal, not now)
 - Calculate bom (road tolls) and ferje (ferries) automatically from the route.

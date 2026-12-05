@@ -173,5 +173,5 @@ report if any of these holds:
   - Should SUVs be detected by mass only, or by Wikidata body type?
   - Should EU-wide registrations be added to cover used imports?
 
-## Open (Claude's calls, logged as proposed)
-D-079 (source kinds), D-080 (table feeds the wear inputs), D-081 (URL keys, box opening).
+## Decisions on Claude's proposals
+D-079 (source kinds), D-080 (table feeds the wear inputs), D-081 (URL keys, box opening): confirmed by Daniel 2026-12-05.
