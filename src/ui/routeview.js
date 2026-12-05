@@ -1,0 +1,440 @@
+// Route planner view model (R3): everything the route UI needs that can be computed without a DOM
+// or the network, so it is tested in Node (tests/route-ui.test.js). route.js renders it.
+//
+// Decisions: D-050/D-053 (tags), D-054 (fill), D-055 (return distance = average of the legs),
+// D-056 (per-direction selection, "on arrival" follows the chosen way out), D-057 (ferry agreement
+// fallback order), D-058 (Norwegian clock time), D-059 (URL state), D-046 (possible toll warnings).
+import { compute } from '../model/cost.js';
+import { timeAt } from '../model/route/normalize.js';
+import { ROUTE_ERROR_CODES } from '../route/http.js';
+import { GEO_ERROR_CODES, isMatrikkel, SETTLEMENT_TYPES, NATURE_TYPES } from '../route/geocode.js';
+import { t, money, clock } from './format.js';
+
+export { isMatrikkel };
+
+/** The values a route fills (D-054). */
+export const ROUTE_KEYS = ['distanceKm', 'tolls', 'ferries'];
+/** Ferry agreement select (D-057); 'none' is the default. */
+export const AGREEMENTS = ['none', 'private50', 'company40', 'agreement30'];
+/** Item tags (D-050). */
+export const TAGS = ['estimate', 'unknown', 'ended'];
+/** Error codes with their own message: the router's, the geocoder's, plus our own two. */
+export const ERROR_CODES = [...new Set([...ROUTE_ERROR_CODES, ...GEO_ERROR_CODES, 'data', 'map-unavailable'])]
+  .filter((c) => c !== 'aborted');
+
+const TZ = 'Europe/Oslo';
+const round5 = (x) => Math.round(Number(x) * 1e5) / 1e5;
+const round1 = (x) => Math.round(x * 10) / 10;
+const round2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+
+// ---------------------------------------------------------------- Oslo clock time (D-058)
+
+const WALL = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/;
+let wallFmt;
+/** Oslo wall-clock parts of an instant. */
+function osloParts(ms) {
+  wallFmt ??= new Intl.DateTimeFormat('en-GB', {
+    timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+  });
+  const p = {};
+  for (const x of wallFmt.formatToParts(new Date(ms))) p[x.type] = x.value;
+  return p;
+}
+/** Oslo offset (ms ahead of UTC) at an instant. */
+function osloOffset(ms) {
+  const p = osloParts(ms);
+  const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+  return asUtc - Math.floor(ms / 1000) * 1000;
+}
+
+/**
+ * 'YYYY-MM-DDTHH:mm' read as Oslo clock time -> Date, whatever the host's zone. A time that does
+ * not exist (the spring-forward hour) moves an hour later, like a clock would; a time that exists
+ * twice (the autumn hour) is the first of the two. Invalid input -> null.
+ */
+export function osloWallToDate(s) {
+  const m = WALL.exec(String(s ?? ''));
+  if (!m) return null;
+  const guess = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]);
+  if (Number.isNaN(guess) || new Date(guess).toISOString().slice(0, 16) !== s) return null; // e.g. month 13, 25:00
+  const offsets = [...new Set([osloOffset(guess - 3 * 3600e3), osloOffset(guess + 3 * 3600e3)])];
+  const hits = offsets.map((o) => guess - o).filter((ms) => dateToOsloWall(new Date(ms)) === s).sort((a, b) => a - b);
+  if (hits.length) return new Date(hits[0]);
+  // In the gap: use the offset from before the change (so 02:30 becomes 03:30 summer time).
+  return new Date(guess - osloOffset(guess - 3 * 3600e3));
+}
+
+/** Date -> 'YYYY-MM-DDTHH:mm' in Oslo clock time. */
+export function dateToOsloWall(d) {
+  const p = osloParts(d.getTime());
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+
+/** Now, rounded UP to the next quarter hour, in Oslo time (Oslo's offsets are whole hours). */
+export function defaultDeparture(now = new Date()) {
+  const q = 15 * 60e3;
+  return dateToOsloWall(new Date(Math.ceil(now.getTime() / q) * q));
+}
+
+// ---------------------------------------------------------------- URL state (D-059)
+
+/** { lat, lon, label } -> 'lat,lon,label' with 5 decimals. */
+export function encodePlace({ lat, lon, label = '' }) {
+  return `${round5(lat)},${round5(lon)},${label ?? ''}`;
+}
+
+/** 'lat,lon,label' -> { lat, lon, label } | null. The label may itself contain commas. */
+export function decodePlace(s) {
+  const m = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*(?:,(.*))?$/s.exec(String(s ?? ''));
+  if (!m) return null;
+  const lat = round5(m[1]);
+  const lon = round5(m[2]);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+  const label = (m[3] ?? '').trim() || `${lat}, ${lon}`;
+  return { lat, lon, label };
+}
+
+/** { idx, km } -> 'idx:km' (km to 0.1). */
+export const encodeAlt = ({ idx, km }) => `${idx}:${round1(km)}`;
+
+/** 'idx:km' -> { idx, km } | null. */
+export function decodeAlt(s) {
+  const m = /^(\d{1,2}):(\d+(?:\.\d+)?)$/.exec(String(s ?? ''));
+  return m ? { idx: Number(m[1]), km: Number(m[2]) } : null;
+}
+
+const altKm = (a) => (typeof a === 'number' ? a : a?.km ?? a?.priced?.distanceKm ?? (a?.route ? a.route.lengthM / 1000 : NaN));
+
+/**
+ * Find a stored alternative again (A-27): the same index if its km is within max(0.5 km, 1 %),
+ * else the closest alternative within that, else route 1 with matched: false.
+ * alts: plan alternatives (or km numbers); wanted: { idx, km } | null.
+ */
+export function pickAlt(alts, wanted) {
+  if (!wanted) return { idx: 0, matched: true };
+  const tol = Math.max(0.5, 0.01 * wanted.km);
+  const diff = (i) => Math.abs(altKm(alts[i]) - wanted.km);
+  if (wanted.idx < alts.length && diff(wanted.idx) <= tol) return { idx: wanted.idx, matched: true };
+  let best = -1;
+  for (let i = 0; i < alts.length; i++) if (diff(i) <= tol && (best < 0 || diff(i) < diff(best))) best = i;
+  return best >= 0 ? { idx: best, matched: true } : { idx: 0, matched: false };
+}
+
+const ROUTE_PARAMS = ['from', 'to', 'dep', 'ret', 'alt', 'balt', 'tag', 'fdisc'];
+
+/**
+ * URLSearchParams -> RouteUrl | null (null when from or to is missing or invalid).
+ * RouteUrl = { from, to, dep, ret: 'arrive'|wall, alt, balt, tag: boolean|null, fdisc: string|null, own: string[] }
+ */
+export function readRouteQuery(q) {
+  const from = decodePlace(q.get('from'));
+  const to = decodePlace(q.get('to'));
+  if (!from || !to) return null;
+  const dep = WALL.test(q.get('dep') ?? '') && osloWallToDate(q.get('dep')) ? q.get('dep') : null;
+  const r = q.get('ret');
+  const ret = r && WALL.test(r) && osloWallToDate(r) ? r : 'arrive';
+  const tagRaw = q.get('tag');
+  const fdisc = q.get('fdisc');
+  return {
+    from, to, dep, ret,
+    alt: decodeAlt(q.get('alt')),
+    balt: decodeAlt(q.get('balt')),
+    tag: tagRaw === '1' ? true : tagRaw === '0' ? false : null,
+    fdisc: AGREEMENTS.includes(fdisc) ? fdisc : null,
+    own: (q.get('own') ?? '').split(',').filter((k) => ROUTE_KEYS.includes(k)),
+  };
+}
+
+/**
+ * Write a RouteUrl into `q` (null removes every route key, `own` included). Fields left null are
+ * removed; `own` is only touched when the object has it (the app owns it).
+ */
+export function writeRouteQuery(q, r) {
+  if (!r) {
+    for (const k of [...ROUTE_PARAMS, 'own']) q.delete(k);
+    return q;
+  }
+  const set = (k, v) => (v == null || v === '' ? q.delete(k) : q.set(k, v));
+  set('from', r.from ? encodePlace(r.from) : null);
+  set('to', r.to ? encodePlace(r.to) : null);
+  set('dep', r.dep ?? null);
+  set('ret', r.ret ?? null);
+  set('alt', r.alt ? encodeAlt(r.alt) : null);
+  set('balt', r.balt ? encodeAlt(r.balt) : null);
+  set('tag', r.tag == null ? null : r.tag ? '1' : '0');
+  set('fdisc', r.tag && r.fdisc && r.fdisc !== 'none' ? r.fdisc : null);
+  if ('own' in r && r.own !== undefined) set('own', r.own?.length ? r.own.join(',') : null);
+  return q;
+}
+
+// ---------------------------------------------------------------- pricing options
+
+/** Ferry discount fallback order (D-057): no tag -> full price; tag -> [agreement?, tag10, none]. */
+export function discountChain({ tag, agreement }) {
+  if (!tag) return ['none'];
+  return agreement && agreement !== 'none' ? [agreement, 'tag10', 'none'] : ['tag10', 'none'];
+}
+
+/**
+ * PriceOpts for planTrip/reprice. With ret 'arrive' the way back leaves when the SELECTED way out
+ * arrives (D-056); without an out alternative yet, plan.js assumes route 1's arrival itself.
+ */
+export function priceOptsFor({ car, dep, ret, tag, agreement }, outAlt) {
+  const departure = osloWallToDate(dep);
+  let returnDeparture;
+  if (ret && ret !== 'arrive') returnDeparture = osloWallToDate(ret) ?? undefined;
+  else if (outAlt) returnDeparture = new Date(departure.getTime() + outAlt.route.durationS * 1000);
+  return {
+    departure,
+    returnDeparture,
+    fuel: car.fuel,
+    tag: !!tag,
+    ferryDiscount: discountChain({ tag, agreement }),
+    lengthM: car.lengthM?.value ?? car.lengthM,
+  };
+}
+
+/** A comparable key of price options (to tell whether a snapshot needs repricing). */
+export const optsKey = (o) => JSON.stringify([o.departure?.getTime(), o.returnDeparture?.getTime() ?? null, o.fuel, o.tag, o.ferryDiscount, o.lengthM]);
+
+/** Arrival of an alternative leaving at `departure`. */
+export const arrivalOf = (alt, departure) => new Date(departure.getTime() + alt.route.durationS * 1000);
+
+// ---------------------------------------------------------------- fill (D-054, D-055)
+
+/**
+ * The values the selected route sets. Return trip with a way back: distance = (out + back) / 2 so
+ * compute().km = out + back exactly (D-055); tolls and ferries = out + back. Otherwise the way out alone.
+ */
+export function fillValues(plan, sel, roundTrip) {
+  const out = plan.out[sel.out] ?? plan.out[0];
+  const back = roundTrip ? plan.back?.[sel.back] ?? plan.back?.[0] ?? null : null;
+  const outKm = round1(out.priced.distanceKm);
+  if (!back) {
+    return { distanceKm: outKm, tolls: round2(out.priced.tolls), ferries: round2(out.priced.ferries), legs: { outKm, backKm: null } };
+  }
+  const backKm = round1(back.priced.distanceKm);
+  return {
+    distanceKm: (outKm + backKm) / 2,
+    tolls: round2(out.priced.tolls + back.priced.tolls),
+    ferries: round2(out.priced.ferries + back.priced.ferries),
+    legs: { outKm, backKm },
+  };
+}
+
+// ---------------------------------------------------------------- items (D-050, D-046)
+
+/** "Arsvågen ferjekai - Mortavika ferjekai" -> "Arsvågen–Mortavika", in the direction sailed. */
+export function ferryName(c) {
+  const raw = c.name ?? c.legName ?? '';
+  const parts = raw.split(/\s+-\s+/).map((s) => s.replace(/\s*ferje(kai|leie)\b/gi, '').trim()).filter(Boolean);
+  if (parts.length !== 2) return raw || null;
+  return (c.orientation === 'reverse' ? parts.reverse() : parts).join('–');
+}
+
+/**
+ * Every toll passing, ferry crossing and "possible toll not identified" warning of one priced
+ * alternative, sorted along the route.
+ * Item = { kind, name, time, price, counted, tags, note, lonlat, alongM }.
+ * - toll: hour-rule passings are kept (price 0, counted false, note 'hour-rule');
+ * - ferry: free -> note 'free'; unknown price -> null, counted false, tag 'unknown' (never 0);
+ * - warning: one per gantry with status 'unmatched'; never a price.
+ * `departure` (Date) gives ferries and warnings their time; without it their time is null.
+ */
+export function items(alt, { departure = null } = {}) {
+  const pr = alt.priced;
+  const route = alt.route;
+  const at = (alongM) => (departure ? new Date(departure.getTime() + timeAt(route, alongM) * 1000) : null);
+  const list = [];
+  for (const p of pr.tollsResult.passings) {
+    const tags = [];
+    if (p.basis === 'nvdb-estimate') tags.push('estimate');
+    if (p.price == null) tags.push('unknown');
+    if (p.flags?.includes('price-period-ended')) tags.push('ended');
+    const hourRule = p.reason === 'hour-rule';
+    list.push({
+      kind: 'toll', name: p.name ?? null, time: p.time ?? null,
+      price: hourRule ? 0 : p.price ?? null,
+      counted: p.charged === true,
+      tags: hourRule ? tags.filter((x) => x !== 'estimate') : tags,
+      note: hourRule ? 'hour-rule' : null,
+      lonlat: p.record ? [p.record.lon, p.record.lat] : null,
+      alongM: p.alongM,
+    });
+  }
+  pr.ferriesResult.crossings.forEach((c, i) => {
+    const leg = route.ferries?.[i];
+    const alongM = leg ? route.cumM[leg.fromIdx] : 0;
+    const tags = [];
+    if (c.price == null) tags.push('unknown');
+    if (c.flags?.includes('price-period-ended')) tags.push('ended');
+    list.push({
+      kind: 'ferry', name: ferryName(c), time: at(alongM),
+      price: c.price ?? null, counted: c.price != null, tags,
+      note: c.free ? 'free' : null,
+      lonlat: c.start ?? leg?.start ?? null,
+      alongM,
+    });
+  });
+  for (const g of pr.gantries ?? []) {
+    if (g.status !== 'unmatched') continue;
+    list.push({ kind: 'warning', name: null, time: at(g.alongM), price: null, counted: false, tags: [], note: null, lonlat: g.lonlat, alongM: g.alongM });
+  }
+  return list.sort((a, b) => a.alongM - b.alongM);
+}
+
+/** Tags of a card's Tolls / Ferries sums: 'unknown' when an item was left out of that sum (D-053). */
+export function sumTags(alt) {
+  const its = items(alt);
+  const unknown = (kind) => (its.some((x) => x.kind === kind && x.price == null) ? ['unknown'] : []);
+  return { tolls: unknown('toll'), ferries: unknown('ferry') };
+}
+
+// ---------------------------------------------------------------- cards
+
+/**
+ * One route card. total = compute() of the app's values with this alternative and the selected one
+ * of the other direction filled in, exactly as the app fills them (so the selected card equals the
+ * big total when no route field is typed over).
+ * opts: { otherAlt, values, roundTrip, via, selected }
+ */
+export function cardModel(alt, { otherAlt = null, values, roundTrip, via = [], selected = false }) {
+  const isOut = alt.dir !== 'back';
+  const plan = { out: [isOut ? alt : otherAlt], back: isOut ? (otherAlt ? [otherAlt] : []) : [alt] };
+  const fill = plan.out[0] ? fillValues(plan, { out: 0, back: 0 }, roundTrip) : null;
+  const total = fill
+    ? compute({ ...values, roundTrip, distanceKm: fill.distanceKm, tolls: fill.tolls, ferries: fill.ferries }).marginal
+    : null;
+  return {
+    idx: alt.tripIdx,
+    dir: alt.dir,
+    via,
+    km: alt.priced.distanceKm,
+    durationS: alt.priced.durationS,
+    tolls: alt.priced.tolls,
+    ferries: alt.priced.ferries,
+    hasFerries: alt.priced.ferriesResult.crossings.length > 0,
+    tags: sumTags(alt),
+    total,
+    refining: alt.gantryCheck === 'pending',
+    selected,
+  };
+}
+
+/** "E 6" -> "E6"; other names unchanged. */
+const cleanRoad = (n) => String(n).replace(/^E\s+(\d+)/, 'E$1').trim();
+
+/**
+ * Road names that tell the alternatives apart (from the trip maneuvers). For each alternative, a
+ * name scores the km driven on it beyond the most any OTHER alternative drives on it; the best two
+ * with at least 5 km (or 10 % of the route) are kept, in route order. A single alternative keeps its
+ * two longest roads.
+ */
+export function viaNames(alts) {
+  const per = alts.map((a) => {
+    const km = new Map();
+    const first = new Map();
+    let along = 0;
+    for (const leg of a.trip?.legs ?? []) {
+      for (const m of leg.maneuvers ?? []) {
+        if (m.type !== 28) {
+          for (const raw of m.street_names ?? []) {
+            const n = cleanRoad(raw);
+            km.set(n, (km.get(n) ?? 0) + (m.length || 0));
+            if (!first.has(n)) first.set(n, along);
+          }
+        }
+        along += m.length || 0;
+      }
+    }
+    return { km, first, total: along };
+  });
+  return per.map((p, i) => {
+    const min = alts.length > 1 ? Math.min(5, 0.1 * p.total) : 0;
+    const scored = [...p.km].map(([n, km]) => {
+      let other = 0;
+      per.forEach((q, j) => { if (j !== i) other = Math.max(other, q.km.get(n) ?? 0); });
+      return { n, s: km - other };
+    }).filter((x) => x.s > min && x.s > 0);
+    scored.sort((a, b) => b.s - a.s);
+    return scored.slice(0, 2).map((x) => x.n).sort((a, b) => p.first.get(a) - p.first.get(b));
+  });
+}
+
+/** A road name for display: bare numbers ("3") become "road 3" in the current language. */
+export const roadLabel = (n) => (/^\d+$/.test(n) ? t('route.roadNo', { n }) : n);
+
+// ---------------------------------------------------------------- map
+
+/**
+ * MapView for map.js: every alternative of one direction as a line (ferry legs as index pairs), the
+ * selected one's tolls/ferries/warnings as markers, and the two pins.
+ * opts.departure (Date) gives ferry/warning times in marker titles.
+ */
+export function mapView(plan, dir, sel, { departure = null } = {}) {
+  const alts = plan?.[dir] ?? [];
+  const si = sel?.[dir] ?? 0;
+  const lines = alts.map((a, i) => ({
+    idx: i,
+    coords: a.route.coords,
+    ferries: (a.route.ferries ?? []).map((f) => [f.fromIdx, f.toIdx]),
+    selected: i === si,
+  }));
+  const markers = [];
+  const chosen = alts[si];
+  if (chosen) {
+    for (const it of items(chosen, { departure })) {
+      if (!it.lonlat) continue;
+      const text = it.kind === 'warning' ? '!' : it.price == null ? '?' : money(it.price);
+      const title = [
+        it.kind === 'warning' ? t('route.item.unidentified') : it.name,
+        it.time ? clock(it.time) : null,
+        it.price != null && it.kind !== 'warning' ? money(it.price) : null,
+        ...it.tags.map((x) => t(`tag.${x}`)),
+        it.note ? t(`route.note.${it.note}`) : null,
+      ].filter(Boolean).join(' · ');
+      markers.push({ kind: it.kind, lonlat: it.lonlat, text, title, uncertain: it.tags.length > 0, muted: !it.counted && it.price === 0 });
+    }
+  }
+  const from = plan?.from ?? null;
+  const to = plan?.to ?? null;
+  return dir === 'back' ? { lines, markers, from: to, to: from } : { lines, markers, from, to };
+}
+
+// ---------------------------------------------------------------- errors, places
+
+/** Error (or code) -> i18n key 'route.err.<code>'; unknown codes -> 'route.err.unavailable'; aborted -> null. */
+export function errorKey(err) {
+  if (err == null) return null;
+  const code = typeof err === 'string' ? err : err.code ?? (err.name === 'AbortError' ? 'aborted' : null);
+  if (code === 'aborted') return null;
+  return `route.err.${ERROR_CODES.includes(code) ? code : 'unavailable'}`;
+}
+
+/** Geocoder result kinds shown in the suggestion list (keys 'route.kind.<kind>'). */
+export const PLACE_KINDS = ['coords', 'address', 'city', 'town', 'district', 'village', 'municipality', 'airport', 'quay', 'farm', 'nature', 'place'];
+const TYPE_KIND = {
+  By: 'city', Tettsted: 'town', Tettbebyggelse: 'town', Tettsteddel: 'district', Bydel: 'district',
+  'Bygdelag (bygd)': 'village', Bygd: 'village', Grend: 'village', Boligfelt: 'district', Kommune: 'municipality',
+  Flyplass: 'airport', Lufthavn: 'airport', Ferjekai: 'quay', Ferjeleie: 'quay', Gard: 'farm', Bruk: 'farm',
+};
+
+/** The kind of a geocoder result, for 'route.kind.<kind>'. */
+export function placeKind(r) {
+  if (r.kind === 'coords') return 'coords';
+  if (r.kind === 'address') return 'address';
+  if (TYPE_KIND[r.type]) return TYPE_KIND[r.type];
+  if (NATURE_TYPES.has(r.type)) return 'nature';
+  return 'place';
+}
+export const isSettlementType = (type) => SETTLEMENT_TYPES.includes(type);
+
+/** A chosen geocoder result -> Place. Addresses carry their post town: "Kongens gate 1, Trondheim". */
+export function placeFromResult(r) {
+  let label = r.label;
+  if (r.kind === 'address' && r.sublabel) {
+    const town = r.sublabel.split(' · ')[0].replace(/^\d{4}\s*/, '').trim();
+    if (town) label = `${r.label}, ${town}`;
+  }
+  return { lat: round5(r.lat), lon: round5(r.lon), label };
+}

@@ -3,6 +3,8 @@ import { PARAMS, PARAM, defaultNodes } from '../model/defaults.js';
 import { t, loadStrings, setLocale, money, moneyRange, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
 import { slider, toggle, stepper, segmented } from './controls.js';
+import { createRoute } from './route.js';
+import { ROUTE_KEYS } from './routeview.js';
 
 const CAR_URL = 'data/cars/passat_b6_bkc.json';
 const LANGS = ['en', 'nb', 'es'];
@@ -16,9 +18,18 @@ const h = (tag, cls, text) => {
   return el;
 };
 
-const state = { lang: 'en', season: 'summer', values: {}, theme: 'auto', currency: 'NOK' };
+const state = { lang: 'en', season: 'summer', values: {}, theme: 'auto', currency: 'NOK', own: new Set() };
 let car, country, nodes;
 const ctl = {}; // key -> control API
+
+// Route planner (R3). `route` owns From/To, the plan and the map; the app owns the values.
+// routeNodes: 'From route' nodes for distance/tolls/ferries while a route is set (D-054).
+// state.own: route fields the user typed over; they keep the typed value until reset.
+// preRoute: the values from before the route, restored when it is cleared.
+let route;
+let routeNodes = {};
+let routeFill = null;
+let preRoute = null;
 
 /* ---------------- boot ---------------- */
 
@@ -54,6 +65,7 @@ function readUrl() {
     if (p.type === 'bool') state.values[p.key] = raw === '1';
     else if (Number.isFinite(+raw) && +raw >= 0) state.values[p.key] = +raw;
   }
+  for (const k of (q.get('own') || '').split(',')) if (ROUTE_KEYS.includes(k)) state.own.add(k);
 }
 
 /** Query string of the current state. Values stay in the base currency whatever is displayed. */
@@ -66,6 +78,10 @@ function stateQuery() {
     const v = state.values[p.key];
     if (v === nodes[p.key].value) continue;
     q.set(p.key, p.type === 'bool' ? (v ? '1' : '0') : String(Number(v.toFixed(6))));
+  }
+  if (route?.active()) {
+    route.writeQuery(q);
+    if (state.own.size) q.set('own', [...state.own].join(','));
   }
   return q;
 }
@@ -83,7 +99,11 @@ async function init() {
   state.currency = pickCurrency();
   readUrl();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
+  route = createRoute({ car, getValues: () => state.values, onFill, onChange: writeUrl });
+  const q = new URLSearchParams(location.search);
   await setLang(state.lang);
+  // A shared route link: clearing it later goes back to the defaults, not to the link's numbers.
+  if (route.readQuery(q)) preRoute = Object.fromEntries(ROUTE_KEYS.map((k) => [k, nodes[k].value]));
 }
 
 async function setLang(lang) {
@@ -92,6 +112,7 @@ async function setLang(lang) {
   await loadStrings(lang);
   applyCurrency();
   document.documentElement.lang = lang === 'nb' ? 'nb' : lang;
+  route?.relabel();
   renderAll();
   writeUrl();
 }
@@ -113,6 +134,7 @@ function setCurrency(cur) {
   state.currency = cur;
   try { localStorage.setItem('tripcost.currency', cur); } catch {}
   applyCurrency();
+  route?.relabel();
   renderAll();
   writeUrl();
 }
@@ -166,6 +188,7 @@ function renderHeader() {
     state.theme = { auto: 'light', light: 'dark', dark: 'auto' }[state.theme];
     try { localStorage.setItem('tripcost.theme', state.theme); } catch {}
     paintTheme();
+    document.dispatchEvent(new CustomEvent('tripcost:theme', { detail: state.theme }));
   };
   paintTheme();
 }
@@ -181,11 +204,50 @@ const GROUPS = [
   { id: 'ownership', comp: null }, // not part of the trip bar (D-008)
 ];
 
-function onChange(key, value) {
+function onChange(key, value, { reset = false } = {}) {
   state.values[key] = value;
   if (key === 'diy') paintWearRate();
+  if (routeNodes[key]) {
+    // Typing over a route value keeps it (D-054); its reset button hands the field back to the route.
+    if (reset || Math.abs(value - routeNodes[key].value) < 1e-9) state.own.delete(key);
+    else state.own.add(key);
+  }
+  if (key === 'roundTrip') route?.setRoundTrip(value);
   update();
   writeUrl();
+}
+
+/** The route's values (or null: route cleared). Fields the user typed over are left alone. */
+function onFill(fill) {
+  if (fill) {
+    if (!preRoute) preRoute = Object.fromEntries(ROUTE_KEYS.map((k) => [k, state.values[k]]));
+    for (const k of ROUTE_KEYS) {
+      routeNodes[k] = { value: fill[k], source: { kind: 'route', text: '' } };
+      if (!state.own.has(k)) state.values[k] = fill[k];
+    }
+  } else {
+    for (const k of ROUTE_KEYS) if (preRoute && !state.own.has(k)) state.values[k] = preRoute[k];
+    routeNodes = {};
+    state.own.clear();
+    preRoute = null;
+  }
+  routeFill = fill;
+  for (const k of ROUTE_KEYS) {
+    ctl[k]?.setNode(routeNodes[k] ?? nodes[k]);
+    ctl[k]?.set(state.values[k]);
+  }
+  paintRouteHints();
+  update();
+  writeUrl();
+}
+
+/** Hints that only hold with a route: both legs of an averaged distance, and what the return switch does (D-055). */
+function paintRouteHints() {
+  const legs = routeFill?.legs;
+  const split = legs && legs.backKm != null && Math.abs(legs.outKm - legs.backKm) >= 0.5;
+  ctl.distanceKm?.setHint?.(split
+    ? t('route.hint.distance', { out: `${num(legs.outKm)} km`, back: `${num(legs.backKm)} km` }) : null);
+  ctl.roundTrip?.setHint?.(routeFill ? t('route.hint.roundTrip') : null);
 }
 
 function makeControl(key) {
@@ -193,7 +255,7 @@ function makeControl(key) {
   const v = state.values[key];
   if (p.type === 'bool') return (ctl[key] = toggle(p, v, onChange));
   if (p.type === 'stepper') return (ctl[key] = stepper(p, v, onChange));
-  return (ctl[key] = slider(p, nodes[key], v, onChange));
+  return (ctl[key] = slider(p, routeNodes[key] ?? nodes[key], v, onChange));
 }
 
 const groupRate = {};
@@ -251,11 +313,13 @@ function renderControls() {
     } else {
       const multi = ['extras', 'ownership', 'tyres'].includes(g.id);
       if (multi) body.classList.add('two');
+      if (g.id === 'trip' && route) body.append(route.el); // persistent: survives every re-render (D-052)
       for (const k of keys) body.append(makeControl(k).el);
     }
     sec.append(body);
     root.append(sec);
   });
+  paintRouteHints();
 }
 
 function paintWearRate() {
@@ -342,6 +406,8 @@ function share() {
   if (r.people > 1) text += t('share.perPerson', { n: r.people, pp: money(r.perPerson.marginal) });
   const dir = t(state.values.roundTrip ? 'result.return' : 'result.oneWay');
   const meta = [`${km} ${dir}`];
+  const via = route?.title();
+  if (via) meta.unshift(via.length > 48 ? `${via.slice(0, 47)}…` : via);
   if (r.people > 1) meta.push(t('card.each', { pp: money(r.perPerson.marginal), n: r.people }));
   const panelColour = { fuel: '#338ced', tyres: '#e76624', wear: '#00a888', extras: '#d28e05' };
   const thesis = t('result.thesis', { x: '\u0000', fuel: money(r.fuelOnly) }).split('\u0000');
@@ -432,6 +498,8 @@ function update() {
   // Mini bar (mobile)
   const mini = $('#mini');
   mini.innerHTML = `<div><div class="mini-sub">${t('result.total')}</div><div class="mini-amt">${money(r.marginal)}</div></div><div class="mini-sub num">${pk(r.perKm.marginal)}/km</div>`;
+
+  route?.valuesChanged();
 }
 
 function renderBar(r) {
@@ -482,6 +550,16 @@ function renderReceipt(r) {
     const pk = h('span', 'pk', c === 'extras' ? '' : `${moneyPerKm(r.perKm[c])}/km`);
     li.append(sw, name, h('span', 'lead'), pk, h('span', 'amt', money(r.trip[c])));
     ul.append(li);
+    // What the extras are made of (D-062); zero rows left out.
+    if (c === 'extras' && r.trip.extras > 0) {
+      for (const k of ['tolls', 'ferries', 'parking']) {
+        const v = state.values[k] || 0;
+        if (v <= 0) continue;
+        const sub = h('li', 'sub');
+        sub.append(h('span'), h('span', 'name', t(`param.${k}`)), h('span', 'lead'), h('span', 'pk'), h('span', 'amt', money(v)));
+        ul.append(sub);
+      }
+    }
   }
   const tot = h('li', 'total');
   tot.append(h('span'), h('span', 'name', t('result.total')), h('span', 'lead'), h('span', 'pk', `${moneyPerKm(r.perKm.marginal)}/km`), h('span', 'amt', money(r.marginal)));
