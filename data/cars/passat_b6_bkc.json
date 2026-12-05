@@ -91,8 +91,468 @@
     }
   },
   "wear": {
-    "_comment": "Phase 1 slot. 'items' (parts + labour hours per interval, D-013) is filled by the dedicated wear session. Until then 'interim' is used: a PLACEHOLDER, not an estimate.",
-    "items": [],
+    "_comment": "Component table (D-013, D-080): one item per scheduled job. basis 'km' items count in the trip cost; basis 'time' items (due by time only) in ownership (D-075). Every value is a data node; 'missing' = not researched yet (W4), which keeps the table partial so the interim placeholder below still drives the result. Rust spraying is NOT an item: it is inside ownership.otherPerYear [A-06]. Unplanned repairs are not items either (D-074): see repairHistory.",
+    "items": [
+      {
+        "id": "oil-service",
+        "what": "Engine oil 5W-40 (VW 505 01) + oil filter",
+        "basis": "km",
+        "intervalKm": {
+          "value": 15000,
+          "unit": "km",
+          "source": {
+            "kind": "owner",
+            "text": "[A-29] Interval logged in the owner's service_log.csv (Passat project): 'VW fixed service for PD engines'. The owner's actual intervals so far were about 7,000–11,000 km. VW's schedule is not cited yet.",
+            "date": "2026-12-05"
+          }
+        },
+        "intervalMonths": {
+          "value": 12,
+          "unit": "months",
+          "source": {
+            "kind": "owner",
+            "text": "[A-29] Logged with the oil interval in the owner's service_log.csv (Passat project) (15,000 km / 1 year).",
+            "date": "2026-12-05"
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv rows 4, 20, 24 (oil); row 5 (filters)"
+      },
+      {
+        "id": "timing-belt",
+        "what": "Timing belt + water pump",
+        "basis": "km",
+        "intervalKm": {
+          "value": 120000,
+          "unit": "km",
+          "source": {
+            "kind": "owner",
+            "text": "[A-29] Logged in the owner's service_log.csv (Passat project) as 'a typical figure for PD engines, NOT verified for this car'; the dealer invoice should give the real one.",
+            "date": "2026-12-05"
+          }
+        },
+        "intervalMonths": {
+          "value": 60,
+          "unit": "months",
+          "source": {
+            "kind": "owner",
+            "text": "[A-29] Logged with the belt interval in the owner's service_log.csv (Passat project) (120,000 km / 5 years), same caveat.",
+            "date": "2026-12-05"
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 3 (dealer, Feb 2025, ~163,000 km)"
+      },
+      {
+        "id": "fuel-filter",
+        "what": "Fuel filter",
+        "basis": "km",
+        "intervalKm": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv rows 5, 25"
+      },
+      {
+        "id": "air-filter",
+        "what": "Air filter",
+        "basis": "km",
+        "intervalKm": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 5"
+      },
+      {
+        "id": "cabin-filter",
+        "what": "Cabin (pollen) filter",
+        "basis": "km",
+        "intervalKm": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 5"
+      },
+      {
+        "id": "gearbox-oil",
+        "what": "Gearbox oil (5-speed manual)",
+        "basis": "km",
+        "intervalKm": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 6"
+      },
+      {
+        "id": "serpentine-belt",
+        "what": "Serpentine (auxiliary) belt",
+        "basis": "km",
+        "intervalKm": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 12"
+      },
+      {
+        "id": "glow-plugs",
+        "what": "Glow plugs (4)",
+        "basis": "km",
+        "intervalKm": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 16 (Bosch)"
+      },
+      {
+        "id": "brakes-front",
+        "what": "Front brake discs + pads",
+        "basis": "km",
+        "intervalKm": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 32 (Biltema parts)"
+      },
+      {
+        "id": "brakes-rear",
+        "what": "Rear brake pads (+ discs when due)",
+        "basis": "km",
+        "intervalKm": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 11"
+      },
+      {
+        "id": "clutch-dmf",
+        "what": "Clutch kit + dual-mass flywheel",
+        "basis": "km",
+        "intervalKm": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 35 (planned)"
+      },
+      {
+        "id": "brake-fluid",
+        "what": "Brake fluid",
+        "basis": "time",
+        "intervalMonths": {
+          "value": 24,
+          "unit": "months",
+          "source": {
+            "kind": "owner",
+            "text": "[A-29] Logged in the owner's service_log.csv (Passat project): 'VW: every 2 years'.",
+            "date": "2026-12-05"
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 7"
+      },
+      {
+        "id": "coolant",
+        "what": "Coolant (G12 family)",
+        "basis": "time",
+        "intervalMonths": {
+          "value": 60,
+          "unit": "months",
+          "source": {
+            "kind": "owner",
+            "text": "[A-29] Logged in the owner's service_log.csv (Passat project) as 'a common conservative choice for G12-family coolant (verify)'.",
+            "date": "2026-12-05"
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 8"
+      },
+      {
+        "id": "battery",
+        "what": "12 V battery",
+        "basis": "time",
+        "intervalMonths": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "parts": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "labourHours": {
+          "value": null,
+          "source": {
+            "kind": "missing",
+            "text": "Not researched yet (docs/CAR_PLAN.md, phase W4)."
+          }
+        },
+        "log": "service_log.csv row 17"
+      }
+    ],
+    "repairHistory": {
+      "_comment": "Things that broke, from the owner's log, for the repairs allowance (CAR_PLAN W6). Not counted anywhere yet.",
+      "jobs": [
+        {
+          "what": "Rear axle rebuild (all rear arms) + alignment, workshop",
+          "date": "2025-09",
+          "log": "service_log.csv row 21",
+          "cost": {
+            "value": 25000,
+            "unit": "NOK",
+            "source": {
+              "kind": "owner",
+              "text": "Owner's log: invoice about 25,000 NOK plus extras.",
+              "date": "2025-09"
+            }
+          }
+        },
+        {
+          "what": "Engine and gearbox mounts, gear selector bush and cables, drop links",
+          "date": "2025-07 to 2026-07",
+          "log": "service_log.csv rows 13, 22, 23, 28",
+          "cost": {
+            "value": null,
+            "source": {
+              "kind": "missing",
+              "text": "Cost not logged (DIY)."
+            }
+          }
+        },
+        {
+          "what": "Thermostat, EGR cleaning + throttle valve, brake booster vacuum line, clutch slave cylinder",
+          "date": "2025-03 to 2025-09",
+          "log": "service_log.csv rows 9, 14, 15, 18",
+          "cost": {
+            "value": null,
+            "source": {
+              "kind": "missing",
+              "text": "Cost not logged (DIY)."
+            }
+          }
+        },
+        {
+          "what": "Parking brake switch, passenger door lock module",
+          "date": "2026-07",
+          "log": "service_log.csv rows 27, 29",
+          "cost": {
+            "value": null,
+            "source": {
+              "kind": "missing",
+              "text": "Cost not logged (DIY)."
+            }
+          }
+        }
+      ]
+    },
     "interim": {
       "partsPerKm": {
         "value": 0.5,

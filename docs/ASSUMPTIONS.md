@@ -100,7 +100,9 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   reason the "likely" range is wide.
 - **How to fix:** the wear study fills `wear.items` with one row per job (parts cost, labour
   hours, interval km, sources), using the Passat project's `service_log.csv` (see CLAUDE.md) for this car's actual
-  history. As soon as `items` is non-empty the model uses it and the placeholder disappears.
+  history. The skeleton is in place (2026-12-05: 14 items from the owner's log, parts and labour
+  hours still `missing`). As soon as every item has its values the table is "complete", the model
+  uses it (D-080) and the placeholder disappears; until then the UI tags wear as a placeholder.
 
 ### A-08 Fuel price is a national monthly average
 - **Where:** `data/countries/no.json` → `fuelPrice.diesel` (SSB table 09654, October 2026)

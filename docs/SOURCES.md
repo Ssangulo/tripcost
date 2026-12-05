@@ -25,6 +25,27 @@ archetype value; **assumption** and **placeholder** = estimates with low–high 
 | Other fixed costs | 1,500 NOK/yr (1,000–3,000) | assumption | [A-06] Daniel's rough estimate: about 1,500 NOK/yr for EU-kontroll (every 2nd year), parking, washing and yearly rust spraying. Not itemised. Fix: docs/ASSUMPTIONS.md. |
 | Kilometres per year | 13,500 km/yr | owner | [A-04] ~13,500 km/yr as stated in the owner's service records. The odometer span 163,000 km (15 Feb 2025) to 185,060 km (15 Nov 2026) gives ~12,600 km/yr; not yet resolved. |
 
+### Component table (wear, D-013)
+
+Status: **partial**: the trip cost still uses the interim placeholder (D-080). km items count in the trip cost; time items in ownership (D-075).
+
+| Item | What | Basis | Interval km | Interval months | Parts | Labour |
+|---|---|---|---|---|---|---|
+| oil-service | Engine oil 5W-40 (VW 505 01) + oil filter | km | 15,000 km owner | 12 mo owner | *missing* | *missing* |
+| timing-belt | Timing belt + water pump | km | 120,000 km owner | 60 mo owner | *missing* | *missing* |
+| fuel-filter | Fuel filter | km | *missing* | – | *missing* | *missing* |
+| air-filter | Air filter | km | *missing* | – | *missing* | *missing* |
+| cabin-filter | Cabin (pollen) filter | km | *missing* | – | *missing* | *missing* |
+| gearbox-oil | Gearbox oil (5-speed manual) | km | *missing* | – | *missing* | *missing* |
+| serpentine-belt | Serpentine (auxiliary) belt | km | *missing* | – | *missing* | *missing* |
+| glow-plugs | Glow plugs (4) | km | *missing* | – | *missing* | *missing* |
+| brakes-front | Front brake discs + pads | km | *missing* | – | *missing* | *missing* |
+| brakes-rear | Rear brake pads (+ discs when due) | km | *missing* | – | *missing* | *missing* |
+| clutch-dmf | Clutch kit + dual-mass flywheel | km | *missing* | – | *missing* | *missing* |
+| brake-fluid | Brake fluid | time | – | 24 mo owner | *missing* | *missing* |
+| coolant | Coolant (G12 family) | time | – | 60 mo owner | *missing* | *missing* |
+| battery | 12 V battery | time | – | *missing* | *missing* | *missing* |
+
 ## Exchange rates
 
 | Currency | Rate | Kind | Source |

@@ -90,7 +90,7 @@ The summary node's kind is the weakest of its inputs (D-079); its low/high come 
 | W1 | Season removal + old-link compat; new source kinds; `wear.js`; sources registry + README block; reference-car item skeleton | this session |
 | W2 | UI: Car group, reference line, `combo.js`, "Use my own numbers" box, en/nb/es, DESIGN.md | this session |
 | W3 | Catalogue: EEA check (stop condition), build script, `data/catalogue/`, `car.js`, tests; picker behind `?picker=1` | **blocked 2026-12-05**: the stop condition hit (see below); own session |
-| W4 | Reference-car wear study: VW intervals (cited edition), parts prices (dated retailer pages), workshop fixed prices → hours. Agents per item group (engine/service, brakes, driveline, electrical) | own session |
+| W4 | Reference-car wear study (skeleton of 14 items from the owner's log is in `data/cars/passat_b6_bkc.json`; W4 also settles the full item list, e.g. shock absorbers, wipers, and whether the cabin filter and battery are km or time items): VW intervals (cited edition), parts prices (dated retailer pages), workshop fixed prices → hours. Agents per item group (engine/service, brakes, driveline, electrical) | own session |
 | W5 | Archetype tables (fuel × size class from catalogue mass quantiles), tyre price + life per size class, mapping rule. **Picker goes public** | own session, an agent per archetype |
 | W6 | Repairs allowance by age/km (ownership), odometer default (SSB km by age) | own session, after permission replies |
 | W7 | Release: METHODS, ASSUMPTIONS, README, browser checks (en/nb/es, light/dark, phone) | own session |

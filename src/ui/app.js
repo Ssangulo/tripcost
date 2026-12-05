@@ -1,5 +1,5 @@
 import { compute } from '../model/cost.js';
-import { PARAMS, PARAM, defaultNodes } from '../model/defaults.js';
+import { PARAMS, PARAM, defaultNodes, wearNodes } from '../model/defaults.js';
 import { t, loadStrings, setLocale, money, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
 import { slider, toggle, stepper } from './controls.js';
@@ -287,7 +287,7 @@ function renderControls() {
       adv.append(h('summary', null, t('advanced')));
       adv.append(makeControl('wearLabourHoursPer1000Km').el);
       body.append(adv);
-      if (car.wear.items.length === 0) body.append(h('p', 'note', t('wear.placeholder')));
+      if (wearNodes(car).status !== 'complete') body.append(h('p', 'note', t('wear.placeholder')));
       paintWearRate();
     } else {
       const multi = ['extras', 'ownership', 'tyres'].includes(g.id);
@@ -496,7 +496,7 @@ function renderBar(r) {
 function renderReceipt(r) {
   const ul = $('#receipt');
   ul.innerHTML = '';
-  const placeholder = car.wear.items.length === 0;
+  const placeholder = wearNodes(car).status !== 'complete';
   for (const c of COMPONENTS) {
     const li = h('li', r.trip[c] > 0 ? null : 'zero');
     const sw = h('span', 'swatch');
