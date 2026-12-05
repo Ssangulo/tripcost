@@ -647,3 +647,14 @@ Format of an entry:
   snapshot made with older price options (e.g. the AutoPASS box ticked mid-plan) is repriced before
   it is shown.
 - Why: cached routes answer without checking a cancel, so a replaced plan could still report.
+
+### D-064 Map price markers merge when they touch
+- Date: 2026-12-05
+- Status: proposed
+- Decision: extends D-060. Price markers of the same kind closer than about 46 px on screen merge
+  into one marker showing their summed price and a count ("kr 157 ×6"); its title lists every item.
+  Each marker is placed clear of the From/To pins, of the markers already placed and of the
+  attribution line (a few nearby offsets are tried). Recomputed after every move or zoom; the
+  selected route card still lists every item.
+- Why: on the first browser run, a city's tolls (e.g. six in Trondheim) piled up into an unreadable
+  stack that hid the pins.

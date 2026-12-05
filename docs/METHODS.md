@@ -115,7 +115,22 @@ of the leg's ends (either direction). Price = the AutoPASS (or manual) price for
 (AP1 up to 6 m), the zero-emission column for EVs and hydrogen cars, and the chosen discount
 (none, AutoPASS tag 10 %, ferry agreement 40/50 %). Toll shares included in a ferry price are never
 added again. A leg with no matching crossing is *unknown* (never 0). A price used outside its
-published period is flagged, not extrapolated (D-042).
+published period is flagged, not extrapolated (D-042). The discount may be a fallback order: with a
+tag and a prepaid agreement it is agreement → tag price → full price, the first one the crossing
+offers (D-057).
+
+**From route to trip cost** (`src/ui/routeview.js`, R3):
+- The selected route fills distance, tolls and ferries (D-054). One way: that route's values.
+- Return trip (D-035, D-055): the way back is its own route. Tolls and ferries are the sums of both
+  directions; `distanceKm = (out km + back km) / 2` with the return switch on, so `compute()`'s trip
+  km is exactly out + back and `compute()` itself is unchanged.
+- The way back leaves on arrival of the chosen way-out route (departure + its travel time), or at
+  a picked time (D-047, D-056). All times are Norwegian clock time (D-058).
+- Each route card's total = `compute()` with that route plus the selected route of the other
+  direction, with every other input as set; so the selected card equals the headline total unless a
+  route field was typed over. Fuel use per km is the same on every alternative (A-26).
+- An unknown toll or ferry price is left out of its sum, and the sum carries the "price unknown"
+  tag (D-050, D-053).
 
 ## Assumptions and limitations
 

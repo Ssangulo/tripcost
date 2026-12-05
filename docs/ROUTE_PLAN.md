@@ -868,6 +868,39 @@ matchStationsDetailed(route, stations, opts) -> { passings, gantries: [{ alongM,
 
 ---
 
+# Phase R3: done 2026-12-05
+
+**Result:** the route planner is in the page. From/To with Kartverket autocomplete, departure and
+way back, AutoPASS tick box + ferry agreement, 2–3 alternatives per direction on a MapLibre map in
+our own style (light/dark), route cards with the full trip cost, itemised tolls/ferries with D-050
+tags, "From route" fill of distance/tolls/ferries, route state in the URL.
+- **Files:** `src/ui/route.js` (DOM), `src/ui/routeview.js` (pure, tested), `src/ui/map.js`,
+  `src/ui/mapstyle.js` (pure, tested), `vendor/maplibre/` (6.21.0, ESM + module worker),
+  `app.js` integration, `app.css`/`tokens.css` route section, 79 strings × 3 languages.
+- **Engine changes:** `priceFerries` takes a discount fallback order (D-057); geocoder hides
+  matrikkel addresses (D-061) and exports its error codes; `controls.js` sliders can switch to a
+  "From route" node and back.
+- **Decisions:** D-052, D-053 confirmed; D-054 to D-064 proposed. **Assumptions:** A-23 revised,
+  A-25 to A-27. **Tests:** 403 pass, 5 TODO, offline.
+- **Browser checks** (headless Chromium with WebGL via Xvfb + SwiftShader, live services):
+  - Trondheim → Oslo: 3 routes, prices after ~1 s, traces done by ~6 s; hero = receipt = selected
+    card; router requests ≥ 1.1 s apart (5 requests one way, 9 with return).
+  - Return on: Back tab prices the reverse route; distance hint "Average of 494 km out and 493 km back".
+  - AutoPASS tick: tolls 655 → 524 kr (both ways), 0 new requests, remembered.
+  - Theme, language (nb) and currency (EUR) switches with a route on screen: map, cards and
+    selection survive, 0 new requests, no console errors.
+  - Stavanger → Bergen at 375 px: ferries priced and tagged; markers readable after D-064.
+  - No WebGL: the map says so and the cards still work. A shared link reproduces route and total.
+
+**Open, for R4 and later:**
+- Daniel's review of D-054 to D-064 (all proposed) and of the look on a real phone.
+- Data: Dal–Boksrud has no price, so every Trondheim–Oslo route carries "price unknown" (D-053);
+  Boksrud–Minnesund is priced 0 (R1 data questions).
+- OSM asks for a link on its attribution; ours is plain text (D-034). Could become a link.
+- R4: METHODS/SOURCES/README polish, release note.
+
+---
+
 # Phase R3 plan (as approved 2026-12-04)
 
 ### Context
