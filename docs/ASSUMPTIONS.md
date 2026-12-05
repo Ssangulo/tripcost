@@ -257,8 +257,8 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   and the router starts from the closest drivable road to it.
 - **Impact:** near water or on islands the nearest road can be on the wrong side of a fjord, which
   shows up as a detour, an extra ferry, or a "bad location" error.
-- **How to fix:** search for an address or a specific place instead; R3 may also let the user drag
-  the start and end points on the map.
+- **How to fix:** search for an address or a specific place instead, or drag the start or end pin
+  on the map: the route then starts from the dragged point itself (R3, D-060).
 
 ### A-24 The free routing server can be down
 - **Where:** `src/route/http.js`, `src/route/valhalla.js` (FOSSGIS Valhalla, D-030, D-044).
@@ -269,3 +269,29 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   that route.
 - **How to fix:** self-host Valhalla or add a proxy ("Later" in `docs/ROUTE_PLAN.md`) if outages
   prove common.
+
+### A-25 Only Norwegian tolls and ferries are priced
+- **Where:** `src/model/route/` (NVDB stations, AutoPASS ferries), via the route planner (R3).
+- **Why:** the toll and ferry data cover Norway only (D-048 keeps places in Norway, but the fastest
+  road between two Norwegian places can cross Sweden or Finland, e.g. in the north).
+- **Impact:** tolls, bridge or ferry charges on a foreign stretch are missing (errs low).
+- **How to fix:** add those countries' toll data ("Later" in `docs/ROUTE_PLAN.md`), or add the
+  amount by hand in the tolls field (a typed value overrides the route's, D-054).
+
+### A-26 Fuel use is the same on every alternative route
+- **Where:** each route card's total (`src/ui/routeview.js` → `cardModel` → `compute()`).
+- **Why:** the model has one consumption figure (L/100 km) for the trip; it does not know a route's
+  hills, speeds or towns.
+- **Impact:** between two alternatives only distance, tolls and ferries differ. A slower, hillier or
+  more urban alternative uses more fuel per km than shown, so its total errs low against a motorway.
+- **How to fix:** a per-route consumption factor from the route's speed and elevation profile
+  (Phase 2+).
+
+### A-27 A shared route is found again by its index and distance
+- **Where:** the URL (`alt`, `balt` = index:km, D-059) → `pickAlt` in `src/ui/routeview.js`.
+- **Why:** the router has no stable id for an alternative, and OpenStreetMap edits can reorder or
+  change them.
+- **Impact:** a shared link may show a slightly different route than the sender saw. When no
+  alternative is within max(0.5 km, 1 %) of the stored distance, route 1 is shown with a note that
+  the shared route has changed, so it never passes silently.
+- **How to fix:** store the route geometry (too long for a URL) or a hash of its roads.

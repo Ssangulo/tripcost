@@ -35,11 +35,11 @@ Tests (Node 20+): `node --test`. Rebuild the route datasets: `npm run data`.
 | `docs/BACKLOG.md` | pending fixes and future work |
 | `docs/DECISIONS.md` | decision log (what, why, when, confirmed or not) |
 | `DESIGN.md` | design system |
-| `vendor/` | self-hosted Barlow fonts + third-party licences |
+| `vendor/` | self-hosted Barlow fonts, MapLibre GL JS + third-party licences |
 
 ## Route data (tolls and ferries)
 
-The route planner (in progress, `docs/ROUTE_PLAN.md`) uses datasets built by scripts, refreshed
+The route planner (`docs/ROUTE_PLAN.md`) uses datasets built by scripts, refreshed
 weekly by `.github/workflows/refresh-data.yml`:
 
 | path | what | source | licence |
@@ -58,6 +58,9 @@ The planner fetches routes and place names live, from the browser:
 |---|---|---|
 | FOSSGIS Valhalla (valhalla1.openstreetmap.de), `src/route/valhalla.js` | routes, travel times, toll-gantry nodes | © OpenStreetMap contributors, ODbL |
 | Kartverket Adresser + Stedsnavn (ws.geonorge.no, api.kartverket.no), `src/route/geocode.js` | address and place search | © Kartverket, CC BY 4.0 |
+| OpenFreeMap vector tiles + fonts (tiles.openfreemap.org), `src/ui/mapstyle.js` | the base map (our own style) | OpenMapTiles, © OpenStreetMap contributors (ODbL) |
+
+The map shows one attribution line for these sources (D-034).
 
 Recorded answers from both, used by the tests, are in `tests/fixtures/` with the same licences.
 
@@ -65,5 +68,5 @@ Recorded answers from both, used by the tests, are in `tests/fixtures/` with the
 
 Code: MIT (`LICENSE`). Data and documentation: CC BY 4.0, except the route datasets above, which
 keep their sources' licences. Barlow: SIL OFL 1.1
-(`vendor/barlow/OFL.txt`). Colour values from Radix Colors and easing values from Open Props: MIT
+(`vendor/barlow/OFL.txt`). MapLibre GL JS: BSD-3-Clause (`vendor/maplibre/LICENSE.txt`). Colour values from Radix Colors and easing values from Open Props: MIT
 (`vendor/`).
