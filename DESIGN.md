@@ -24,7 +24,7 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
   Assumption / Placeholder, dashed for estimates) is a button that opens its source. Inputs that are
   only examples (distance, tolls) carry no badge, notch or source.
 - **Structure only where it means something.** No step numbers (the groups are not a sequence), no
-  dot-joined meta strings: the panel uses labelled figures (Distance, Per person, Likely range).
+  dot-joined meta strings: the panel uses labelled figures (Distance, Per person).
 - **Receipt.** Components are listed like a receipt with dotted leaders; rows at zero fade.
 - **No method/sources text in the interface.** Formulas live in `docs/METHODS.md`, defaults and
   sources in the generated `docs/SOURCES.md`, assumptions in `docs/ASSUMPTIONS.md` (D-025).

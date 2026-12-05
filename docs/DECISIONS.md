@@ -658,3 +658,12 @@ Format of an entry:
   selected route card still lists every item.
 - Why: on the first browser run, a city's tolls (e.g. six in Trondheim) piled up into an unreadable
   stack that hid the pins.
+
+### D-065 No "Likely range" in the result panel
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: "remove the 'likely range' from the main box".
+- Decision: the result panel no longer shows the low–high range under the total (amends D-012's
+  "the result shows a low–high range"). The model's `range()` and the low/high bounds in the data
+  (D-018) stay, documented in METHODS, for later use.
+- Why: Daniel's call; the panel stays a single headline figure with distance and per-person.

@@ -86,6 +86,7 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **AutoPASS:** a tick box "I have an AutoPASS tag" in route planning; it sets tag prices for tolls and the with-tag price for ferries; unticked by default, remembered between visits. [D-051]
 - **Route first:** From/To lead the Trip group, no route/by-hand switch (the route's × clears it); the map sits in the left column inside Trip, a full-screen-able strip on phones. [D-052]
 - **Unknown in a total:** a card's toll/ferry total carries the "price unknown" tag when an item was left out of it. [D-053]
+- **No range in the result:** the result panel shows no "Likely range"; the model keeps `range()` for later. [D-065]
 
 ## Phase 2 and beyond (end goal, not now)
 - Calculate bom (road tolls) and ferje (ferries) automatically from the route.

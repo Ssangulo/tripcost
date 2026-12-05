@@ -1,6 +1,6 @@
-import { compute, range, relativeBounds } from '../model/cost.js';
+import { compute } from '../model/cost.js';
 import { PARAMS, PARAM, defaultNodes } from '../model/defaults.js';
-import { t, loadStrings, setLocale, money, moneyRange, moneyPerKm, num } from './format.js';
+import { t, loadStrings, setLocale, money, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
 import { slider, toggle, stepper, segmented } from './controls.js';
 import { createRoute } from './route.js';
@@ -435,20 +435,10 @@ function share() {
   });
 }
 
-function bounds() {
-  const b = {};
-  for (const p of PARAMS) {
-    const rb = relativeBounds(state.values[p.key], nodes[p.key]);
-    if (rb) b[p.key] = rb;
-  }
-  return b;
-}
-
 function update() {
   const v = state.values;
   const r = compute(v);
   last = r;
-  const rg = range(v, bounds());
   const pk = (x) => moneyPerKm(x);
 
   // Group headers: live per-km rate of each component
@@ -484,9 +474,6 @@ function update() {
   };
   item(t('result.fig.distance'), `${num(r.km)} km`, t(v.roundTrip ? 'result.return' : 'result.oneWay'));
   if (r.people > 1) item(t('result.fig.perPerson'), money(r.perPerson.marginal), t('result.fig.people', { n: r.people }));
-  if (rg.high.marginal - rg.low.marginal > 0.5) {
-    item(t('result.fig.range'), moneyRange(rg.low.marginal, rg.high.marginal), t('result.fig.rangeWhy'));
-  }
 
   renderBar(r);
   renderReceipt(r);

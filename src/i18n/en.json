@@ -77,8 +77,6 @@
   "result.fig.distance": "Distance",
   "result.fig.perPerson": "Per person",
   "result.fig.people": "{n} people",
-  "result.fig.range": "Likely range",
-  "result.fig.rangeWhy": "from estimates",
   "currency.label": "Currency",
   "currency.rate": "1 {cur} = {rate} {base} ({source}, {date})",
   "result.fx": "Converted at 1 {cur} = {rate} {base}, the {source} rate of {date}. Not updated automatically yet.",

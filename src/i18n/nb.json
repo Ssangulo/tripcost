@@ -77,8 +77,6 @@
   "result.fig.distance": "Distanse",
   "result.fig.perPerson": "Per person",
   "result.fig.people": "{n} personer",
-  "result.fig.range": "Trolig spenn",
-  "result.fig.rangeWhy": "fra anslag",
   "currency.label": "Valuta",
   "currency.rate": "1 {cur} = {rate} {base} ({source}, {date})",
   "result.fx": "Omregnet med 1 {cur} = {rate} {base}, {source} sin kurs {date}. Oppdateres ikke automatisk ennå.",

@@ -28,8 +28,8 @@ with ownership = trip cost + km × ownership/km
 
 Only inputs whose default is an Assumption or Placeholder have bounds (`low`/`high` in the data).
 The model is evaluated at every corner of those bounds (2^n combinations, n ≤ 5), and the lowest
-and highest totals are shown. If the user moves such an input, its bounds keep the same relative
-spread around the new value.
+and highest totals are computed. If the user moves such an input, its bounds keep the same relative
+spread around the new value. The page does not show this range (D-065); the model keeps it.
 
 ## Source kinds
 
