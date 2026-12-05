@@ -40,5 +40,11 @@ unknown"; Boksrud–Minnesund priced 0). Waiting on Daniel: the two emails (Vegv
 API credentials, AutoPASS ferry data permission). Moss–Horten 2027 prices due before 2026-12-31.
 
 ## B-05 Wear study (from A-07, D-013)
-Replace the wear placeholder with a per-item table for the Passat. This needs its own Plan Mode
-session with agents.
+Folded into B-07 (2026-12-05): the reference-car table is phase W4 of `docs/CAR_PLAN.md`.
+
+## B-07 Car picker and wear study (D-066 to D-081)
+Full plan, research and phases W0–W7: `docs/CAR_PLAN.md`. Make/model/year picker with sourced
+consumption, wear and tyres; archetype tables for cars without their own table; repairs and
+time-only service on the ownership side. Waiting on Daniel: receipt costs in the Passat
+`service_log.csv`, the timing-belt invoice, permission emails to DTU (TERESA) and Statens vegvesen
+(V712).

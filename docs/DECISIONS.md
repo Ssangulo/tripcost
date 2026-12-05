@@ -169,7 +169,7 @@ Format of an entry:
 
 ### D-019 Season switch presets consumption
 - Date: 2026-12-04
-- Status: proposed
+- Status: superseded-by D-067
 - Decision: Summer/Winter switch sets consumption to the car's seasonal figure (5.7 / 6.5 for the
   Passat); the slider stays free. Phase 2 tyre types (summer/studless/studded) can hang off the same switch.
 - Why: Daniel's consumption differs clearly by season.
@@ -261,7 +261,7 @@ Format of an entry:
 
 ### D-029 The interface does not name the car
 - Date: 2026-12-04
-- Status: confirmed
+- Status: superseded-by D-068
 - Confirmed: Daniel, 2026-12-04 ("remove any reference to passat in the calculator tool")
 - Decision: no car model appears anywhere a user sees: header, share card, source notes. The car
   preset still lives in `data/cars/` and is described in the repo docs. Subtitle and link-preview
@@ -667,3 +667,163 @@ Format of an entry:
   "the result shows a low–high range"). The model's `range()` and the low/high bounds in the data
   (D-018) stay, documented in METHODS, for later use.
 - Why: Daniel's call; the panel stays a single headline figure with distance and per-person.
+
+### D-066 Car picker: sourced figures for the user's own car; sliders move into a box
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel's brief for the wear-study session, 2026-12-05 ("the user types their car's
+  brand, model and year (with autocomplete) and gets a sourced approximation … The current sliders
+  move into a collapsible 'Use my own numbers' box")
+- Decision: the user picks make, model and year (autocomplete) and gets sourced defaults for fuel
+  consumption, wear and maintenance per km, and tyre cost. The sliders sit in a collapsible "Use my
+  own numbers" box for anyone who wants to enter their own figures. The reference car keeps its
+  own per-item table (D-013), built from Daniel's records. Plan: `docs/CAR_PLAN.md`, phases W0–W7.
+- Why: makes the tool useful beyond one car, and keeps it simple for a general user while staying
+  open for anyone who wants to adjust it.
+
+### D-067 No season switch; one consumption figure, weighted by season length (supersedes D-019)
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05 ("For now remove the summer/winter for fuel consumption"; then chose
+  "Weighted by season length" for the single figure)
+- Decision: the Summer/Winter switch is removed. The reference car's consumption is Daniel's
+  summer and winter figures (5.7 / 6.5) weighted by the length of the winter season, taken as the
+  legal studded-tyre season outside Nordland, Troms and Finnmark (1 November to the first Sunday
+  after Easter Monday, Statens vegvesen). The result is an assumption (A-28) with bounds 5.7–6.5.
+  Old links with `season=winter` open at 6.5.
+- Why: one figure is simpler for a general user; a weighted mean of Daniel's own figures is closer
+  to a year-round average than either season alone.
+
+### D-068 The interface may name the car the user picked; never the reference car (supersedes D-029)
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "User's pick, share card too" when asked how to amend D-029
+  for the car picker.
+- Decision: the picker, a short "based on" line and the share card may show the car the user
+  picked (make, model, year). The reference car is never named anywhere a user sees: it reads
+  "Reference car (diesel estate, 2006)". Source notes never name it either. The repo docs and
+  `data/cars/` may.
+- Why: a picker has to show the user's own choice; the reasons for D-029 (a general product, not
+  one person's car) still hold for the reference car.
+
+### D-069 First visit: the reference car, unnamed, with an empty picker
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Reference car, unnamed".
+- Decision: a first-time visitor sees the reference car's figures and an empty picker that
+  invites them to pick their own car. Existing links keep working.
+- Why: the page shows a result at once, and nothing changes for links already shared.
+
+### D-070 First picker release: petrol and diesel cars
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Petrol + diesel only".
+- Decision: the picker covers petrol and diesel cars; non-plug-in hybrids count as petrol (or
+  diesel). Electric cars and plug-in hybrids are a later phase (kWh, electricity price, charging),
+  and so are tyre types (B-03).
+- Why: combustion cars need no new inputs; EVs and PHEVs need their own model and data.
+
+### D-071 Cars without their own table: archetype tables plus an age curve
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Archetypes + age curve".
+- Decision: a few sourced component tables, built like the reference car's, one per archetype
+  (fuel × size class). A picked model maps to its archetype by fuel and size data from the
+  catalogue. The result is labelled "typical for <archetype>". A sourced age/km curve scales the
+  repairs allowance (D-074).
+- Why: no open per-model maintenance dataset exists (OFV and ADAC forbid copying; Autodata and
+  HaynesPro are proprietary). Archetype tables keep every item traceable.
+
+### D-072 Inputs: year from the picker, odometer optional
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Year + optional odometer".
+- Decision: the year comes from the picker. The odometer (km on the clock) is optional; left
+  blank, it is the sourced national average for a car of that age (SSB). Annual km stays in the
+  ownership group.
+- Why: age and km drive repairs; the odometer improves the estimate but is not required.
+
+### D-073 Labour hours come from published workshop fixed prices
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Workshop fixed prices".
+- Decision: a job's labour hours = (a Norwegian workshop chain's published fixed price − parts) ÷
+  its hourly rate, each page cited by hand with its date. Labelled estimate. Never scraped.
+- Why: there is no open source of labour times; a published fixed price is a checkable figure.
+
+### D-074 Unplanned repairs count on the ownership side only
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Ownership side only".
+- Decision: repairs (things that break, not scheduled service) are a yearly allowance by age and
+  km, added into the "including ownership" figure, never into the headline trip cost. Amends
+  D-013's "plus an allowance for unplanned repairs".
+- Why: Daniel's call; the headline stays what a trip adds through scheduled wear.
+
+### D-075 Items due by time only are ownership costs
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Ownership, like repairs" for brake fluid, coolant and rust
+  protection.
+- Decision: a component-table item with only a time interval (brake fluid every 2 years, coolant,
+  rust protection) is a yearly ownership cost. Marginal wear counts the items that have a km
+  interval. Rust spraying stays inside `otherPerYear` (A-06) so it is not counted twice.
+- Why: they cost the same whether the car is driven or not.
+
+### D-076 The picker stays behind a flag until archetype tables exist
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Hidden behind a flag".
+- Decision: the picker is built and tested, but reachable only with `?picker=1` until the
+  archetype tables (CAR_PLAN W5) exist. No picked car ever shows wear as 0 or a guess.
+- Why: a picked car with sourced consumption but no wear would understate the trip cost.
+
+### D-077 A picked car shows no ownership figure until the user enters it
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Hide ownership for picked cars".
+- Decision: insurance and depreciation have no open per-model source. For a picked car the
+  "including ownership" figure is hidden until the user enters them in "Use my own numbers". The
+  headline trip cost is unaffected.
+- Why: showing the reference car's ownership costs for someone else's car would be made up.
+
+### D-078 Every source is listed in the repo and in the README
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel's brief, 2026-12-05 ("Record all sources to make this reproducible and clear in
+  the repo (and show it in the readme of the repo)")
+- Decision: `data/sources.json` is a registry of every dataset and page the data uses (publisher,
+  URL, licence, attribution, date retrieved, what it is used for, which files). `node
+  scripts/sources.mjs` renders it into `docs/SOURCES.md` and a block of the README; a test fails
+  when either is stale. Data values point to a registry entry with `source.ref`.
+- Why: makes the data reproducible and the licences visible.
+
+### D-079 New source kinds: published, estimate, typical
+- Date: 2026-12-05
+- Status: proposed
+- Decision: besides owner / official / assumption / placeholder / missing / example:
+  - `published`: a figure from a dated public page (a retailer's price, a manufacturer's
+    schedule), with URL and date;
+  - `estimate`: derived from sourced figures by a method in `docs/METHODS.md`; has low/high;
+  - `typical`: an archetype value, not specific to the model; has low/high.
+  A value computed from several nodes takes the weakest kind among them, in this order: owner,
+  official, published, estimate, typical, assumption, placeholder, missing.
+- Why: the badges must say how firm a number is; a sum is only as firm as its weakest part.
+
+### D-080 A component table feeds the two wear inputs; a partial table never reaches the result
+- Date: 2026-12-05
+- Status: proposed
+- Decision: wear = Σ (parts + labour hours × rate) ÷ interval km is linear in the rate, so a table
+  gives exact defaults for the existing inputs: parts/km = Σ parts ÷ interval, labour h per
+  1,000 km = Σ hours ÷ interval × 1,000. `compute()`, the URL keys and the user's overrides stay as
+  they are. Until every km item has parts, hours and an interval, the table is "partial" and the
+  interim placeholder (D-021) stays in use, tagged "estimate pending".
+- Why: no rewrite of the model or old links (D-002), and no half-filled table understating wear.
+
+### D-081 URL keys for the car; the box opens when the link holds own numbers
+- Date: 2026-12-05
+- Status: proposed
+- Decision: the URL gains `car` (a catalogue variant id), `yr` (year) and `odo` (odometer); old
+  links without them load the reference car. "Use my own numbers" opens by itself when the link
+  carries a value that differs from its default. `picker=1` turns the picker on (D-076).
+- Why: shared links must reproduce the sender's car and numbers.

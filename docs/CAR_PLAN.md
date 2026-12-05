@@ -1,0 +1,117 @@
+# Car picker and wear study: plan
+
+Planned 2026-12-05. Decisions: D-066 to D-081 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-07.
+Large phases (W4–W6) are their own Plan Mode sessions with agents (D-006). Update this file as phases finish.
+
+## Context
+Until now the calculator has known one car, the reference car (a 2006 VW Passat B6 Variant 1.9 TDI,
+BKC). Its wear figure is a placeholder (D-021, A-07). The goal (D-066):
+- The user types their car's make, model and year (autocomplete) and gets a **sourced**
+  approximation of fuel consumption, wear and maintenance per km, and tyre cost.
+- The sliders move into a collapsible "Use my own numbers" box.
+- The reference car is rebuilt as a per-item component table (D-013) from Daniel's own records in
+  `/home/daniel/Passat/` (only the files CLAUDE.md lists).
+- No made-up numbers: every value has a source, every estimate is labelled, and every dataset is in
+  `data/sources.json` and the README (D-078).
+
+## What the research found (2026-12-05)
+| Need | Best open source | Licence | Gap |
+|---|---|---|---|
+| Make / model / year catalogue | EEA "Monitoring of CO2 emissions from passenger cars" (Reg. (EU) 2019/631): make, commercial name, fuel, mass, cc, kW, CO2, fuel use (from ~2021), per member state | CC BY 4.0 (credit EEA, DG CLIMA) | new registrations from 2010 only; used imports and older cars missing; endpoints were down during research |
+| Norwegian fleet (incl. imports) | Statens vegvesen kjøretøyopplysninger bulk set | CC BY 4.0 | offline "while a new service is built" |
+| Name normalisation | Wikidata | CC0 | sparse specs |
+| Real-world consumption gap | European Commission OBFCM reports (2021/2022 cars): petrol about +20 %, diesel about +17–18 % over WLTP | CC BY 4.0 | NEDC-era gap needs ICCT (cite a figure only) |
+| Maintenance per km | none open. OFV Kalkyle: "Kopiering/ettertrykk forbudt". ADAC: permission needed | – | build our own tables (D-071) |
+| Age curve for repairs | Argonne/DOE, Burnham et al. 2021 (OSTI 1780970) | US government work (likely public domain; verify) | US prices |
+| Per-km unit costs (Nordic) | DTU TERESA (DK), Statens vegvesen V712 kjøretøykostnader | unclear: ask permission | – |
+| Service intervals | manufacturers' schedules (cite the value and edition, never copy text) | facts | one per model |
+| Labour times | none open (Autodata, HaynesPro proprietary) | – | workshop fixed prices instead (D-073) |
+| Parts prices | Norwegian retailers' pages, one dated citation each | facts, cited by hand | go stale; never scraped |
+| Tyres | NAF ("3–4 seasons at ~15,000 km/yr"), dealer ranges | cite only | no open price-by-size data |
+| km driven by age | SSB (CC BY 4.0) | OK | table id to confirm |
+
+## Choices (Daniel, 2026-12-05)
+- D-067: no season switch; the reference car uses 5.7/6.5 weighted by the legal studded-tyre season.
+- D-068: the UI may name the user's car (share card too), never the reference car.
+- D-069: first visit shows the reference car, unnamed.
+- D-070: petrol and diesel first.
+- D-071: archetypes plus an age curve.
+- D-072: year plus an optional odometer.
+- D-073: labour hours from published fixed prices.
+- D-074: repairs on the ownership side.
+- D-075: items due by time only are ownership costs.
+- D-076: the picker stays behind a flag until W5.
+- D-077: a picked car shows no ownership figure until the user enters it.
+
+## Architecture
+```
+data/sources.json                 registry: every dataset/page, licence, attribution, date, use (D-078)
+data/cars/<id>.json               cars with their own table (the reference car)
+data/archetypes/<fuel>-<class>.json   W5: typical tables per fuel × size class
+data/catalogue/index.json         W3: [id, make, model, fuels, yearFrom, yearTo, makeFile], lazy-loaded
+data/catalogue/makes/<make>.json  W3: variants per year (cc, kW, mass, CO2, basis, L/100 km, registrations)
+data/catalogue/gap.json           W3: real-world gap by fuel and test basis (sourced nodes)
+scripts/build-catalogue.mjs       W3: EEA → data/catalogue/ (cached, polite, fixture-tested)
+src/model/wear.js                 item table → wear inputs (km items) + yearly time-item cost
+src/model/car.js                  W3: catalogue search, variants, consumption = official × (1 + gap)
+src/ui/urlstate.js                URL ⇄ state, incl. old `season=winter` links
+src/ui/combo.js                   generic ARIA combobox (from route.js makeCombo)
+```
+
+### Component-table item (`wear.items[]`)
+```json
+{ "id": "oil-service", "what": "Engine oil (VW 505 01) + oil filter",
+  "intervalKm": {node}, "intervalMonths": {node},
+  "parts": {node, NOK per job}, "labourHours": {node, h per job},
+  "labourBasis": { "offer": {node, published fixed price}, "rate": {node} },
+  "log": "service_log.csv rows 4, 20, 24" }
+```
+- An item with an `intervalKm` value is a **km item**: it counts in marginal wear.
+- An item with only `intervalMonths` is a **time item**: it is a yearly ownership cost (D-075).
+- A value not researched yet is `{ "value": null, "source": { "kind": "missing", … } }`.
+- A table is **complete** when every km item has parts, labour hours and an interval. Until then the
+  interim placeholder drives the result (D-080) and the UI tags wear "estimate pending".
+- Repairs (things that broke: rear axle, mounts, EGR, …) are not items. They feed the W6 repairs
+  allowance (D-074).
+
+### Wear from a table (D-080)
+```
+km items:   parts/km           = Σ parts ÷ intervalKm
+            labour h per 1000 km = Σ hours ÷ intervalKm × 1000
+            wear/km            = parts/km + labour h per 1000 km × rate ÷ 1000   (unchanged model)
+time items: per year           = Σ (parts + hours × rate) ÷ (intervalMonths ÷ 12)   → ownership
+```
+The summary node's kind is the weakest of its inputs (D-079); its low/high come from the items' bounds.
+
+## Phases
+| Phase | Content | Status |
+|---|---|---|
+| W0 | This plan, decisions D-066 to D-081, CLAUDE.md, BACKLOG B-07 | done 2026-12-05 |
+| W1 | Season removal + old-link compat; new source kinds; `wear.js`; sources registry + README block; reference-car item skeleton | this session |
+| W2 | UI: Car group, reference line, `combo.js`, "Use my own numbers" box, en/nb/es, DESIGN.md | this session |
+| W3 | Catalogue: EEA check (stop condition), build script, `data/catalogue/`, `car.js`, tests; picker behind `?picker=1` | this session if EEA answers |
+| W4 | Reference-car wear study: VW intervals (cited edition), parts prices (dated retailer pages), workshop fixed prices → hours. Agents per item group (engine/service, brakes, driveline, electrical) | own session |
+| W5 | Archetype tables (fuel × size class from catalogue mass quantiles), tyre price + life per size class, mapping rule. **Picker goes public** | own session, an agent per archetype |
+| W6 | Repairs allowance by age/km (ownership), odometer default (SSB km by age) | own session, after permission replies |
+| W7 | Release: METHODS, ASSUMPTIONS, README, browser checks (en/nb/es, light/dark, phone) | own session |
+
+### W3 stop condition
+First fetch about 10 rows where MS = 'NO', year = 2023, final status. Stop, write nothing, and
+report if any of these holds:
+- the endpoint still fails;
+- there are no Norwegian rows;
+- make, commercial name, fuel, mass, cc or CO2 is missing.
+
+## Needs Daniel
+- Fill `cost_nok` in the Passat project's `service_log.csv` from receipts, and find the dealer
+  invoice for the timing-belt interval (W4).
+- Email DTU (TERESA) and Statens vegvesen (V712) asking permission to reuse their per-km vehicle
+  cost tables (W6).
+- Decide in W4: oil interval, VW's 15,000 km or your own 7,000–11,000 km.
+- Decide in W6: convert Argonne's USD figures, or wait for TERESA/V712.
+- Decide in W5:
+  - Should SUVs be detected by mass only, or by Wikidata body type?
+  - Should EU-wide registrations be added to cover used imports?
+
+## Open (Claude's calls, logged as proposed)
+D-079 (source kinds), D-080 (table feeds the wear inputs), D-081 (URL keys, box opening).

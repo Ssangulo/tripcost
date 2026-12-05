@@ -48,8 +48,8 @@ Treat that folder as read-only from this project; copy figures into `data/` with
     Browser checks with a real map: headless Chromium needs Xvfb (WebGL via SwiftShader); see R3 "done".
     Check a route's prices by eye: `node scripts/route-receipt.mjs <fixture-id> --at=2026-12-11T07:30 [--trace]`.
     Tests never touch the network; fixtures are re-recorded by hand (`scripts/record-*.mjs`, 1 req/1.5 s).
-  - **Wear study** for the Passat (D-013): replaces the placeholder in `data/cars/passat_b6_bkc.json`
-    → `wear.items`.
+  - **Car picker + wear study** (D-013, D-066 to D-081): plan in `docs/CAR_PLAN.md`, phases W0–W7.
+    Reference-car table = `data/cars/passat_b6_bkc.json` → `wear.items` (partial until W4).
 
 ## Decided by Daniel
 - **Phase 1 first:** a "simple" calculator built for Daniel's car, a 2006 VW Passat B6 Variant 1.9 TDI (BKC engine) in Norway. [D-001]
@@ -70,7 +70,7 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **No method/sources text in the UI:** formulas, sources and assumptions live in `docs/`; example inputs (distance) show no source. [D-025]
 - **Currency:** NOK/EUR display switch at a fixed official rate; the model always computes in NOK; daily auto-update pending (B-01). [D-026]
 - **Share card:** Share button → card image + text + link (native share / copy / download). [D-027]
-- **No car name in the UI:** the preset stays in `data/cars/`, but header, share card and source notes never name the car. [D-029]
+- **Car names:** the UI and share card may show the car the user picked; the reference car is never named ("Reference car (diesel estate, 2006)"). [D-068]
 - **Hosting:** public GitHub repo `tripcost`, served by GitHub Pages from `main`. [D-023]
 - **Routing:** FOSSGIS Valhalla on the live page; the Statens vegvesen route API only offline, as a test reference. [D-030]
 - **Map:** custom vector style matching the app (MapLibre + OpenFreeMap), light and dark. [D-031]
@@ -87,6 +87,18 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Route first:** From/To lead the Trip group, no route/by-hand switch (the route's × clears it); the map sits in the left column inside Trip, a full-screen-able strip on phones. [D-052]
 - **Unknown in a total:** a card's toll/ferry total carries the "price unknown" tag when an item was left out of it. [D-053]
 - **No range in the result:** the result panel shows no "Likely range"; the model keeps `range()` for later. [D-065]
+- **Car picker:** make/model/year with autocomplete gives sourced fuel, wear and tyre figures; the sliders sit in a collapsible "Use my own numbers" box. Plan: `docs/CAR_PLAN.md`. [D-066]
+- **No season switch:** one consumption figure; the reference car's is 5.7/6.5 weighted by the legal studded-tyre season; old `season=winter` links open at 6.5. [D-067]
+- **First visit:** the reference car, unnamed, with an empty picker. [D-069]
+- **Picker scope:** petrol + diesel (hybrids count as their fuel); EVs, PHEVs and tyre types later. [D-070]
+- **Other cars:** archetype component tables (fuel × size class) + a sourced age/km curve, labelled "typical". [D-071]
+- **Age/km inputs:** year from the picker; odometer optional (blank = SSB average for that age). [D-072]
+- **Labour hours:** (published workshop fixed price − parts) ÷ rate, cited by hand, labelled estimate. [D-073]
+- **Repairs:** a yearly allowance by age/km on the ownership side only, never in the headline. [D-074]
+- **Time-only items** (brake fluid, coolant, rust protection) are ownership costs; marginal wear = km items. [D-075]
+- **Picker behind `?picker=1`** until archetype tables exist; no picked car shows wear as 0 or a guess. [D-076]
+- **Picked car ownership:** hidden until the user enters insurance/depreciation. [D-077]
+- **Sources registry:** `data/sources.json` lists every dataset/page (licence, date, use); rendered into `docs/SOURCES.md` and the README. [D-078]
 
 ## Phase 2 and beyond (end goal, not now)
 - Calculate bom (road tolls) and ferje (ferries) automatically from the route.
@@ -101,7 +113,6 @@ Current proposals are logged in `docs/DECISIONS.md` (D-011 onwards, status `prop
 Ideas that came up in conversation and are **not decided**:
 - Enter tolls, ferries and parking by hand in Phase 1.
 - Split the cost between passengers.
-- Count unplanned repairs as well as maintenance.
 - Show an uncertainty range instead of a single number.
 
 ## Principles
