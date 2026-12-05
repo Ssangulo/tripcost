@@ -14,14 +14,13 @@ export function render() {
   const fmt = (v) => (typeof v === 'number' ? v.toLocaleString('en-GB') : String(v));
   const esc = (s) => String(s).replace(/\|/g, '\\|');
 
-  const rows = (season) => {
-    const nodes = defaultNodes(car, country, season);
+  const rows = () => {
+    const nodes = defaultNodes(car, country);
     return PARAMS.filter((p) => p.type !== 'bool' && nodes[p.key].source.kind !== 'example')
-      .filter((p) => season === 'summer' || p.key === 'consumptionL100')
       .map((p) => {
         const n = nodes[p.key];
         const bounds = n.low !== undefined ? ` (${fmt(n.low)}–${fmt(n.high)})` : '';
-        const label = en[`param.${p.key}`] + (p.key === 'consumptionL100' ? ` (${season})` : '');
+        const label = en[`param.${p.key}`];
         const link = n.source.url ? ` [${new URL(n.source.url).hostname}](${n.source.url})` : '';
         return `| ${label} | ${fmt(n.value)} ${unit(p.unit)}${bounds} | ${n.source.kind} | ${esc(n.source.text)}${link} |`;
       });
@@ -38,7 +37,7 @@ Formulas are in \`docs/METHODS.md\`.
 
 | Input | Default (bounds) | Kind | Source |
 |---|---|---|---|
-${[...rows('summer'), ...rows('winter')].join('\n')}
+${rows().join('\n')}
 
 ## Exchange rates
 

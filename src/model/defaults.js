@@ -1,12 +1,27 @@
 // Parameter schema: every adjustable input, where its default comes from, and its slider range.
 // UI-agnostic (no DOM) so tests, the web page and a future app share it.
 
+import { summariseItems } from './wear.js';
+
 const ex = (value, text) => ({ value, source: { kind: 'example', text } });
+
+/** A car's fuel name → the country's fuel-price key (the route code says petrol/diesel too). */
+export const FUEL_PRICE_KEY = { petrol: 'petrol95', diesel: 'diesel' };
+
+/**
+ * Wear defaults: from the component table once it is complete (D-080), otherwise the interim
+ * placeholder (D-021). `status` tells the UI whether the table is still being researched.
+ */
+export function wearNodes(car) {
+  const s = summariseItems(car.wear?.items ?? []);
+  if (s.status === 'complete') return { status: s.status, ...s.km };
+  return { status: s.status, ...car.wear.interim };
+}
 
 /**
  * Each entry: key (model input name), group, unit, min/max/step for the control, `scale`
  * ('linear' | 'sqrt': sqrt gives fine control at the low end of wide ranges),
- * and `def(car, country, season)` returning the data node {value, low?, high?, source}.
+ * and `def(car, country)` returning the data node {value, low?, high?, source}.
  */
 export const PARAMS = [
   // Trip
@@ -23,9 +38,9 @@ export const PARAMS = [
     def: () => ex(0, 'Enter by hand.') },
   // Fuel
   { key: 'consumptionL100', group: 'fuel', unit: 'L/100 km', min: 3, max: 12, step: 0.1,
-    def: (car, _c, season) => car.consumption[season] },
+    def: (car) => car.consumption },
   { key: 'fuelPrice', group: 'fuel', unit: 'money/L', min: 15, max: 40, step: 0.01,
-    def: (car, country) => country.fuelPrice[car.fuel] },
+    def: (car, country) => country.fuelPrice[FUEL_PRICE_KEY[car.fuel] ?? car.fuel] },
   // Tyres
   { key: 'tyreSetPrice', group: 'tyres', unit: 'money', min: 1000, max: 25000, step: 100,
     def: (car) => car.tyres.setPrice },
@@ -38,9 +53,9 @@ export const PARAMS = [
   { key: 'diyRate', group: 'wear', unit: 'money/h', min: 0, max: 1500, step: 10,
     def: (_car, country) => country.labourRate.diy },
   { key: 'wearPartsPerKm', group: 'wear', unit: 'money/km', min: 0, max: 3, step: 0.01,
-    def: (car) => car.wear.interim.partsPerKm },
+    def: (car) => wearNodes(car).partsPerKm },
   { key: 'wearLabourHoursPer1000Km', group: 'wear', unit: 'h/1000 km', min: 0, max: 2, step: 0.01,
-    advanced: true, def: (car) => car.wear.interim.labourHoursPer1000Km },
+    advanced: true, def: (car) => wearNodes(car).labourHoursPer1000Km },
   // Ownership
   { key: 'insurancePerYear', group: 'ownership', unit: 'money/yr', min: 0, max: 30000, step: 100,
     def: (car) => car.ownership.insurancePerYear },
@@ -55,9 +70,9 @@ export const PARAMS = [
 export const PARAM = Object.fromEntries(PARAMS.map((p) => [p.key, p]));
 
 /** Data node (value + source + bounds) behind each input's default. */
-export const defaultNodes = (car, country, season = 'summer') =>
-  Object.fromEntries(PARAMS.map((p) => [p.key, p.def(car, country, season)]));
+export const defaultNodes = (car, country) =>
+  Object.fromEntries(PARAMS.map((p) => [p.key, p.def(car, country)]));
 
 /** Flat model inputs from a car preset + country. */
-export const defaultsFrom = (car, country, season = 'summer') =>
-  Object.fromEntries(Object.entries(defaultNodes(car, country, season)).map(([k, n]) => [k, n.value]));
+export const defaultsFrom = (car, country) =>
+  Object.fromEntries(Object.entries(defaultNodes(car, country)).map(([k, n]) => [k, n.value]));

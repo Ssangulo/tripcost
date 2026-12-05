@@ -34,10 +34,8 @@
         "text": "VCDS auto-scan, 15 Nov 2026 (owner's service records).",
         "date": "2026-11-15"
       }
-    }
-  },
-  "consumption": {
-    "summer": {
+    },
+    "consumptionSummer": {
       "value": 5.7,
       "unit": "L/100 km",
       "source": {
@@ -46,7 +44,7 @@
         "date": "2026-12-04"
       }
     },
-    "winter": {
+    "consumptionWinter": {
       "value": 6.5,
       "unit": "L/100 km",
       "source": {
@@ -54,6 +52,18 @@
         "text": "Daniel: winter use goes up to about 6.5.",
         "date": "2026-12-04"
       }
+    }
+  },
+  "consumption": {
+    "value": 6.1,
+    "low": 5.7,
+    "high": 6.5,
+    "unit": "L/100 km",
+    "source": {
+      "kind": "assumption",
+      "text": "[A-28] Daniel's summer (5.7) and winter (6.5) figures weighted by the length of the winter season, taken as the legal studded-tyre season outside Nordland, Troms and Finnmark: 1 November to the first Sunday after Easter Monday. Over the ten seasons 2016/17 to 2025/26 that is 46.2 % of the year on average, giving 6.07 L/100 km, rounded to 6.1. Assumes winter consumption lasts exactly that season and km are spread evenly over the year. Fix: docs/ASSUMPTIONS.md.",
+      "url": "https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/dekk-og-kjetting/vinterdekk/",
+      "date": "2026-12-05"
     }
   },
   "tyres": {

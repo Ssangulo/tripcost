@@ -19,7 +19,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-06 other fixed costs | open |
 | A-07 wear placeholder | open, replaced by the wear study (D-013) |
 | A-08 national average fuel price | accepted limitation |
-| A-09 one consumption figure per season | accepted limitation |
+| A-09 one consumption figure per season | superseded 2026-12-05 by A-28 (no season switch, D-067) |
 | A-10 tyre ageing not modelled | open, Phase 2 |
 | A-11 fixed EUR exchange rate | open, see BACKLOG B-01 |
 | A-12 NVDB toll prices outside the city tables | accepted limitation, route planner (D-032) |
@@ -35,6 +35,8 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-22 no traffic: free-flow travel times | accepted limitation, route planner |
 | A-23 a searched place is joined to the nearest road | accepted limitation, route planner |
 | A-24 the free routing server can be down | accepted limitation, route planner (D-030, D-044) |
+| A-28 one year-round consumption figure for the reference car | open (D-067) |
+| A-29 reference-car intervals from the owner's service log | open, replaced in CAR_PLAN W4 |
 
 ---
 
@@ -107,7 +109,9 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **How to fix:** update monthly from SSB (next release 21 Dec 2026). Phase 2: fetch automatically.
 
 ### A-09 One consumption figure per season
-- **Where:** `consumption.summer` / `consumption.winter` (Daniel's own: 5.7 / 6.5 L/100 km)
+- **Status:** superseded 2026-12-05. The season switch is gone (D-067); the single year-round figure
+  is A-28. Daniel's two figures stay in `context.consumptionSummer` / `consumptionWinter`.
+- **Where (was):** `consumption.summer` / `consumption.winter` (Daniel's own: 5.7 / 6.5 L/100 km)
 - **Why:** speed, load, mountain driving and towing all change consumption; Phase 1 leaves that to
   the slider.
 - **How to fix (later):** add presets or multipliers (towing, roof box, motorway vs mixed), each
@@ -295,3 +299,30 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   alternative is within max(0.5 km, 1 %) of the stored distance, route 1 is shown with a note that
   the shared route has changed, so it never passes silently.
 - **How to fix:** store the route geometry (too long for a URL) or a hash of its roads.
+
+### A-28 One year-round consumption figure: 6.1 L/100 km (bounds 5.7–6.5)
+- **Where:** `data/cars/passat_b6_bkc.json` → `consumption`
+- **Why assumed:** the season switch is gone (D-067). Daniel gave 5.7 L/100 km for summer and about
+  6.5 for winter, not a year-round figure. They are weighted by the length of the legal studded-tyre
+  season outside Nordland, Troms and Finnmark (1 November to the first Sunday after Easter Monday,
+  [Statens vegvesen](https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/dekk-og-kjetting/vinterdekk/)).
+  Over the ten seasons 2016/17 to 2025/26 that season is 46.2 % of the year on average (159–179
+  days, moving with Easter), giving 6.07, rounded to the slider's 0.1 step: 6.1.
+- **Limits:** winter consumption does not start and stop on the tyre dates, and km are assumed to be
+  spread evenly over the year (more summer road trips would lower the mean). The bounds are
+  Daniel's two figures.
+- **Impact:** ±0.4 L/100 km is about ±0.11 NOK/km at the October 2026 diesel price.
+- **How to fix:** a year-round average from fuel receipts (litres ÷ km between two fill-ups a year
+  apart); put it in `consumption` with kind `owner`.
+
+### A-29 Reference-car service intervals come from the owner's service log
+- **Where:** `data/cars/passat_b6_bkc.json` → `wear.items[].intervalKm` / `intervalMonths`
+- **Why assumed:** the owner's `service_log.csv` records the intervals it follows: oil 15,000 km or
+  1 year ("VW fixed service for PD engines"), timing belt 120,000 km or 5 years (marked there as a
+  typical PD figure, not verified for this car), brake fluid 2 years ("VW: every 2 years"), coolant
+  5 years (marked "verify"). VW's own schedule has not been cited yet.
+- **Impact:** none yet: the table is partial (parts and labour hours not researched), so the result
+  still uses the A-07 placeholder (D-080).
+- **How to fix:** CAR_PLAN phase W4 cites VW's service schedule (edition and page) for each interval,
+  and the dealer invoice for the timing belt; Daniel decides whether the oil interval follows VW or
+  his own 7,000–11,000 km.

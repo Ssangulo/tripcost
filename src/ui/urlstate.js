@@ -1,0 +1,39 @@
+// Inputs ⇄ query string. Pure (URLSearchParams only), so links can be tested in node.
+// Values are stored in the base currency; only inputs that differ from their default are written.
+
+/**
+ * Model inputs from a query string. Starts from the defaults (`nodes`), then applies every
+ * parameter the link carries. Old links (before D-067) may say `season=winter`: they open at the
+ * car's own winter consumption unless the link also sets consumption itself.
+ */
+export function valuesFromQuery(q, params, nodes, car) {
+  const values = {};
+  for (const p of params) {
+    values[p.key] = nodes[p.key].value;
+    if (!q.has(p.key)) continue;
+    const raw = q.get(p.key);
+    if (p.type === 'bool') values[p.key] = raw === '1';
+    else if (raw !== '' && Number.isFinite(+raw) && +raw >= 0) values[p.key] = +raw;
+  }
+  const winter = car?.context?.consumptionWinter?.value;
+  if (q.get('season') === 'winter' && !q.has('consumptionL100') && winter != null) values.consumptionL100 = winter;
+  return values;
+}
+
+/** Writes every input that differs from its default into `q` (a URLSearchParams). */
+export function writeValues(q, params, nodes, values) {
+  for (const p of params) {
+    const v = values[p.key];
+    if (v === nodes[p.key].value) continue;
+    q.set(p.key, p.type === 'bool' ? (v ? '1' : '0') : String(Number(v.toFixed(6))));
+  }
+  return q;
+}
+
+/** Keys whose value differs from the default: what "Use my own numbers" counts as changed. */
+export const changedKeys = (params, nodes, values) =>
+  params.filter((p) => {
+    const v = values[p.key];
+    const d = nodes[p.key].value;
+    return typeof v === 'number' && typeof d === 'number' ? Math.abs(v - d) > 1e-9 : v !== d;
+  }).map((p) => p.key);

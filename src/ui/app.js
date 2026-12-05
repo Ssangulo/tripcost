@@ -2,7 +2,8 @@ import { compute } from '../model/cost.js';
 import { PARAMS, PARAM, defaultNodes } from '../model/defaults.js';
 import { t, loadStrings, setLocale, money, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
-import { slider, toggle, stepper, segmented } from './controls.js';
+import { slider, toggle, stepper } from './controls.js';
+import { valuesFromQuery, writeValues } from './urlstate.js';
 import { createRoute } from './route.js';
 import { ROUTE_KEYS } from './routeview.js';
 
@@ -18,7 +19,7 @@ const h = (tag, cls, text) => {
   return el;
 };
 
-const state = { lang: 'en', season: 'summer', values: {}, theme: 'auto', currency: 'NOK', own: new Set() };
+const state = { lang: 'en', values: {}, theme: 'auto', currency: 'NOK', own: new Set() };
 let car, country, nodes;
 const ctl = {}; // key -> control API
 
@@ -56,15 +57,8 @@ function pickCurrency() {
 
 function readUrl() {
   const q = new URLSearchParams(location.search);
-  if (q.get('season') === 'winter') state.season = 'winter';
-  nodes = defaultNodes(car, country, state.season);
-  for (const p of PARAMS) {
-    state.values[p.key] = nodes[p.key].value;
-    if (!q.has(p.key)) continue;
-    const raw = q.get(p.key);
-    if (p.type === 'bool') state.values[p.key] = raw === '1';
-    else if (Number.isFinite(+raw) && +raw >= 0) state.values[p.key] = +raw;
-  }
+  nodes = defaultNodes(car, country);
+  state.values = valuesFromQuery(q, PARAMS, nodes, car);
   for (const k of (q.get('own') || '').split(',')) if (ROUTE_KEYS.includes(k)) state.own.add(k);
 }
 
@@ -73,12 +67,7 @@ function stateQuery() {
   const q = new URLSearchParams();
   q.set('lang', state.lang);
   if (state.currency !== country.currency) q.set('cur', state.currency);
-  if (state.season !== 'summer') q.set('season', state.season);
-  for (const p of PARAMS) {
-    const v = state.values[p.key];
-    if (v === nodes[p.key].value) continue;
-    q.set(p.key, p.type === 'bool' ? (v ? '1' : '0') : String(Number(v.toFixed(6))));
-  }
+  writeValues(q, PARAMS, nodes, state.values);
   if (route?.active()) {
     route.writeQuery(q);
     if (state.own.size) q.set('own', [...state.own].join(','));
@@ -283,16 +272,6 @@ function renderControls() {
     const body = h('div', 'group-body');
     const keys = PARAMS.filter((p) => p.group === g.id && !p.advanced).map((p) => p.key);
 
-    if (g.id === 'fuel') {
-      const row = h('div', 'season-row');
-      const lbl = h('span', 'ctl-label', t('param.season'));
-      row.append(lbl, segmented(
-        ['summer', 'winter'].map((s) => ({ value: s, label: t(`season.${s}`) })),
-        state.season, setSeason, t('param.season'),
-      ).el);
-      body.append(row);
-    }
-
     if (g.id === 'wear') {
       body.append(makeControl('diy').el);
       const rates = h('div');
@@ -326,16 +305,6 @@ function paintWearRate() {
   const diy = state.values.diy;
   ctl.workshopRate.el.hidden = diy;
   ctl.diyRate.el.hidden = !diy;
-}
-
-function setSeason(s) {
-  state.season = s;
-  nodes = defaultNodes(car, country, s);
-  state.values.consumptionL100 = nodes.consumptionL100.value;
-  ctl.consumptionL100.setNode(nodes.consumptionL100);
-  ctl.consumptionL100.set(state.values.consumptionL100);
-  update();
-  writeUrl();
 }
 
 /* ---------------- result ---------------- */

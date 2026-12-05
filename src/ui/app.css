@@ -25,7 +25,7 @@ button { font: inherit; color: inherit; }
 .brand svg { width: 24px; height: 24px; }
 .top .spacer { flex: 1; }
 
-/* Segmented control (language, season) */
+/* Segmented control (language, currency) */
 .seg {
   display: inline-flex; padding: 3px; gap: 2px; border-radius: 9px;
   background: var(--sunken);
@@ -179,7 +179,6 @@ button.badge:hover, button.badge[aria-expanded='true'] { color: var(--ink); back
 .step-box button:disabled { opacity: .35; cursor: default; }
 .step-box output { min-width: 2.2ch; text-align: center; font: 600 var(--fs-xl)/1 var(--display); font-variant-numeric: tabular-nums; }
 
-.season-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) 0 var(--s-1); }
 
 .note {
   margin: var(--s-3) 0 0; padding: var(--s-3) var(--s-4); border-radius: var(--r-md);

@@ -10,8 +10,11 @@ the page under "How it's calculated".
 km            = distance × (2 if return trip else 1)
 fuel/km       = consumption [L/100 km] ÷ 100 × fuel price [per L]
 tyres/km      = price per set ÷ km per set
-wear/km       = Σ items (parts + labour hours × rate) ÷ interval km       (when a wear table exists)
-              = parts/km + labour h per 1000 km × rate ÷ 1000            (Phase 1 interim, D-021)
+wear/km       = parts/km + labour h per 1000 km × rate ÷ 1000
+                where, from a complete component table (D-080):
+                parts/km             = Σ km items parts ÷ interval km
+                labour h per 1000 km = Σ km items labour hours ÷ interval km × 1000
+                and until the table is complete: the interim placeholder values (D-021)
 rate          = DIY rate if "I do the work myself" else workshop rate     (D-007)
 trip cost     = km × (fuel/km + tyres/km + wear/km) + tolls + ferries + parking
 per person    = trip cost ÷ people sharing
@@ -20,9 +23,32 @@ per person    = trip cost ÷ people sharing
 ## Including ownership (shown beside, never added into the headline), D-008
 
 ```
-ownership/km  = (insurance + depreciation + other fixed costs) per year ÷ km per year
+ownership/km  = (insurance + depreciation + other fixed costs
+                 + time-only service parts + time-only service hours × rate) per year ÷ km per year
+time-only service per year = Σ time items (parts or hours) ÷ (interval months ÷ 12)        (D-075)
 with ownership = trip cost + km × ownership/km
 ```
+
+## Wear from a component table (D-013, D-080, `src/model/wear.js`)
+
+A car's `wear.items` lists every scheduled job: parts cost, labour hours and an interval, each a
+data node with its own source. An item with a km interval is a *km item* and counts in the trip
+cost; an item due only by time (brake fluid, coolant) is a *time item* and counts in ownership
+(D-075). Unplanned repairs are not items; they go to ownership as a yearly allowance (D-074, W6).
+
+Because wear = Σ (parts + hours × rate) ÷ interval is linear in the rate, the table is summed into
+the two wear inputs above; the DIY switch and the rate slider act on the summed hours exactly as
+on the items (a test checks the two forms agree). The summary is only used when every item has
+all its values; a partial table leaves the interim placeholder in place.
+
+A summed value takes the weakest source kind of its inputs (owner, official, published, estimate,
+typical, assumption, placeholder, missing: D-079). Its low end pairs every low price and hour
+count with the longest interval, its high end the reverse.
+
+## Consumption (D-067)
+
+One figure per car. The reference car's is the owner's summer and winter figures weighted by the
+legal studded-tyre season (A-28). Old links that carry `season=winter` open at the winter figure.
 
 ## Range, D-012 / D-018
 
@@ -37,9 +63,12 @@ spread around the new value. The page does not show this range (D-065); the mode
 |---|---|
 | owner | Daniel's own figure |
 | official | a public statistic (e.g. SSB) with link and date |
+| published | a figure from a dated public page (retailer price, manufacturer schedule), with URL |
+| estimate | derived from sourced figures by a method on this page; has low/high |
+| typical | an archetype value, not specific to the model (D-071); has low/high |
 | assumption | a reasoned value not yet confirmed; has low/high |
 | placeholder | a stand-in to be replaced by a proper estimate; has low/high |
-| missing | not provided yet (counts as 0 and says so) |
+| missing | not provided or not researched yet: value null (an input counts it as 0 and says so; a component table with one stays partial) |
 | example | an illustration of the input, e.g. the default trip distance |
 
 `tests/model.test.js` fails if any number in `data/` lacks a source, or an estimate lacks bounds.

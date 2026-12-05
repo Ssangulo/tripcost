@@ -23,9 +23,14 @@ export function wearPerKm({ wearItems = [], wearPartsPerKm = 0, wearLabourHoursP
   return wearPartsPerKm + (wearLabourHoursPer1000Km * labourRate) / 1000;
 }
 
-/** Fixed ownership costs per year (D-008: kept apart from the marginal cost). */
-export const ownershipPerYear = ({ insurancePerYear, depreciationPerYear, otherPerYear }) =>
-  insurancePerYear + depreciationPerYear + otherPerYear;
+/**
+ * Fixed ownership costs per year (D-008: kept apart from the marginal cost). Service due by time
+ * only (brake fluid, coolant, D-075) adds its parts plus labour at the current rate; both inputs
+ * are optional, so older callers get the same result.
+ */
+export const ownershipPerYear = (p) =>
+  p.insurancePerYear + p.depreciationPerYear + p.otherPerYear
+  + (p.servicePartsPerYear || 0) + (p.serviceHoursPerYear ? p.serviceHoursPerYear * labourRate(p) : 0);
 
 /** Fixed ownership costs spread over the km driven per year. */
 export const ownershipPerKm = (p) => (p.annualKm > 0 ? ownershipPerYear(p) / p.annualKm : 0);

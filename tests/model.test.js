@@ -85,9 +85,10 @@ test('data: every number in the car and country files carries a source', () => {
   const walk = (node, path) => {
     if (node && typeof node === 'object' && 'value' in node) {
       assert.ok(node.source?.kind, `${path}: value without source.kind`);
-      assert.match(node.source.kind, /^(owner|official|assumption|placeholder|missing)$/, path);
+      assert.match(node.source.kind, /^(owner|official|published|estimate|typical|assumption|placeholder|missing)$/, path);
       assert.ok(node.source.text, `${path}: source without text`);
-      if (node.source.kind === 'assumption' || node.source.kind === 'placeholder') {
+      if (node.source.kind === 'missing') assert.equal(node.value, null, `${path}: missing must have value null`);
+      if (['estimate', 'typical', 'assumption', 'placeholder'].includes(node.source.kind)) {
         assert.ok(node.low !== undefined && node.high !== undefined, `${path}: estimate without low/high`);
       }
       return;
@@ -98,9 +99,9 @@ test('data: every number in the car and country files carries a source', () => {
   walk(country, 'country');
 });
 
-test('defaults: Passat preset produces a sane trip (Trondheim-Oslo ~ 500 km, summer)', () => {
-  const p = { ...defaultsFrom(car, country, 'summer'), distanceKm: 500 };
+test('defaults: reference car produces a sane trip (Trondheim-Oslo ~ 500 km)', () => {
+  const p = { ...defaultsFrom(car, country), distanceKm: 500 };
   const r = compute(p);
-  close(r.trip.fuel, 500 * 0.057 * 27.26, 1e-6);
+  close(r.trip.fuel, 500 * (car.consumption.value / 100) * country.fuelPrice.diesel.value, 1e-6);
   assert.ok(r.marginal > r.fuelOnly, 'true cost must exceed fuel only');
 });

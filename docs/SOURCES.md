@@ -9,7 +9,7 @@ Formulas are in `docs/METHODS.md`.
 
 | Input | Default (bounds) | Kind | Source |
 |---|---|---|---|
-| Consumption (summer) | 5.7 L/100 km | owner | Daniel's measured average, summer. |
+| Consumption | 6.1 L/100 km (5.7–6.5) | assumption | [A-28] Daniel's summer (5.7) and winter (6.5) figures weighted by the length of the winter season, taken as the legal studded-tyre season outside Nordland, Troms and Finnmark: 1 November to the first Sunday after Easter Monday. Over the ten seasons 2016/17 to 2025/26 that is 46.2 % of the year on average, giving 6.07 L/100 km, rounded to 6.1. Assumes winter consumption lasts exactly that season and km are spread evenly over the year. Fix: docs/ASSUMPTIONS.md. [www.vegvesen.no](https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/dekk-og-kjetting/vinterdekk/) |
 | Fuel price | 27.26 NOK/L | official | SSB table 09654: average pump price incl. taxes, taxable diesel ('avgiftspliktig diesel'), October 2026. Published 19 Nov 2026; next update 21 Dec 2026. [A-08] National monthly average; local and day-to-day prices differ. [www.ssb.no](https://www.ssb.no/statbank/table/09654) |
 | Price per set | 6,000 NOK | owner | Daniel: budget tyres, about 6,000 NOK per set of four (confirmed per set). |
 | Kilometres per set | 40,000 km (25,000–55,000) | assumption | [A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md. |
@@ -21,7 +21,6 @@ Formulas are in `docs/METHODS.md`.
 | Depreciation | 1,000 NOK/yr (0–3,000) | assumption | [A-05] Daniel: bought for 34,000 NOK, keeping it long term, assume very little depreciation. 1,000 NOK/yr is a placeholder in that spirit. Fix: docs/ASSUMPTIONS.md. |
 | Other fixed costs | 1,500 NOK/yr (1,000–3,000) | assumption | [A-06] Daniel's rough estimate: about 1,500 NOK/yr for EU-kontroll (every 2nd year), parking, washing and yearly rust spraying. Not itemised. Fix: docs/ASSUMPTIONS.md. |
 | Kilometres per year | 13,500 km/yr | owner | [A-04] ~13,500 km/yr as stated in the owner's service records. The odometer span 163,000 km (15 Feb 2025) to 185,060 km (15 Nov 2026) gives ~12,600 km/yr; not yet resolved. |
-| Consumption (winter) | 6.5 L/100 km | owner | Daniel: winter use goes up to about 6.5. |
 
 ## Exchange rates
 
