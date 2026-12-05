@@ -830,3 +830,73 @@ Format of an entry:
   links without them load the reference car. "Use my own numbers" opens by itself when the link
   carries a value that differs from its default. `picker=1` turns the picker on (D-076).
 - Why: shared links must reproduce the sender's car and numbers.
+
+### D-082 Oil service every 15,000 km (VW), counted per km
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-05: "Oil interval: 15,000 for VW"; then chose "Per 15,000 km"
+  for how the trip cost counts it.
+- Decision: the reference car's oil service (oil + filter) is a km item at VW's 15,000 km, not
+  Daniel's own 7,000–11,000 km. VW's 1-year limit is recorded but not used: at ~13,500 km/yr it
+  comes first, so the real yearly cost is about 11 % higher than the per-km figure (A-30).
+- Why: the trip cost is marginal: each km uses 1/15,000 of an oil service.
+
+### D-083 Parts prices: mid-range brands by default; budget and OE are the bounds
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Mid-range brand".
+- Decision: each part's default price is a mid-range brand (Bosch, Mann, Febi, TRW, Valeo, …) at
+  a Norwegian retailer, cited with URL and date. The budget aftermarket price is the low bound and
+  the VW original (OE) price the high bound.
+- Why: a middle figure; the bounds show what cheaper or genuine parts would do.
+
+### D-084 Clutch kit + dual-mass flywheel is a km item in the trip cost
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "Trip cost, km item".
+- Decision: the clutch kit and dual-mass flywheel count as a wear item with a sourced typical life
+  in km and wide bounds, not as a repair (D-074).
+- Why: they wear with use (km, starts, towing), like brakes.
+
+### D-085 No seasonal tyre-swap item
+- Date: 2026-12-05
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-05: chose "No, leave it out".
+- Decision: the twice-yearly summer/winter wheel swap is not in the wear table.
+- Why: Daniel does it himself and does not want it counted.
+
+### D-086 The reference car's item list
+- Date: 2026-12-05
+- Status: proposed
+- Decision: km items: oil + filter, fuel filter, air filter, cabin filter (unless VW schedules it by
+  time only), timing belt kit + water pump, serpentine belt, glow plugs, front pads, front discs,
+  rear pads, rear discs (the brake items split by part, since pads and discs last differently),
+  clutch kit + DMF, shock absorbers, gearbox oil (only if VW gives an interval). Time items
+  (ownership, D-075): brake fluid, coolant, 12 V battery, wiper blades. Not counted, each with its
+  reason in `wear.notCounted`: gearbox oil if VW calls it a lifetime fill, injector seals (a planned
+  repair, W6), bulbs (negligible), A/C service (A/C is dead), rust protection (in `otherPerYear`).
+- Why: every job a 2006 diesel estate needs on a schedule or by wear, once each.
+
+### D-087 How each value in a component table is sourced
+- Date: 2026-12-05
+- Status: proposed
+- Decision:
+  - Interval: VW's schedule for the engine and model year (value, edition and page cited, text never
+    copied), kind official/published.
+  - Wear-limited parts (brakes, clutch/DMF, shocks, battery, wipers) have no VW interval: their
+    life is an `estimate` with low/high from at least two published sources; the owner's history is
+    a check, not the value.
+  - Parts: per D-083, kind published.
+  - Labour hours: per D-073, hours = (a chain's fixed price − parts at that chain) ÷ that chain's
+    published hourly rate, kind estimate, bounds from a second chain.
+  - A value that cannot be sourced stays `missing` (the placeholder then stays, D-080).
+- Why: one checkable rule per value, so the table is reproducible (D-005).
+
+### D-088 Time items reach the ownership figure as one read-only line
+- Date: 2026-12-05
+- Status: proposed
+- Decision: once a table is complete, its time items' parts and hours per year go into
+  `ownershipPerYear()` (which already accepts them, at the current labour rate, so DIY zeroes the
+  labour). They are not sliders or URL keys; the ownership group shows one line, "Service due by
+  time: N per year". A picked car without a table adds nothing (D-077).
+- Why: D-075 puts these costs in ownership; a read-only line keeps the box from growing.

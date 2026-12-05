@@ -106,6 +106,10 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Source kinds:** owner, official, published, estimate, typical, assumption, placeholder, missing; a computed value takes its weakest input's kind; estimate/typical carry low/high. [D-079]
 - **Component tables** feed the two wear inputs (parts/km, labour h per 1,000 km); an incomplete table never reaches the result: the placeholder stays, tagged. [D-080]
 - **Car URL keys:** `car`, `yr`, `odo`, `picker=1`; "Use my own numbers" opens by itself when a link carries changed values. [D-081]
+- **Oil service:** VW's 15,000 km, counted per km; the 1-year limit is recorded, not used. [D-082]
+- **Parts prices:** mid-range brands by default; budget = low bound, VW original = high bound. [D-083]
+- **Clutch + dual-mass flywheel:** a km item in the trip cost. [D-084]
+- **No tyre-swap item.** [D-085]
 
 ## Phase 2 and beyond (end goal, not now)
 - Calculate bom (road tolls) and ferje (ferries) automatically from the route.
