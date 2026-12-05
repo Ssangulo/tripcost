@@ -212,3 +212,52 @@ report if any of these holds:
 
 ## Decisions on Claude's proposals
 D-079 (source kinds), D-080 (table feeds the wear inputs), D-081 (URL keys, box opening): confirmed by Daniel 2026-12-05.
+
+## Plate lookup (Norway), proposed D-091 (2026-12-05)
+**Goal:** the user types a Norwegian plate and gets every figure for their exact car (engine
+included). Make and model search (W3, EU list) stays below it for everyone else.
+
+**UI.** The Car group starts with one field: a small Norwegian flag, then the plate ("AB 12345").
+A hit shows "VW Passat 1.9 TDI, 2006, diesel" and fills the figures. Under it is a link, "or search
+make and model", which opens the existing picker. Errors: not found; lookup unavailable (then fall
+back to the search).
+
+**Data (Statens vegvesen technical-data API, lookup by plate).**
+- Fields listed by Vegvesen: dimensions, weights, engine and power, brakes, axles, approved tyre
+  and rim sizes, first registration. No owner data and no odometer.
+- Use: make and model, first registration year, fuel, engine (cc, kW), kerb mass (size class),
+  length (ferry class AP1/AP2), tyre size.
+- **Unverified:** whether it returns official consumption or CO₂. If yes, fuel = official ×
+  (1 + real-world gap). If no, fuel comes from the EU list's matching engine, or else the
+  size-class figure.
+
+**Architecture.** GitHub Pages is static and the API key must stay secret, so the lookup needs a
+proxy.
+- A Cloudflare Worker (free tier) in `proxy/`, about 60 lines.
+- `GET /no/<plate>` calls Vegvesen with the key (a Worker secret) and returns about 12 trimmed
+  fields.
+- CORS allows only the live site; a simple per-IP rate limit; no logging and no storage.
+- Tests use one recorded response with the plate and VIN removed.
+
+**Before any code (Daniel):**
+1. Order an API key on vegvesen.no with BankID (free for private persons).
+2. Email api-kjoretoy@vegvesen.no. Ask whether a free, public, non-commercial site may let users
+   look up a plate through our proxy, showing the result without storing or republishing it.
+   Ask for the daily quota too. Vegvesen says data fetched by automated lookups "cannot be freely
+   redistributed", so this needs a written yes.
+3. Create a Cloudflare account (free).
+
+If Vegvesen says no, drop this plan; the EU-list search stands.
+
+**Build (one session, after the yes and the key):**
+1. Read the API's Swagger spec once: field names and the auth header.
+2. Worker plus a fixture test.
+3. Plate field in `src/ui/app.js` plus en/nb/es texts.
+4. Map the fields into a car object (CAR_PLAN "Contracts left for W3/W5").
+5. Add a registry entry (D-078).
+
+**Depends on W5 for wear.** Until the archetype tables exist, a plate lookup can drive fuel,
+length and the label. Wear stays behind `?picker=1` (D-076).
+
+**Other countries.** Not planned. Most do not offer an open plate lookup (Spain's DGT, for
+example, sells a per-car report), so they use the EU-list search.

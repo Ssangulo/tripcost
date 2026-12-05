@@ -928,3 +928,18 @@ Format of an entry:
   from fixed prices. No plate lookups.
 - Why: no Norwegian chain publishes a rate or fixed prices openly (D-089); a general rate and
   published job times are checkable and need nothing from the owner.
+
+### D-091 Norwegian plate lookup as the first way to pick a car
+- Date: 2026-12-05
+- Status: proposed
+- Proposal: Daniel asked for it in chat, 2026-12-05: "add a bar for reg number search to get all data, engine included? With little norsk flag, otherwise user can enter model engine etc."
+- Decision (proposed): the Car group gets a registration-number field with a small Norwegian flag.
+  It looks the car up in Statens vegvesen's technical-data API, through a small proxy that keeps
+  the API key secret and stores nothing. Below it, "or search make and model" keeps the EU-list
+  search (W3) for cars from other countries and anyone who would rather not type a plate. The
+  plate never goes into a share link; only the car fields do (D-081). Plan: `docs/CAR_PLAN.md`
+  "Plate lookup (Norway)".
+- Why: in Norway people know their plate, and one lookup gives the exact engine, mass, length and
+  tyre size. Other countries' registers are not open in the same way, so the EU list stays the
+  general route.
+- Note: D-090's "No plate lookups" is about workshop price quotes for labour, not this.
