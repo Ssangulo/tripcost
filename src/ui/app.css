@@ -487,7 +487,7 @@ dialog.share[open] { animation: share-in 180ms var(--ease-out); }
 @keyframes route-pulse { 50% { opacity: .45; } }
 
 .map-expand {
-  position: absolute; z-index: 3; top: 10px; right: 10px; display: none;
+  position: absolute; z-index: 3; top: 10px; left: 10px; display: none;
   background: var(--mk-surface); color: var(--ink); box-shadow: var(--mk-shadow);
 }
 .map-expand:hover { background: var(--mk-surface); color: var(--ink); }
@@ -497,7 +497,7 @@ dialog.share[open] { animation: share-in 180ms var(--ease-out); }
   position: fixed; inset: 0; z-index: 60; height: auto; border-radius: 0; box-shadow: none;
 }
 .map-wrap.full .map-expand {
-  top: calc(env(safe-area-inset-top) + 12px); right: calc(env(safe-area-inset-right) + 12px);
+  top: calc(env(safe-area-inset-top) + 12px); left: calc(env(safe-area-inset-left) + 12px);
 }
 .map-wrap.full .maplibregl-ctrl-bottom-right, .map-wrap.full .maplibregl-ctrl-bottom-left {
   padding-bottom: env(safe-area-inset-bottom);
@@ -519,7 +519,12 @@ html:has(.map-wrap.full) { overflow: hidden; }
   background: var(--mk-surface); border-radius: 9px; box-shadow: var(--mk-shadow); overflow: hidden;
 }
 .map-wrap .maplibregl-ctrl-group button + button { border-top-color: var(--hairline); }
-.map-wrap .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: light-dark(none, invert(1)); }
+.map-wrap .maplibregl-ctrl-group button .maplibregl-ctrl-icon { opacity: .8; }
+/* light-dark() takes colours only, so the dark icon inversion follows the theme by selector. */
+:root[data-theme='dark'] .map-wrap .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .map-wrap .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+}
 .map-wrap .maplibregl-cooperative-gesture-screen {
   background: rgb(17 17 19 / 0.6); color: #f1f2f4; font: 500 var(--fs-md)/1.4 var(--sans); padding: var(--s-6);
 }
@@ -541,6 +546,9 @@ html:has(.map-wrap.full) { overflow: hidden; }
 .mk[data-muted] { opacity: .72; box-shadow: 0 0 0 1px var(--mk-line); font-weight: 500; color: var(--muted); }
 .mk[data-muted]::before { opacity: .5; }
 .mk:hover { opacity: 1; z-index: 2; }
+.mk-count { font-size: 10.5px; font-weight: 500; color: var(--muted); margin-left: 1px; }
+/* From/To pins always sit above price markers. */
+.maplibregl-marker.mk-pin { z-index: 3; }
 .mk-warn {
   width: 22px; padding: 0; justify-content: center; border-radius: 50%;
   box-shadow: var(--mk-shadow); outline: 1.5px dashed var(--muted); outline-offset: -1.5px;
@@ -555,7 +563,7 @@ html:has(.map-wrap.full) { overflow: hidden; }
 .mk-pin::after { content: ''; position: absolute; inset: -13px; border-radius: 50%; }
 .mk-pin[data-end='from'] { box-shadow: inset 0 0 0 4px var(--map-route-sel), 0 0 0 2px var(--mk-surface), 0 2px 6px rgb(0 0 0 / 0.3); }
 .mk-pin[data-end='to'] { background: var(--map-route-sel); }
-.mk-pin:active, .maplibregl-marker-dragging .mk-pin { cursor: grabbing; }
+.mk-pin:active, .mk-pin.maplibregl-marker-dragging { cursor: grabbing; }
 .mk:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ---------- Out | Back, status ---------- */

@@ -353,6 +353,7 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
         labels: mapLabels(),
         onSelect: (idx) => select(s.dir, idx),
         onDrag: (end, p) => dragged(s.dir === 'back' ? (end === 'from' ? 'to' : 'from') : end, p),
+        formatPrice: (v) => money(v),
       }))
       .then((api) => {
         mapApi = api;

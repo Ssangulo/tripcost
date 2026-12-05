@@ -393,7 +393,7 @@ export function mapView(plan, dir, sel, { departure = null } = {}) {
         ...it.tags.map((x) => t(`tag.${x}`)),
         it.note ? t(`route.note.${it.note}`) : null,
       ].filter(Boolean).join(' · ');
-      markers.push({ kind: it.kind, lonlat: it.lonlat, text, title, uncertain: it.tags.length > 0, muted: !it.counted && it.price === 0 });
+      markers.push({ kind: it.kind, lonlat: it.lonlat, text, title, price: it.price, uncertain: it.tags.length > 0, muted: !it.counted && it.price === 0 });
     }
   }
   const from = plan?.from ?? null;
