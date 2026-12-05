@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { carFiles } from '../scripts/sources.mjs';
 
 const root = new URL('../', import.meta.url);
 const register = readFileSync(new URL('docs/ASSUMPTIONS.md', root), 'utf8');
@@ -12,7 +13,7 @@ function* nodes(obj, path) {
   if (obj && typeof obj === 'object') for (const [k, v] of Object.entries(obj)) yield* nodes(v, `${path}.${k}`);
 }
 
-for (const file of ['data/cars/passat_b6_bkc.json', 'data/countries/no.json']) {
+for (const file of [...carFiles(), 'data/countries/no.json']) {
   const data = JSON.parse(readFileSync(new URL(file, root), 'utf8'));
   test(`${file}: assumption ids resolve`, () => {
     for (const [path, n] of nodes(data, file)) {

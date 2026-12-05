@@ -13,7 +13,8 @@
       "kind": "assumption",
       "text": "[A-20] Body length of the 2005–2010 Passat Variant (B6/3C) 1.9 TDI 105 hp, 4,774 mm, from a third-party spec database (cars-data.com); VW's own spec sheet was not found, and the owner's car file holds no length. Bounds: vehiclesizes.com lists 4,774–4,820 mm across B6 Variant versions. Gives ferry class AP1 (≤ 6.00 m) with at least 1.18 m to spare. Fix: docs/ASSUMPTIONS.md.",
       "url": "https://cars-data.com/en/volkswagen/passat/b6-2005-wagon/variant-1-9-tdi-105hp-trendline--36888/specs",
-      "date": "2026-12-04"
+      "date": "2026-12-04",
+      "ref": "cars-data-passat-b6"
     }
   },
   "context": {
@@ -63,7 +64,8 @@
       "kind": "assumption",
       "text": "[A-28] Daniel's summer (5.7) and winter (6.5) figures weighted by the length of the winter season, taken as the legal studded-tyre season outside Nordland, Troms and Finnmark: 1 November to the first Sunday after Easter Monday. Over the ten seasons 2016/17 to 2025/26 that is 46.2 % of the year on average, giving 6.07 L/100 km, rounded to 6.1. Assumes winter consumption lasts exactly that season and km are spread evenly over the year. Fix: docs/ASSUMPTIONS.md.",
       "url": "https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/dekk-og-kjetting/vinterdekk/",
-      "date": "2026-12-05"
+      "date": "2026-12-05",
+      "ref": "vegvesen-studded-season"
     }
   },
   "tyres": {

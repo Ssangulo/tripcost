@@ -5,6 +5,7 @@ import {
   fuelPerKm, tyresPerKm, wearPerKm, ownershipPerKm, compute, range, relativeBounds,
 } from '../src/model/cost.js';
 import { defaultsFrom } from '../src/model/defaults.js';
+import { carFiles } from '../scripts/sources.mjs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const car = read('data/cars/passat_b6_bkc.json');
@@ -95,7 +96,7 @@ test('data: every number in the car and country files carries a source', () => {
     }
     if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) walk(v, `${path}.${k}`);
   };
-  walk(car, 'car');
+  for (const f of carFiles()) walk(read(f), f);
   walk(country, 'country');
 });
 

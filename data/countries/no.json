@@ -15,7 +15,8 @@
         "kind": "official",
         "text": "SSB table 09654: average pump price incl. taxes, taxable diesel ('avgiftspliktig diesel'), October 2026. Published 19 Nov 2026; next update 21 Dec 2026. [A-08] National monthly average; local and day-to-day prices differ.",
         "url": "https://www.ssb.no/statbank/table/09654",
-        "date": "2026-10"
+        "date": "2026-10",
+        "ref": "ssb-09654"
       }
     },
     "petrol95": {
@@ -25,7 +26,8 @@
         "kind": "official",
         "text": "SSB table 09654: average pump price incl. taxes, unleaded 95, October 2026. Published 19 Nov 2026.",
         "url": "https://www.ssb.no/statbank/table/09654",
-        "date": "2026-10"
+        "date": "2026-10",
+        "ref": "ssb-09654"
       }
     }
   },
@@ -57,7 +59,8 @@
         "kind": "official",
         "text": "Norges Bank daily exchange rate (spot, ECB concertation 14:15 CET), 3 Dec 2026: 1 EUR = 10.677 NOK. [A-11] Fixed in the data; not updated automatically yet.",
         "url": "https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=5&locale=en",
-        "date": "2026-12-03"
+        "date": "2026-12-03",
+        "ref": "norges-bank-exr"
       }
     }
   }

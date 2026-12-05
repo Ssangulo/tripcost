@@ -1,0 +1,281 @@
+{
+  "_comment": "Source registry (D-078): every dataset, service and page the calculator's data comes from, plus sources looked at and set aside, with the reason. Data values point here with source.ref. Rendered into docs/SOURCES.md and the README by `node scripts/sources.mjs`; tests/registry.test.js keeps both in step. status: used | planned | not used. 'retrieved' = when the licence/page was last checked.",
+  "sources": [
+    {
+      "id": "ssb-09654",
+      "title": "Table 09654: Prices on engine fuel (monthly average pump prices)",
+      "publisher": "Statistics Norway (SSB)",
+      "url": "https://www.ssb.no/statbank/table/09654",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.ssb.no/en/diverse/lisens",
+      "attribution": "Statistics Norway (SSB)",
+      "retrieved": "2026-12-04",
+      "status": "used",
+      "usedFor": "default fuel price (diesel, petrol 95)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "norges-bank-exr",
+      "title": "Exchange rates, EUR/NOK (daily, spot)",
+      "publisher": "Norges Bank",
+      "url": "https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=5&locale=en",
+      "licence": "not checked yet (an official published rate, cited with date)",
+      "licenceUrl": null,
+      "attribution": "Norges Bank",
+      "retrieved": "2026-12-03",
+      "status": "used",
+      "usedFor": "NOK/EUR display rate (D-026)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "vegvesen-studded-season",
+      "title": "Krav til dekk: når kan du bruke piggdekk?",
+      "publisher": "Statens vegvesen",
+      "url": "https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/dekk-og-kjetting/vinterdekk/",
+      "licence": "a published rule (dates), cited",
+      "licenceUrl": null,
+      "attribution": "Statens vegvesen",
+      "retrieved": "2026-12-05",
+      "status": "used",
+      "usedFor": "length of the winter season that weights the reference car's consumption (A-28)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "cars-data-passat-b6",
+      "title": "Volkswagen Passat Variant 1.9 TDI 105hp (2005-2010) specifications",
+      "publisher": "cars-data.com",
+      "url": "https://cars-data.com/en/volkswagen/passat/b6-2005-wagon/variant-1-9-tdi-105hp-trendline--36888/specs",
+      "licence": "one figure cited (body length); site terms not checked",
+      "licenceUrl": null,
+      "attribution": "cars-data.com",
+      "retrieved": "2026-12-04",
+      "status": "used",
+      "usedFor": "reference car length, for the ferry vehicle class (A-20)",
+      "files": [
+        "data/cars/passat_b6_bkc.json"
+      ]
+    },
+    {
+      "id": "nvdb-45",
+      "title": "NVDB object type 45 Bomstasjon (toll stations)",
+      "publisher": "Statens vegvesen",
+      "url": "https://nvdbapiles.atlas.vegvesen.no/vegobjekter/api/v4/vegobjekter/45",
+      "licence": "NLOD 2.0",
+      "licenceUrl": "https://data.norge.no/nlod/no/2.0",
+      "attribution": "Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Statens vegvesen",
+      "retrieved": "2026-12-04",
+      "status": "used",
+      "usedFor": "toll stations: position, prices, rush hours, hour rule, charged direction (D-032)",
+      "files": [
+        "data/tolls/stations.json"
+      ]
+    },
+    {
+      "id": "nvdb-770-64",
+      "title": "NVDB object types 770 Ferjesamband and 64 Ferjekai (ferry routes and quays)",
+      "publisher": "Statens vegvesen",
+      "url": "https://nvdbapiles.atlas.vegvesen.no/vegobjekter/api/v4/vegobjekter/770",
+      "licence": "NLOD 2.0",
+      "licenceUrl": "https://data.norge.no/nlod/no/2.0",
+      "attribution": "Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Statens vegvesen",
+      "retrieved": "2026-12-04",
+      "status": "used",
+      "usedFor": "ferry sailing lines and quay positions",
+      "files": [
+        "data/ferries/crossings.json",
+        "data/ferries/routes.geojson"
+      ]
+    },
+    {
+      "id": "autopass-ferje",
+      "title": "AutoPASS for ferje: prices",
+      "publisher": "AutoPASS for ferje (Statens vegvesen)",
+      "url": "https://autopassferje.no/priser",
+      "licence": "not stated; permission requested (D-033, A-16)",
+      "licenceUrl": null,
+      "attribution": "AutoPASS for ferje",
+      "retrieved": "2026-12-04",
+      "status": "used",
+      "usedFor": "ferry prices per crossing and vehicle class",
+      "files": [
+        "data/ferries/crossings.json"
+      ]
+    },
+    {
+      "id": "torghatten-moss-horten",
+      "title": "Taksttabell RV.19 Moss - Horten 2026",
+      "publisher": "Bastø Fosen / Torghatten",
+      "url": "https://torghatten.no/our-routes/BF",
+      "licence": "operator's published prices, cited",
+      "licenceUrl": null,
+      "attribution": "Bastø Fosen",
+      "retrieved": "2026-12-04",
+      "status": "used",
+      "usedFor": "Moss–Horten ferry prices (outside AutoPASS)",
+      "files": [
+        "data/ferries/manual.json"
+      ]
+    },
+    {
+      "id": "city-toll-tables",
+      "title": "Toll price pages of Fjellinjen (Oslo), Ferde (Bergen, Nord-Jæren, Kristiansand) and Vegamot (Trondheim)",
+      "publisher": "Fjellinjen AS, Ferde AS, Vegamot AS",
+      "url": "https://www.fjellinjen.no/bompenger",
+      "licence": "operators' published prices, each cited with URL and check date in its file",
+      "licenceUrl": null,
+      "attribution": "Fjellinjen, Ferde, Vegamot",
+      "retrieved": "2026-12-04",
+      "status": "used",
+      "usedFor": "city toll ring price tables (D-032, D-038)",
+      "files": [
+        "data/tolls/projects/"
+      ]
+    },
+    {
+      "id": "kartverket-search",
+      "title": "Kartverket Adresser and Stedsnavn search APIs",
+      "publisher": "Kartverket",
+      "url": "https://ws.geonorge.no/adresser/v1/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "© Kartverket",
+      "retrieved": "2026-12-04",
+      "status": "used",
+      "usedFor": "address and place search in the route planner (live, D-048)",
+      "files": [
+        "src/route/geocode.js"
+      ]
+    },
+    {
+      "id": "fossgis-valhalla",
+      "title": "FOSSGIS Valhalla routing server",
+      "publisher": "FOSSGIS e.V., on OpenStreetMap data",
+      "url": "https://valhalla1.openstreetmap.de",
+      "licence": "routes from OpenStreetMap data: ODbL 1.0",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "retrieved": "2026-12-04",
+      "status": "used",
+      "usedFor": "routes, travel times, toll-gantry nodes (live, D-030)",
+      "files": [
+        "src/route/valhalla.js"
+      ]
+    },
+    {
+      "id": "openfreemap",
+      "title": "OpenFreeMap vector tiles and fonts",
+      "publisher": "OpenFreeMap, OpenMapTiles",
+      "url": "https://tiles.openfreemap.org/planet",
+      "licence": "OpenMapTiles schema, OpenStreetMap data: ODbL 1.0",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "OpenFreeMap © OpenMapTiles Data from OpenStreetMap",
+      "retrieved": "2026-12-04",
+      "status": "used",
+      "usedFor": "the base map (our own style, D-031)",
+      "files": [
+        "src/ui/mapstyle.js"
+      ]
+    },
+    {
+      "id": "eea-co2-cars",
+      "title": "Monitoring of CO2 emissions from passenger cars (Regulation (EU) 2019/631)",
+      "publisher": "European Environment Agency (EEA); European Commission, DG CLIMA",
+      "url": "https://www.eea.europa.eu/en/datahub/datahubitem-view/fa8b1229-3db6-495d-b18e-9c9b3267c02b",
+      "licence": "CC BY 4.0 (EEA legal notice; the dataset page itself was unreachable on 2026-12-05, to recheck in W3)",
+      "licenceUrl": "https://www.eea.europa.eu/en/legal-notice",
+      "attribution": "European Environment Agency (EEA); European Commission, DG CLIMA",
+      "retrieved": "2026-12-05",
+      "status": "planned",
+      "usedFor": "make/model/year catalogue and official consumption (CAR_PLAN W3)",
+      "files": [
+        "data/catalogue/"
+      ]
+    },
+    {
+      "id": "ec-obfcm",
+      "title": "Real-world CO2 emissions and fuel consumption of cars and vans collected in 2022 (COM(2024)122), cars first registered 2021 and 2022",
+      "publisher": "European Commission, DG CLIMA",
+      "url": "https://climate.ec.europa.eu/news-other-reads/news/publication-real-world-co2-emissions-and-fuel-consumption-cars-and-vans-collected-2022-2024-07-26_en",
+      "licence": "CC BY 4.0 (Commission legal notice)",
+      "licenceUrl": "https://commission.europa.eu/legal-notice_en",
+      "attribution": "European Commission",
+      "retrieved": "2026-12-05",
+      "status": "planned",
+      "usedFor": "real-world uplift over WLTP consumption: petrol +19.8 % / +21.1 %, diesel +18.2 % / +17.1 % (CAR_PLAN W3)",
+      "files": [
+        "data/catalogue/gap.json"
+      ]
+    },
+    {
+      "id": "argonne-burnham-2021",
+      "title": "Burnham et al. (2021), Comprehensive Total Cost of Ownership Quantification for Vehicles with Different Size Classes and Powertrains",
+      "publisher": "Argonne National Laboratory (US DOE), OSTI 1780970",
+      "url": "https://www.osti.gov/biblio/1780970",
+      "licence": "US government work, likely public domain: to verify before use",
+      "licenceUrl": null,
+      "attribution": "Burnham, A. et al., Argonne National Laboratory (2021)",
+      "retrieved": "2026-12-05",
+      "status": "planned",
+      "usedFor": "age/km curve for the repairs allowance (CAR_PLAN W6)",
+      "files": []
+    },
+    {
+      "id": "dtu-teresa",
+      "title": "TERESA: Transportøkonomiske Enhedspriser, kørselsomkostninger",
+      "publisher": "DTU Management / Danish Ministry of Transport",
+      "url": "https://www.man.dtu.dk/-/media/institutter/management/scientific-advice/teresa/transportoekonomiske-enhedspriser/toee_koerselsomkostninger_afrapportering_version211126-002-.docx",
+      "licence": "not stated; permission to be requested (CAR_PLAN, Needs Daniel)",
+      "licenceUrl": null,
+      "attribution": "DTU Management",
+      "retrieved": "2026-12-05",
+      "status": "planned",
+      "usedFor": "Nordic per-km maintenance and tyre unit costs, if permission is given (W6)",
+      "files": []
+    },
+    {
+      "id": "ofv-kalkyle",
+      "title": "OFV bilkostnader (Kalkyle)",
+      "publisher": "Opplysningsrådet for veitrafikken (OFV)",
+      "url": "https://www.nbf.no/siteassets/innkjopsavtaler/ofv/2023/kalkyle-23-side-22-elektrisk-2.pdf",
+      "licence": "© OFV, \"Kopiering/ettertrykk forbudt\" (copying forbidden)",
+      "licenceUrl": null,
+      "attribution": "OFV",
+      "retrieved": "2026-12-05",
+      "status": "not used",
+      "usedFor": "nothing: copying is forbidden",
+      "files": []
+    },
+    {
+      "id": "adac-autokosten",
+      "title": "ADAC Autokosten",
+      "publisher": "ADAC e.V.",
+      "url": "https://www.adac.de/impressum/",
+      "licence": "reproduction needs ADAC's permission",
+      "licenceUrl": "https://www.adac.de/impressum/",
+      "attribution": "ADAC",
+      "retrieved": "2026-12-05",
+      "status": "not used",
+      "usedFor": "nothing: reproduction needs permission",
+      "files": []
+    },
+    {
+      "id": "ev-database",
+      "title": "EV Database data services",
+      "publisher": "EV Database",
+      "url": "https://ev-database.org/data-services-api",
+      "licence": "permission required, no automated collection, no modification",
+      "licenceUrl": "https://ev-database.org/data-services-api",
+      "attribution": "EV Database",
+      "retrieved": "2026-12-05",
+      "status": "not used",
+      "usedFor": "nothing: terms conflict with CC BY redistribution (EVs are a later phase, D-070)",
+      "files": []
+    }
+  ]
+}

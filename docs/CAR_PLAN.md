@@ -89,13 +89,36 @@ The summary node's kind is the weakest of its inputs (D-079); its low/high come 
 | W0 | This plan, decisions D-066 to D-081, CLAUDE.md, BACKLOG B-07 | done 2026-12-05 |
 | W1 | Season removal + old-link compat; new source kinds; `wear.js`; sources registry + README block; reference-car item skeleton | this session |
 | W2 | UI: Car group, reference line, `combo.js`, "Use my own numbers" box, en/nb/es, DESIGN.md | this session |
-| W3 | Catalogue: EEA check (stop condition), build script, `data/catalogue/`, `car.js`, tests; picker behind `?picker=1` | this session if EEA answers |
+| W3 | Catalogue: EEA check (stop condition), build script, `data/catalogue/`, `car.js`, tests; picker behind `?picker=1` | **blocked 2026-12-05**: the stop condition hit (see below); own session |
 | W4 | Reference-car wear study: VW intervals (cited edition), parts prices (dated retailer pages), workshop fixed prices → hours. Agents per item group (engine/service, brakes, driveline, electrical) | own session |
 | W5 | Archetype tables (fuel × size class from catalogue mass quantiles), tyre price + life per size class, mapping rule. **Picker goes public** | own session, an agent per archetype |
 | W6 | Repairs allowance by age/km (ownership), odometer default (SSB km by age) | own session, after permission replies |
 | W7 | Release: METHODS, ASSUMPTIONS, README, browser checks (en/nb/es, light/dark, phone) | own session |
 
 ### W3 stop condition
+
+**2026-12-05 attempt:** every EEA endpoint failed for about 6 minutes:
+- Discodata SQL gave five HTTP 503s, each the same page "Temporary disruption to European
+  Environment Agency online services".
+- The datahub page timed out.
+- The SDI catalogue and its webdav downloads gave 503.
+- `co2cars.apps.eea.europa.eu` failed with a TLS error.
+
+data.europa.eu lists the yearly records (2012–2024 final, 2025 provisional), but every download
+link points back to `sdi.eea.europa.eu`. Nothing was written. Retry once
+`curl -s -o /dev/null -w '%{http_code}' https://discodata.eea.europa.eu/` returns 200.
+
+Verified meanwhile: the European Commission's OBFCM gap figures, read live from the page in
+`data/sources.json` → `ec-obfcm` (COM(2024)122):
+
+| first registered | petrol | diesel |
+|---|---|---|
+| 2021 | +19.8 % (1.2 L/100 km) | +18.2 % (1.1 L/100 km) |
+| 2022 | +21.1 % (1.3 L/100 km) | +17.1 % (1.0 L/100 km) |
+
+Still to research: an NEDC-era gap figure for pre-2021 rows, and a cited CO2 → L/100 km factor.
+
+The stop condition:
 First fetch about 10 rows where MS = 'NO', year = 2023, final status. Stop, write nothing, and
 report if any of these holds:
 - the endpoint still fails;
