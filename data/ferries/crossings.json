@@ -4,14 +4,14 @@
       "kind": "official",
       "text": "AutoPASS for ferje price list (autopassferje.no/priser, embedded priceObject). Each crossing is listed in one direction only; the same price is assumed both ways. Toll shares are already included in the prices.",
       "url": "https://autopassferje.no/priser",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "licence": "not stated; permission requested (D-033)"
     },
     "geometry": {
       "kind": "official",
       "text": "NVDB (Statens vegvesen): object types 770 Ferjesamband (sailing lines, FDB_Ferjesambands_Id) and 64 Ferjekai (quays). Quays not found in NVDB by name: Entur/NSR stop places (NLOD).",
       "url": "https://nvdbapiles.atlas.vegvesen.no/vegobjekter/api/v4/vegobjekter/770",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "licence": "NLOD",
       "attribution": "Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Statens vegvesen"
     }

@@ -1,28 +1,28 @@
 {
   "source": {
     "kind": "official",
-    "text": "NVDB object type 45 \"Bomstasjon\" (Statens vegvesen), versions valid on 2026-12-04 and on 2027-01-01; charged direction derived from the NVDB road network (D-037)",
+    "text": "NVDB object type 45 \"Bomstasjon\" (Statens vegvesen), versions valid on 2026-12-07 and on 2027-01-01; charged direction derived from the NVDB road network (D-037)",
     "url": "https://nvdbapiles.atlas.vegvesen.no/vegobjekter/api/v4/vegobjekter/45",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "licence": "NLOD",
     "attribution": "Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Statens vegvesen"
   },
   "counts": {
     "stations": 460,
-    "records": 486,
+    "records": 580,
     "validOnBuildDate": 460,
     "autopass": 435,
     "autopassPriced": 425,
     "ferry": 7,
     "private": 18,
-    "oneWay": 214,
-    "headingResolved": 213,
+    "oneWay": 263,
+    "headingResolved": 262,
     "headingUnresolved": 1,
-    "axisResolved": 485,
+    "axisResolved": 579,
     "axisUnresolved": 1,
     "withRush": 181,
     "withHourRule": 333,
-    "nextYearChanged": 26
+    "nextYearChanged": 120
   },
   "stations": [
     {
@@ -366,6 +366,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 86574499,
+      "name": "Sørkedalsveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.931458,
+      "lon": 10.708702,
+      "link": {
+        "lat": 59.931458,
+        "lon": 10.708702,
+        "level": "road"
+      },
+      "road": "Kv168",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 113,
+        "axisHeading": 113,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -415,6 +464,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 86574500,
+      "name": "Rv 163 Veitvet",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.940152,
+      "lon": 10.851774,
+      "link": {
+        "lat": 59.940062,
+        "lon": 10.851808,
+        "level": "road"
+      },
+      "road": "Rv163",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 257.1,
+        "axisHeading": 77.1,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -464,6 +562,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 86574502,
+      "name": "E18 Maritim",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.92047,
+      "lon": 10.672428,
+      "link": {
+        "lat": 59.920503,
+        "lon": 10.672394,
+        "level": "road"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 63.3,
+        "axisHeading": 63.3,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -709,6 +856,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 147093914,
+      "name": "E18 Påkjøring fra Sjølyst",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.920437,
+      "lon": 10.67734,
+      "link": {
+        "lat": 59.920437,
+        "lon": 10.677276,
+        "level": "carriageway"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 101.3,
+        "axisHeading": 101.3,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -758,6 +954,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 209148807,
+      "name": "Ring 3 Gaustad",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.94674,
+      "lon": 10.720881,
+      "link": {
+        "lat": 59.946786,
+        "lon": 10.720821,
+        "level": "road"
+      },
+      "road": "Rv150",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 55.7,
+        "axisHeading": 55.7,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -807,6 +1052,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 209148810,
+      "name": "Griniveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.952634,
+      "lon": 10.633539,
+      "link": {
+        "lat": 59.952678,
+        "lon": 10.633535,
+        "level": "carriageway"
+      },
+      "road": "Fv168",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 88.5,
+        "axisHeading": 88.5,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -856,6 +1150,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 209148811,
+      "name": "Bærumsveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.92658,
+      "lon": 10.624642,
+      "link": {
+        "lat": 59.926654,
+        "lon": 10.624646,
+        "level": "carriageway"
+      },
+      "road": "Fv160",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 90.2,
+        "axisHeading": 90.2,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -905,6 +1248,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 209148812,
+      "name": "E 18 hovedløp",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.909836,
+      "lon": 10.628067,
+      "link": {
+        "lat": 59.909896,
+        "lon": 10.627993,
+        "level": "road"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 56.6,
+        "axisHeading": 56.6,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -954,6 +1346,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 209148814,
+      "name": "Påkjøring Granfoss fra Fornebu",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.909232,
+      "lon": 10.627749,
+      "link": {
+        "lat": 59.909229,
+        "lon": 10.627683,
+        "level": "carriageway"
+      },
+      "road": "Rv150",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 358,
+        "axisHeading": 178,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -1003,6 +1444,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2025-04-03",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 209148815,
+      "name": "E 18 hovedløp",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.909747,
+      "lon": 10.628271,
+      "link": {
+        "lat": 59.909743,
+        "lon": 10.628283,
+        "level": "carriageway"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 29.1,
+        "axisHeading": 29.1,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -1052,6 +1542,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 209148818,
+      "name": "Strandveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.912798,
+      "lon": 10.639853,
+      "link": {
+        "lat": 59.912854,
+        "lon": 10.63983,
+        "level": "carriageway"
+      },
+      "road": "Fv1633",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 77.3,
+        "axisHeading": 77.3,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -1101,6 +1640,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 217619592,
+      "name": "Påkjøring E18 fra Lysakerlokket",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.911536,
+      "lon": 10.633242,
+      "link": {
+        "lat": 59.911543,
+        "lon": 10.633258,
+        "level": "carriageway"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 324.1,
+        "axisHeading": 144.1,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -4586,6 +5174,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2025-04-03",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 760571953,
+      "name": "Påkjøring E18 fra Lysakerlokket",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.911559,
+      "lon": 10.632624,
+      "link": {
+        "lat": 59.911559,
+        "lon": 10.632624,
+        "level": "carriageway"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 46.8,
+        "axisHeading": 46.8,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -4635,6 +5272,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 760571954,
+      "name": "Påkjøring Granfoss fra E18",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.909162,
+      "lon": 10.626337,
+      "link": {
+        "lat": 59.909162,
+        "lon": 10.626336,
+        "level": "carriageway"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 85.4,
+        "axisHeading": 85.4,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -4684,6 +5370,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2025-04-03",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 760571978,
+      "name": "Ring 3 Gaustad",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.946545,
+      "lon": 10.720999,
+      "link": {
+        "lat": 59.946545,
+        "lon": 10.720999,
+        "level": "carriageway"
+      },
+      "road": "Rv150",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 72.2,
+        "axisHeading": 72.2,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7082,6 +7817,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929772333,
+      "name": "På og avkjøring E6 Lodalen",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.903489,
+      "lon": 10.78429,
+      "link": {
+        "lat": 59.903489,
+        "lon": 10.784298,
+        "level": "carriageway"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 169.7,
+        "axisHeading": 169.7,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7131,6 +7915,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790699,
+      "name": "Konows gate",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.902337,
+      "lon": 10.768132,
+      "link": {
+        "lat": 59.902343,
+        "lon": 10.768133,
+        "level": "carriageway"
+      },
+      "road": "Kv13876",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 94.6,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7180,6 +8013,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790700,
+      "name": "Ring 3 Gaustad",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.946041,
+      "lon": 10.71841,
+      "link": {
+        "lat": 59.946003,
+        "lon": 10.718444,
+        "level": "road"
+      },
+      "road": "Rv150",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 245.2,
+        "axisHeading": 65.2,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7229,6 +8111,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790701,
+      "name": "Fjellveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.824838,
+      "lon": 10.804581,
+      "link": {
+        "lat": 59.824839,
+        "lon": 10.804578,
+        "level": "carriageway"
+      },
+      "road": "Kv21600",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 15.7,
+        "axisHeading": 15.7,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7278,6 +8209,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790702,
+      "name": "Påkjøring operatunnelen",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.903094,
+      "lon": 10.781638,
+      "link": {
+        "lat": 59.903092,
+        "lon": 10.781636,
+        "level": "carriageway"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 112.5,
+        "axisHeading": 112.5,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7327,6 +8307,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790703,
+      "name": "Dronning Blancas vei",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.917416,
+      "lon": 10.687039,
+      "link": {
+        "lat": 59.917415,
+        "lon": 10.687049,
+        "level": "carriageway"
+      },
+      "road": "Kv11303",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 6,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7376,6 +8405,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790704,
+      "name": "Teisenveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.918832,
+      "lon": 10.817592,
+      "link": {
+        "lat": 59.918839,
+        "lon": 10.817578,
+        "level": "carriageway"
+      },
+      "road": "Kv17396",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 161.1,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7425,6 +8503,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790705,
+      "name": "Ole Bulls Gate",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.930814,
+      "lon": 10.766777,
+      "link": {
+        "lat": 59.930814,
+        "lon": 10.766778,
+        "level": "carriageway"
+      },
+      "road": "Kv15352",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 22.9,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7474,6 +8601,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790706,
+      "name": "Slemdalsveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.934071,
+      "lon": 10.7098,
+      "link": {
+        "lat": 59.934068,
+        "lon": 10.709789,
+        "level": "road"
+      },
+      "road": "Kv16621",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 177.2,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7523,6 +8699,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790707,
+      "name": "E6 Furuset",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.939626,
+      "lon": 10.906217,
+      "link": {
+        "lat": 59.939542,
+        "lon": 10.906196,
+        "level": "road"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 277,
+        "axisHeading": 97,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7572,6 +8797,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790708,
+      "name": "Lambertseterveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.877468,
+      "lon": 10.819164,
+      "link": {
+        "lat": 59.877468,
+        "lon": 10.819175,
+        "level": "road"
+      },
+      "road": "Kv14102",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 2.6,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7621,6 +8895,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2025-04-03",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790709,
+      "name": "E18 Bygdøylokket",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.91805,
+      "lon": 10.685663,
+      "link": {
+        "lat": 59.918011,
+        "lon": 10.685656,
+        "level": "road"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 275.9,
+        "axisHeading": 95.9,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7670,6 +8993,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790710,
+      "name": "Strømsveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.930391,
+      "lon": 10.85405,
+      "link": {
+        "lat": 59.930386,
+        "lon": 10.854056,
+        "level": "carriageway"
+      },
+      "road": "Kv17126",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 58.1,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7719,6 +9091,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790711,
+      "name": "Uelands Gate",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.934788,
+      "lon": 10.749739,
+      "link": {
+        "lat": 59.934788,
+        "lon": 10.749744,
+        "level": "road"
+      },
+      "road": "Kv17922",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 2.8,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7768,6 +9189,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790712,
+      "name": "Rv 4 Skillebekk",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.976083,
+      "lon": 10.927777,
+      "link": {
+        "lat": 59.976089,
+        "lon": 10.927765,
+        "level": "road"
+      },
+      "road": "Rv4",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 227.9,
+        "axisHeading": 47.9,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7817,6 +9287,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790713,
+      "name": "Ensjøveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.916533,
+      "lon": 10.782749,
+      "link": {
+        "lat": 59.916526,
+        "lon": 10.782751,
+        "level": "carriageway"
+      },
+      "road": "Kv11589",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 79.8,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7866,6 +9385,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790714,
+      "name": "Høybråtenveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.944845,
+      "lon": 10.943295,
+      "link": {
+        "lat": 59.944842,
+        "lon": 10.943294,
+        "level": "carriageway"
+      },
+      "road": "Fv1514",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 276.6,
+        "axisHeading": 96.6,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7915,6 +9483,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790715,
+      "name": "E 6 avkjøring til Abildsø",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.878322,
+      "lon": 10.821322,
+      "link": {
+        "lat": 59.878322,
+        "lon": 10.821322,
+        "level": "carriageway"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 33,
+        "axisHeading": 33,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -7964,6 +9581,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2025-04-03",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790716,
+      "name": "E6 Alnabru",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.923983,
+      "lon": 10.843987,
+      "link": {
+        "lat": 59.923982,
+        "lon": 10.843987,
+        "level": "road"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 75.5,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8013,6 +9679,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790717,
+      "name": "E6 Alnabru",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.924207,
+      "lon": 10.843869,
+      "link": {
+        "lat": 59.924215,
+        "lon": 10.843857,
+        "level": "carriageway"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 231.8,
+        "axisHeading": 51.8,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8062,6 +9777,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790718,
+      "name": "RV 4 Carl Berner",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.928167,
+      "lon": 10.777668,
+      "link": {
+        "lat": 59.928169,
+        "lon": 10.777658,
+        "level": "road"
+      },
+      "road": "Kv4",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 17.8,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8111,6 +9875,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790719,
+      "name": "Kværnerveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.905631,
+      "lon": 10.780249,
+      "link": {
+        "lat": 59.90563,
+        "lon": 10.780247,
+        "level": "carriageway"
+      },
+      "road": "Kv14066",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 124,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8160,6 +9973,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790720,
+      "name": "Jørgen Løvlands gate",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.928928,
+      "lon": 10.775534,
+      "link": {
+        "lat": 59.928932,
+        "lon": 10.775534,
+        "level": "carriageway"
+      },
+      "road": "Pv13559",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 23.9,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8209,6 +10071,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2025-04-03",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790721,
+      "name": "Ring 3 Sinsenkrysset",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.940597,
+      "lon": 10.781712,
+      "link": {
+        "lat": 59.940597,
+        "lon": 10.781706,
+        "level": "road"
+      },
+      "road": "Rv150",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 166.5,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8258,6 +10169,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790722,
+      "name": "Skiveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.825132,
+      "lon": 10.809347,
+      "link": {
+        "lat": 59.825132,
+        "lon": 10.809344,
+        "level": "carriageway"
+      },
+      "road": "Fv1422",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 358,
+        "axisHeading": 178,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8307,6 +10267,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790723,
+      "name": "Grenseveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.925973,
+      "lon": 10.777698,
+      "link": {
+        "lat": 59.925971,
+        "lon": 10.777699,
+        "level": "carriageway"
+      },
+      "road": "Kv12361",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 91.3,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8356,6 +10365,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790724,
+      "name": "Myhrens verksted",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.933792,
+      "lon": 10.759391,
+      "link": {
+        "lat": 59.933788,
+        "lon": 10.75941,
+        "level": "carriageway"
+      },
+      "road": "Pv14613",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 20.9,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8405,6 +10463,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790725,
+      "name": "Vogts Gate",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.932198,
+      "lon": 10.762482,
+      "link": {
+        "lat": 59.932199,
+        "lon": 10.762476,
+        "level": "carriageway"
+      },
+      "road": "Kv18380",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 21.8,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8454,6 +10561,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790726,
+      "name": "Sognsveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.937516,
+      "lon": 10.730447,
+      "link": {
+        "lat": 59.93752,
+        "lon": 10.730468,
+        "level": "road"
+      },
+      "road": "Kv16762",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 161.2,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8503,6 +10659,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790727,
+      "name": "Rosenholmveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.823743,
+      "lon": 10.796296,
+      "link": {
+        "lat": 59.823743,
+        "lon": 10.796294,
+        "level": "carriageway"
+      },
+      "road": "Kv15976",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 354.8,
+        "axisHeading": 174.8,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8552,6 +10757,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790728,
+      "name": "Karihaugen",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.93644,
+      "lon": 10.931375,
+      "link": {
+        "lat": 59.936437,
+        "lon": 10.931371,
+        "level": "carriageway"
+      },
+      "road": "Kv13622",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 304.8,
+        "axisHeading": 124.8,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8601,6 +10855,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790729,
+      "name": "Kildeveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.947409,
+      "lon": 10.802674,
+      "link": {
+        "lat": 59.947401,
+        "lon": 10.802667,
+        "level": "carriageway"
+      },
+      "road": "Kv13688",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 116.5,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8650,6 +10953,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790730,
+      "name": "Østensjøveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.912294,
+      "lon": 10.805141,
+      "link": {
+        "lat": 59.912303,
+        "lon": 10.805146,
+        "level": "road"
+      },
+      "road": "Kv18639",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 106.4,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8699,6 +11051,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-09",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790731,
+      "name": "Alfaset 3. Industri vei",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.933094,
+      "lon": 10.841846,
+      "link": {
+        "lat": 59.933092,
+        "lon": 10.841807,
+        "level": "carriageway"
+      },
+      "road": "Pv10090",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 173.4,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8748,6 +11149,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790732,
+      "name": "Ljansbrukveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.827972,
+      "lon": 10.768324,
+      "link": {
+        "lat": 59.827972,
+        "lon": 10.768326,
+        "level": "carriageway"
+      },
+      "road": "Kv12168",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 355,
+        "axisHeading": 175,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8797,6 +11247,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790733,
+      "name": "Ytre Ringvei Alnabru",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.926766,
+      "lon": 10.850121,
+      "link": {
+        "lat": 59.926764,
+        "lon": 10.850113,
+        "level": "road"
+      },
+      "road": "Kv20202",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 155.1,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8846,6 +11345,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790734,
+      "name": "E6 Taraldrud",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.814451,
+      "lon": 10.841243,
+      "link": {
+        "lat": 59.814485,
+        "lon": 10.841149,
+        "level": "road"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 36.8,
+        "axisHeading": 36.8,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8895,6 +11443,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790735,
+      "name": "Drammensveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.922089,
+      "lon": 10.684804,
+      "link": {
+        "lat": 59.922094,
+        "lon": 10.6848,
+        "level": "road"
+      },
+      "road": "Kv161",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 79.1,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8944,6 +11541,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790736,
+      "name": "Enebakkveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.818268,
+      "lon": 10.883454,
+      "link": {
+        "lat": 59.818262,
+        "lon": 10.883455,
+        "level": "carriageway"
+      },
+      "road": "Kv155",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 250.9,
+        "axisHeading": 70.9,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -8993,6 +11639,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-09",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790737,
+      "name": "Avkjøring fra Sinsenkrysset",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.938791,
+      "lon": 10.783446,
+      "link": {
+        "lat": 59.938788,
+        "lon": 10.783436,
+        "level": "carriageway"
+      },
+      "road": "Rv150",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 330.8,
+        "axisHeading": 150.8,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9042,6 +11737,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790738,
+      "name": "E18 Fiskevollbukta",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.835932,
+      "lon": 10.778703,
+      "link": {
+        "lat": 59.835929,
+        "lon": 10.778644,
+        "level": "road"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 3.2,
+        "axisHeading": 3.2,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9091,6 +11835,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790739,
+      "name": "Økernveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.917146,
+      "lon": 10.780136,
+      "link": {
+        "lat": 59.917146,
+        "lon": 10.780133,
+        "level": "carriageway"
+      },
+      "road": "Kv18587",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 175.7,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9140,6 +11933,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790740,
+      "name": "Suhms Gate",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.935278,
+      "lon": 10.714859,
+      "link": {
+        "lat": 59.935281,
+        "lon": 10.714863,
+        "level": "carriageway"
+      },
+      "road": "Kv17171",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 130.6,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9189,6 +12031,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790741,
+      "name": "Rv 163 Veitvet",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.939613,
+      "lon": 10.848277,
+      "link": {
+        "lat": 59.939655,
+        "lon": 10.848252,
+        "level": "road"
+      },
+      "road": "Rv163",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 77.1,
+        "axisHeading": 77.1,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9238,6 +12129,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790742,
+      "name": "Rv163 Stovner",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.949497,
+      "lon": 10.942435,
+      "link": {
+        "lat": 59.949459,
+        "lon": 10.94242,
+        "level": "road"
+      },
+      "road": "Rv163",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 287.9,
+        "axisHeading": 107.9,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9287,6 +12227,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790743,
+      "name": "Sandstuveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.887481,
+      "lon": 10.806069,
+      "link": {
+        "lat": 59.887477,
+        "lon": 10.806073,
+        "level": "road"
+      },
+      "road": "Kv16175",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 59.7,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9336,6 +12325,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790744,
+      "name": "Sørkedalsveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.9314,
+      "lon": 10.709168,
+      "link": {
+        "lat": 59.931364,
+        "lon": 10.709145,
+        "level": "road"
+      },
+      "road": "Kv168",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 293,
+        "axisHeading": 113,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9385,6 +12423,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790745,
+      "name": "Hasleveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.927099,
+      "lon": 10.777524,
+      "link": {
+        "lat": 59.927107,
+        "lon": 10.777533,
+        "level": "carriageway"
+      },
+      "road": "Kv12727",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 110.6,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9434,6 +12521,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790746,
+      "name": "E 18 Mosseveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.885876,
+      "lon": 10.768001,
+      "link": {
+        "lat": 59.885878,
+        "lon": 10.76801,
+        "level": "road"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 160.1,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9483,6 +12619,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790747,
+      "name": "Starveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.941289,
+      "lon": 10.934594,
+      "link": {
+        "lat": 59.941289,
+        "lon": 10.934586,
+        "level": "road"
+      },
+      "road": "Kv16949",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 347.7,
+        "axisHeading": 167.7,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9532,6 +12717,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790748,
+      "name": "Tvetenveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.926468,
+      "lon": 10.862314,
+      "link": {
+        "lat": 59.926465,
+        "lon": 10.86232,
+        "level": "carriageway"
+      },
+      "road": "Kv17852",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 46.6,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9581,6 +12815,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790749,
+      "name": "Tåsenveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.940064,
+      "lon": 10.746535,
+      "link": {
+        "lat": 59.940063,
+        "lon": 10.746549,
+        "level": "carriageway"
+      },
+      "road": "Kv17894",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 8.4,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9630,6 +12913,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2025-04-03",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790750,
+      "name": "Ring 3 Sinsenkrysset",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.940576,
+      "lon": 10.781548,
+      "link": {
+        "lat": 59.940578,
+        "lon": 10.781563,
+        "level": "carriageway"
+      },
+      "road": "Rv150",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 166.5,
+        "axisHeading": 166.5,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9679,6 +13011,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2025-04-03",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790751,
+      "name": "På og avkjøring E6 Lodalen",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.90348,
+      "lon": 10.784433,
+      "link": {
+        "lat": 59.90348,
+        "lon": 10.784433,
+        "level": "carriageway"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 17.3,
+        "axisHeading": 17.3,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9728,6 +13109,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790752,
+      "name": "Ring 3 Teisen",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.916703,
+      "lon": 10.812479,
+      "link": {
+        "lat": 59.916704,
+        "lon": 10.812483,
+        "level": "road"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 142.5,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9777,6 +13207,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-09",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790753,
+      "name": "Avkjøring E6 til strømsveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.920085,
+      "lon": 10.821874,
+      "link": {
+        "lat": 59.920083,
+        "lon": 10.821875,
+        "level": "carriageway"
+      },
+      "road": "Kv17126",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 80.3,
+        "axisHeading": 80.3,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9826,6 +13305,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-09",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790754,
+      "name": "Blindernveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.936433,
+      "lon": 10.724336,
+      "link": {
+        "lat": 59.93643,
+        "lon": 10.72433,
+        "level": "carriageway"
+      },
+      "road": "Kv10736",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 134.3,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9875,6 +13403,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790755,
+      "name": "Fagerheimgata Nord",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.930348,
+      "lon": 10.769867,
+      "link": {
+        "lat": 59.930324,
+        "lon": 10.769923,
+        "level": "road"
+      },
+      "road": "Kv4",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 220.8,
+        "axisHeading": 40.8,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9924,6 +13501,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790756,
+      "name": "E6 Abildsø",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.877872,
+      "lon": 10.82016,
+      "link": {
+        "lat": 59.877876,
+        "lon": 10.820171,
+        "level": "road"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 145.5,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -9973,6 +13599,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790757,
+      "name": "E18 Bygdøylokket",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.918152,
+      "lon": 10.685658,
+      "link": {
+        "lat": 59.91814,
+        "lon": 10.685656,
+        "level": "carriageway"
+      },
+      "road": "E18",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 274.6,
+        "axisHeading": 94.6,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10022,6 +13697,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790759,
+      "name": "Smalvollveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.9241,
+      "lon": 10.84278,
+      "link": {
+        "lat": 59.9241,
+        "lon": 10.842777,
+        "level": "carriageway"
+      },
+      "road": "Kv16667",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 173.4,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10071,6 +13795,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790762,
+      "name": "Rv 4 Linderud",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.944864,
+      "lon": 10.841967,
+      "link": {
+        "lat": 59.944881,
+        "lon": 10.841952,
+        "level": "road"
+      },
+      "road": "Rv4",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 66.9,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10120,6 +13893,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790763,
+      "name": "Sandakerveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.932599,
+      "lon": 10.760133,
+      "link": {
+        "lat": 59.932599,
+        "lon": 10.76013,
+        "level": "carriageway"
+      },
+      "road": "Kv16161",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 9.9,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10169,6 +13991,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790764,
+      "name": "Fritjof Nansens vei",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.930903,
+      "lon": 10.706881,
+      "link": {
+        "lat": 59.930905,
+        "lon": 10.706885,
+        "level": "road"
+      },
+      "road": "Kv11995",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 145,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10218,6 +14089,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790765,
+      "name": "St. Halvards gate",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.90743,
+      "lon": 10.78065,
+      "link": {
+        "lat": 59.907428,
+        "lon": 10.780652,
+        "level": "road"
+      },
+      "road": "Kv16931",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 58.7,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10267,6 +14187,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790766,
+      "name": "Ekebergveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.889654,
+      "lon": 10.781838,
+      "link": {
+        "lat": 59.889654,
+        "lon": 10.781838,
+        "level": "carriageway"
+      },
+      "road": "Kv11462",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 158.8,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10316,6 +14285,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-09",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790767,
+      "name": "Apalveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.93331,
+      "lon": 10.710968,
+      "link": {
+        "lat": 59.933313,
+        "lon": 10.710965,
+        "level": "carriageway"
+      },
+      "road": "Kv10197",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 40.1,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10365,6 +14383,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790768,
+      "name": "Dyvekes vei",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.903248,
+      "lon": 10.779397,
+      "link": {
+        "lat": 59.903234,
+        "lon": 10.779388,
+        "level": "carriageway"
+      },
+      "road": "Kv13876",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 108.6,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10414,6 +14481,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790769,
+      "name": "Gamleveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.929863,
+      "lon": 10.926121,
+      "link": {
+        "lat": 59.929865,
+        "lon": 10.926125,
+        "level": "carriageway"
+      },
+      "road": "Kv3350",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230307
+      },
+      "direction": {
+        "kind": "against",
+        "chargedHeading": 324.7,
+        "axisHeading": 144.7,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10463,6 +14579,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790770,
+      "name": "Kierschows Gate",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.936691,
+      "lon": 10.747528,
+      "link": {
+        "lat": 59.936694,
+        "lon": 10.747523,
+        "level": "carriageway"
+      },
+      "road": "Kv13674",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 58.1,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10512,6 +14677,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790771,
+      "name": "Kongsveien",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.887862,
+      "lon": 10.770736,
+      "link": {
+        "lat": 59.887849,
+        "lon": 10.770687,
+        "level": "road"
+      },
+      "road": "Kv13868",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 151.6,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10561,6 +14775,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790772,
+      "name": "Fagerheimgata Sør",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.929946,
+      "lon": 10.769278,
+      "link": {
+        "lat": 59.929946,
+        "lon": 10.769271,
+        "level": "road"
+      },
+      "road": "Kv4",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 40.9,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10610,6 +14873,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790774,
+      "name": "Påkjøring til Sinsenkrysset",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.938832,
+      "lon": 10.782481,
+      "link": {
+        "lat": 59.938834,
+        "lon": 10.782488,
+        "level": "carriageway"
+      },
+      "road": "Rv150",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 150.9,
+        "axisHeading": 150.9,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10659,6 +14971,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 929790775,
+      "name": "Ring 3 Sinsenkrysset",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.940617,
+      "lon": 10.781867,
+      "link": {
+        "lat": 59.940617,
+        "lon": 10.781867,
+        "level": "carriageway"
+      },
+      "road": "Rv150",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 346.9,
+        "axisHeading": 166.9,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -10708,6 +15069,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 931746064,
+      "name": "Karenslyst allè",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.920742,
+      "lon": 10.682309,
+      "link": {
+        "lat": 59.920748,
+        "lon": 10.682317,
+        "level": "carriageway"
+      },
+      "road": "Kv20713",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "both",
+        "chargedHeading": null,
+        "axisHeading": 127.1,
+        "method": "not-needed"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -11202,6 +15612,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2025-04-03",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 1004721907,
+      "name": "E6 Lodalen",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.904846,
+      "lon": 10.784688,
+      "link": {
+        "lat": 59.904847,
+        "lon": 10.784685,
+        "level": "carriageway"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 209.5,
+        "axisHeading": 29.5,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -11251,6 +15710,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 1004721908,
+      "name": "E6 Lodalen",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.904198,
+      "lon": 10.78431,
+      "link": {
+        "lat": 59.9042,
+        "lon": 10.784304,
+        "level": "carriageway"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 29.2,
+        "axisHeading": 29.2,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -11300,6 +15808,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2025-04-03",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 1005294181,
+      "name": "E6 Svartdalstunnelen",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.897883,
+      "lon": 10.804023,
+      "link": {
+        "lat": 59.897882,
+        "lon": 10.804017,
+        "level": "carriageway"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 162.2,
+        "axisHeading": 162.2,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
@@ -13230,6 +17787,55 @@
       },
       "url": "www.fjellinjen.no",
       "validFrom": "2026-03-10",
+      "validTo": "2027-01-01"
+    },
+    {
+      "id": 1014248290,
+      "name": "E6 Svartdalstunnelen",
+      "project": "Fjellinjen AS",
+      "operatorId": 100140,
+      "type": "autopass",
+      "lat": 59.897914,
+      "lon": 10.80422,
+      "link": {
+        "lat": 59.897913,
+        "lon": 10.804213,
+        "level": "carriageway"
+      },
+      "road": "E6",
+      "prices": {
+        "small": 44,
+        "large": 167,
+        "smallEv": null
+      },
+      "rush": {
+        "small": 52,
+        "large": 232,
+        "smallEv": null,
+        "windows": [
+          [
+            "06:30",
+            "08:59"
+          ],
+          [
+            "15:00",
+            "16:59"
+          ]
+        ]
+      },
+      "hourRule": {
+        "rule": "first",
+        "minutes": 60,
+        "group": 230301
+      },
+      "direction": {
+        "kind": "with",
+        "chargedHeading": 342,
+        "axisHeading": 162,
+        "method": "nvdb-link-geometry"
+      },
+      "url": "www.fjellinjen.no",
+      "validFrom": "2027-01-01",
       "validTo": null
     },
     {
