@@ -1,0 +1,26 @@
+# data/: defaults, datasets and their sources
+
+One job: every number the calculator uses lives here, each with its source (D-010, D-078).
+
+## Rules
+- Every value carries a `source`, and its kind is one of owner, official, published, estimate,
+  typical, assumption, placeholder, missing (D-079). A computed value takes its weakest input's
+  kind; estimate/typical carry low/high.
+- Every dataset or page used is listed in `sources.json` (licence, date, use).
+- After any change here run `node scripts/sources.mjs`: it regenerates `docs/SOURCES.md` and the
+  README source block (a test fails otherwise). Then `node --test`.
+- Toll and ferry datasets are built, not hand-edited: `npm run data` (scripts `build-tolls.mjs`,
+  `build-ferries.mjs`). Hand-curated city tables live in `tolls/projects/` with source and valid-from date; `ferries/manual.json` holds hand-entered ferry data.
+- Reference car: `cars/passat_b6_bkc.json` → `wear.items` (component table, D-080).
+
+## Car data from Daniel's Passat project (read-only)
+`/home/daniel/Passat/` is a separate, large VCDS diagnostics project: **do not scan it, and never
+open `raw/`**. For costs read only:
+- `car.json`: specs, purchase date/km, home, modifications.
+- `service_log.csv`: every job with date, km, interval, `cost_nok` (mostly blank), parts.
+- `costs.csv`: running costs (empty as of 2026-12-04).
+- `issues.csv`: open faults/symptoms (hints at upcoming repairs).
+- `CLAUDE.md` there: driving profile (~13,500 km/yr, Steinkjer/Trondheim, salted winters, towing).
+Copy figures into `data/` with a `source`; never write to that folder.
+
+Do NOT load: the whole `tolls/` or `ferries/` JSON (grep for the station or route), `docs/SOURCES.md`.

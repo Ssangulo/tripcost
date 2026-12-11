@@ -3,6 +3,21 @@
 Things deliberately left for later, with enough detail to pick them up cold. Decisions behind
 them live in `docs/DECISIONS.md`; estimates in `docs/ASSUMPTIONS.md`.
 
+## Long-term goals and undecided ideas (moved from CLAUDE.md, 2026-12-11)
+
+Daniel's original list, kept word for word. Tolls and ferries from the route are done (R0–R3).
+
+**Phase 2 and beyond (end goal, not now):**
+- Calculate bom (road tolls) and ferje (ferries) automatically from the route.
+- Distinguish tyre types: summer, piggfri (studless winter) and piggdekk (studded).
+- Presets per car model.
+- Other factors, such as a roof box.
+
+Ideas that came up in conversation and are **not decided**:
+- Enter tolls, ferries and parking by hand in Phase 1.
+- Split the cost between passengers.
+- Show an uncertainty range instead of a single number.
+
 ## B-01 Exchange rates: daily automatic update (from A-11)
 **Now:** EUR rate fixed in `data/countries/no.json` (Norges Bank, 3 Dec 2026).
 **Want:** the rate updates itself every business day.

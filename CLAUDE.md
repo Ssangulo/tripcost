@@ -1,59 +1,56 @@
-# CLAUDE.md: True trip cost calculator
+# CLAUDE.md: True trip cost calculator (router)
 
-## What this is
 A calculator that answers one question: **how much does a trip (road trip) really cost the car owner?**
-People usually count only fuel, but there are many more costs behind it. The goal is a calculation that is as accurate as possible.
+People usually count only fuel, but there are many more costs behind it. The goal is a calculation
+that is as accurate as possible. Daniel's personal project, built with care in case others find it useful.
 
-This is Daniel's personal project, built with care in case other people find it useful.
+This file routes: it says where things live and what to read for a task, and holds rules, not
+content. Exception, on purpose: "Decided by Daniel" stays here because it is the anti-drift guard
+every session needs. Detail lives in the files below and in folder `CLAUDE.md` files
+(`data/`, `src/ui/`, `src/route/`), which load by themselves when you work in that folder.
 
-## How to use this document
-This is a living document, and you may edit it as the project moves forward. Always keep two things apart:
-- **Decided by Daniel**: these do not change without his explicit confirmation.
-- **Open**: you propose and decide, and you give your reasoning.
+## Rules
+- **Decided vs open.** "Decided by Daniel" changes only with his explicit confirmation; everything
+  else is open: propose, decide and give the reasoning.
+- **Decision log `docs/DECISIONS.md`** (the drift safeguard): every decision gets an entry with date,
+  reasoning and status (`proposed` / `confirmed` / `superseded-by`). Only `confirmed` entries are
+  cited below (`node --test` checks it). If a new decision contradicts an old one, flag it to Daniel
+  before changing anything. Find entries with
+  `grep -n '^### D-\|^- Status' docs/DECISIONS.md`, then read only the entry you need.
+- Every default value has a source (`data/`, D-078/D-079); never hardcode a number in UI code.
+- Commit after each logical change; Daniel pushes (see `~/CLAUDE.md`).
 
-**Safeguard against drift.** Design and implement a mechanism of your own that leaves a record of every decision: what was decided, why, when, and whether Daniel confirmed it. In addition:
-- Never move anything to "Decided" without Daniel's confirmation.
-- If a new decision contradicts an earlier one, flag it before changing anything.
+## How to work (D-092)
+- One main session per task; `/clear` between tasks. Plan Mode only to start a phase, planned
+  inline, without Explore/Plan agents. Subagents only for a broad read-only search where only the
+  conclusion matters, or truly independent, sizeable file sets.
+- Read this file, then only what the table below names for the task.
+- Every step ends at a check: `node --test` (model maths, sources, en/nb/es keys, decision log,
+  source registry + README block, no car name in the UI); UI work also gets a browser check.
+- When a phase finishes, update the `Status:` / `Next:` lines at the top of its plan file.
 
-This file contains no data. The car data for Phase 1 will come in a separate file.
+## Run
+- `python3 -m http.server 8765`, open http://localhost:8765 (no build step). Test: `node --test`.
+- Repo https://github.com/Ssangulo/tripcost (public), live https://ssangulo.github.io/tripcost/
+  (Pages redeploys ~1 min after a push to `main`). `gh` is logged in as Ssangulo.
 
-**Decision log: `docs/DECISIONS.md`** (the drift safeguard). Every decision gets an entry there with
-date, reasoning and status (`proposed` / `confirmed` / `superseded-by`). Each bullet under "Decided by
-Daniel" cites its entry, e.g. `[D-007]`, and only `confirmed` entries may be cited. `node --test`
-checks this (`tests/decisions.test.js`). New proposals go into the log as `proposed`; they are not
-added to the section below until Daniel confirms.
+## Where to go
+| Task | Read first |
+|---|---|
+| What's next, status | `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
+| Route planner (tolls, ferries, map), phase R4 | `docs/ROUTE_PLAN.md`; code `src/route/`, `src/model/route/` |
+| Car picker, wear study (W3, W5–W7), plate lookup | `docs/CAR_PLAN.md`; reference car `data/cars/passat_b6_bkc.json` → `wear.items` |
+| Formulas | `docs/METHODS.md` |
+| An assumption and how to fix it | `docs/ASSUMPTIONS.md` (grep the A-number) |
+| UI, design | `DESIGN.md` + `src/ui/CLAUDE.md` |
+| Data values, sources | `data/CLAUDE.md` |
+| Link-preview image `og.png` | screenshot `scripts/og.html` at 1200×630 (see its header) |
 
-## Car data source (Phase 1)
-Daniel's Passat project lives in `/home/daniel/Passat/` (a separate VCDS diagnostics project). It is
-large; **do not scan it, and never open `raw/`**. For costs, read only:
-- `car.json`: specs, purchase date/km, home, modifications.
-- `service_log.csv`: every job with date, km, interval, `cost_nok` (mostly blank), parts.
-- `costs.csv`: running costs (empty as of 2026-12-04).
-- `issues.csv`: open faults/symptoms (hints at upcoming repairs).
-- `CLAUDE.md` there: driving profile (~13,500 km/yr, Steinkjer/Trondheim, salted winters, towing).
-Treat that folder as read-only from this project; copy figures into `data/` with a `source` instead.
-
-## Working on the code
-- Run: `python3 -m http.server 8765` in this folder, open http://localhost:8765 (no build step).
-- Repo: https://github.com/Ssangulo/tripcost (public). Live: https://ssangulo.github.io/tripcost/ ; GitHub Pages
-  redeploys ~1 min after every push to `main`. `gh` is logged in as Ssangulo on this server.
-- Test: `node --test` (model maths, every data value has a source, en/nb/es keys in sync, decision log, source registry + README block, no car name in the UI).
-- Formulas: `docs/METHODS.md`. Assumptions + how to fix each: `docs/ASSUMPTIONS.md`. Pending work: `docs/BACKLOG.md`. Defaults + sources:
-  `docs/SOURCES.md` and the README's source table are GENERATED from `data/` + `data/sources.json`, so after any change there run `node scripts/sources.mjs` (a test fails otherwise). Design rules: `DESIGN.md` (use the installed `frontend-design` plugin for UI work). Defaults + sources: `data/` (never hardcode a number in UI code).
-- Link-preview image `og.png`: regenerate by screenshotting `scripts/og.html` at 1200×630 (see its header).
-- Big tasks, each in its own Plan Mode session with agents:
-  - **Route planner** (tolls + ferries from the route, map): plan in `docs/ROUTE_PLAN.md`, phases
-    R0–R4. R0–R3 done (R3 = map + route UI: `src/ui/route.js`, `routeview.js`, `map.js`,
-    `mapstyle.js`, `vendor/maplibre/`); next: R4 (release docs; R3's "Open" list). Rebuild data: `npm run data`.
-    Browser checks with a real map: headless Chromium needs Xvfb (WebGL via SwiftShader); see R3 "done".
-    Check a route's prices by eye: `node scripts/route-receipt.mjs <fixture-id> --at=2026-12-11T07:30 [--trace]`.
-    Tests never touch the network; fixtures are re-recorded by hand (`scripts/record-*.mjs`, 1 req/1.5 s).
-  - **Car picker + wear study** (D-013, D-066 to D-081): plan in `docs/CAR_PLAN.md`, phases W0–W7.
-    W0–W2 and W4 done (W4: reference-car table complete, 17 items, wear 0.57 kr/km; CAR_PLAN "Result of W4").
-    W3 (EEA catalogue) blocked by EEA outage 2026-12-05, retry when `https://discodata.eea.europa.eu/`
-    answers 200; then W5–W7. Reference-car table = `data/cars/passat_b6_bkc.json` → `wear.items`.
-    Browser checks: playwright-core (not in the repo) driving `~/.cache/ms-playwright/chromium-1134`
-    with `--no-sandbox --disable-gpu --disable-dev-shm-usage`, `waitUntil: 'domcontentloaded'`.
+## Do NOT load (grep them instead, or skip)
+- `docs/SOURCES.md` and the README source table: generated from `data/` by `node scripts/sources.mjs`.
+- `docs/DECISIONS.md` whole (grep, as above); `docs/_archive/` (finished plans: history only).
+- `docs/data-reports/`, `vendor/`, `tests/fixtures/**`, `data/tolls/` and `data/ferries/` JSON.
+- `/home/daniel/Passat/` beyond the files `data/CLAUDE.md` lists; never its `raw/`.
 
 ## Decided by Daniel
 - **Phase 1 first:** a "simple" calculator built for Daniel's car, a 2006 VW Passat B6 Variant 1.9 TDI (BKC engine) in Norway. [D-001]
@@ -111,21 +108,6 @@ Treat that folder as read-only from this project; copy figures into `data/` with
 - **Clutch + dual-mass flywheel:** a km item in the trip cost. [D-084]
 - **No tyre-swap item.** [D-085]
 - **Labour:** 1,300 NOK/h as a general Norwegian rate, shown as an estimate; job hours from published labour times (amends D-073). [D-090]
-
-## Phase 2 and beyond (end goal, not now)
-- Calculate bom (road tolls) and ferje (ferries) automatically from the route.
-- Distinguish tyre types: summer, piggfri (studless winter) and piggdekk (studded).
-- Presets per car model.
-- Other factors, such as a roof box.
-
-## Open (you propose and decide)
-Everything else, for example: stack, repo structure, mathematical model, UI, hosting, tests, licence, and how to package the Android app.
-Current proposals are logged in `docs/DECISIONS.md` (D-011 onwards, status `proposed`).
-
-Ideas that came up in conversation and are **not decided**:
-- Enter tolls, ferries and parking by hand in Phase 1.
-- Split the cost between passengers.
-- Show an uncertainty range instead of a single number.
 
 ## Principles
 - An accurate result matters more than a simple one. No assumption stays hidden, and every default value has a documented source.

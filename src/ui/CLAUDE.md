@@ -1,0 +1,19 @@
+# src/ui/: the page
+
+One job: show the model's result; no maths and no numbers here (defaults come from `data/`).
+
+## Rules
+- Design rules: `DESIGN.md`. Use the installed `frontend-design` plugin for UI work.
+- No method/sources text in the UI (D-025); the only exception is the map attribution line (D-034).
+- The reference car is never named in the UI or share card (D-068); `tests/carname.test.js` checks it.
+- Every string in `src/i18n/en.json`, `nb.json` and `es.json` (D-009); a test keeps the keys in sync.
+- URL state keys are part of the contract (D-081); old links must keep working.
+
+## Browser checks
+- Plain pages: playwright-core (not in the repo) driving `~/.cache/ms-playwright/chromium-1134`
+  with `--no-sandbox --disable-gpu --disable-dev-shm-usage`, `waitUntil: 'domcontentloaded'`.
+- With a real map: headless Chromium needs Xvfb (WebGL via SwiftShader); the R3 "done" section of
+  `docs/_archive/route-R0-R3.md` lists what was checked.
+- Check en/nb/es, light/dark and a phone width.
+
+Do NOT load: `vendor/maplibre/`, `og.png`.
