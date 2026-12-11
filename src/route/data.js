@@ -4,6 +4,10 @@
 //
 // The browser cannot list a folder, so the city toll tables are named here. tests/route-data.test.js
 // checks this list against data/tolls/projects/, so a new table cannot be forgotten.
+//
+// E4 (D-097): data/countries/no-land-border.json (~0.1 MB) gives `inNorway`, the test that keeps the
+// gantry trace and the toll pricing to Norway on routes that leave it.
+import { norwayTest } from '../model/route/geo.js';
 
 export const PROJECT_TABLES = ['bergen', 'kristiansand', 'nord-jaeren', 'oslo', 'trondheim'];
 
@@ -12,23 +16,26 @@ export const ROUTE_DATA_FILES = {
   stations: 'data/tolls/stations.json',
   tables: PROJECT_TABLES.map((t) => `data/tolls/projects/${t}.json`),
   crossings: ['data/ferries/crossings.json', 'data/ferries/manual.json'],
+  border: 'data/countries/no-land-border.json',
 };
 
 /**
- * loadRouteData({ readJson }) -> Promise<{ stations, tables, crossings }>
+ * loadRouteData({ readJson }) -> Promise<{ stations, tables, crossings, inNorway }>
  * readJson(path) -> Promise<object> | object: in the browser `(p) => fetch(p).then((r) => r.json())`,
  * in Node a readFileSync wrapper. The shape is what priceRoute's `data` argument expects.
  */
 export async function loadRouteData({ readJson }) {
-  const [stationsFile, tables, crossingFiles] = await Promise.all([
+  const [stationsFile, tables, crossingFiles, border] = await Promise.all([
     readJson(ROUTE_DATA_FILES.stations),
     Promise.all(ROUTE_DATA_FILES.tables.map((p) => readJson(p))),
     Promise.all(ROUTE_DATA_FILES.crossings.map((p) => readJson(p))),
+    readJson(ROUTE_DATA_FILES.border),
   ]);
   return {
     stations: stationsFile.stations,
     tables,
     crossings: crossingFiles.flatMap((f) => f.crossings),
+    inNorway: norwayTest(border),
   };
 }
 

@@ -20,11 +20,14 @@ test('loadRouteData returns what priceRoute expects', async () => {
   assert.equal(data.tables.length, PROJECT_TABLES.length);
   const crossings = readJson('data/ferries/crossings.json').crossings.length + readJson('data/ferries/manual.json').crossings.length;
   assert.equal(data.crossings.length, crossings);
+  assert.equal(typeof data.inNorway, 'function');
+  assert.equal(data.inNorway([10.75, 59.91]), true); // Oslo
+  assert.equal(data.inNorway([11.97, 57.71]), false); // Gothenburg
 });
 
 test('loadRouteData reads only the listed files', async () => {
   const seen = [];
   await loadRouteData({ readJson: (p) => (seen.push(p), readJson(p)) });
-  const expected = [ROUTE_DATA_FILES.stations, ...ROUTE_DATA_FILES.tables, ...ROUTE_DATA_FILES.crossings];
+  const expected = [ROUTE_DATA_FILES.stations, ...ROUTE_DATA_FILES.tables, ...ROUTE_DATA_FILES.crossings, ROUTE_DATA_FILES.border];
   assert.deepEqual(seen.sort(), expected.sort());
 });

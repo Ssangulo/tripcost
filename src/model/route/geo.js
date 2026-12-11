@@ -31,6 +31,31 @@ export function decodePolyline(str, precision = 6) {
   return out;
 }
 
+/** Encode [[lon, lat], …] as a polyline (inverse of decodePolyline; lossless at the same precision). */
+export function encodePolyline(coords, precision = 6) {
+  const f = 10 ** precision;
+  let out = '';
+  let pLat = 0;
+  let pLon = 0;
+  const enc = (v) => {
+    let x = v < 0 ? ~(v << 1) : v << 1;
+    let str = '';
+    while (x >= 0x20) {
+      str += String.fromCharCode((0x20 | (x & 0x1f)) + 63);
+      x >>= 5;
+    }
+    return str + String.fromCharCode(x + 63);
+  };
+  for (const [lon, lat] of coords) {
+    const la = Math.round(lat * f);
+    const lo = Math.round(lon * f);
+    out += enc(la - pLat) + enc(lo - pLon);
+    pLat = la;
+    pLon = lo;
+  }
+  return out;
+}
+
 /** Great-circle distance in metres between two [lon, lat] points. */
 export function haversineM([lon1, lat1], [lon2, lat2]) {
   const dLat = rad(lat2 - lat1);
@@ -183,4 +208,56 @@ export function segmentsNear(route, p, maxDistM) {
     }
   }
   return hits.sort((x, y) => x.alongM - y.alongM);
+}
+
+/** Even-odd ray test: is p = [lon, lat] inside any of the rings (each a closed [[lon, lat], …])? */
+export function pointInRings(p, rings) {
+  return rings.some((ring) => pointInRing(p, ring, 0, ring.length - 1));
+}
+
+function pointInRing([x, y], ring, from, to) {
+  let inside = false;
+  for (let i = from, j = to; i <= to; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+const BAND = 0.1; // degrees of latitude per band of the Norway test's edge index
+
+/**
+ * norwayTest(border) -> inNorway([lon, lat]) -> boolean, from data/countries/no-land-border.json
+ * (phase E4, D-097): inside border.box and outside every ring of border.notNorway. Sea near the
+ * Norwegian coast counts as Norway. Edges are indexed in 0.1° latitude bands, so a test reads only the
+ * few edges of its own band (a long route has 10⁵ vertices).
+ */
+export function norwayTest(border) {
+  const [w, s, e, n] = border.box.value;
+  const bands = new Map(); // band index -> [[x1, y1, x2, y2, ringIdx], …] of every ring
+  border.notNorway.value.forEach(({ ring }, r) => {
+    for (let i = 0; i < ring.length - 1; i++) {
+      const [x1, y1] = ring[i];
+      const [x2, y2] = ring[i + 1];
+      if (y1 === y2) continue; // a horizontal edge never crosses a horizontal ray
+      for (let b = Math.floor(Math.min(y1, y2) / BAND); b <= Math.floor(Math.max(y1, y2) / BAND); b++) {
+        let list = bands.get(b);
+        if (!list) bands.set(b, (list = []));
+        list.push([x1, y1, x2, y2, r]);
+      }
+    }
+  });
+  // Rings may overlap (the sea box covers Swedish and Finnish coast), so parity is kept per ring.
+  return function inNorway([x, y]) {
+    if (!(x >= w && x <= e && y >= s && y <= n)) return false;
+    const odd = new Set();
+    for (const [x1, y1, x2, y2, r] of bands.get(Math.floor(y / BAND)) || []) {
+      if (y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1) {
+        if (odd.has(r)) odd.delete(r);
+        else odd.add(r);
+      }
+    }
+    return odd.size === 0;
+  };
 }

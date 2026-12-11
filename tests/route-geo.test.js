@@ -120,3 +120,39 @@ test('fromVegvesenV2 converts UTM33 paths and spreads time evenly', () => {
   near(timeAt(r, r.lengthM / 2), 60, 0.5);
   assert.equal(r.source, 'vegvesen-v2');
 });
+
+// ---------------------------------------------------------------- Norway test (E4, D-097)
+import { norwayTest, encodePolyline } from '../src/model/route/geo.js';
+import { readFileSync } from 'node:fs';
+
+const BORDER = JSON.parse(readFileSync(new URL('../data/countries/no-land-border.json', import.meta.url), 'utf8'));
+const inNorway = norwayTest(BORDER);
+
+test('inNorway: places on both sides of the border', () => {
+  const yes = {
+    Oslo: [10.7500, 59.9111],
+    'Svinesund, Norwegian side': [11.2797, 59.1044],
+    Kirkenes: [30.0450, 69.7270],
+    Narvik: [17.4270, 68.4380],
+    Karasjok: [25.5100, 69.4700],
+    'Skagerrak off Kristiansand (sea counts as Norway)': [8.0, 57.95],
+  };
+  const no = {
+    'Svinesund, Swedish side': [11.2646, 59.0897],
+    Kiruna: [20.2250, 67.8560],
+    Haparanda: [24.1370, 65.8360],
+    'Nikel (Russia)': [30.2200, 69.4100],
+    Stockholm: [18.07, 59.33],
+    'Gulf of Bothnia (sea)': [20.5, 63.0],
+    Hamburg: [9.9937, 53.5511],
+    Svalbard: [15.6, 78.2],
+  };
+  for (const [name, p] of Object.entries(yes)) assert.equal(inNorway(p), true, name);
+  for (const [name, p] of Object.entries(no)) assert.equal(inNorway(p), false, name);
+});
+
+test('encodePolyline is the lossless inverse of decodePolyline', () => {
+  const pts = [[10.39506, 63.43049], [10.395061, 63.430489], [-3.70379, 40.41678], [0, 0]];
+  assert.deepEqual(decodePolyline(encodePolyline(pts, 6), 6), pts);
+  assert.equal(encodePolyline(pts, 6), encode(pts, 6));
+});

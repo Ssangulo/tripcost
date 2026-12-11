@@ -198,6 +198,37 @@
       ]
     },
     {
+      "id": "fossgis-osrm",
+      "title": "FOSSGIS OSRM routing server (car profile)",
+      "publisher": "FOSSGIS e.V., on OpenStreetMap data",
+      "url": "https://routing.openstreetmap.de",
+      "licence": "routes from OpenStreetMap data: ODbL 1.0; the public server asks for at most 1 request per second",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "retrieved": "2026-12-11",
+      "status": "used",
+      "usedFor": "a sketch of routes too long for Valhalla, cut into pieces that Valhalla routes (live, D-097)",
+      "files": [
+        "src/route/osrm.js"
+      ]
+    },
+    {
+      "id": "natural-earth",
+      "title": "Natural Earth 1:10m Cultural Vectors, Admin 0 – Countries",
+      "publisher": "Natural Earth (naturalearthdata.com)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "licence": "public domain",
+      "licenceUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth",
+      "retrieved": "2026-12-11",
+      "status": "used",
+      "usedFor": "where Norway ends: Sweden, Finland and Russia's land, to keep the toll check and pricing to Norway (D-097, D-098)",
+      "files": [
+        "data/countries/no-land-border.json",
+        "scripts/build-no-border.mjs"
+      ]
+    },
+    {
       "id": "openfreemap",
       "title": "OpenFreeMap vector tiles and fonts",
       "publisher": "OpenFreeMap, OpenMapTiles",
