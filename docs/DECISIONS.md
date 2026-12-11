@@ -977,3 +977,20 @@ Format of an entry:
 - Why: D-092 was stricter than Daniel wanted. The token saving comes mostly from small, routed
   docs that every session and agent reads instead of the large ones; agents stay available where
   they make the work better.
+
+### D-094 The base map shows by default at Trondheim; the pan limit covers Europe (amends D-052)
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel approved `docs/EUROPE_PLAN.md` on 2026-12-11 (see "Daniel's answers"): routes
+  anywhere in Europe, and the base map shown on first load at Trondheim, zoomed out.
+- Decision: the map is created when its strip first scrolls into view (IntersectionObserver,
+  falling back to `requestIdleCallback`), not when someone starts using From/To. This amends
+  D-052's "the map library loads only once someone starts using From/To". It loads MapLibre and
+  tiles only; the route data stays lazy (D-049). The first view is centred on Trondheim
+  (10.395°E, 63.43°N) at zoom 3. The phone strip (page ≤ 560 px) uses zoom 2.5, so both show
+  Scandinavia and northern Europe: about 56–69°N on the 620×340 desktop map, about 55–70°N on
+  the 358×260 strip. The pan limit (`MAX_BOUNDS`) widens from Norway with margins to Europe,
+  [[−32, 27], [50, 75]]. All are UI view constants in `src/ui/map.js`, not model values.
+- Why: an empty grey box hid what the planner does, and Europe-wide routes (E3, E4) need the
+  wider pan limit. The plan guessed zoom 4 / 3.3, but in the browser that showed only central
+  Scandinavia, so the zoom was set from the measured map sizes instead.

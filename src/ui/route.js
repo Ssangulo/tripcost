@@ -369,6 +369,24 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
     return mapPromise;
   }
 
+  /** The base map shows by default (D-094): create it once its strip first scrolls into view.
+   *  This loads MapLibre and tiles only; the route data stays lazy (D-049). */
+  function mapWhenSeen() {
+    if (typeof IntersectionObserver === 'function') {
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        ensureMap();
+      });
+      io.observe(mapWrap);
+    } else if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback(() => ensureMap(), { timeout: 3000 });
+    } else {
+      setTimeout(() => ensureMap(), 0);
+    }
+  }
+  mapWhenSeen();
+
   function setMapState(st) {
     mapState = st;
     mapWrap.dataset.state = st;

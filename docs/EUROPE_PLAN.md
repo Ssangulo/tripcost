@@ -4,8 +4,13 @@ Planned 2026-12-11 (research verified live that day). Decisions: D-094 to D-098,
 phase in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-08 (Europe), B-09 (fuel price update).
 Each phase is its own session; agents when Plan Mode finds them useful (D-093).
 
-Status (2026-12-11): planned and approved by Daniel; no phase started.
-Next: E1 (base map by default).
+Status (2026-12-11): E1 done (D-094). The base map shows at Trondheim, zoomed out, when its strip
+scrolls into view; the pan limit covers Europe. Zoom is 3, or 2.5 on the phone strip; the plan's
+4 / 3.3 showed only central Scandinavia. Checked in the browser (desktop + 390 px, light + dark):
+first view, Oslo–Bergen fit, shared `from`/`to` link. Seen, not caused by E1: one Valhalla
+`/trace_attributes` call returns 400 on Oslo–Bergen (it was there before E1; the gantry check
+degrades as designed).
+Next: E2 (fuel price always visible).
 
 ## Handoff rule (every session)
 1. Read `CLAUDE.md`, then this file: only "Status/Next", "Findings", and your phase's section.

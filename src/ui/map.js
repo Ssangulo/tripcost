@@ -8,9 +8,16 @@ import { buildStyle, overlayData } from './mapstyle.js';
 const LIB = new URL('../../vendor/maplibre/maplibre-gl.mjs', import.meta.url).href;
 const CSS = new URL('../../vendor/maplibre/maplibre-gl.css', import.meta.url).href;
 
-// Norway with margins (Sweden/Finland routes stay in view). [[west, south], [east, north]]
-const MAX_BOUNDS = [[-3, 53.5], [38, 73.5]];
-const NORWAY = [[4.5, 57.9], [31.2, 71.2]];
+// UI view constants, not model values (D-094).
+// Pan limit: Europe with margins, Iceland/Canaries to the Urals' foot. [[west, south], [east, north]]
+const MAX_BOUNDS = [[-32, 27], [50, 75]];
+// First view, before any route: Trondheim, zoomed out so Scandinavia and northern Europe show
+// (the 620×340 desktop map spans about 56–69°N, 17°W–37°E).
+const START_CENTER = [10.395, 63.43]; // [lon, lat]
+const START_ZOOM = 3;
+// The phone strip (page ≤ 560 px wide, app.css) is smaller, so it starts further out (≈ 55–70°N).
+const START_ZOOM_NARROW = 2.5;
+const NARROW_PX = 560;
 const HIT_PX = 10; // click/hover tolerance around a grey route line
 
 const FERRY_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 10.5h11l-1.6 3H4.1z"/><path d="M4.5 10.5V7h7v3.5"/><path d="M8 7V3.5"/><path d="M6 5h4"/></svg>';
@@ -95,7 +102,8 @@ export async function createMap(container, { labels = {}, onSelect, onDrag, form
     map = new ml.Map({
       container,
       style: buildStyle(theme, overlays),
-      bounds: NORWAY,
+      center: START_CENTER,
+      zoom: container.clientWidth > 0 && container.clientWidth < NARROW_PX ? START_ZOOM_NARROW : START_ZOOM,
       maxBounds: MAX_BOUNDS,
       locale: localeFor(currentLabels),
       cooperativeGestures: true,

@@ -109,6 +109,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Clutch + dual-mass flywheel:** a km item in the trip cost. [D-084]
 - **No tyre-swap item.** [D-085]
 - **Labour:** 1,300 NOK/h as a general Norwegian rate, shown as an estimate; job hours from published labour times (amends D-073). [D-090]
+- **Map on first load:** the base map shows at Trondheim, zoomed out, before any route; the pan limit covers Europe. [D-094]
 
 ## Principles
 - An accurate result matters more than a simple one. No assumption stays hidden, and every default value has a documented source.
