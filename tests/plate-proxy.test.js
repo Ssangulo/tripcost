@@ -47,7 +47,8 @@ test('trimVehicle keeps the needed fields and drops anything identifying', () =>
   assert.equal(c.firstRegisteredNorwayYear, 2010);
   assert.equal(c.usedImport, true);
   assert.deepEqual(c.engine, { cc: 1896, code: 'XYZ', fuels: [{ fuel: { code: '2', name: 'Diesel' }, kW: 77 }] });
-  assert.deepEqual(c.consumption, [{ fuel: { code: '2', name: 'Diesel' }, lPer100km: 5.9, co2GPerKm: 157, method: { code: 'NEDC', name: 'NEDC' } }]);
+  assert.deepEqual(c.consumption, [{ fuel: { code: '2', name: 'Diesel' }, lPer100km: 5.9, co2GPerKm: 157, method: { code: 'NEDC', name: 'NEDC' }, wltpLPer100km: null, nedcLPer100km: null }]);
+  assert.deepEqual(c.hybrid, { electric: null, category: null });
   assert.equal(c.kerbMassKg, 1540);
   assert.equal(c.lengthMm, 4774);
   assert.equal(c.tyre, '215/55R16');
@@ -55,6 +56,24 @@ test('trimVehicle keeps the needed fields and drops anything identifying', () =>
   for (const secret of ['ZZ99999', 'TESTVIN', 'SECRET123', '03-15', '05-02']) assert.ok(!out.includes(secret), secret);
   assert.equal(trimVehicle({ kjoretoydataListe: [] }), null);
   assert.equal(trimVehicle(null), null);
+});
+
+test('trimVehicle reads the WLTP blocks and the hybrid fields (made-up reply)', () => {
+  const td = reply.kjoretoydataListe[0].godkjenning.tekniskGodkjenning.tekniskeData;
+  const wltpReply = structuredClone(reply);
+  const t2 = wltpReply.kjoretoydataListe[0].godkjenning.tekniskGodkjenning.tekniskeData;
+  t2.motorOgDrivverk = { ...td.motorOgDrivverk, hybridElektriskKjoretoy: true, hybridKategori: kv('X', 'Test') };
+  t2.miljodata.miljoOgdrivstoffGruppe = [{
+    drivstoffKodeMiljodata: kv('1', 'Bensin'),
+    forbrukOgUtslipp: [{ malemetode: kv('WLTP', 'WLTP'),
+      wltpTypegodkjenningMedium: { forbrukKombinert: 6.4, nedcForbrukBlandetKjoring: 5.1 },
+      wltpKjoretoyspesifikk: { forbrukKombinert: 6.2 } }],
+  }];
+  const c = trimVehicle(wltpReply);
+  assert.equal(c.consumption[0].lPer100km, null);
+  assert.equal(c.consumption[0].wltpLPer100km, 6.2); // vehicle-specific before type-approval medium
+  assert.equal(c.consumption[0].nedcLPer100km, 5.1);
+  assert.deepEqual(c.hybrid, { electric: true, category: { code: 'X', name: 'Test' } });
 });
 
 const env = { ALLOWED_ORIGINS: 'https://ssangulo.github.io', VEGVESEN_KEY: 'test-key' };
