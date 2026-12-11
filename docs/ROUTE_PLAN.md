@@ -1,7 +1,7 @@
 # Route planner with automatic tolls & ferries: plan
 
 Planned 2026-12-04. Decisions: D-030 to D-036 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-06.
-Each phase below is one main session (D-092, which replaced D-006). Update this file as phases finish.
+Each phase below is its own session; agents when Plan Mode finds them useful (D-093). Update this file as phases finish.
 
 ## Status (2026-12-11)
 
@@ -134,7 +134,7 @@ come from the car preset, so the car name stays hidden (D-029). All text in en/n
 - Layout: the map sits beside or under the controls on desktop and collapses on mobile.
 - DESIGN.md gets a route section; the design work uses the `frontend-design` plugin.
 
-## Phases (R0–R3 ran as Plan Mode sessions with agents; from R4 on, one main session per D-092)
+## Phases (R0–R3 ran as Plan Mode sessions with agents; from R4 on, D-093)
 **R0 Data foundations**
 - Agent A, toll data: `build-tolls.mjs`, `stations.json`, tests (schema, ≥440 priced stations,
   sources present).

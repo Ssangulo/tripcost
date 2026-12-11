@@ -1,7 +1,7 @@
 # Car picker and wear study: plan
 
 Planned 2026-12-05. Decisions: D-066 to D-081 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-07.
-Each phase is one main session (D-092, which replaced D-006). Update this file as phases finish.
+Each phase is its own session; agents when Plan Mode finds them useful (D-093). Update this file as phases finish.
 
 Status (2026-12-11): W0–W2 and W4 done. W3 blocked by the EEA outage (retry check under "W3 stop
 condition"). Plate lookup (D-091, proposed): proxy built and tested offline, not deployed.
@@ -95,7 +95,7 @@ The summary node's kind is the weakest of its inputs (D-079); its low/high come 
 | W2 | UI: Car group, reference line, `combo.js`, "Use my own numbers" box, en/nb/es, DESIGN.md | done 2026-12-05 (picker searches `data/catalogue/index.json`; until W3 builds it the picker says the list is not available yet) |
 | W3 | Catalogue: EEA check (stop condition), build script, `data/catalogue/`, `car.js`, tests; picker behind `?picker=1` | **blocked 2026-12-05**: the stop condition hit (see below); own session |
 | W4 | Reference-car wear study: 17 items + 6 not counted, VW-based intervals, Thansen/Prisradar parts prices, published labour times at 1,300 NOK/h (D-082 to D-090) | **done 2026-12-05**, see below |
-| W5 | Archetype tables (fuel × size class from catalogue mass quantiles), tyre price + life per size class, mapping rule. **Picker goes public** | own session (subagents only if D-092's exception applies) |
+| W5 | Archetype tables (fuel × size class from catalogue mass quantiles), tyre price + life per size class, mapping rule. **Picker goes public** | own session, agents per archetype if Plan Mode finds them useful (D-093) |
 | W6 | Repairs allowance by age/km (ownership), odometer default (SSB km by age) | own session, after permission replies |
 | W7 | Release: METHODS, ASSUMPTIONS, README, browser checks (en/nb/es, light/dark, phone) | own session |
 

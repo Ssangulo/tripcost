@@ -20,10 +20,10 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - Every default value has a source (`data/`, D-078/D-079); never hardcode a number in UI code.
 - Commit after each logical change; Daniel pushes (see `~/CLAUDE.md`).
 
-## How to work (D-092)
-- One main session per task; `/clear` between tasks. Plan Mode only to start a phase, planned
-  inline, without Explore/Plan agents. Subagents only for a broad read-only search where only the
-  conclusion matters, or truly independent, sizeable file sets.
+## How to work (D-093)
+- One session per task; `/clear` between tasks. Plan Mode uses agents (Explore, Plan, build) when
+  it judges them useful; a small, known change is done inline. Give each agent the files to read
+  from the table below and the "Do NOT load" list, so it does not re-read the whole repo.
 - Read this file, then only what the table below names for the task.
 - Every step ends at a check: `node --test` (model maths, sources, en/nb/es keys, decision log,
   source registry + README block, no car name in the UI); UI work also gets a browser check.
@@ -63,7 +63,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
   5. Optional: total cost per km, which adds ownership costs (insurance, depreciation, …).
 - **Format:** design it as a web page (HTML) first. Later, possibly a Play Store app. [D-004]
 - **GitHub repository:** all calculations and models must be reproducible and transparent. [D-005]
-- **How to work:** one main session per task; Plan Mode only to start a phase, planned inline; subagents only for a broad read-only search or truly independent, sizeable file sets. Rigour comes from sources, tests and Daniel's checks. [D-092]
+- **How to work:** lean context (router `CLAUDE.md`, folder contracts, "Do NOT load" lists), one session per task; Plan Mode uses agents when it judges them useful, each pointed at the files it needs. Rigour comes from sources, tests and Daniel's checks. [D-093]
 - **Labour:** workshop hourly rate by default; a DIY switch sets labour to 0, and a slider + number field allows any rate. The wear table keeps parts and labour hours separate. [D-007]
 - **Result:** marginal cost (what the trip adds) is the headline; cost including ownership is shown beside it, never mixed. [D-008]
 - **Languages:** English, Norwegian (bokmål) and Spanish from day one. [D-009]

@@ -946,7 +946,7 @@ Format of an entry:
 
 ### D-092 Work in one main session; subagents only by exception
 - Date: 2026-12-11
-- Status: confirmed
+- Status: superseded-by D-093
 - Confirmed: Daniel approved the plan "Leaner workflow for tripcost, using ideas from icm-architect"
   in chat, 2026-12-11, which stated that approving it supersedes D-006. He asked for it because
   the workflow kept hitting the usage limit: "I still want to be ambitious and do things
@@ -961,3 +961,19 @@ Format of an entry:
   token use without making the estimates better. D-006's goal (no shortcuts, no lazy estimates)
   is kept by what actually guards it: every number sourced (D-078/D-079), `node --test`, and
   Daniel's checks.
+
+### D-093 Lean context by default; agents when Plan Mode judges them useful
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-11: "I like the new workflow ideas, but I also want to still
+  use agents when plan mode by default consider is useful.... SO dont bee too strict with that
+  rule tho..."
+- Decision: supersedes D-092 and keeps its structure (router `CLAUDE.md`, folder contracts,
+  "Do NOT load" lists, archived plans, one session per task, `/clear` between tasks). Agents are
+  no longer an exception: Plan Mode follows its normal workflow and uses Explore/Plan agents, and
+  agents for building, when it judges them useful for the task. They are not started by habit:
+  a small, known change is done inline. Each agent's prompt names the files to read (from the
+  routing table) and the "Do NOT load" list, so it does not re-read the whole repo.
+- Why: D-092 was stricter than Daniel wanted. The token saving comes mostly from small, routed
+  docs that every session and agent reads instead of the large ones; agents stay available where
+  they make the work better.
