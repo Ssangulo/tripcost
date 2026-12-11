@@ -776,6 +776,7 @@ Format of an entry:
 - Confirmed: Daniel, 2026-12-05: chose "Hidden behind a flag".
 - Decision: the picker is built and tested, but reachable only with `?picker=1` until the
   archetype tables (CAR_PLAN W5) exist. No picked car ever shows wear as 0 or a guess.
+- Note: amended by D-099 (2026-12-11): the plate lookup goes live before W5, its wear tagged.
 - Why: a picked car with sourced consumption but no wear would understate the trip cost.
 
 ### D-077 A picked car shows no ownership figure until the user enters it
@@ -931,7 +932,11 @@ Format of an entry:
 
 ### D-091 Norwegian plate lookup as the first way to pick a car
 - Date: 2026-12-05
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-11: Statens vegvesen answered yes to the use described in our
+  request (free, non-commercial site; the proxy stores and logs nothing; source credited), with no
+  conditions stated; "go ahead with the plate field build". Proxy deployed 2026-12-11
+  (`https://tripcost-plate.tripcost.workers.dev`).
 - Proposal: Daniel asked for it in chat, 2026-12-05: "add a bar for reg number search to get all data, engine included? With little norsk flag, otherwise user can enter model engine etc."
 - Decision (proposed): the Car group gets a registration-number field with a small Norwegian flag.
   It looks the car up in Statens vegvesen's technical-data API, through a small proxy that keeps
@@ -1103,3 +1108,17 @@ Format of an entry:
   none, its two bridge routes have one; no reference route inside Norway gets one. Remaining risk,
   accepted: a foreign toll inside a border-crossing maneuver that also carries a Norwegian toll is
   missed (none seen).
+
+### D-099 The plate field goes live before W5; a looked-up car's wear stays the placeholder, tagged (amends D-076)
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-11: asked where the plate field goes while wear tables for
+  other cars (W5) do not exist, chose "Live, wear tagged" over "Behind ?picker=1".
+- Decision: amends D-076 for the plate lookup only (the make/model search stays behind
+  `?picker=1`). The plate field (D-091) is on the live page. A looked-up car gets its own fuel
+  consumption (official figure plus a sourced real-world gap), length and label. Its wear is not
+  known yet, so the wear figure stays the placeholder and carries a visible tag in the result,
+  never 0 and never presented as the car's own figure (D-080). Electric cars and plug-in hybrids
+  get a "not supported yet" message (D-070).
+- Why: in Norway the plate is the quickest way to the exact car, and fuel is the largest cost; a
+  tagged placeholder keeps the wear gap visible instead of hiding the whole feature until W5.

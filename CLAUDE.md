@@ -99,7 +99,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Labour hours:** (published workshop fixed price − parts) ÷ rate, cited by hand, labelled estimate. [D-073]
 - **Repairs:** a yearly allowance by age/km on the ownership side only, never in the headline. [D-074]
 - **Time-only items** (brake fluid, coolant, rust protection) are ownership costs; marginal wear = km items. [D-075]
-- **Picker behind `?picker=1`** until archetype tables exist; no picked car shows wear as 0 or a guess. [D-076]
+- **Picker behind `?picker=1`** until archetype tables exist; no picked car shows wear as 0 or a guess; the plate field is the exception (D-099). [D-076]
 - **Picked car ownership:** hidden until the user enters insurance/depreciation. [D-077]
 - **Sources registry:** `data/sources.json` lists every dataset/page (licence, date, use); rendered into `docs/SOURCES.md` and the README. [D-078]
 - **Source kinds:** owner, official, published, estimate, typical, assumption, placeholder, missing; a computed value takes its weakest input's kind; estimate/typical carry low/high. [D-079]
@@ -111,6 +111,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **No tyre-swap item.** [D-085]
 - **Labour:** 1,300 NOK/h as a general Norwegian rate, shown as an estimate; job hours from published labour times (amends D-073). [D-090]
 - **Map on first load:** the base map shows at Trondheim, zoomed out, before any route; the pan limit covers Europe. [D-094]
+- **Plate lookup (Norway):** a plate field with a small flag looks the car up in Vegvesen's API through `proxy/` (Vegvesen said yes, 2026-12-11); live before W5, a looked-up car's wear stays the placeholder, tagged (amends D-076). [D-091] [D-099]
 
 ## Principles
 - An accurate result matters more than a simple one. No assumption stays hidden, and every default value has a documented source.

@@ -4,8 +4,8 @@ Planned 2026-12-05. Decisions: D-066 to D-081 in `docs/DECISIONS.md`. Pending wo
 Each phase is its own session; agents when Plan Mode finds them useful (D-093). Update this file as phases finish.
 
 Status (2026-12-11): W0–W2 and W4 done. W3 blocked by the EEA outage (retry check under "W3 stop
-condition"). Plate lookup (D-091, proposed): proxy deployed 2026-12-11 at
-`https://tripcost-plate.tripcost.workers.dev`; not used by the page yet (Vegvesen's written yes pending).
+condition"). Plate lookup (D-091, D-099 confirmed 2026-12-11): Vegvesen said yes; proxy deployed at
+`https://tripcost-plate.tripcost.workers.dev`. Next: the plate field ("Remaining build" steps 2–5).
 Next: W3 when EEA answers 200, then W5–W7; "Needs Daniel" lists what waits on Daniel.
 
 ## Context
@@ -218,7 +218,7 @@ report if any of these holds:
 ## Decisions on Claude's proposals
 D-079 (source kinds), D-080 (table feeds the wear inputs), D-081 (URL keys, box opening): confirmed by Daniel 2026-12-05.
 
-## Plate lookup (Norway), proposed D-091 (2026-12-05)
+## Plate lookup (Norway), D-091 (2026-12-05) and D-099 (2026-12-11)
 **Goal:** the user types a Norwegian plate and gets every figure for their exact car (engine
 included). Make and model search (W3, EU list) stays below it for everyone else.
 
@@ -265,15 +265,17 @@ proxy.
 
 If Vegvesen says no, drop this plan; the EU-list search stands.
 
-**Remaining build (after the yes):**
+**Remaining build (Vegvesen said yes, no conditions, 2026-12-11):**
 1. Deploy (`proxy/README.md`). Done 2026-12-11.
-2. One real lookup on the reference car to confirm the trimmed fields.
+2. One real lookup on the reference car to confirm the trimmed fields. Done 2026-12-11: engine BKC,
+   1,896 cc, 77 kW, kerb 1,477 kg, length 4,770 mm, tyre 205/55R16, 5.8 L/100 km, 157 g/km,
+   method `ANNEN` (not NEDC/WLTP: needs a rule).
 3. Plate field in `src/ui/app.js` plus en/nb/es texts.
 4. Map the fields into a car object (CAR_PLAN "Contracts left for W3/W5").
 5. Set the registry entry `vegvesen-kjoretoy-api` to "used" (D-078).
 
-**Depends on W5 for wear.** Until the archetype tables exist, a plate lookup can drive fuel,
-length and the label. Wear stays behind `?picker=1` (D-076).
+**Depends on W5 for wear.** Until the archetype tables exist, a plate lookup drives fuel, length
+and the label, live on the page; wear stays the placeholder, tagged (D-099, amends D-076).
 
 **Other countries.** Not planned. Most do not offer an open plate lookup (Spain's DGT, for
 example, sells a per-car report), so they use the EU-list search.
