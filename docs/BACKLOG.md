@@ -19,6 +19,7 @@ Ideas that came up in conversation and are **not decided**:
 - Show an uncertainty range instead of a single number.
 
 ## B-01 Exchange rates: daily automatic update (from A-11)
+See also B-09: the fuel-price update can run in the same scheduled job.
 **Now:** EUR rate fixed in `data/countries/no.json` (Norges Bank, 3 Dec 2026).
 **Want:** the rate updates itself every business day.
 **Recommended route:** a scheduled GitHub Action (cron, weekdays ~17:00 Oslo time, after Norges Bank
@@ -62,3 +63,19 @@ Full plan, research and phases W0–W7: `docs/CAR_PLAN.md`. Make/model/year pick
 consumption, wear and tyres; archetype tables for cars without their own table; repairs and
 time-only service on the ownership side. W4 (reference-car table) done 2026-12-05. Waiting on Daniel: permission emails to DTU (TERESA) and
 Statens vegvesen (V712). Optional: receipt costs in the Passat `service_log.csv`.
+
+## B-08 Routes across Europe (D-094 to D-098, planned 2026-12-11)
+Full plan, findings and phases E1–E5: `docs/EUROPE_PLAN.md`. Base map at Trondheim by default,
+places across Europe (Photon), long trips split (OSRM sketch + Valhalla pieces). Tolls and
+ferries stay priced in Norway only. **Later, after E5:** foreign tolls and vignettes per country,
+fuel price per country, a "via stop" input, self-hosted routing if the FOSSGIS limits bite.
+
+## B-09 Fuel price: automatic update (Daniel's wish, 2026-12-11; future task)
+**Now:** fixed values in `data/countries/no.json` (SSB table 09654, monthly national average,
+updated by hand). Phase E2 of `docs/EUROPE_PLAN.md` makes the price a visible, editable field.
+**Want:** the default updates itself, daily if possible.
+**Known so far:** SSB 09654 is published monthly (next: 21 Dec 2026) and has an open JSON-stat
+API, so a **monthly** scheduled GitHub Action is feasible: fetch the latest month, write value + date
+into `fuelPrice`, run `node scripts/sources.mjs` and `node --test`, commit only if green. It can share
+the job with B-01 (exchange rates). **Daily** prices: no open, official, licensed source found yet
+(station-level apps are closed); needs research before deciding. Keep the source-kind rules (D-079).

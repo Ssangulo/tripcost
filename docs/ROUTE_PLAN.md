@@ -8,6 +8,7 @@ Each phase below is its own session; agents when Plan Mode finds them useful (D-
 Status: R0–R3 done (R3 = map + route UI, 2026-12-05). Results and the plans as approved:
 `docs/_archive/route-R0-R3.md`.
 Next: R4 Release (see "Phases" below) and the open items here.
+Europe-wide routes (2026-12-11): planned separately in `docs/EUROPE_PLAN.md` (phases E1–E5).
 
 **Open, for R4 and later:**
 - Daniel's review of D-054 to D-064 (all proposed) and of the look on a real phone.

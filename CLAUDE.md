@@ -37,8 +37,9 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 ## Where to go
 | Task | Read first |
 |---|---|
-| What's next, status | `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
+| What's next, status | `docs/EUROPE_PLAN.md`, `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
 | Route planner (tolls, ferries, map), phase R4 | `docs/ROUTE_PLAN.md`; code `src/route/`, `src/model/route/` |
+| Routes across Europe, base map by default, visible fuel price (E1–E5) | `docs/EUROPE_PLAN.md` (Status/Next, handoff rule) |
 | Car picker, wear study (W3, W5–W7), plate lookup | `docs/CAR_PLAN.md`; reference car `data/cars/passat_b6_bkc.json` → `wear.items` |
 | Formulas | `docs/METHODS.md` |
 | An assumption and how to fix it | `docs/ASSUMPTIONS.md` (grep the A-number) |
