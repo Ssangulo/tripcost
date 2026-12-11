@@ -70,6 +70,17 @@ count with the longest interval, its high end the reverse.
 One figure per car. The reference car's is the owner's summer and winter figures weighted by the
 legal studded-tyre season (A-28). Old links that carry `season=winter` open at the winter figure.
 
+### A car looked up by plate (D-099, D-101, `src/model/plate.js`)
+```
+official    = mixed-driving L/100 km ?? WLTP combined ?? NEDC mixed   (Statens vegvesen, for the car's fuel)
+consumption = official × (1 + gap),  gap = 0.10 (low 0, high 0.20)  (data/catalogue/gap.json, A-34)
+```
+Rounded to 0.1 L/100 km; kind assumption (official × assumption, D-079). The same 10 % for every
+test method and fuel. No official figure: the reference car's figure, kind placeholder, tagged.
+Length (ferry class) comes from the register; wear is the reference car's placeholder, tagged
+"estimate pending", except for the reference model itself (A-35); tyres are the reference figures.
+A shared link rebuilds the car from its `pc` key with no lookup (D-102).
+
 ## Range, D-012 / D-018
 
 Only inputs whose default is an Assumption or Placeholder have bounds (`low`/`high` in the data).

@@ -4,8 +4,9 @@ Planned 2026-12-05. Decisions: D-066 to D-081 in `docs/DECISIONS.md`. Pending wo
 Each phase is its own session; agents when Plan Mode finds them useful (D-093). Update this file as phases finish.
 
 Status (2026-12-11): W0–W2 and W4 done. W3 blocked by the EEA outage (retry check under "W3 stop
-condition"). Plate lookup (D-091, D-099 confirmed 2026-12-11): Vegvesen said yes; proxy deployed at
-`https://tripcost-plate.tripcost.workers.dev`. Next: the plate field ("Remaining build" steps 2–5).
+condition"). Plate field built and checked locally (D-099–D-102): live on the page once Daniel
+pushes. Next (Daniel): deploy the proxy's new trim fields (WLTP blocks, hybrid), then look up one
+WLTP car and one hybrid to confirm those paths and the `hybridKategori` codes.
 Next: W3 when EEA answers 200, then W5–W7; "Needs Daniel" lists what waits on Daniel.
 
 ## Context
@@ -270,9 +271,17 @@ If Vegvesen says no, drop this plan; the EU-list search stands.
 2. One real lookup on the reference car to confirm the trimmed fields. Done 2026-12-11: engine BKC,
    1,896 cc, 77 kW, kerb 1,477 kg, length 4,770 mm, tyre 205/55R16, 5.8 L/100 km, 157 g/km,
    method `ANNEN` (not NEDC/WLTP: needs a rule).
-3. Plate field in `src/ui/app.js` plus en/nb/es texts.
-4. Map the fields into a car object (CAR_PLAN "Contracts left for W3/W5").
-5. Set the registry entry `vegvesen-kjoretoy-api` to "used" (D-078).
+3. Plate field in `src/ui/app.js` plus en/nb/es texts. Done 2026-12-11 (browser check with the
+   reference car's plate: label, credit line, 6.4 L/100 km, its wear table, `pc` link without the
+   plate reloads with no lookup; a made-up non-matching car by link shows the "estimate pending"
+   tag; en/nb/es, light/dark, phone).
+4. Map the fields into a car object (CAR_PLAN "Contracts left for W3/W5"). Done:
+   `src/model/plate.js`, consumption official + 10 % (D-101), match rule and `pc` key (D-102).
+5. Set the registry entry `vegvesen-kjoretoy-api` to "used" (D-078). Done.
+6. `proxy/trim.js` also passes the WLTP blocks' combined figures and the hybrid fields (newer cars
+   may carry consumption only there). Committed, **not deployed**: Daniel runs
+   `npx wrangler@4 deploy` in `proxy/`. Until then a car with its figure only in the WLTP blocks
+   shows the "no official consumption" note, and every hybrid reads "not supported yet".
 
 **Depends on W5 for wear.** Until the archetype tables exist, a plate lookup drives fuel, length
 and the label, live on the page; wear stays the placeholder, tagged (D-099, amends D-076).

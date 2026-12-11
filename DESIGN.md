@@ -107,6 +107,14 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   at zero. A link carrying own numbers opens the box (D-081).
 - **Ownership for a picked car** (D-077): the panel's amount is left out and the line asks for
   insurance and depreciation instead; no number until both are entered.
+- **Plate field** (D-091, D-099): first in the Car group, live for everyone. One 44 px field in the
+  route fields' look with a small drawn Norwegian flag inside on the left (the one non-data colour
+  on the page, because Daniel asked for it), the plate in Barlow Semi Condensed 600, uppercase,
+  slightly tracked (a plate's feel without a plate frame, see the W2 log), × back to the reference
+  car, and a quiet "Look up" button beside. One status line under it (busy muted, messages ink).
+  A hit fills the car sentence, "Your car: **Volkswagen Passat 1.9, 2006, diesel**", and a 12.5 px
+  muted credit line under it, "Vehicle data: Statens vegvesen" (D-100). Stand-in figures carry the
+  receipt's dashed tag "estimate pending" on their row (wear, or fuel without an official figure).
 - **Badges:** `estimate` and `typical` are dashed like assumption; `published` is solid like
   official; `owner` now reads "Owner's figure" (the reference car's owner, not the visitor).
 
