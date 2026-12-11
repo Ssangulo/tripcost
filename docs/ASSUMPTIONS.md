@@ -35,6 +35,9 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-22 no traffic: free-flow travel times | accepted limitation, route planner |
 | A-23 a searched place is joined to the nearest road | accepted limitation, route planner |
 | A-24 the free routing server can be down | accepted limitation, route planner (D-030, D-044) |
+| A-25 only Norwegian tolls and ferries priced; one fuel price for the whole trip | accepted limitation, route planner (D-098), see B-08 |
+| A-26 fuel use is the same on every alternative route | open, Phase 2+ |
+| A-27 a shared route is found again by its index and distance | accepted limitation, route planner (D-059) |
 | A-28 one year-round consumption figure for the reference car | open (D-067) |
 | A-29 reference-car intervals from the owner's service log | resolved 2026-12-05: intervals now cited from VW-based sources (W4) |
 | A-30 one general Norwegian workshop rate | open (D-090) |
@@ -208,8 +211,12 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Impact:** with edge times, the error within an edge is seconds. The maneuver fallback was
   measured on the 23 reference trips at up to 3 min off at toll stations (Oslo inbound −186 s),
   enough to cross a rush-window edge. The fallback is used only when the trace fails (1 of 23
-  trips). Traffic is not known at all (A-22).
-- **How to fix:** nothing further for the fallback; see A-22 for traffic.
+  trips). Traffic is not known at all (A-22). A route that leaves Norway (D-097) is traced only
+  inside Norway; that partial trace feeds the gantry check, but the whole route keeps the maneuver
+  timing, so its Norwegian toll times can be a minute or two off (up to the 3 min above).
+- **How to fix:** nothing further for the fallback. For routes that leave Norway: apply the partial
+  trace's edge times to its own runs, anchored at the maneuver time where each run starts; see A-22
+  for traffic.
 
 ### A-20 Car length 4.774 m (bounds 4.774–4.82 m), for the ferry vehicle class
 - **Where:** `data/cars/passat_b6_bkc.json` → `lengthM`.
@@ -248,6 +255,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   rescues that station. A stale gantry next to a correctly rejected ramp station could therefore add
   one toll that doesn't apply (errs high). No reference route shows this.
 - **How to fix:** add verified stale gantries to `IGNORED_GANTRIES` with source and date.
+  Listed so far: the E6 Svinesund bridge (toll collection ended 2021-03-15; seen on routes to Sweden).
   Investigate any recurring "possible toll not identified" as a possible missing NVDB station.
 
 ### A-22 Travel times assume free-flowing traffic
@@ -280,13 +288,26 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **How to fix:** self-host Valhalla or add a proxy ("Later" in `docs/ROUTE_PLAN.md`) if outages
   prove common.
 
-### A-25 Only Norwegian tolls and ferries are priced
-- **Where:** `src/model/route/` (NVDB stations, AutoPASS ferries), via the route planner (R3).
-- **Why:** the toll and ferry data cover Norway only (D-048 keeps places in Norway, but the fastest
-  road between two Norwegian places can cross Sweden or Finland, e.g. in the north).
-- **Impact:** tolls, bridge or ferry charges on a foreign stretch are missing (errs low).
-- **How to fix:** add those countries' toll data ("Later" in `docs/ROUTE_PLAN.md`), or add the
-  amount by hand in the tolls field (a typed value overrides the route's, D-054).
+### A-25 Only Norwegian tolls and ferries are priced; one fuel price covers the whole trip
+- **Where:** `src/model/route/` (NVDB stations, AutoPASS ferries; the `toll-abroad` item from
+  `normalize.js` `tollSpans`, D-098); fuel price `data/countries/no.json` → `fuelPrice` (A-08).
+- **Why:** the toll, ferry and fuel price data cover Norway only. Routes can run anywhere in Europe
+  (D-096, D-097), and each country charges in its own way (tolls per km, vignettes per period, city
+  and bridge charges), so each needs its own sourced data.
+- **Impact:**
+  - Tolls abroad: where Valhalla flags a toll road outside Norway, the card shows one line "Tolls
+    outside Norway: not included", tagged "price unknown", and its toll sum carries the tag (D-053).
+    The amount is missing (errs low). Vignettes and city or low-emission charges are not modelled;
+    whether a vignette motorway brings up the line depends on its OpenStreetMap toll tag.
+  - A foreign toll inside a border-crossing maneuver that also carries a Norwegian toll is missed
+    (none seen on the reference routes; D-098).
+  - Ferries abroad match no AutoPASS crossing and show "price unknown", never 0.
+  - Fuel: the Norwegian SSB average prices every km, abroad too. Fuel abroad is often cheaper than in
+    Norway, sometimes dearer, so a long trip abroad errs high or low by up to a few NOK per litre on
+    the foreign km.
+- **How to fix:** per-country toll, vignette and fuel price data (`docs/BACKLOG.md` B-08). Until
+  then, type the foreign tolls into the tolls field (a typed value overrides the route's, D-054) and
+  a trip-average price into the fuel price field (D-095).
 
 ### A-26 Fuel use is the same on every alternative route
 - **Where:** each route card's total (`src/ui/routeview.js` → `cardModel` → `compute()`).

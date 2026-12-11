@@ -37,14 +37,16 @@ it (Oslo→Gothenburg is one 288 km maneuver flagged by Oslo's tolls). Receipt
 Øresund bridge, 3,707 km vs OSRM 3,708 km. Browser (en/nb, light/dark, desktop + 390 px):
 Trondheim–Madrid with progress, 2 routes out and 2 back; a pin dragged in Germany is named by
 Photon ("Yachthafen Münsterdorf, Germany"); Oslo–Bergen as before; no console errors from our code.
-Open: (1) a map pin abroad first asks Kartverket's reverse, which answers 400 before Photon names it
-(E3 path; harmless, one wasted request; skip Kartverket outside Norway). (2) Routes that leave
-Norway keep maneuver timing (partial trace), so Norwegian toll times can differ by a minute or two.
-(3) An OSM toll gantry at the Svinesund bridge shows "possible toll not identified" on routes to
-Sweden; NVDB has no station there: check whether the bridge still charges. (4) Valhalla may route an
-alternative shorter than its OSRM sketch (Madrid route 2: 3,795 vs 3,936 km); that is fine.
-Next: E5 (docs and sources, final pass). Sources `fossgis-osrm` and `natural-earth` are already in
-`data/sources.json` (the registry test needed them); E5 still adds A-25 text, METHODS and B-08.
+E5 done: A-25 rewritten (tolls, ferries and fuel price abroad; added to the A-index with A-26/27),
+METHODS "Long trips: split and stitched" + "Norway test", B-08 (later work + two small fixes),
+`src/route/CLAUDE.md` rules for Photon/OSRM. Sources: Photon, OSRM and Natural Earth were already
+registered; attribution unchanged (all three use OSM data, already credited, or are public domain).
+E4's open items: (1) Kartverket reverse abroad → B-08 small fix; (2) partial-trace timing → A-19
++ B-08; (3) Svinesund gantry: the bridge's toll ended 2021-03-15 (regjeringen.no), so the gantry is
+on `IGNORED_GANTRIES` (source registered); Trondheim–Madrid/Hamburg now show 0 unidentified;
+(4) alternatives shorter than their sketch → METHODS (expected).
+Next: **plan done.** Daniel checks it live after his push; then move this file to `docs/_archive/`
+and point B-08 and `CLAUDE.md`'s table at the archive.
 
 ## Handoff rule (every session)
 1. Read `CLAUDE.md`, then this file: only "Status/Next", "Findings", and your phase's section.

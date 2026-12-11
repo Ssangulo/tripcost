@@ -9,8 +9,13 @@ Plan and status: `docs/ROUTE_PLAN.md`; routes across Europe: `docs/EUROPE_PLAN.m
   1,400 km: a FOSSGIS OSRM sketch (`osrm.js`) cut into Valhalla pieces, on the same queue (D-097).
   Traces only inside Norway (`trace.js` `tracePieces`, `data/countries/no-land-border.json`). The
   Statens vegvesen route API is an offline test reference only.
-- Tolls: NVDB stations + our sourced city tables (D-032). Ferries: the AutoPASS price list; no data
-  = "price unknown", never 0 (D-033).
+- Places: Kartverket in Norway, Photon abroad (D-096), inside `data/countries/europe.json`.
+  Photon is fair use: asked from 3 characters, given up after 4 s, left alone 60 s after a 429;
+  its failure never blocks Norwegian search. OSRM (D-097) only places the cuts of a long trip:
+  every km, minute and toll flag comes from Valhalla.
+- Tolls: NVDB stations + our sourced city tables (D-032); tolls outside Norway are one
+  "price unknown" line (D-098). Stale OSM gantries go on `tolls.js` `IGNORED_GANTRIES` with a
+  source. Ferries: the AutoPASS price list; no data = "price unknown", never 0 (D-033).
 - Tests never touch the network. Fixtures in `tests/fixtures/` are re-recorded by hand with
   `scripts/record-*.mjs` (1 request per 1.5 s).
 - Check a route's prices by eye:

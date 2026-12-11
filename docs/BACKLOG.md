@@ -64,11 +64,21 @@ consumption, wear and tyres; archetype tables for cars without their own table; 
 time-only service on the ownership side. W4 (reference-car table) done 2026-12-05. Waiting on Daniel: permission emails to DTU (TERESA) and
 Statens vegvesen (V712). Optional: receipt costs in the Passat `service_log.csv`.
 
-## B-08 Routes across Europe (D-094 to D-098, planned 2026-12-11)
-Full plan, findings and phases E1–E5: `docs/EUROPE_PLAN.md`. Base map at Trondheim by default,
-places across Europe (Photon), long trips split (OSRM sketch + Valhalla pieces). Tolls and
-ferries stay priced in Norway only. **Later, after E5:** foreign tolls and vignettes per country,
-fuel price per country, a "via stop" input, self-hosted routing if the FOSSGIS limits bite.
+## B-08 Routes across Europe (D-094 to D-098; E1–E5 done 2026-12-11)
+Plan, findings and results: `docs/EUROPE_PLAN.md` (to `docs/_archive/` once Daniel has checked it
+live). Base map at Trondheim by default, places across Europe (Photon), long trips split (OSRM
+sketch + Valhalla pieces), tolls abroad as one "price unknown" line. Tolls and ferries stay priced in
+Norway only; one Norwegian fuel price covers the whole trip (A-25).
+**Later:**
+- Foreign tolls and vignettes per country, each with sourced price tables (fixes A-25).
+- Fuel price per country, applied to each country's km of the route (fixes A-25).
+- A "via stop" input (Valhalla counts via points toward its 1,500 km limit, so a long trip with
+  stops goes through the same splitting).
+- Self-hosted routing if the FOSSGIS limits bite (1 request/s, 1,500 km, 16,000 trace points).
+**Small fixes found in E4:**
+- A map pin abroad first asks Kartverket's reverse lookup, which answers 400 before Photon names
+  the place (one wasted request): ask Kartverket only for points inside Norway (`norwayTest`).
+- Routes that leave Norway keep maneuver timing; apply the partial trace's edge times (A-19).
 
 ## B-09 Fuel price: automatic update (Daniel's wish, 2026-12-11; future task)
 **Now:** fixed values in `data/countries/no.json` (SSB table 09654, monthly national average,

@@ -183,6 +183,21 @@
       ]
     },
     {
+      "id": "regjeringen-svinesund-toll-end",
+      "title": "Bompengeinnkrevingen på Svinesund avsluttes 15. mars",
+      "publisher": "Samferdselsdepartementet (regjeringen.no)",
+      "url": "https://www.regjeringen.no/no/aktuelt/bompengeinnkrevingen-pa-svinesund-avsluttes-15.-mars/id2835372/",
+      "licence": "a published fact (end date), cited",
+      "licenceUrl": null,
+      "attribution": "Samferdselsdepartementet",
+      "retrieved": "2026-12-11",
+      "status": "used",
+      "usedFor": "the Svinesund bridge's OpenStreetMap toll gantry is stale: toll collection ended 2021-03-15 (A-21)",
+      "files": [
+        "src/model/route/tolls.js"
+      ]
+    },
+    {
       "id": "fossgis-valhalla",
       "title": "FOSSGIS Valhalla routing server",
       "publisher": "FOSSGIS e.V., on OpenStreetMap data",

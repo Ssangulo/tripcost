@@ -110,7 +110,41 @@ that board a ferry. Times come in two steps:
 
 **Planning a trip** (`src/route/plan.js`, D-047): the alternatives out and the alternatives back
 (D-035) are fetched and priced at once. Each is then traced, one request per second, and repriced.
-Places come from Kartverket (`src/route/geocode.js`, D-048).
+Places come from Kartverket in Norway and Photon (OpenStreetMap) abroad, inside the country list and
+box of `data/countries/europe.json` (`src/route/geocode.js`, `photon.js`, D-048, D-096, A-33).
+
+**Long trips: split and stitched** (`src/route/plan.js`, `osrm.js`, D-097). FOSSGIS Valhalla
+refuses a request whose straight-line distance is over 1,500 km. When From→To is over 1,400 km in
+a straight line:
+1. one FOSSGIS OSRM request gives up to 2 sketches of the route (OSRM has no toll flags, so a sketch
+   only places the cuts);
+2. a sketch of road length L is cut into n = ⌈L / 1,300 km⌉ pieces of about equal length. Each
+   cut is the vertex nearest its target (within 60 km) that lies in a driving step at least 2 km
+   long and at least 500 m from the step's ends, never on a ferry or a roundabout;
+3. each piece is one Valhalla `/route` (no alternatives), with the direction of travel as its
+   heading (± 45°) on both sides of each cut, so the joined route never turns round at a seam;
+4. `stitchTrips` appends the pieces' legs and sums their distance and time.
+Every km, minute and toll flag comes from Valhalla. Valhalla picks its own road between two cuts, so
+a joined route can be shorter than its sketch (Trondheim–Madrid route 2: 3,795 km against a
+3,936 km sketch; route 1 is within 0.03 % of OSRM). A sketch whose piece fails is dropped; two
+routes within 0.2 % in length and time count once; none left = "too far" (or the network error).
+The way back is split on its own. All requests, OSRM's included, share the one 1 request/s queue.
+
+**Norway test** (`geo.js` `norwayTest`, `data/countries/no-land-border.json`, built from Natural
+Earth 1:10m by `scripts/build-no-border.mjs`). A point is in Norway when it lies inside a box around
+mainland Norway and outside every "not Norway" ring: the land of Sweden, Finland and Russia, a box
+over the Baltic Sea and the Gulf of Bothnia, and Swedish waters south of Hvaler. Sea near the
+Norwegian coast counts as Norway. Used for two things:
+- *traces* (D-045/D-046) go only to the route's runs inside Norway (runs under 5 km apart joined,
+  at most 15,000 points each: FOSSGIS refuses over 16,000). A route wholly in Norway is traced as
+  before. A partial trace gives the gantry check but keeps the maneuver timing (A-19); a route that
+  never enters Norway sends no trace;
+- *tolls abroad* (D-098, A-25): Valhalla flags each maneuver on a toll road. A flagged maneuver
+  wholly in Norway never counts (Norwegian tolls stay NVDB's); one wholly outside counts; one that
+  crosses the border counts unless a Norwegian toll explains its flag (a matched passing or a
+  traced gantry inside it). Any count adds one item "Tolls outside Norway: not included", price
+  unknown, at the point where the first one leaves Norway; the toll sum carries the tag (D-053).
+Ferries abroad need no test: a ferry leg with no AutoPASS crossing is already "price unknown".
 
 **Toll passings** (`tolls.js`, tolerances D-041):
 - a station is a candidate where the route comes within 30 m of it; passes more than 300 m apart
