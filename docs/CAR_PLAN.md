@@ -1,7 +1,7 @@
 # Car picker and wear study: plan
 
 Planned 2026-12-05. Decisions: D-066 to D-081 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-07.
-Large phases (W4–W6) are their own Plan Mode sessions with agents (D-006). Update this file as phases finish.
+Each phase is one main session (D-092, which replaced D-006). Update this file as phases finish.
 
 ## Context
 Until now the calculator has known one car, the reference car (a 2006 VW Passat B6 Variant 1.9 TDI,

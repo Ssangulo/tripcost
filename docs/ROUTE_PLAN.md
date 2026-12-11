@@ -1,7 +1,7 @@
 # Route planner with automatic tolls & ferries: plan
 
 Planned 2026-12-04. Decisions: D-030 to D-036 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-06.
-Each phase below is its own Plan Mode session with agents (D-006). Update this file as phases finish.
+Each phase below is one main session (D-092, which replaced D-006). Update this file as phases finish.
 
 ## Context
 Phase 1 is live (static ES modules on GitHub Pages). Today tolls and ferries are amounts typed by

@@ -66,7 +66,7 @@ Treat that folder as read-only from this project; copy figures into `data/` with
   5. Optional: total cost per km, which adds ownership costs (insurance, depreciation, …).
 - **Format:** design it as a web page (HTML) first. Later, possibly a Play Store app. [D-004]
 - **GitHub repository:** all calculations and models must be reproducible and transparent. [D-005]
-- **How to work:** split large tasks, above all estimating wear per car model, into individual sessions in **Plan Mode** and spread them across agents. The goal is to avoid shortcuts and lazy estimates. [D-006]
+- **How to work:** one main session per task; Plan Mode only to start a phase, planned inline; subagents only for a broad read-only search or truly independent, sizeable file sets. Rigour comes from sources, tests and Daniel's checks. [D-092]
 - **Labour:** workshop hourly rate by default; a DIY switch sets labour to 0, and a slider + number field allows any rate. The wear table keeps parts and labour hours separate. [D-007]
 - **Result:** marginal cost (what the trip adds) is the headline; cost including ownership is shown beside it, never mixed. [D-008]
 - **Languages:** English, Norwegian (bokmål) and Spanish from day one. [D-009]

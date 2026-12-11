@@ -63,7 +63,7 @@ Format of an entry:
 
 ### D-006 Large tasks split into Plan Mode sessions with agents
 - Date: 2026-12-04
-- Status: confirmed
+- Status: superseded-by D-092
 - Confirmed: written by Daniel in the original CLAUDE.md
 - Decision: big tasks, above all the per-model wear estimate, are split into individual Plan Mode
   sessions spread across agents.
@@ -943,3 +943,21 @@ Format of an entry:
   tyre size. Other countries' registers are not open in the same way, so the EU list stays the
   general route.
 - Note: D-090's "No plate lookups" is about workshop price quotes for labour, not this.
+
+### D-092 Work in one main session; subagents only by exception
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel approved the plan "Leaner workflow for tripcost, using ideas from icm-architect"
+  in chat, 2026-12-11, which stated that approving it supersedes D-006. He asked for it because
+  the workflow kept hitting the usage limit: "I still want to be ambitious and do things
+  properly... but at the same time optimising the resources."
+- Decision: supersedes D-006. Each task is one main session. Plan Mode is used only to start a
+  phase, and the planning is done inline, without Explore/Plan agents. Subagents are the
+  exception: (a) a broad read-only search where only the conclusion matters, or (b) truly
+  independent, sizeable sets of files. Sessions read the root `CLAUDE.md`, then only the files its
+  routing table names for the task (ideas from icm-architect: small router entry file, folder
+  contracts as nested `CLAUDE.md`, "Do NOT load" lists, finished plans archived).
+- Why: every agent starts cold and reads the same context again, so parallel agents multiplied
+  token use without making the estimates better. D-006's goal (no shortcuts, no lazy estimates)
+  is kept by what actually guards it: every number sourced (D-078/D-079), `node --test`, and
+  Daniel's checks.
