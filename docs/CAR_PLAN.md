@@ -255,7 +255,9 @@ proxy.
 
 **Before going live (Daniel):**
 1. Order an API key on vegvesen.no with BankID (free for private persons). Done.
-2. Email api-kjoretoy@vegvesen.no. Ask whether a free, public, non-commercial site may let users
+2. Write to Vegvesen through the "API kjøretøy" contact form
+   (https://dinsak.vegvesen.no/csm?id=pb_sc_cat_item&sys_id=8e71895887fd8b1041b4dd773cbb357b; checked
+   2026-12-11: neither the API pages nor the API portal list an email address). Ask whether a free, public, non-commercial site may let users
    look up a plate through our proxy, showing the result without storing or republishing it.
    Ask for the daily quota too. Vegvesen says data fetched by automated lookups "cannot be freely
    redistributed", so this needs a written yes.
