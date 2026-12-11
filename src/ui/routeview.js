@@ -238,6 +238,8 @@ export function ferryName(c) {
  * Item = { kind, name, time, price, counted, tags, note, lonlat, alongM }.
  * - toll: hour-rule passings are kept (price 0, counted false, note 'hour-rule');
  * - ferry: free -> note 'free'; unknown price -> null, counted false, tag 'unknown' (never 0);
+ * - toll-abroad: one line when the route passes tolls outside Norway (D-098): price null, counted
+ *   false, tag 'unknown'; no map marker (it stands for every foreign toll on the way);
  * - warning: one per gantry with status 'unmatched'; never a price.
  * `departure` (Date) gives ferries and warnings their time; without it their time is null.
  */
@@ -261,6 +263,10 @@ export function items(alt, { departure = null } = {}) {
       lonlat: p.record ? [p.record.lon, p.record.lat] : null,
       alongM: p.alongM,
     });
+  }
+  if (pr.tollsAbroad) {
+    const { alongM } = pr.tollsAbroad;
+    list.push({ kind: 'toll-abroad', name: null, time: at(alongM), price: null, counted: false, tags: ['unknown'], note: null, lonlat: null, alongM });
   }
   pr.ferriesResult.crossings.forEach((c, i) => {
     const leg = route.ferries?.[i];
@@ -286,8 +292,8 @@ export function items(alt, { departure = null } = {}) {
 /** Tags of a card's Tolls / Ferries sums: 'unknown' when an item was left out of that sum (D-053). */
 export function sumTags(alt) {
   const its = items(alt);
-  const unknown = (kind) => (its.some((x) => x.kind === kind && x.price == null) ? ['unknown'] : []);
-  return { tolls: unknown('toll'), ferries: unknown('ferry') };
+  const unknown = (...kinds) => (its.some((x) => kinds.includes(x.kind) && x.price == null) ? ['unknown'] : []);
+  return { tolls: unknown('toll', 'toll-abroad'), ferries: unknown('ferry') };
 }
 
 // ---------------------------------------------------------------- cards

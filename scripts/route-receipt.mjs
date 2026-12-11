@@ -3,11 +3,14 @@
 //   node scripts/route-receipt.mjs trondheim-oslo [--alt=0] [--at=2026-12-11T16:00] [--fuel=diesel] [--tag] [--discount=none] [--trace]
 // --at is Oslo local time. --trace applies the recorded Valhalla trace (trace.json): per-edge timing
 // (D-045) and the toll-gantry check (D-046), as the live page does once a trace arrives.
-import { readFileSync, readdirSync } from 'node:fs';
+// Long routes (E4) live in tests/fixtures/long-routes/ and are found there by id; their trace covers
+// only the part inside Norway, and tolls outside Norway are one "price unknown" line (D-098).
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { norwayTest } from '../src/model/route/geo.js';
 import { fromValhalla } from '../src/model/route/normalize.js';
 import { priceRoute } from '../src/model/route/index.js';
 import { parseTrace, applyTrace } from '../src/model/route/trace.js';
-import { loadTraced } from '../tests/helpers/trace-fixture.js';
+import { loadTraced, tripsOfFixture } from '../tests/helpers/trace-fixture.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -17,7 +20,7 @@ const args = Object.fromEntries(process.argv.slice(3).map((a) => {
 }));
 const id = process.argv[2];
 if (!id) {
-  console.log(`usage: node scripts/route-receipt.mjs <id> [options]\nids: ${readdirSync(new URL('tests/fixtures/routes/', root)).filter((f) => !f.includes('.')).join(', ')}`);
+  console.log(`usage: node scripts/route-receipt.mjs <id> [options]\nids: ${['routes', 'long-routes'].flatMap((d) => readdirSync(new URL(`tests/fixtures/${d}/`, root)).filter((f) => !f.includes('.'))).join(', ')}`);
   process.exit(2);
 }
 
@@ -33,13 +36,14 @@ function osloTime(s) {
 const fmtTime = (d) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
 const kr = (x) => (x == null ? 'unknown' : `${x.toFixed(2)} kr`);
 
-const v = read(`tests/fixtures/routes/${id}/valhalla.json`);
-const trips = [v.trip, ...(v.alternates || []).map((a) => a.trip)];
+const long = !existsSync(new URL(`tests/fixtures/routes/${id}/`, root));
+const v = read(`tests/fixtures/${long ? 'long-routes' : 'routes'}/${id}/valhalla.json`);
+const trips = tripsOfFixture(v);
 const trip = trips[Number(args.alt || 0)];
 let route = fromValhalla(trip);
 if (args.trace) {
-  const { traceLegs } = loadTraced(id)[Number(args.alt || 0)];
-  route = applyTrace(route, parseTrace(traceLegs, trip));
+  const { traceLegs, pieces } = loadTraced(id, { long })[Number(args.alt || 0)];
+  route = applyTrace(route, parseTrace(traceLegs, trip, pieces));
 }
 const departure = osloTime(args.at || '2026-12-08T11:00');
 const car = read('data/cars/passat_b6_bkc.json');
@@ -48,6 +52,7 @@ const data = {
   stations: read('data/tolls/stations.json').stations,
   tables: projects,
   crossings: [...read('data/ferries/crossings.json').crossings, ...read('data/ferries/manual.json').crossings],
+  inNorway: norwayTest(read('data/countries/no-land-border.json')),
 };
 const r = priceRoute(route, data, {
   departure, fuel: args.fuel || car.fuel, tag: !!args.tag, ferryDiscount: args.discount || 'none', lengthM: car.lengthM.value,
@@ -59,7 +64,8 @@ for (const p of r.tollsResult.passings) {
   const what = p.charged === false ? `0 (${p.reason})` : kr(p.price);
   console.log(`  ${fmtTime(p.time)}  ${String(p.name ?? p.stationId).padEnd(42).slice(0, 42)} ${what.padStart(18)}  ${p.basis}${p.rush ? ', rush' : ''}${p.flags.length ? `  [${p.flags.join(', ')}]` : ''}`);
 }
-console.log(`  total ${kr(r.tolls)}`);
+if (r.tollsAbroad) console.log(`  Tolls outside Norway: not included (price unknown; ${r.tollsAbroad.count} toll maneuver(s), first at km ${(r.tollsAbroad.alongM / 1000).toFixed(1)})`);
+console.log(`  total ${kr(r.tolls)}${r.tollsAbroad ? ' + tolls outside Norway (unknown)' : ''}`);
 console.log('\nFerries');
 for (const c of r.ferriesResult.crossings) {
   console.log(`  ${String(c.name ?? c.legName).padEnd(50).slice(0, 50)} ${kr(c.price).padStart(12)}  ${c.basis}${c.tollIncluded ? ', toll included' : ''}${c.flags.length ? `  [${c.flags.join(', ')}]` : ''}`);

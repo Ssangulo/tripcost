@@ -9,9 +9,24 @@
 // rejects. `signal` cancels everything still pending.
 //
 // Changing departure, fuel, tag or ferry discount does not need the network: reprice().
-import { fromValhalla } from '../model/route/normalize.js';
-import { parseTrace, applyTrace } from '../model/route/trace.js';
+//
+// Long trips (E4, D-097): when From→To is over LONG_ROUTE_M in a straight line, one OSRM request gives
+// up to 2 sketches; each is cut (osrm.js cutSketch) into pieces that Valhalla routes one by one
+// (`alternates: 0`, a heading on both sides of each cut) and the pieces are joined (stitchTrips). A
+// sketch whose piece fails is dropped; when every sketch fails the trip fails ('too-far', or the
+// network error that stopped it). The way back is split on its own. `onProgress({ dir, done, total })`
+// counts these requests so the page can say "Planning a long route… 3/7".
+//
+// Traces (E4): only the route's runs inside Norway are traced (trace.js tracePieces), so long traces
+// stay under the server's point limit and foreign gantries never become D-046 warnings. A route that
+// never enters Norway sends no trace and is 'ok' with no gantries.
+import { fromValhalla, stitchTrips } from '../model/route/normalize.js';
+import { parseTrace, applyTrace, tracePieces } from '../model/route/trace.js';
 import { priceRoute } from '../model/route/index.js';
+import { haversineM } from '../model/route/geo.js';
+import { LONG_ROUTE_M, cutSketch } from './osrm.js';
+import { RouteError } from './http.js';
+import { routeKey } from './valhalla.js';
 
 /**
  * @typedef {{ lon: number, lat: number, label?: string }} Place
@@ -51,15 +66,75 @@ function traceOrder(plan) {
   return order;
 }
 
+/** Two trips this close in length and time are the same route found twice (two sketches, one road). */
+const SAME_TRIP_REL = 0.002;
+const sameTrip = (a, b) => ['length', 'time'].every((k) => Math.abs(a.summary[k] - b.summary[k]) <= SAME_TRIP_REL * Math.max(a.summary[k], b.summary[k]));
+/** Errors that say the network stopped a long trip, rather than the route: shown as they are. */
+const NETWORK = new Set(['offline', 'timeout', 'rate-limited', 'unavailable']);
+
+/**
+ * { key, trips } for one direction: Valhalla's own alternatives, or for a long trip the stitched
+ * pieces of each OSRM sketch (see the file header).
+ */
+export async function fetchRoutes(from, to, { valhalla, osrm, alternates, signal, onProgress = () => {} }) {
+  const straight = haversineM([from.lon, from.lat], [to.lon, to.lat]);
+  if (!osrm || straight <= LONG_ROUTE_M) return valhalla.routes(from, to, { alternates, signal });
+  let done = 0;
+  let total = 1;
+  onProgress({ done, total });
+  const sketches = await osrm.sketches(from, to, { signal });
+  done = 1;
+  let lastErr = null;
+  const cutsOf = sketches.map((sk) => {
+    try {
+      return cutSketch(sk);
+    } catch (err) {
+      lastErr = err;
+      return null;
+    }
+  }).filter(Boolean);
+  total = 1 + cutsOf.reduce((n, cuts) => n + cuts.length + 1, 0);
+  onProgress({ done, total });
+  const trips = [];
+  for (const cuts of cutsOf) {
+    const points = [from, ...cuts.map(({ lon, lat, heading }) => ({ lon, lat, heading })), to];
+    const pieces = [];
+    for (let k = 0; k < points.length - 1; k++) {
+      if (pieces.length === k) {
+        try {
+          pieces.push((await valhalla.routes(points[k], points[k + 1], { alternates: 0, signal })).trips[0]);
+        } catch (err) {
+          if (isAbort(err)) throw err;
+          lastErr = err;
+        }
+      }
+      done++;
+      onProgress({ done, total });
+    }
+    if (pieces.length !== points.length - 1) continue;
+    const trip = stitchTrips(pieces);
+    if (!trips.some((t) => sameTrip(t, trip))) trips.push(trip);
+  }
+  if (!trips.length) {
+    if (lastErr && NETWORK.has(lastErr.code)) throw lastErr;
+    throw new RouteError('too-far', lastErr?.message || 'No piece of the long route could be routed');
+  }
+  return { key: `long:${routeKey(from, to, { alternates })}`, trips };
+}
+
 const snapshot = (plan) => ({ ...plan, out: plan.out.map((a) => ({ ...a })), back: plan.back.map((a) => ({ ...a })) });
 const isAbort = (err) => err?.code === 'aborted' || err?.name === 'AbortError';
 
 /**
- * planTrip({ from, to, withReturn, valhalla, data, priceOpts, onUpdate, signal, alternates }) -> Promise<Plan>
- * valhalla = createValhalla(...) (src/route/valhalla.js); data = loadRouteData(...) (src/route/data.js).
+ * planTrip({ from, to, withReturn, valhalla, osrm, data, priceOpts, onUpdate, onProgress, signal, alternates }) -> Promise<Plan>
+ * valhalla = createValhalla(...) (src/route/valhalla.js); osrm = createOsrm(...) (src/route/osrm.js;
+ * without it a long trip fails 'too-far' as before); data = loadRouteData(...) (src/route/data.js).
  * onUpdate(plan) is called after every step with a fresh snapshot (safe to keep or diff).
+ * onProgress({ dir, done, total }) is called only on long trips (see the file header).
  */
-export async function planTrip({ from, to, withReturn = true, valhalla, data, priceOpts, onUpdate = () => {}, signal, alternates = 2 }) {
+export async function planTrip({
+  from, to, withReturn = true, valhalla, osrm = null, data, priceOpts, onUpdate = () => {}, onProgress = () => {}, signal, alternates = 2,
+}) {
   const plan = { from, to, out: [], back: [], returnDepartureAssumed: false, done: false };
   let backDate = null;
   const emit = () => onUpdate(snapshot(plan));
@@ -71,14 +146,15 @@ export async function planTrip({ from, to, withReturn = true, valhalla, data, pr
   };
 
   // 1. The way out. A failure here is the caller's error state.
-  plan.out = makeAlts('out', await valhalla.routes(from, to, { alternates, signal }));
+  const fetchOpts = (dir) => ({ valhalla, osrm, alternates, signal, onProgress: (p) => onProgress({ dir, ...p }) });
+  plan.out = makeAlts('out', await fetchRoutes(from, to, fetchOpts('out')));
   priceAll();
   emit();
 
   // 2. The way back, as its own route (D-035).
   if (withReturn) {
     try {
-      plan.back = makeAlts('back', await valhalla.routes(to, from, { alternates, signal }));
+      plan.back = makeAlts('back', await fetchRoutes(to, from, fetchOpts('back')));
       priceAll();
     } catch (err) {
       if (isAbort(err)) throw err;
@@ -90,8 +166,11 @@ export async function planTrip({ from, to, withReturn = true, valhalla, data, pr
   // 3. Traces, one alternative at a time, repricing each as it lands.
   for (const alt of traceOrder(plan)) {
     try {
-      const legs = await valhalla.trace(alt.trip, { signal, key: `${alt.routeKey}#${alt.tripIdx}` });
-      const parsed = parseTrace(legs, alt.trip);
+      const pieces = tracePieces(alt.route, alt.trip, { inNorway: data.inNorway });
+      const answers = pieces.length
+        ? await valhalla.trace(alt.trip, { signal, key: `${alt.routeKey}#${alt.tripIdx}`, shapes: pieces.map((p) => p.shape) })
+        : [];
+      const parsed = parseTrace(answers, alt.trip, pieces);
       const route = applyTrace(alt.route, parsed);
       alt.route = route;
       alt.timing = route.timing;

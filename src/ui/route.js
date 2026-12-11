@@ -14,6 +14,7 @@ import { segmented } from './controls.js';
 import { createGeocoder, createAutocomplete } from '../route/geocode.js';
 import { photonLang } from '../route/photon.js';
 import { createValhalla } from '../route/valhalla.js';
+import { createOsrm } from '../route/osrm.js';
 import { createQueue } from '../route/http.js';
 import { loadRouteDataOnce } from '../route/data.js';
 import { planTrip, reprice } from '../route/plan.js';
@@ -81,7 +82,10 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
     lang: () => photonLang(document.documentElement.lang),
     bias: () => mapApi?.center?.() ?? null,
   });
-  const valhalla = createValhalla({ queue: createQueue() });
+  // One polite queue for both FOSSGIS servers (D-030): Valhalla, and OSRM's sketch of long trips (D-097).
+  const queue = createQueue();
+  const valhalla = createValhalla({ queue });
+  const osrm = createOsrm({ queue });
 
   let storedAgreement = load(STORE.agreement);
   const s = {
@@ -461,6 +465,7 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
 
   function cancelPlan() {
     s.planId++;
+    s.progress = null;
     s.ctl?.abort();
     s.ctl = null;
     s.loading = false;
@@ -490,9 +495,10 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
     const startOpts = currentOpts(null);
     try {
       await planTrip({
-        from: s.from, to: s.to, withReturn: s.roundTrip, valhalla, data, priceOpts: startOpts,
+        from: s.from, to: s.to, withReturn: s.roundTrip, valhalla, osrm, data, priceOpts: startOpts,
         signal: ctl.signal, alternates: 2,
-        onUpdate: (snap) => { if (id === s.planId) accept(snap); },
+        onUpdate: (snap) => { if (id === s.planId) { s.progress = null; accept(snap); } },
+        onProgress: (p) => { if (id === s.planId) { s.progress = p; paintStatus(); } },
       });
       if (id !== s.planId) return;
       s.loading = false;
@@ -715,11 +721,19 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
     }
 
     const alts = s.plan?.[s.dir] ?? [];
-    const sel = alts[s.sel[s.dir]];
-    status.textContent = s.loading && !alts.length ? t('route.status.finding')
-      : sel && sel.gantryCheck === 'pending' ? t('route.status.refining') : '';
+    paintStatus();
     cards.hidden = !alts.length;
     paintCards();
+  }
+
+  /** The status line: a long trip's progress (D-097), finding, refining, or nothing. */
+  function paintStatus() {
+    const alts = s.plan?.[s.dir] ?? [];
+    const sel = alts[s.sel[s.dir]];
+    const p = s.loading ? s.progress : null;
+    status.textContent = p ? t('route.status.long', { done: p.done, total: p.total })
+      : s.loading && !alts.length ? t('route.status.finding')
+      : sel && sel.gantryCheck === 'pending' ? t('route.status.refining') : '';
   }
 
   function paintRetHint() {
@@ -783,7 +797,7 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
             // DOM order = reading order (time, name, tags, note, price); CSS places the price.
             li.append(
               h('span', { class: 'rc-time' }, it.time ? clock(it.time) : ''),
-              h('span', { class: 'rc-iname' }, it.kind === 'warning' ? t('route.item.unidentified') : it.name ?? ''),
+              h('span', { class: 'rc-iname' }, it.kind === 'warning' ? t('route.item.unidentified') : it.kind === 'toll-abroad' ? t('route.item.abroad') : it.name ?? ''),
               ...tagSpans(it.tags),
             );
             if (it.note) li.append(h('span', { class: 'rc-note' }, t(`route.note.${it.note}`)));

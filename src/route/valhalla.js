@@ -4,8 +4,14 @@
 //
 //   createValhalla({ queue, baseUrl, cacheSize }) -> {
 //     routes(from, to, { alternates = 2, signal }) -> Promise<{ key, trips }>
-//     trace(trip, { signal, key }) -> Promise<[legTraceResponse]>   one /trace_attributes call per leg
+//     trace(trip, { signal, key, shapes }) -> Promise<[traceResponse]>   one /trace_attributes call per
+//       leg, or per encoded polyline in `shapes` (E4: the pieces of the route inside Norway, trace.js
+//       tracePieces); `shapes: []` sends nothing and answers []
 //   }
+//
+// E4 (D-097): a place may carry `heading` (degrees, direction of travel). Valhalla then snaps it only to
+// an edge running that way (± HEADING_TOLERANCE_DEG): the cut points of a long route use it on both
+// sides of a cut, so the joined route never turns round at a seam. The heading is in the cache key.
 //
 // Decisions:
 // - Request bodies are fixed here (D-044). The browser cannot set a User-Agent, so every body carries
@@ -29,6 +35,9 @@ import { RouteError } from './http.js';
 export const ROUTE_TIMEOUT_MS = 20000;
 export const TRACE_TIMEOUT_MS = 15000;
 export const CLIENT_ID = 'tripcost';
+export const HEADING_TOLERANCE_DEG = 45;
+/** FOSSGIS refuses a /trace_attributes shape over 16,000 points (error 153); trace.js keeps below this. */
+export const MAX_TRACE_POINTS = 15000;
 export const TRACE_ATTRIBUTES = [
   'edge.use',
   'edge.toll',
@@ -51,22 +60,34 @@ export function roundPoint(p) {
   return { lat, lon };
 }
 
-/** Cache key of a route request (rounded points + costing + alternates). */
+/** Whole-degree heading of a place, or null when it has none (E4). */
+const headingOf = (p) => (Number.isFinite(p?.heading) ? ((Math.round(p.heading) % 360) + 360) % 360 : null);
+
+/** A /route location: the rounded point, plus heading and tolerance when the place has a heading. */
+function location(p) {
+  const h = headingOf(p);
+  return h == null ? roundPoint(p) : { ...roundPoint(p), heading: h, heading_tolerance: HEADING_TOLERANCE_DEG };
+}
+
+/** Cache key of a route request (rounded points + headings + costing + alternates). */
 export function routeKey(from, to, { alternates = 2, costing = 'auto' } = {}) {
-  const a = roundPoint(from);
-  const b = roundPoint(to);
-  return `${a.lat.toFixed(5)},${a.lon.toFixed(5)};${b.lat.toFixed(5)},${b.lon.toFixed(5)}|${costing}|alt${alternates}`;
+  const part = (p) => {
+    const r = roundPoint(p);
+    const h = headingOf(p);
+    return `${r.lat.toFixed(5)},${r.lon.toFixed(5)}${h == null ? '' : `@${h}`}`;
+  };
+  return `${part(from)};${part(to)}|${costing}|alt${alternates}`;
 }
 
 /** /route request body (D-044). */
 export function routeBody(from, to, { alternates = 2 } = {}) {
-  return { locations: [roundPoint(from), roundPoint(to)], costing: 'auto', alternates, units: 'kilometers', id: CLIENT_ID };
+  return { locations: [location(from), location(to)], costing: 'auto', alternates, units: 'kilometers', id: CLIENT_ID };
 }
 
-/** /trace_attributes request body for one leg (D-045). */
+/** /trace_attributes request body for one leg, or one encoded shape (D-045). */
 export function traceBody(leg) {
   return {
-    encoded_polyline: leg.shape,
+    encoded_polyline: typeof leg === 'string' ? leg : leg.shape,
     shape_match: 'edge_walk',
     costing: 'auto',
     id: CLIENT_ID,
@@ -188,8 +209,10 @@ export function createValhalla({ queue, baseUrl = 'https://valhalla1.openstreetm
     );
   }
 
-  async function trace(trip, { signal, key } = {}) {
+  async function trace(trip, { signal, key, shapes } = {}) {
     if (!trip || !Array.isArray(trip.legs)) throw new TypeError('trace: trip with legs required');
+    const bodies = (shapes ?? trip.legs.map((l) => l.shape)).map(traceBody);
+    if (bodies.length === 0) return [];
     const cacheKey = key ?? tripKeys.get(trip);
     if (cacheKey != null) {
       const hit = traceCache.get(cacheKey);
@@ -204,8 +227,8 @@ export function createValhalla({ queue, baseUrl = 'https://valhalla1.openstreetm
       sig?.addEventListener('abort', stop, { once: true });
       try {
         const legs = await Promise.all(
-          trip.legs.map((leg) =>
-            post('/trace_attributes', traceBody(leg), ctl.signal, TRACE_TIMEOUT_MS, false).catch((err) => {
+          bodies.map((body) =>
+            post('/trace_attributes', body, ctl.signal, TRACE_TIMEOUT_MS, false).catch((err) => {
               stop();
               throw err;
             }),

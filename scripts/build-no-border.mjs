@@ -1,6 +1,6 @@
 // Builds data/countries/no-land-border.json: the land of Norway's neighbours (Sweden, Finland,
-// Russia) inside a box around mainland Norway, plus one box over the Baltic Sea and the Gulf of
-// Bothnia. src/model/route/geo.js `inNorway(p)` = inside the box and outside all of these (phase E4,
+// Russia) inside a box around mainland Norway, plus two sea polygons: one box over the Baltic Sea
+// and the Gulf of Bothnia, and Swedish waters of the Skagerrak and Kattegat. src/model/route/geo.js `inNorway(p)` = inside the box and outside all of these (phase E4,
 // D-097). Sea near the Norwegian coast therefore counts as Norway, so coastal roads and fjord ferries
 // stay Norwegian whatever the coastline's resolution.
 //
@@ -10,8 +10,8 @@
 //
 // Steps: clip each neighbour polygon to the box (Sutherland–Hodgman), simplify (Douglas–Peucker,
 // SIMPLIFY_DEG), drop rings smaller than MIN_RING_KM2 and rings wholly inside the Baltic box, round
-// to 4 decimals (~10 m). Checks: no Norwegian mainland vertex falls in the result, and every mainland
-// vertex lies inside the box.
+// to 4 decimals (~10 m). Checks: every Norwegian mainland vertex lies inside the box and outside the sea
+// polygons; how many land just inside a neighbour after simplification is reported.
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +25,12 @@ const NE_URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/m
 export const BOX = [3, 57.9, 31.5, 71.5];
 /** The Baltic Sea, the Gulf of Bothnia and the Gulf of Finland side of the box: no Norway there. */
 export const BALTIC = [16, 57.9, 31.5, 66];
+/**
+ * Swedish waters of the Skagerrak and Kattegat, south of Hvaler and the Iddefjord: without it a
+ * Swedish bridge over the sea (the Uddevalla bridge, Tjörn) would count as Norway. Its east side runs
+ * over Swedish land, which the Sweden ring already covers. Checked: no Norwegian vertex inside.
+ */
+export const SWEDISH_WEST_COAST = [[10.9, 57.9], [10.9, 58.96], [11.12, 58.985], [11.3, 58.9], [12.0, 58.4], [12.0, 57.9], [10.9, 57.9]];
 const NEIGHBOURS = ['SWE', 'FIN', 'RUS'];
 const SIMPLIFY_DEG = 0.002;
 const MIN_RING_KM2 = 0.5;
@@ -131,12 +137,14 @@ async function main() {
     }
   }
   const baltic = [[BALTIC[0], BALTIC[1]], [BALTIC[2], BALTIC[1]], [BALTIC[2], BALTIC[3]], [BALTIC[0], BALTIC[3]], [BALTIC[0], BALTIC[1]]];
-  const notNorway = { value: [...polygons.map((p) => ({ country: p.country, ring: p.ring })), { country: 'sea', ring: baltic }] };
+  const notNorway = { value: [...polygons.map((p) => ({ country: p.country, ring: p.ring })), { country: 'sea', ring: baltic }, { country: 'sea', ring: SWEDISH_WEST_COAST }] };
+  const seaOnly = norwayTest({ box: { value: BOX }, notNorway: { value: notNorway.value.filter((r) => r.country === 'sea') } });
   const inNorway = norwayTest({ box: { value: BOX }, notNorway });
 
   // Checks on Norway's own mainland outline (50–72°N, east of 0°: not Svalbard, Jan Mayen or Bouvet).
   const nor = byCode('NOR');
   let bad = 0;
+  let inSea = 0;
   let outside = 0;
   let n = 0;
   for (const poly of nor.geometry.coordinates) {
@@ -144,6 +152,7 @@ async function main() {
       if (y > 72 || y < 50 || x < 0) continue;
       n++;
       if (!insideBox([x, y], BOX)) outside++;
+      else if (!seaOnly([x, y])) inSea++;
       // Border vertices are shared, so a few land just inside a neighbour after simplification:
       // reported, not fatal. tests/route-geo.test.js checks named places on both sides.
       else if (!inNorway([x, y])) bad++;
@@ -151,9 +160,10 @@ async function main() {
   }
   console.log(`Norway mainland vertices: ${n}, outside the box: ${outside}, inside a neighbour ring: ${bad}`);
   if (outside > 0) throw new Error('the box cuts mainland Norway');
+  if (inSea > 0) throw new Error(`${inSea} Norwegian vertices inside a sea polygon`);
 
   const out = {
-    _comment: 'Where Norway is not, inside a box around mainland Norway: the land of Sweden, Finland and Russia (Natural Earth 1:10m, clipped to the box, simplified) and one box over the Baltic Sea and the Gulf of Bothnia. inNorway(p) in src/model/route/geo.js = inside `box` and outside every ring of `notNorway` (D-097). Sea near the Norwegian coast counts as Norway. Built by scripts/build-no-border.mjs; do not edit by hand.',
+    _comment: 'Where Norway is not, inside a box around mainland Norway: the land of Sweden, Finland and Russia (Natural Earth 1:10m, clipped to the box, simplified), one box over the Baltic Sea and the Gulf of Bothnia, and Swedish waters south of Hvaler. inNorway(p) in src/model/route/geo.js = inside `box` and outside every ring of `notNorway` (D-097). Sea near the Norwegian coast counts as Norway. Built by scripts/build-no-border.mjs; do not edit by hand.',
     id: 'no-land-border',
     box: {
       value: BOX,
@@ -163,12 +173,12 @@ async function main() {
     notNorway: {
       value: notNorway.value,
       unit: 'outer rings of [lon, lat], WGS84, 4 decimals',
-      source: { kind: 'published', ref: 'natural-earth', text: `Natural Earth 1:10m Admin 0 – Countries (${NEIGHBOURS.join(', ')}), clipped to the box, simplified to ${SIMPLIFY_DEG}°, rings under ${MIN_RING_KM2} km² dropped; plus the box ${JSON.stringify(BALTIC)} over the Baltic Sea and the Gulf of Bothnia, where no part of Norway lies (checked against Natural Earth).`, date: '2026-12-11' },
+      source: { kind: 'published', ref: 'natural-earth', text: `Natural Earth 1:10m Admin 0 – Countries (${NEIGHBOURS.join(', ')}), clipped to the box, simplified to ${SIMPLIFY_DEG}°, rings under ${MIN_RING_KM2} km² dropped; plus two sea polygons where no part of Norway lies (checked against Natural Earth): the box ${JSON.stringify(BALTIC)} over the Baltic Sea and the Gulf of Bothnia, and Swedish waters of the Skagerrak and Kattegat south of Hvaler.`, date: '2026-12-11' },
     },
   };
   const json = JSON.stringify(out, null, 1).replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g, '[$1,$2]');
   await writeFile(OUT, json + '\n');
-  console.log(`wrote ${OUT}: ${polygons.length} rings + sea box, ${polygons.reduce((s, p) => s + p.ring.length, 0)} vertices, ${(json.length / 1024).toFixed(0)} kB`);
+  console.log(`wrote ${OUT}: ${polygons.length} rings + 2 sea polygons, ${polygons.reduce((s, p) => s + p.ring.length, 0)} vertices, ${(json.length / 1024).toFixed(0)} kB`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main();

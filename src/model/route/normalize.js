@@ -7,6 +7,8 @@
 //   cumS:   [0, …]            cumulative seconds at each vertex (a maneuver's time is spread over its
 //                             vertices in proportion to length, assumption A-19)
 //   ferries: [{ fromIdx, toIdx, name, start: [lon, lat], end: [lon, lat] }]
+//   tollSpans: [{ fromIdx, toIdx }]   maneuvers the router flags `toll` (E4: tolls abroad, D-098);
+//                                     absent on routers that give no such flag
 //   lengthM, durationS, source: 'valhalla' | 'vegvesen-v2'
 // }
 import { decodePolyline, cumulativeM, utm33ToWgs84 } from './geo.js';
@@ -49,6 +51,7 @@ export function fromValhalla(trip) {
   }
   for (let i = last + 1; i < coords.length; i++) cumS[i] = cumS[last];
 
+  const tollSpans = spans.filter(([, , , m]) => m.toll === true && m.type !== 28).map(([from, to]) => ({ fromIdx: from, toIdx: to }));
   const ferries = spans
     .filter(([, , , m]) => m.type === 28)
     .map(([from, to, , m]) => ({
@@ -64,10 +67,41 @@ export function fromValhalla(trip) {
     cumM,
     cumS,
     ferries,
+    tollSpans,
     lengthM: cumM[cumM.length - 1],
     durationS: cumS[cumS.length - 1],
     source: 'valhalla',
   };
+}
+
+/**
+ * Joins the Valhalla trips of a long route's pieces (E4, D-097: an OSRM sketch cut into pieces, each
+ * routed by Valhalla) into ONE ordinary trip, so everything downstream reads it like any other.
+ * Each piece starts at the point where the previous one ended (the same cut point, with the same
+ * heading), so its legs are simply appended: fromValhalla already joins legs (dropping each later
+ * leg's first, duplicate vertex), which shifts every maneuver's shape indices. Summary: sums of
+ * time, length and cost; has_toll / has_ferry / has_highway OR'd; the box spans all pieces.
+ */
+export function stitchTrips(trips) {
+  if (!Array.isArray(trips) || trips.length === 0) throw new TypeError('stitchTrips: at least one trip');
+  if (trips.length === 1) return trips[0];
+  const sums = ['time', 'length', 'cost'];
+  const ors = ['has_toll', 'has_ferry', 'has_highway', 'has_time_restrictions'];
+  const summary = {};
+  for (const k of sums) {
+    if (trips.every((t) => Number.isFinite(t.summary?.[k]))) summary[k] = trips.reduce((s, t) => s + t.summary[k], 0);
+  }
+  for (const k of ors) {
+    if (trips.some((t) => t.summary && k in t.summary)) summary[k] = trips.some((t) => t.summary?.[k] === true);
+  }
+  const box = ['min_lat', 'min_lon', 'max_lat', 'max_lon'];
+  if (trips.every((t) => box.every((k) => Number.isFinite(t.summary?.[k])))) {
+    summary.min_lat = Math.min(...trips.map((t) => t.summary.min_lat));
+    summary.min_lon = Math.min(...trips.map((t) => t.summary.min_lon));
+    summary.max_lat = Math.max(...trips.map((t) => t.summary.max_lat));
+    summary.max_lon = Math.max(...trips.map((t) => t.summary.max_lon));
+  }
+  return { legs: trips.flatMap((t) => t.legs), summary, pieces: trips.length };
 }
 
 /**

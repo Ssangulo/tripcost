@@ -16,8 +16,9 @@
 //   does not leave a timer running).
 // - Error codes (RouteError.code): fetch rejection -> 'offline'; our timeout -> 'timeout'; caller
 //   abort -> 'aborted'; HTTP 429 -> 'rate-limited'; 5xx -> 'unavailable'; Valhalla `error_code` 442 ->
-//   'no-route', 171 -> 'bad-location', 154 -> 'too-far'; any other 4xx -> 'bad-response'; a body that is
-//   not JSON -> 'bad-response'.
+//   'no-route', 171 -> 'bad-location', 154 -> 'too-far'; OSRM `code` (E4, osrm.js) 'NoRoute' ->
+//   'no-route', 'NoSegment' -> 'bad-location'; any other 4xx -> 'bad-response'; a body that is not
+//   JSON -> 'bad-response'.
 // - Retry: at most ONE, only when the caller asks for it (`retry: true`; valhalla.js does so for /route
 //   only, never for /trace_attributes), only after 'offline' or 'unavailable', after RETRY_DELAY_MS.
 //   The retry queues again like a new request, so the gap still holds. 429 is never retried.
@@ -30,6 +31,9 @@ export const ROUTE_ERROR_CODES = ['offline', 'timeout', 'aborted', 'rate-limited
 
 /** Valhalla `error_code` -> RouteError code. */
 export const VALHALLA_CODES = { 442: 'no-route', 171: 'bad-location', 154: 'too-far' };
+
+/** OSRM `code` -> RouteError code (E4: the long-route sketch, osrm.js). */
+export const OSRM_CODES = { NoRoute: 'no-route', NoSegment: 'bad-location' };
 
 /** Errors that may be retried once (D-044). */
 const RETRYABLE = new Set(['offline', 'unavailable']);
@@ -71,8 +75,8 @@ export function httpError(status, text) {
     // not JSON: falls through to bad-response
   }
   const valhallaCode = body && Number.isFinite(body.error_code) ? body.error_code : undefined;
-  const code = VALHALLA_CODES[valhallaCode] || 'bad-response';
-  const msg = (body && body.error) || `HTTP ${status}`;
+  const code = VALHALLA_CODES[valhallaCode] || (body && typeof body.code === 'string' && Object.hasOwn(OSRM_CODES, body.code) ? OSRM_CODES[body.code] : null) || 'bad-response';
+  const msg = (body && (body.error || body.message)) || `HTTP ${status}`;
   return new RouteError(code, msg, { status, valhallaCode });
 }
 

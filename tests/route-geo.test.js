@@ -136,6 +136,7 @@ test('inNorway: places on both sides of the border', () => {
     Narvik: [17.4270, 68.4380],
     Karasjok: [25.5100, 69.4700],
     'Skagerrak off Kristiansand (sea counts as Norway)': [8.0, 57.95],
+    'Skjærhalden, Hvaler': [11.035, 59.025],
   };
   const no = {
     'Svinesund, Swedish side': [11.2646, 59.0897],
@@ -144,6 +145,7 @@ test('inNorway: places on both sides of the border', () => {
     'Nikel (Russia)': [30.2200, 69.4100],
     Stockholm: [18.07, 59.33],
     'Gulf of Bothnia (sea)': [20.5, 63.0],
+    'Uddevalla bridge, over Swedish water': [11.84, 58.33],
     Hamburg: [9.9937, 53.5511],
     Svalbard: [15.6, 78.2],
   };

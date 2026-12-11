@@ -1,0 +1,18 @@
+{
+  "id": "trondheim-hamburg",
+  "from": {
+    "name": "Trondheim, Torvet",
+    "lat": 63.43049,
+    "lon": 10.39506
+  },
+  "to": {
+    "name": "Hamburg, Rathausmarkt",
+    "lat": 53.55073,
+    "lon": 9.99302
+  },
+  "recorded": "2026-12-11",
+  "purpose": "Under the long-route threshold: one Valhalla request with alternatives, as before E4. Leaves Norway at Svinesund: the trace covers only the Norwegian part; tolls in Sweden/Denmark (Øresund or Storebælt) give the \"Tolls outside Norway\" line.",
+  "recordedSummary": {
+    "valhallaKm": [1423.9,1306.8,1489.6]
+  }
+}

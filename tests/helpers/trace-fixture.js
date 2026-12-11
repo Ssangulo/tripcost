@@ -3,7 +3,12 @@
 // reads exactly what the live server returns.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
+import { stitchTrips, fromValhalla } from '../../src/model/route/normalize.js';
+import { encodePolyline } from '../../src/model/route/geo.js';
+
 const FIX = new URL('../fixtures/routes/', import.meta.url);
+/** Long routes (E4, scripts/record-long-routes.mjs): traced in pieces inside Norway. */
+export const LONG_FIX = new URL('../fixtures/long-routes/', import.meta.url);
 
 /** All reference-route ids that have a trace.json. */
 export function tracedRouteIds() {
@@ -27,18 +32,29 @@ export function expandLeg(leg, requestShape) {
   };
 }
 
+/** Trips of a stored valhalla.json: { trip, alternates } or, for a long route, its sketches' pieces joined. */
+export function tripsOfFixture(v) {
+  if (v.sketches) return v.sketches.map((s) => stitchTrips(s.pieces));
+  return [v.trip, ...(v.alternates || []).map((a) => a.trip)];
+}
+
 /**
- * loadTraced(id) -> [{ tripIdx, trip, traceLegs }] for every trip of the route:
- * trip = the stored Valhalla trip (as fromValhalla takes it), traceLegs = one answer per leg.
+ * loadTraced(id, { long }) -> [{ tripIdx, trip, traceLegs, pieces }] for every trip of the route:
+ * trip = the stored Valhalla trip (as fromValhalla takes it; a long route's pieces joined),
+ * traceLegs = one answer per traced piece, pieces = [{ fromIdx, toIdx, shape }] for parseTrace, or
+ * undefined when the pieces are the legs. `long` reads tests/fixtures/long-routes/.
  */
-export function loadTraced(id) {
-  const v = JSON.parse(readFileSync(new URL(`${id}/valhalla.json`, FIX), 'utf8'));
-  const t = JSON.parse(readFileSync(new URL(`${id}/trace.json`, FIX), 'utf8'));
-  const trips = [v.trip, ...(v.alternates || []).map((a) => a.trip)];
+export function loadTraced(id, { long = false } = {}) {
+  const dir = long ? LONG_FIX : FIX;
+  const v = JSON.parse(readFileSync(new URL(`${id}/valhalla.json`, dir), 'utf8'));
+  const t = JSON.parse(readFileSync(new URL(`${id}/trace.json`, dir), 'utf8'));
+  const trips = tripsOfFixture(v);
   if (trips.length !== t.trips.length) throw new Error(`${id}: ${trips.length} trips but ${t.trips.length} traces`);
-  return trips.map((trip, tripIdx) => ({
-    tripIdx,
-    trip,
-    traceLegs: t.trips[tripIdx].legs.map((leg, i) => expandLeg(leg, trip.legs[i].shape)),
-  }));
+  return trips.map((trip, tripIdx) => {
+    const rec = t.trips[tripIdx];
+    if (!rec.pieces) return { tripIdx, trip, traceLegs: rec.legs.map((leg, i) => expandLeg(leg, trip.legs[i].shape)), pieces: undefined };
+    const coords = fromValhalla(trip).coords;
+    const pieces = rec.pieces.map((p) => ({ fromIdx: p.fromIdx, toIdx: p.toIdx, shape: encodePolyline(coords.slice(p.fromIdx, p.toIdx + 1), 6) }));
+    return { tripIdx, trip, traceLegs: rec.pieces.map((p, i) => expandLeg(p, pieces[i].shape)), pieces };
+  });
 }

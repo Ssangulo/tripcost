@@ -1,7 +1,8 @@
 // Edge timing and toll-gantry nodes from Valhalla /trace_attributes (phase R2, D-045, amends A-19).
 // Pure functions, no fetch, no DOM.
 //
-//   parseTrace(legResponses, trip) -> { ok, reason?, detail?, shapeOk, routeVertices?, traceTotalS, summaryS,
+//   tracePieces(route, trip, { inNorway }) -> [{ fromIdx, toIdx, shape }]   what to send (E4)
+//   parseTrace(responses, trip, pieces?) -> { ok, reason?, detail?, shapeOk, routeVertices?, traceTotalS, summaryS,
 //                                       legs: [{ nodeTimes: [[shapeIdx, s]], gantries: [{ idx }] }] }
 //   applyTrace(route, parsed)      -> Route & { timing: 'edge'|'maneuver', timingReason?,
 //                                               gantries: [{ idx, alongM, lonlat }], gantryCheck }
@@ -23,9 +24,16 @@
 //      the leg's last vertex; node times are finite and never decrease;
 //   3. total: |trace total − trip.summary.time| ≤ max(TOTAL_TOL_S, TOTAL_TOL_REL × summary), per route.
 // Times are never rescaled: an answer that disagrees with the summary is rejected, not stretched.
+//
+// Pieces (E4, D-097): one /trace_attributes call per PIECE of the route. By default a piece is a leg.
+// A route that leaves Norway is traced only where it runs inside Norway (D-046 is about Norwegian
+// tolls; foreign gantries would only raise false warnings), and no piece is longer than
+// MAX_TRACE_POINTS (FOSSGIS refuses more than 16,000 shape points, error 153). A partial trace
+// (not every vertex covered) keeps the maneuver timing, reason 'partial', but its gantries count
+// (`gantryCheck: 'ok'`): the check then covers the Norwegian part, which is all it is for.
 // Gantries (end_node.type 'toll_gantry', idx = the edge's end_shape_index) are positions on the line, so
 // they are kept whenever check 1 passed, even if the timing is rejected (`gantryCheck: 'ok'`).
-import { decodePolyline, haversineM } from './geo.js';
+import { decodePolyline, encodePolyline, haversineM } from './geo.js';
 import { spreadTime } from './normalize.js';
 
 /** Max distance between a request vertex and the answer's vertex, metres (check 1). */
@@ -35,20 +43,90 @@ export const TOTAL_TOL_S = 2;
 /** Relative tolerance trace total vs summary time (check 3). */
 export const TOTAL_TOL_REL = 0.005;
 
+/** FOSSGIS refuses a trace shape over 16,000 points (error 153, checked live 2026-12-11). */
+export const MAX_TRACE_POINTS = 15000;
+/** Two runs inside Norway closer than this along the route are traced as one (roads along the border). */
+export const RUN_JOIN_M = 5000;
+
 const fail = (reason, detail, extra) => ({ ok: false, reason, detail, ...extra });
 
-/** Check 1 for one leg: null when the shapes agree, else a detail string. */
-function shapeMismatch(requestShape, answerShape) {
-  if (typeof answerShape !== 'string' || answerShape.length === 0) return 'answer has no shape';
+/** Route-index range of every leg, joined as fromValhalla joins them. */
+function legRanges(trip) {
+  const out = [];
+  let offset = 0;
+  for (const leg of trip.legs) {
+    const n = decodePolyline(leg.shape, 6).length;
+    out.push({ fromIdx: offset, toIdx: offset + n - 1, shape: leg.shape });
+    offset += n - 1;
+  }
+  return out;
+}
+
+/** Split [fromIdx, toIdx] into ranges of at most MAX_TRACE_POINTS vertices that share their ends. */
+function chunk(fromIdx, toIdx) {
+  const out = [];
+  for (let a = fromIdx; a < toIdx; a += MAX_TRACE_POINTS - 1) out.push([a, Math.min(toIdx, a + MAX_TRACE_POINTS - 1)]);
+  return out.length ? out : [[fromIdx, toIdx]];
+}
+
+/**
+ * What to trace (E4). A route wholly inside Norway (or with no `inNorway` test) sends its legs, as
+ * before, each split if over MAX_TRACE_POINTS. A route that leaves Norway sends its runs inside Norway
+ * (runs less than RUN_JOIN_M apart are joined), each split the same way; one that never enters Norway
+ * sends nothing ([]). Each piece: { fromIdx, toIdx, shape } with route indices and its encoded line.
+ */
+export function tracePieces(route, trip, { inNorway } = {}) {
+  const legs = legRanges(trip);
+  const n = route.coords.length;
+  const inside = typeof inNorway === 'function' ? route.coords.map((c) => inNorway(c)) : null;
+  const slice = (a, b) => encodePolyline(route.coords.slice(a, b + 1), 6);
+  if (!inside || inside.every(Boolean)) {
+    return legs.flatMap((l) => {
+      if (l.toIdx - l.fromIdx + 1 <= MAX_TRACE_POINTS) return [l];
+      return chunk(l.fromIdx, l.toIdx).map(([a, b]) => ({ fromIdx: a, toIdx: b, shape: slice(a, b) }));
+    });
+  }
+  const runs = [];
+  for (let i = 0; i < n; i++) {
+    if (!inside[i]) continue;
+    let j = i;
+    while (j + 1 < n && inside[j + 1]) j++;
+    const last = runs[runs.length - 1];
+    if (last && route.cumM[i] - route.cumM[last[1]] < RUN_JOIN_M) last[1] = j;
+    else runs.push([i, j]);
+    i = j;
+  }
+  return runs
+    .filter(([a, b]) => b > a)
+    .flatMap(([a, b]) => chunk(a, b))
+    .map(([a, b]) => ({ fromIdx: a, toIdx: b, shape: slice(a, b) }));
+}
+
+/**
+ * Check 1 for one piece: { detail } when the shapes disagree, else { dupTail } where dupTail says the
+ * answer repeats the request's last vertex once more (the server does so when a piece ends inside an
+ * edge, e.g. a long route's Norwegian part ending on the Svinesund bridge; seen live 2026-12-11).
+ */
+function shapeCheck(requestShape, answerShape) {
+  if (typeof answerShape !== 'string' || answerShape.length === 0) return { detail: 'answer has no shape' };
   const a = decodePolyline(requestShape, 6);
-  const b = decodePolyline(answerShape, 6);
-  if (a.length !== b.length) return `${b.length} vertices in the answer vs ${a.length} requested`;
+  let b = decodePolyline(answerShape, 6);
+  const dupTail = b.length === a.length + 1 && a.length > 0 && haversineM(b[b.length - 1], a[a.length - 1]) <= SHAPE_TOL_M;
+  if (dupTail) b = b.slice(0, -1);
+  if (a.length !== b.length) return { detail: `${b.length} vertices in the answer vs ${a.length} requested` };
   for (let i = 0; i < a.length; i++) {
     const d = haversineM(a[i], b[i]);
-    if (!(d <= SHAPE_TOL_M)) return `vertex ${i} is ${d.toFixed(2)} m off`;
+    if (!(d <= SHAPE_TOL_M)) return { detail: `vertex ${i} is ${d.toFixed(2)} m off` };
   }
-  return null;
+  return { dupTail };
 }
+
+/** Edges with shape indices clamped to the request's last vertex (only after a repeated last vertex). */
+const clampEdges = (edges, lastIdx) => (Array.isArray(edges) ? edges.map((e) => ({
+  ...e,
+  begin_shape_index: Math.min(e?.begin_shape_index, lastIdx),
+  end_shape_index: Math.min(e?.end_shape_index, lastIdx),
+})) : edges);
 
 /** Check 2 for one leg: null when edges are contiguous and times monotonic, else [reason, detail]. */
 function edgeProblem(edges, lastIdx) {
@@ -72,29 +150,37 @@ function edgeProblem(edges, lastIdx) {
 }
 
 /**
- * Read the /trace_attributes answers of one trip (one per leg, in order) against the trip that was
- * traced. See the file header for the checks. `shapeOk` says whether gantry positions can be trusted.
+ * Read the /trace_attributes answers of one trip (one per piece, in order; pieces default to the legs)
+ * against the trip that was traced. See the file header for the checks. `shapeOk` says whether gantry
+ * positions can be trusted.
  */
-export function parseTrace(legResponses, trip) {
+export function parseTrace(legResponses, trip, pieces) {
   const summaryS = trip?.summary?.time;
   const base = { shapeOk: false, traceTotalS: null, summaryS: summaryS ?? null, legs: [] };
-  if (!Array.isArray(legResponses) || !trip || !Array.isArray(trip.legs) || legResponses.length !== trip.legs.length) {
-    return fail('leg-count', `${legResponses?.length ?? 0} trace answers for ${trip?.legs?.length ?? 0} legs`, base);
+  if (!trip || !Array.isArray(trip.legs)) return fail('leg-count', 'no trip', base);
+  const ranges = legRanges(trip);
+  const routeVertices = ranges.length ? ranges[ranges.length - 1].toIdx + 1 : 0;
+  pieces ??= ranges;
+  if (!Array.isArray(legResponses) || legResponses.length !== pieces.length) {
+    return fail('leg-count', `${legResponses?.length ?? 0} trace answers for ${pieces.length} pieces`, base);
   }
-  // Check 1 first, over every leg: gantry positions depend on it alone.
-  for (let i = 0; i < trip.legs.length; i++) {
-    const m = shapeMismatch(trip.legs[i].shape, legResponses[i]?.shape);
-    if (m) return fail('shape-mismatch', `leg ${i}: ${m}`, base);
+  // Check 1 first, over every piece: gantry positions depend on it alone.
+  const dupTail = [];
+  for (let i = 0; i < pieces.length; i++) {
+    const c = shapeCheck(pieces[i].shape, legResponses[i]?.shape);
+    if (c.detail) return fail('shape-mismatch', `${pieces === ranges ? 'leg' : 'piece'} ${i}: ${c.detail}`, base);
+    dupTail.push(c.dupTail);
   }
+  const full = pieces.length > 0 && pieces[0].fromIdx === 0 && pieces[pieces.length - 1].toIdx === routeVertices - 1
+    && pieces.every((p, i) => i === 0 || p.fromIdx === pieces[i - 1].toIdx);
   const legs = [];
-  let offset = 0; // route index of this leg's first vertex
-  let tOffset = 0; // seconds at this leg's first vertex
+  let tOffset = 0; // seconds at this piece's first vertex (meaningful only for a full trace)
   let edgeIssue = null;
-  for (let i = 0; i < trip.legs.length; i++) {
-    const nVert = decodePolyline(trip.legs[i].shape, 6).length;
-    const edges = legResponses[i].edges;
-    const problem = edgeProblem(edges, nVert - 1);
-    if (problem && !edgeIssue) edgeIssue = [problem[0], `leg ${i}: ${problem[1]}`];
+  for (let i = 0; i < pieces.length; i++) {
+    const { fromIdx: offset, toIdx } = pieces[i];
+    const edges = dupTail[i] ? clampEdges(legResponses[i].edges, toIdx - offset) : legResponses[i].edges;
+    const problem = edgeProblem(edges, toIdx - offset);
+    if (problem && !edgeIssue) edgeIssue = [problem[0], `${pieces === ranges ? 'leg' : 'piece'} ${i}: ${problem[1]}`];
     const nodeTimes = [[offset, tOffset]];
     const gantries = [];
     for (const e of Array.isArray(edges) ? edges : []) {
@@ -104,9 +190,12 @@ export function parseTrace(legResponses, trip) {
     }
     legs.push({ nodeTimes, gantries });
     tOffset = nodeTimes[nodeTimes.length - 1][1];
-    offset += nVert - 1;
   }
-  const out = { ...base, shapeOk: true, routeVertices: offset + 1, legs };
+  const out = { ...base, shapeOk: true, routeVertices, legs };
+  if (!full) {
+    const covered = pieces.reduce((s, p) => s + p.toIdx - p.fromIdx + 1, 0);
+    return fail('partial', `traced ${pieces.length} piece(s), ${covered} of ${routeVertices} vertices (inside Norway only)`, out);
+  }
   if (edgeIssue) return fail(edgeIssue[0], edgeIssue[1], out);
   out.traceTotalS = tOffset;
   if (!Number.isFinite(summaryS)) return fail('total-mismatch', 'trip has no summary time', out);

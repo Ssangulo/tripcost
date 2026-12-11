@@ -5,10 +5,45 @@ import { matchFerries, priceFerries, vehicleClassFor } from './ferries.js';
 import { timeAt } from './normalize.js';
 
 /**
+ * Toll maneuvers outside Norway (E4, D-098). Foreign tolls are not priced; the router's `toll` flag on
+ * a maneuver (route.tollSpans) tells that the route passes one:
+ *   - a toll maneuver wholly inside Norway: never (Norwegian tolls come from NVDB);
+ *   - wholly outside Norway: yes;
+ *   - crossing the border: yes, unless a Norwegian toll explains the flag, i.e. a matched passing or a
+ *     traced toll gantry lies inside the maneuver (`norwegianTollsM`, metres along the route). Measured
+ *     on Trondheim–Madrid: one maneuver runs 288 km from Oslo to Gothenburg, flagged by Oslo's tolls,
+ *     with no toll edge in Sweden; its midpoint (the plan's first rule) lies in Sweden.
+ * Returns null when none (or when the route or the data cannot tell), else { count, alongM, lonlat }
+ * where alongM/lonlat are where the first one leaves Norway (or starts, if it starts abroad).
+ */
+export function tollsAbroad(route, inNorway, norwegianTollsM = []) {
+  if (typeof inNorway !== 'function' || !Array.isArray(route.tollSpans)) return null;
+  const abroad = [];
+  for (const { fromIdx, toIdx } of route.tollSpans) {
+    let firstOut = -1;
+    let anyIn = false;
+    for (let i = fromIdx; i <= toIdx; i++) {
+      if (inNorway(route.coords[i])) anyIn = true;
+      else if (firstOut < 0) firstOut = i;
+    }
+    if (firstOut < 0) continue;
+    if (anyIn) {
+      const [a, b] = [route.cumM[fromIdx], route.cumM[toIdx]];
+      if (norwegianTollsM.some((m) => m >= a && m <= b)) continue;
+    }
+    abroad.push({ alongM: route.cumM[firstOut], lonlat: route.coords[firstOut] });
+  }
+  return abroad.length ? { count: abroad.length, alongM: abroad[0].alongM, lonlat: abroad[0].lonlat } : null;
+}
+
+/**
  * @param route   normalised Route (normalize.js)
- * @param data    { stations: stations.json `stations`, tables: [project tables], crossings: [crossings.json + manual.json crossings] }
+ * @param data    { stations: stations.json `stations`, tables: [project tables], crossings: [crossings.json + manual.json crossings],
+ *                  inNorway?: (lonlat) -> boolean (src/route/data.js; without it no toll counts as abroad) }
  * @param opts    { departure: Date, fuel, tag: boolean, ferryDiscount: 'none'|'tag10'|…, lengthM, motorcycle? }
- * @returns { distanceKm, durationS, tolls, ferries, tollsResult, ferriesResult, gantries, unidentifiedTolls, complete }
+ * @returns { distanceKm, durationS, tolls, ferries, tollsResult, ferriesResult, tollsAbroad, gantries, unidentifiedTolls, complete }
+ *   tollsAbroad: null, or { count, alongM, lonlat } when the route passes tolls outside Norway (D-098):
+ *   their price is unknown, so `complete` is false and the card's toll total carries the tag (D-053).
  *   tolls/ferries are the amounts for compute(); `complete` is false when any price is unknown
  *   (unknown prices are left out of the sums, never counted as 0, and must be shown as such).
  *   gantries: the toll-gantry check (D-046, tolls.js matchStationsDetailed), null when the route
@@ -34,6 +69,8 @@ export function priceRoute(route, data, opts) {
     crossings: perLeg.flatMap((r) => r.crossings),
   };
   const unknownTolls = tollsResult.passings.filter((p) => p.basis === 'unknown').length;
+  const norwegianTollsM = [...tollsResult.passings.map((p) => p.alongM), ...(gantries ?? []).map((g) => g.alongM)];
+  const abroad = tollsAbroad(route, data.inNorway, norwegianTollsM);
   return {
     distanceKm: route.lengthM / 1000,
     durationS: route.durationS,
@@ -41,8 +78,9 @@ export function priceRoute(route, data, opts) {
     ferries: ferriesResult.total,
     tollsResult,
     ferriesResult,
+    tollsAbroad: abroad,
     gantries,
     unidentifiedTolls: gantries ? gantries.filter((g) => g.status === 'unmatched').length : null,
-    complete: unknownTolls === 0 && ferriesResult.unknown === 0 && vehicleClass != null,
+    complete: unknownTolls === 0 && !abroad && ferriesResult.unknown === 0 && vehicleClass != null,
   };
 }

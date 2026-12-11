@@ -1,5 +1,5 @@
 {
- "_comment": "Where Norway is not, inside a box around mainland Norway: the land of Sweden, Finland and Russia (Natural Earth 1:10m, clipped to the box, simplified) and one box over the Baltic Sea and the Gulf of Bothnia. inNorway(p) in src/model/route/geo.js = inside `box` and outside every ring of `notNorway` (D-097). Sea near the Norwegian coast counts as Norway. Built by scripts/build-no-border.mjs; do not edit by hand.",
+ "_comment": "Where Norway is not, inside a box around mainland Norway: the land of Sweden, Finland and Russia (Natural Earth 1:10m, clipped to the box, simplified), one box over the Baltic Sea and the Gulf of Bothnia, and Swedish waters south of Hvaler. inNorway(p) in src/model/route/geo.js = inside `box` and outside every ring of `notNorway` (D-097). Sea near the Norwegian coast counts as Norway. Built by scripts/build-no-border.mjs; do not edit by hand.",
  "id": "no-land-border",
  "box": {
   "value": [
@@ -4473,13 +4473,25 @@
      [16,66],
      [16,57.9]
     ]
+   },
+   {
+    "country": "sea",
+    "ring": [
+     [10.9,57.9],
+     [10.9,58.96],
+     [11.12,58.985],
+     [11.3,58.9],
+     [12,58.4],
+     [12,57.9],
+     [10.9,57.9]
+    ]
    }
   ],
   "unit": "outer rings of [lon, lat], WGS84, 4 decimals",
   "source": {
    "kind": "published",
    "ref": "natural-earth",
-   "text": "Natural Earth 1:10m Admin 0 – Countries (SWE, FIN, RUS), clipped to the box, simplified to 0.002°, rings under 0.5 km² dropped; plus the box [16,57.9,31.5,66] over the Baltic Sea and the Gulf of Bothnia, where no part of Norway lies (checked against Natural Earth).",
+   "text": "Natural Earth 1:10m Admin 0 – Countries (SWE, FIN, RUS), clipped to the box, simplified to 0.002°, rings under 0.5 km² dropped; plus two sea polygons where no part of Norway lies (checked against Natural Earth): the box [16,57.9,31.5,66] over the Baltic Sea and the Gulf of Bothnia, and Swedish waters of the Skagerrak and Kattegat south of Hvaler.",
    "date": "2026-12-11"
   }
  }

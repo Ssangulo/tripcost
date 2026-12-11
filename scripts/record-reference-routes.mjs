@@ -114,7 +114,7 @@ const politeFetch = polite.fetchJson;
 // ---------------------------------------------------------------------------------------------
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
-function trimValhallaTrip(trip) {
+export function trimValhallaTrip(trip) {
   return {
     legs: trip.legs.map((leg) => ({
       shape: leg.shape,

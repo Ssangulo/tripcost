@@ -1,0 +1,20 @@
+{
+  "id": "trondheim-madrid",
+  "from": {
+    "name": "Trondheim, Torvet",
+    "lat": 63.43049,
+    "lon": 10.39506
+  },
+  "to": {
+    "name": "Madrid, Puerta del Sol",
+    "lat": 40.41689,
+    "lon": -3.70358
+  },
+  "recorded": "2026-12-11",
+  "purpose": "Over Valhalla's 1,500 km limit: one OSRM request (2 sketches), each cut into pieces routed by Valhalla and joined (D-097). Norwegian tolls as on a Trondheim–Svinesund run, plus foreign tolls (D-098).",
+  "recordedSummary": {
+    "valhallaKm": [3711.5,3799.3],
+    "osrmKm": [3708.4,3935.8],
+    "pieces": [3,4]
+  }
+}
