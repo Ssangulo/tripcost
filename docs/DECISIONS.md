@@ -345,7 +345,7 @@ Format of an entry:
 - Decision: for one-way stations, compute the heading of the NVDB road link at the station's
   position (flipped for links running against metering and for "Mot metrering") and store it as
   `chargedHeading`. Checked against rutepris `belastesKurs` and 5 hand-checked stations; stations
-  that can't be resolved count as two-way and are listed. Details: `docs/ROUTE_PLAN.md` → Phase R0.
+  that can't be resolved count as two-way and are listed. Details: `docs/_archive/route-R0-R3.md` → Phase R0.
 - Why: NVDB toll points carry no heading, and wrong direction = a toll charged or missed.
 
 ### D-038 City toll tables are hand-curated, not scraped

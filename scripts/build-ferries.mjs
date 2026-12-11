@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build the ferry dataset for the route planner (phase R0, see docs/ROUTE_PLAN.md).
+// Build the ferry dataset for the route planner (phase R0, see docs/_archive/route-R0-R3.md).
 //
 //   node scripts/build-ferries.mjs
 //

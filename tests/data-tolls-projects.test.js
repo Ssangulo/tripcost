@@ -121,7 +121,7 @@ test('every nvdbId exists in data/tolls/stations.json', (t) => {
   assert.deepEqual([...new Set(missing)], [], 'NVDB ids in the city tables but not in stations.json');
 });
 
-test('spot checks from docs/ROUTE_PLAN.md (verified by hand on the operator pages, 2026-12-04)', () => {
+test('spot checks from docs/_archive/route-R0-R3.md, R0 (verified by hand on the operator pages, 2026-12-04)', () => {
   const zone = (project, from, zoneId) => byId[project].periods.find((p) => p.validFrom === from).zones.find((z) => z.id === zoneId);
   const bergenDiesel = zone('bergen', '2026-03-25', 'rush-stations').prices.diesel;
   assert.deepEqual([bergenDiesel.normal, bergenDiesel.rush], [38, 70]);

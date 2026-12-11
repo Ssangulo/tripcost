@@ -36,7 +36,7 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
   also SEK/DKK. The panel states the rate and its date whenever EUR is shown.
 
 ## Route planner (R3)
-Markup + class contract: `docs/ROUTE_PLAN.md` "Phase R3 plan". Styles: the "Route planner (R3)"
+Markup + class contract: `docs/_archive/route-R0-R3.md` "Phase R3 plan". Styles: the "Route planner (R3)"
 section of `app.css`. The pump panel stays the one bold element; the route block is page chrome.
 - **Map = the page, flattened.** A quiet grey base one step darker than the page, water a muted
   grey-blue, parks and woods barely tinted. Ordered by lightness so every route class survives any
