@@ -261,7 +261,16 @@ export const GANTRY_IGNORE_M = 30;
  * Each entry: { lonlat: [lon, lat], reason, source, checked }. A listed gantry is reported as
  * 'ignored' instead of 'unmatched'; it never removes or adds a passing.
  */
-export const IGNORED_GANTRIES = [];
+export const IGNORED_GANTRIES = [
+  {
+    // E6 Svinesund bridge (Norway–Sweden). Seen on every traced route to Sweden (fixtures
+    // trondheim-madrid, trondheim-hamburg, km 601.9); NVDB has no station here.
+    lonlat: [11.250897, 59.097211],
+    reason: 'Svinesund bridge: toll collection ended 2021-03-15 14:00',
+    source: 'https://www.regjeringen.no/no/aktuelt/bompengeinnkrevingen-pa-svinesund-avsluttes-15.-mars/id2835372/',
+    checked: '2026-12-11',
+  },
+];
 
 /** Classifies each gantry; pushes rescued passings onto `accepted` (mutates it). */
 function checkGantries(route, gantries, candidates, accepted) {
