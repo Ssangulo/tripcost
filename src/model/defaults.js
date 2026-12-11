@@ -53,7 +53,7 @@ export const PARAMS = [
   { key: 'parking', group: 'extras', unit: 'money', min: 0, max: 2000, step: 10, scale: 'sqrt',
     def: () => ex(0, 'Enter by hand.') },
   // Fuel
-  { key: 'consumptionL100', group: 'fuel', unit: 'L/100 km', min: 3, max: 12, step: 0.1,
+  { key: 'consumptionL100', group: 'fuel', unit: 'L/100 km', min: 3, max: 20, step: 0.1,
     def: (car) => car.consumption },
   { key: 'fuelPrice', group: 'fuel', unit: 'money/L', min: 15, max: 40, step: 0.01,
     def: (car, country) => country.fuelPrice[FUEL_PRICE_KEY[car.fuel] ?? car.fuel] },

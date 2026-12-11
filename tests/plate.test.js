@@ -118,3 +118,29 @@ test('pc key: round trip gives the same car without a lookup, and never holds a 
     assert.equal(decodePc(bad), null, bad);
   }
 });
+
+test('UI client: proxy answers map to the car or a message key', async () => {
+  const { lookupPlate } = await import('../src/ui/plate.js');
+  const url = 'https://proxy.example/no/';
+  let asked;
+  const answer = (status, body) => async (u) => { asked = u; return Response.json(body, { status }); };
+  const hit = await lookupPlate(url, 'ab 12 345', { fetchImpl: answer(200, passat) });
+  assert.equal(asked, 'https://proxy.example/no/AB12345');
+  assert.equal(hit.trim.model, 'PASSAT');
+  assert.deepEqual(await lookupPlate(url, 'A', { fetchImpl: answer(200, passat) }), { error: 'plate' });
+  for (const [status, key] of [[400, 'plate'], [404, 'notFound'], [429, 'rate'], [403, 'unavailable'], [502, 'unavailable'], [503, 'unavailable']]) {
+    assert.deepEqual(await lookupPlate(url, 'AB12345', { fetchImpl: answer(status, { error: 'x' }) }), { error: key }, String(status));
+  }
+  assert.deepEqual(await lookupPlate(url, 'AB12345', { fetchImpl: async () => { throw new TypeError('offline'); } }), { error: 'unavailable' });
+  assert.deepEqual(await lookupPlate(url, 'AB12345', { fetchImpl: answer(200, { nonsense: 1 }) }), { error: 'unavailable' });
+  const abort = Object.assign(new Error('aborted'), { name: 'AbortError' });
+  await assert.rejects(lookupPlate(url, 'AB12345', { fetchImpl: async () => { throw abort; } }), { name: 'AbortError' });
+});
+
+test('the typed plate is never stored or linked (D-091): app.js keeps it in memory only', () => {
+  const app = readFileSync(new URL('src/ui/app.js', root), 'utf8');
+  for (const line of app.split('\n').filter((l) => /localStorage|q\.set\(/.test(l))) {
+    assert.doesNotMatch(line, /plateInput|plate-in/, line.trim());
+  }
+  assert.match(app, /q\.set\('pc', state\.plate\.pc\)/);
+});

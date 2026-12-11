@@ -199,5 +199,21 @@
   "result.withOwnership.missing": "Enter your insurance and depreciation under \"Use my own numbers\" to see this.",
   "kind.published": "Published",
   "kind.estimate": "Estimate",
-  "kind.typical": "Typical"
+  "kind.typical": "Typical",
+  "plate.label": "Norwegian number plate",
+  "plate.placeholder": "AB 12345",
+  "plate.go": "Look up",
+  "plate.busy": "Looking up…",
+  "plate.err.plate": "Check the plate: letters and digits, like AB 12345.",
+  "plate.err.notFound": "No car found with that plate. Check it, or set your figures under \"Use my own numbers\".",
+  "plate.err.rate": "Too many lookups in a minute. Wait a moment and try again.",
+  "plate.err.unavailable": "The plate lookup is not available right now. Try again later, or set your figures under \"Use my own numbers\".",
+  "plate.err.ev": "Electric cars and plug-in hybrids are not supported yet, so the figures below stay the reference car's.",
+  "plate.err.phev": "Electric cars and plug-in hybrids are not supported yet, so the figures below stay the reference car's.",
+  "plate.err.hybrid": "This hybrid's type could not be read, so it is not supported yet; the figures below stay the reference car's.",
+  "plate.err.fuel": "Only petrol and diesel cars are supported so far, so the figures below stay the reference car's.",
+  "plate.credit": "Vehicle data: Statens vegvesen",
+  "plate.noConsumption": "This car has no official consumption figure; set yours under \"Use my own numbers\".",
+  "wear.platePending": "Wear figures for this car are not in yet: these are the reference car's placeholder values, not this car's.",
+  "tag.pending": "estimate pending"
 }

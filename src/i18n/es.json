@@ -199,5 +199,21 @@
   "result.withOwnership.missing": "Introduce tu seguro y tu depreciación en «Usar mis propios datos» para ver esto.",
   "kind.published": "Publicado",
   "kind.estimate": "Estimación",
-  "kind.typical": "Típico"
+  "kind.typical": "Típico",
+  "plate.label": "Matrícula noruega",
+  "plate.placeholder": "AB 12345",
+  "plate.go": "Buscar",
+  "plate.busy": "Buscando…",
+  "plate.err.plate": "Revisa la matrícula: letras y números, como AB 12345.",
+  "plate.err.notFound": "No se encontró ningún coche con esa matrícula. Revísala o pon tus datos en «Usar mis propios datos».",
+  "plate.err.rate": "Demasiadas búsquedas en un minuto. Espera un momento y vuelve a intentarlo.",
+  "plate.err.unavailable": "La búsqueda por matrícula no está disponible ahora. Inténtalo más tarde o pon tus datos en «Usar mis propios datos».",
+  "plate.err.ev": "Los coches eléctricos y los híbridos enchufables aún no están disponibles, así que los datos de abajo siguen siendo los del coche de referencia.",
+  "plate.err.phev": "Los coches eléctricos y los híbridos enchufables aún no están disponibles, así que los datos de abajo siguen siendo los del coche de referencia.",
+  "plate.err.hybrid": "No se pudo leer el tipo de este híbrido, así que aún no está disponible; los datos de abajo siguen siendo los del coche de referencia.",
+  "plate.err.fuel": "Por ahora solo hay coches de gasolina y diésel, así que los datos de abajo siguen siendo los del coche de referencia.",
+  "plate.credit": "Datos del vehículo: Statens vegvesen",
+  "plate.noConsumption": "Este coche no tiene un consumo oficial; pon el tuyo en «Usar mis propios datos».",
+  "wear.platePending": "Los datos de desgaste de este coche aún no están: son los valores provisionales del coche de referencia, no los de este coche.",
+  "tag.pending": "estimación pendiente"
 }

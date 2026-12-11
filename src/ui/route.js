@@ -70,12 +70,13 @@ const mapLabels = () => ({
 });
 
 /**
- * createRoute({ car, getValues, onFill, onChange }) -> { el, relabel, readQuery, writeQuery,
- *   setRoundTrip, valuesChanged, active, title }
+ * createRoute({ car, getCar, getValues, onFill, onChange }) -> { el, relabel, readQuery, writeQuery,
+ *   setRoundTrip, valuesChanged, carChanged, active, title }
+ * getCar(): the car the figures are for (a looked-up car, D-099); defaults to `car`.
  * onFill(fill | null): fill = fillValues() of the current selection; null = route cleared.
  * onChange(): route state changed (the app rewrites the URL).
  */
-export function createRoute({ car, getValues, onFill = () => {}, onChange = () => {} }) {
+export function createRoute({ car, getCar = () => car, getValues, onFill = () => {}, onChange = () => {} }) {
   const geocoder = createGeocoder({
     // Places abroad (D-096): the allow-list is loaded with the first search; Photon names in the page language.
     region: () => fetch('data/countries/europe.json').then((r) => r.json()),
@@ -456,7 +457,7 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
   const values = () => ({ ...getValues(), roundTrip: s.roundTrip });
   const ret = () => (s.retMode === 'time' && s.retTime ? s.retTime : 'arrive');
   const currentOpts = (plan = s.plan) =>
-    priceOptsFor({ car, dep: s.dep, ret: ret(), tag: s.tag, agreement: s.agreement }, plan?.out[s.sel.out] ?? plan?.out[0]);
+    priceOptsFor({ car: getCar(), dep: s.dep, ret: ret(), tag: s.tag, agreement: s.agreement }, plan?.out[s.sel.out] ?? plan?.out[0]);
   /** Departure of a direction (for ferry/warning times and the way-back hint). */
   function depOf(dir) {
     const o = currentOpts();
@@ -875,6 +876,10 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
     },
     valuesChanged() {
       paintCards();
+    },
+    /** The car changed (fuel, length): reprice the plan we have, no network (D-063). */
+    carChanged() {
+      repriceNow();
     },
     active: () => !!(s.from && s.to),
     title: () => (s.from && s.to ? t('card.route', { from: s.from.label, to: s.to.label }) : null),

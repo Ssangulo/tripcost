@@ -199,5 +199,21 @@
   "result.withOwnership.missing": "Legg inn forsikring og verditap under «Bruk egne tall» for å se dette.",
   "kind.published": "Publisert",
   "kind.estimate": "Estimat",
-  "kind.typical": "Typisk"
+  "kind.typical": "Typisk",
+  "plate.label": "Norsk registreringsnummer",
+  "plate.placeholder": "AB 12345",
+  "plate.go": "Søk opp",
+  "plate.busy": "Søker …",
+  "plate.err.plate": "Sjekk registreringsnummeret: bokstaver og tall, som AB 12345.",
+  "plate.err.notFound": "Fant ingen bil med det registreringsnummeret. Sjekk det, eller legg inn tallene dine under «Bruk egne tall».",
+  "plate.err.rate": "For mange søk på ett minutt. Vent litt og prøv igjen.",
+  "plate.err.unavailable": "Oppslaget på registreringsnummer er ikke tilgjengelig akkurat nå. Prøv igjen senere, eller legg inn tallene dine under «Bruk egne tall».",
+  "plate.err.ev": "Elbiler og ladbare hybrider støttes ikke ennå, så tallene under er fortsatt referansebilens.",
+  "plate.err.phev": "Elbiler og ladbare hybrider støttes ikke ennå, så tallene under er fortsatt referansebilens.",
+  "plate.err.hybrid": "Hybridtypen kunne ikke leses, så bilen støttes ikke ennå; tallene under er fortsatt referansebilens.",
+  "plate.err.fuel": "Foreløpig støttes bare bensin- og dieselbiler, så tallene under er fortsatt referansebilens.",
+  "plate.credit": "Kjøretøydata: Statens vegvesen",
+  "plate.noConsumption": "Bilen har ikke noe offisielt forbrukstall; legg inn ditt under «Bruk egne tall».",
+  "wear.platePending": "Slitasjetall for denne bilen er ikke på plass ennå: dette er referansebilens plassholdere, ikke denne bilens tall.",
+  "tag.pending": "anslag kommer"
 }

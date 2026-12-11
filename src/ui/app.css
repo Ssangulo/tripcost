@@ -219,6 +219,38 @@ details.adv > summary:hover { color: var(--ink); }
 .car-line strong { color: var(--ink); font-weight: 600; }
 .car-basis .ctl-hint { margin-top: 2px; max-width: 60ch; }
 
+/* Plate lookup (D-091, D-099): flag + plate in one 44px field (the route fields' look), button beside */
+.plate { padding: var(--s-3) 0 var(--s-1); }
+.plate .ctl-label { display: block; margin-bottom: 6px; }
+.plate-row { display: flex; gap: var(--s-2); align-items: stretch; max-width: 26rem; }
+.plate-field { position: relative; flex: 1 1 auto; min-width: 0; }
+.plate-flag {
+  position: absolute; left: 12px; top: 14px; width: 22px; height: 16px; pointer-events: none;
+  border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .12), rgb(255 255 255 / .18));
+}
+.plate-flag svg { display: block; }
+.plate-input {
+  width: 100%; height: 44px; margin: 0; padding: 0 40px 0 46px;
+  font: 600 var(--fs-lg)/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase;
+  font-variant-numeric: tabular-nums; color: var(--ink);
+  background: light-dark(#ffffff, #18191b); border: 1px solid var(--line); border-radius: 9px;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.plate-input:hover { border-color: var(--line-strong); }
+.plate-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.plate-input::placeholder { color: var(--faint); opacity: 1; font-weight: 500; }
+.plate-clear {
+  position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--faint); cursor: pointer; font-size: 20px; line-height: 1;
+  display: grid; place-items: center;
+}
+.plate-clear:hover { color: var(--ink); background: var(--sunken); }
+.plate-go { flex: 0 0 auto; min-height: 44px; padding: 0 18px; }
+.plate-msg { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--ink); max-width: 60ch; text-wrap: pretty; }
+.plate-msg.busy { color: var(--muted); }
+/* Source credit for a looked-up car (D-100): the quietest line in the group */
+.plate-credit { margin: 2px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+
 /* ---------- "Use my own numbers" ----------
    Closed, the summary carries the result bar's legend in miniature (swatch + rate per km), so the
    box says what it holds without opening. Open, the groups' own headers show the same rates. */

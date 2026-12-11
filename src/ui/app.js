@@ -8,9 +8,12 @@ import { createCombo } from './combo.js';
 import { searchIndex, findEntry, yearsOf } from '../model/car.js';
 import { createRoute } from './route.js';
 import { ROUTE_KEYS } from './routeview.js';
+import { supportOf, carFromPlate, decodePc } from '../model/plate.js';
+import { lookupPlate } from './plate.js';
 
 const CAR_URL = 'data/cars/passat_b6_bkc.json'; // the reference car: never named in the UI (D-068)
 const CATALOGUE_URL = 'data/catalogue/index.json'; // built in CAR_PLAN W3
+const GAP_URL = 'data/catalogue/gap.json'; // a looked-up car's real-world gap (D-101)
 const BOX_GROUPS = ['fuel', 'tyres', 'wear', 'ownership']; // inside "Use my own numbers" (D-066)
 const MAIN_KEYS = ['fuelPrice']; // always visible under the car, though their group is in the box (D-095)
 const LANGS = ['en', 'nb', 'es'];
@@ -29,9 +32,13 @@ const state = {
   picker: false, // the car picker is reachable with ?picker=1 until archetype tables exist (D-076)
   car: null, // the user's picked car: { id, make, model, fuels, yearFrom, yearTo, year } (D-068)
   carNote: null, // 'notFound' | 'loadError' for a shared car link that could not be resolved
+  plate: null, // the car looked up by plate (src/model/plate.js), or null: the reference car (D-099)
+  plateInput: '', // what the user typed; memory only, never stored or linked (D-091)
+  plateNote: null, // 'busy' or a plate.err.* key
   boxOpen: false,
 };
-let car, country, nodes;
+// refCar: the reference car. car: the car the figures are for (refCar or state.plate).
+let refCar, car, country, nodes, gap;
 const ctl = {}; // key -> control API
 
 // Route planner (R3). `route` owns From/To, the plan and the map; the app owns the values.
@@ -68,6 +75,10 @@ function pickCurrency() {
 
 function readUrl() {
   const q = new URLSearchParams(location.search);
+  // A shared looked-up car (D-102): rebuilt from the link, no lookup and no plate.
+  const pc = decodePc(q.get('pc'));
+  state.plate = pc && supportOf(pc) === 'ok' ? carFromPlate(pc, refCar, gap) : null;
+  car = state.plate ?? refCar;
   nodes = defaultNodes(car, country);
   state.values = valuesFromQuery(q, PARAMS, nodes, car);
   state.picker = q.get('picker') === '1';
@@ -83,6 +94,7 @@ function stateQuery() {
   if (state.currency !== country.currency) q.set('cur', state.currency);
   if (state.picker) q.set('picker', '1');
   if (state.car) { q.set('car', state.car.id); q.set('yr', String(state.car.year)); }
+  if (state.plate) q.set('pc', state.plate.pc);
   writeValues(q, PARAMS, nodes, state.values);
   if (route?.active()) {
     route.writeQuery(q);
@@ -107,13 +119,14 @@ function writeUrl() {
 }
 
 async function init() {
-  [car, country] = await Promise.all([CAR_URL, `data/countries/${'no'}.json`].map((u) => fetch(u).then((r) => r.json())));
+  [refCar, country, gap] = await Promise.all([CAR_URL, `data/countries/${'no'}.json`, GAP_URL].map((u) => fetch(u).then((r) => r.json())));
+  car = refCar;
   state.lang = pickLang();
   state.currency = pickCurrency();
   readUrl();
   await readCarLink();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
-  route = createRoute({ car, getValues: modelValues, onFill, onChange: writeUrl });
+  route = createRoute({ car, getCar: () => car, getValues: modelValues, onFill, onChange: writeUrl });
   const q = new URLSearchParams(location.search);
   await setLang(state.lang);
   // A shared route link: clearing it later goes back to the defaults, not to the link's numbers.
@@ -345,7 +358,8 @@ function groupSection(g) {
     adv.append(h('summary', null, t('advanced')));
     adv.append(makeControl('wearLabourHoursPer1000Km').el);
     body.append(adv);
-    if (wearNodes(car).status !== 'complete') body.append(h('p', 'note', t('wear.placeholder')));
+    if (car.wearPending) body.append(h('p', 'note', t('wear.platePending')));
+    else if (wearNodes(car).status !== 'complete') body.append(h('p', 'note', t('wear.placeholder')));
   } else {
     const multi = ['extras', 'ownership', 'tyres'].includes(g.id);
     if (multi) body.classList.add('two');
@@ -403,6 +417,7 @@ function resetBox() {
 function renderCar(body) {
   carCombo?.destroy();
   carCombo = null;
+  body.append(plateField());
   if (state.picker) {
     const row = h('div', 'car-pick');
     carCombo = createCombo({
@@ -411,7 +426,7 @@ function renderCar(body) {
       placeholder: t('car.search.placeholder'),
       source: carSource,
       option: (e) => ({ label: carName(e), sub: `${e.fuels.map((f) => t(`fuel.${f}`)).join(' / ')}, ${e.yearFrom}–${e.yearTo}` }),
-      onPick: (e) => { state.car = { ...e, year: e.yearTo }; carChanged(); $('#car-yr')?.focus(); },
+      onPick: (e) => { if (state.plate) setPlate(null); state.car = { ...e, year: e.yearTo }; carChanged(); $('#car-yr')?.focus(); },
       onClear: () => { state.car = null; carChanged(); },
       onFocus: () => { loadCatalogue().catch(() => {}); },
       texts: {
@@ -455,7 +470,13 @@ function paintCar() {
   if (!basis) return;
   basis.innerHTML = '';
   const line = h('p', 'car-line');
-  if (state.car) {
+  if (state.plate) {
+    const pc = state.plate;
+    const name = [pc.label, pc.year, t(`fuel.${pc.fuel}`)].filter(Boolean).join(', ');
+    line.append(t('car.yours.before'), h('strong', null, name));
+    basis.append(line, h('p', 'plate-credit', t('plate.credit'))); // the source credit Vegvesen asked for (D-100)
+    if (pc.consumptionPending) basis.append(h('p', 'note', t('plate.noConsumption')));
+  } else if (state.car) {
     line.append(t('car.yours.before'), h('strong', null, `${carName(state.car)}, ${state.car.year}`));
     basis.append(line, h('p', 'note', t('car.pending')));
   } else {
@@ -470,6 +491,110 @@ function carChanged() {
   state.carNote = null;
   paintCar();
   update();
+  writeUrl();
+}
+
+/* ---------------- plate lookup (D-091, D-099) ---------------- */
+
+// The flag Daniel asked for (D-091): drawn, not an emoji, so it looks the same everywhere.
+const NO_FLAG = '<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><rect width="22" height="16" fill="#ba0c2f"/><path d="M0 8h22M8 0v16" stroke="#fff" stroke-width="4"/><path d="M0 8h22M8 0v16" stroke="#00205b" stroke-width="2"/></svg>';
+
+/** The plate field: flag, plate, look-up button, × back to the reference car, one status line. */
+function plateField() {
+  const wrap = h('div', 'plate');
+  const label = h('label', 'ctl-label', t('plate.label'));
+  label.htmlFor = 'plate-in';
+  const row = h('div', 'plate-row');
+  const field = h('div', 'plate-field');
+  const flag = h('span', 'plate-flag');
+  flag.innerHTML = NO_FLAG;
+  const input = h('input', 'plate-input');
+  Object.assign(input, { id: 'plate-in', type: 'text', placeholder: t('plate.placeholder'), value: state.plateInput,
+    autocomplete: 'off', spellcheck: false, maxLength: 10, enterKeyHint: 'search' });
+  input.setAttribute('autocapitalize', 'characters');
+  input.setAttribute('aria-describedby', 'plate-msg');
+  input.addEventListener('input', () => { state.plateInput = input.value; });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doLookup(); } });
+  const clear = h('button', 'plate-clear', '×');
+  clear.type = 'button';
+  clear.setAttribute('aria-label', t('car.clear'));
+  clear.title = t('car.clear');
+  clear.hidden = !(state.plate || state.plateInput);
+  clear.addEventListener('click', () => {
+    state.plateInput = '';
+    state.plateNote = null;
+    plateAbort?.abort();
+    if (state.plate) setPlate(null);
+    else { input.value = ''; clear.hidden = true; paintPlateMsg(); }
+    $('#plate-in')?.focus();
+  });
+  input.addEventListener('input', () => { clear.hidden = !(state.plate || input.value); });
+  field.append(flag, input, clear);
+  const go = h('button', 'btn plate-go', t('plate.go'));
+  go.type = 'button';
+  go.addEventListener('click', doLookup);
+  row.append(field, go);
+  const msg = h('p', 'plate-msg');
+  msg.id = 'plate-msg';
+  msg.setAttribute('role', 'status');
+  wrap.append(label, row, msg);
+  queueMicrotask(paintPlateMsg);
+  return wrap;
+}
+
+function paintPlateMsg() {
+  const msg = $('#plate-msg');
+  if (!msg) return;
+  const k = state.plateNote;
+  msg.textContent = k ? t(k === 'busy' ? 'plate.busy' : `plate.err.${k}`) : '';
+  msg.hidden = !k;
+  msg.classList.toggle('busy', k === 'busy');
+  $('.plate')?.setAttribute('aria-busy', String(k === 'busy'));
+}
+
+let plateAbort = null;
+async function doLookup() {
+  const raw = $('#plate-in')?.value ?? state.plateInput;
+  state.plateInput = raw;
+  plateAbort?.abort();
+  const ctrl = (plateAbort = new AbortController());
+  state.plateNote = 'busy';
+  paintPlateMsg();
+  let res;
+  try {
+    res = await lookupPlate(country.plateLookup.url, raw, { signal: ctrl.signal });
+  } catch {
+    return; // a newer lookup (or ×) took over
+  }
+  if (ctrl !== plateAbort) return;
+  if (res.error) { state.plateNote = res.error; paintPlateMsg(); return; }
+  const support = supportOf(res.trim);
+  // Not a petrol/diesel car (D-070): say so, and the figures go back to the reference car.
+  state.plateNote = support === 'ok' ? null : support;
+  setPlate(support === 'ok' ? carFromPlate(res.trim, refCar, gap) : null);
+  $('#plate-in')?.focus({ preventScroll: true });
+}
+
+/**
+ * Switch the car the figures are for. Every input still at its old default moves to the new car's
+ * default; inputs the user changed keep their value (as with a route, D-054).
+ */
+function setPlate(next) {
+  if (next) state.car = null; // a looked-up car replaces a picked one
+  state.plate = next;
+  const old = nodes;
+  car = next ?? refCar;
+  nodes = defaultNodes(car, country);
+  for (const p of PARAMS) {
+    if (routeNodes[p.key]) continue;
+    const was = old[p.key].value;
+    const v = state.values[p.key];
+    const same = typeof v === 'number' && typeof was === 'number' ? Math.abs(v - was) < 1e-9 : v === was;
+    if (same) state.values[p.key] = nodes[p.key].value;
+  }
+  renderControls();
+  update();
+  route?.carChanged?.(); // fuel and length (ferry class) follow the car (CAR_PLAN contracts)
   writeUrl();
 }
 
@@ -557,6 +682,7 @@ function share() {
   const dir = t(state.values.roundTrip ? 'result.return' : 'result.oneWay');
   const meta = [`${km} ${dir}`];
   if (state.car) meta.unshift(`${carName(state.car)} ${state.car.year}`); // the user's own pick (D-068)
+  if (state.plate) meta.unshift([state.plate.label, state.plate.year].filter(Boolean).join(' ')); // their looked-up car, never the plate
   const via = route?.title();
   if (via) meta.unshift(via.length > 48 ? `${via.slice(0, 47)}…` : via);
   if (r.people > 1) meta.push(t('card.each', { pp: money(r.perPerson.marginal), n: r.people }));
@@ -632,7 +758,7 @@ function update() {
 
   // Ownership: beside, never mixed in (D-008). A picked car has no sourced insurance or
   // depreciation, so the figure waits until the user enters both (D-077).
-  const ownKnown = !state.car || changedKeys([PARAM.insurancePerYear, PARAM.depreciationPerYear], nodes, v).length === 2;
+  const ownKnown = !(state.car || state.plate) || changedKeys([PARAM.insurancePerYear, PARAM.depreciationPerYear], nodes, v).length === 2;
   $('#own-amt').hidden = !ownKnown;
   $('#own-amt').textContent = ownKnown ? money(r.total) : '';
   $('#own-note').textContent = ownKnown
@@ -713,12 +839,15 @@ function renderReceipt(r) {
   const ul = $('#receipt');
   ul.innerHTML = '';
   const placeholder = wearNodes(car).status !== 'complete';
+  // A looked-up car's stand-in figures (D-099): "estimate pending", never shown as its own.
+  const pending = { wear: !!car.wearPending, fuel: !!car.consumptionPending };
   for (const c of COMPONENTS) {
     const li = h('li', r.trip[c] > 0 ? null : 'zero');
     const sw = h('span', 'swatch');
     sw.style.setProperty('--c', `var(--p-${c})`);
     const name = h('span', 'name', t(`comp.${c}`));
-    if (c === 'wear' && placeholder) name.append(h('span', 'tag', t('kind.placeholder')));
+    if (pending[c]) name.append(h('span', 'tag', t('tag.pending')));
+    else if (c === 'wear' && placeholder) name.append(h('span', 'tag', t('kind.placeholder')));
     const pk = h('span', 'pk', c === 'extras' ? '' : `${moneyPerKm(r.perKm[c])}/km`);
     li.append(sw, name, h('span', 'lead'), pk, h('span', 'amt', money(r.trip[c])));
     ul.append(li);
