@@ -2,7 +2,7 @@
 
 One job: from From/To to priced routes. `src/route/` talks to services (Valhalla, Kartverket
 geocoder, Photon for places abroad); `src/model/route/` holds the pure pricing engines (no fetch).
-Plan and status: `docs/ROUTE_PLAN.md`; routes across Europe: `docs/EUROPE_PLAN.md`.
+Plan and status: `docs/ROUTE_PLAN.md`; routes across Europe: `docs/_archive/europe-E1-E5.md`.
 
 ## Rules
 - Routing on the live page: FOSSGIS Valhalla (D-030), at most 1 request per second. Trips over

@@ -65,8 +65,8 @@ time-only service on the ownership side. W4 (reference-car table) done 2026-12-0
 Statens vegvesen (V712). Optional: receipt costs in the Passat `service_log.csv`.
 
 ## B-08 Routes across Europe (D-094 to D-098; E1–E5 done 2026-12-11)
-Plan, findings and results: `docs/EUROPE_PLAN.md` (to `docs/_archive/` once Daniel has checked it
-live). Base map at Trondheim by default, places across Europe (Photon), long trips split (OSRM
+Plan, findings and results: `docs/_archive/europe-E1-E5.md` (checked live by Daniel, archived
+2026-12-11). Base map at Trondheim by default, places across Europe (Photon), long trips split (OSRM
 sketch + Valhalla pieces), tolls abroad as one "price unknown" line. Tolls and ferries stay priced in
 Norway only; one Norwegian fuel price covers the whole trip (A-25).
 **Later:**
@@ -82,7 +82,7 @@ Norway only; one Norwegian fuel price covers the whole trip (A-25).
 
 ## B-09 Fuel price: automatic update (Daniel's wish, 2026-12-11; future task)
 **Now:** fixed values in `data/countries/no.json` (SSB table 09654, monthly national average,
-updated by hand). Phase E2 of `docs/EUROPE_PLAN.md` makes the price a visible, editable field.
+updated by hand). Phase E2 of `docs/_archive/europe-E1-E5.md` makes the price a visible, editable field.
 **Want:** the default updates itself, daily if possible.
 **Known so far:** SSB 09654 is published monthly (next: 21 Dec 2026) and has an open JSON-stat
 API, so a **monthly** scheduled GitHub Action is feasible: fetch the latest month, write value + date

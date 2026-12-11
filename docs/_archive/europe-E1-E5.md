@@ -45,8 +45,8 @@ E4's open items: (1) Kartverket reverse abroad → B-08 small fix; (2) partial-t
 + B-08; (3) Svinesund gantry: the bridge's toll ended 2021-03-15 (regjeringen.no), so the gantry is
 on `IGNORED_GANTRIES` (source registered); Trondheim–Madrid/Hamburg now show 0 unidentified;
 (4) alternatives shorter than their sketch → METHODS (expected).
-Next: **plan done.** Daniel checks it live after his push; then move this file to `docs/_archive/`
-and point B-08 and `CLAUDE.md`'s table at the archive.
+Next: none. **Plan done and archived:** Daniel checked E1–E5 live (2026-12-11); moved to
+`docs/_archive/`. Remaining Europe work: `docs/BACKLOG.md` B-08 (later).
 
 ## Handoff rule (every session)
 1. Read `CLAUDE.md`, then this file: only "Status/Next", "Findings", and your phase's section.

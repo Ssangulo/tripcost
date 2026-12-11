@@ -981,7 +981,7 @@ Format of an entry:
 ### D-094 The base map shows by default at Trondheim; the pan limit covers Europe (amends D-052)
 - Date: 2026-12-11
 - Status: confirmed
-- Confirmed: Daniel approved `docs/EUROPE_PLAN.md` on 2026-12-11 (see "Daniel's answers"): routes
+- Confirmed: Daniel approved `docs/_archive/europe-E1-E5.md` on 2026-12-11 (see "Daniel's answers"): routes
   anywhere in Europe, and the base map shown on first load at Trondheim, zoomed out.
 - Decision: the map is created when its strip first scrolls into view (IntersectionObserver,
   falling back to `requestIdleCallback`), not when someone starts using From/To. This amends
@@ -998,7 +998,7 @@ Format of an entry:
 ### D-095 The fuel price is always visible, outside "Use my own numbers" (amends D-066)
 - Date: 2026-12-11
 - Status: confirmed
-- Confirmed: Daniel's answer of 2026-12-11 in `docs/EUROPE_PLAN.md` ("Daniel's answers"): the fuel
+- Confirmed: Daniel's answer of 2026-12-11 in `docs/_archive/europe-E1-E5.md` ("Daniel's answers"): the fuel
   price must be always visible and editable, outside "Use my own numbers".
 - Decision: the fuel price leaves the box and sits in the "Your car" group, under the line that
   says whose figures these are and above the DIY switch. It is a plain number field (the slider
@@ -1020,7 +1020,7 @@ Format of an entry:
 ### D-096 Places across Europe: Photon beside Kartverket, a data-driven country list (widens D-048)
 - Date: 2026-12-11
 - Status: confirmed
-- Confirmed: Daniel's answers of 2026-12-11 in `docs/EUROPE_PLAN.md` ("Daniel's answers" and the
+- Confirmed: Daniel's answers of 2026-12-11 in `docs/_archive/europe-E1-E5.md` ("Daniel's answers" and the
   E3 section he approved): routes anywhere in Europe; the country list as planned (EU27 + IS, LI,
   CH, GB, the Western Balkans, AD, MC, SM, VA, UA, MD; not RU or BY).
 - Decision: search runs Kartverket (Norway, unchanged) and Photon (`photon.komoot.io`, OpenStreetMap
@@ -1050,7 +1050,7 @@ Format of an entry:
 ### D-097 Long trips: an OSRM sketch cut into Valhalla pieces; traces only inside Norway (amends D-030)
 - Date: 2026-12-11
 - Status: confirmed
-- Confirmed: Daniel's answers of 2026-12-11 in `docs/EUROPE_PLAN.md` ("Long trips: auto-split. An
+- Confirmed: Daniel's answers of 2026-12-11 in `docs/_archive/europe-E1-E5.md` ("Long trips: auto-split. An
   OSRM sketch, cut into pieces each routed by Valhalla and joined. This amends D-030") and the E4
   section he approved.
 - Decision: when From→To is over 1,400 km in a straight line (FOSSGIS Valhalla refuses over 1,500 km,
@@ -1086,7 +1086,7 @@ Format of an entry:
 ### D-098 Tolls outside Norway: one line, "price unknown"
 - Date: 2026-12-11
 - Status: confirmed
-- Confirmed: Daniel's answers of 2026-12-11 in `docs/EUROPE_PLAN.md` ("Foreign tolls: one line
+- Confirmed: Daniel's answers of 2026-12-11 in `docs/_archive/europe-E1-E5.md` ("Foreign tolls: one line
   'Tolls outside Norway: not included', tagged 'price unknown', so the card's toll total carries the
   tag (as D-053)").
 - Decision: `normalize.js` keeps Valhalla's maneuver `toll` flag (`route.tollSpans`). A toll

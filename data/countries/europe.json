@@ -12,7 +12,7 @@
     ],
     "source": {
       "kind": "official",
-      "text": "ISO 3166-1 alpha-2 codes (XK: Kosovo, the user-assigned code OpenStreetMap uses). The first 27 are the EU member states as listed by the European Union. The rest was Daniel's choice on 2026-12-11 (docs/EUROPE_PLAN.md): EEA/EFTA, the UK, the Western Balkans, the microstates, Ukraine and Moldova. Russia and Belarus are left out.",
+      "text": "ISO 3166-1 alpha-2 codes (XK: Kosovo, the user-assigned code OpenStreetMap uses). The first 27 are the EU member states as listed by the European Union. The rest was Daniel's choice on 2026-12-11 (docs/_archive/europe-E1-E5.md): EEA/EFTA, the UK, the Western Balkans, the microstates, Ukraine and Moldova. Russia and Belarus are left out.",
       "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
       "date": "2026-12-11",
       "ref": "eu-countries"
