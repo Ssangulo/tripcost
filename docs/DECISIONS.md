@@ -1046,3 +1046,60 @@ Format of an entry:
   German city first; Bergen → Bergen NO first, the Dutch one second; "Kongens gate 1 Trondheim" as
   before. Trondheim–Hamburg plans with one Valhalla `/route` request, and its Rødby–Puttgarden
   ferry shows "price unknown"; a shared link to it restores the route.
+
+### D-097 Long trips: an OSRM sketch cut into Valhalla pieces; traces only inside Norway (amends D-030)
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel's answers of 2026-12-11 in `docs/EUROPE_PLAN.md` ("Long trips: auto-split. An
+  OSRM sketch, cut into pieces each routed by Valhalla and joined. This amends D-030") and the E4
+  section he approved.
+- Decision: when From→To is over 1,400 km in a straight line (FOSSGIS Valhalla refuses over 1,500 km,
+  error 154), one request to FOSSGIS OSRM (`routing.openstreetmap.de`, car profile,
+  `alternatives=1`, `steps=true`, `overview=false`) gives up to 2 sketches. Each sketch is cut into
+  n = ⌈length / 1,300 km⌉ pieces of about equal road length; each cut is the vertex nearest its
+  target (within 60 km) that lies in a driving step at least 2 km long, at least 500 m from the
+  step's ends, never on a ferry or roundabout. Each piece is one Valhalla `/route` (`alternates: 0`)
+  with the direction of travel as `heading` (± 45°) on both sides of each cut, so the joined route
+  never turns round at a seam. `stitchTrips` appends the pieces' legs (fromValhalla already joins
+  legs) and sums the summaries. A sketch whose piece fails is dropped; two sketches that come out the
+  same (length and time within 0.2 %) count once; when none is left the trip fails 'too-far' (or with
+  the network error that stopped it). Every request, OSRM included, goes through the one 1 req/s
+  queue. The way back is split on its own (D-035). The page shows "Planning a long route… 3/8".
+  OSRM only places the cuts: every km, minute and toll flag comes from Valhalla.
+  Traces (D-045/D-046): `/trace_attributes` is sent only for the route's runs inside Norway
+  (`data/countries/no-land-border.json`: a box around mainland Norway minus Sweden, Finland and
+  Russia from Natural Earth 1:10m and two sea polygons, the Baltic/Gulf of Bothnia and Swedish
+  Skagerrak/Kattegat waters; sea near the Norwegian coast counts as Norway; runs < 5 km apart are
+  joined), each piece at most 15,000 points. A route wholly in Norway sends its legs exactly as
+  before. A partial trace keeps the maneuver timing but its gantries count (`gantryCheck: 'ok'`);
+  a route that never enters Norway sends no trace. The answer may repeat the last vertex once when a
+  piece ends inside an edge (Svinesund bridge); that is accepted.
+- Why: checked live on 2026-12-11. The E3 failure on Trondheim–Hamburg was FOSSGIS's trace limit of
+  16,000 shape points (error 153; the route has 22,970), not distance (a 450 km piece traced fine).
+  Trondheim–Madrid: OSRM 3,708 km, 2 sketches cut into 3 and 4 pieces, Valhalla's joined routes
+  3,707 and 3,795 km (route 1 within 0.03 % of OSRM; the alternative is shorter than its sketch
+  because Valhalla picks its own road between cuts). Its Norwegian tolls equal Trondheim–Oslo's
+  (327 kr). Browser (en/nb, light/dark, desktop and 390 px): progress 0/1 … 7/8, 2 routes out and 2
+  back, no console errors, requests ≥ 1.1 s apart; Oslo–Bergen unchanged. The second sea polygon
+  was added after the Uddevalla bridge (Sweden, over water) showed up as a "Norwegian" run.
+
+### D-098 Tolls outside Norway: one line, "price unknown"
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel's answers of 2026-12-11 in `docs/EUROPE_PLAN.md` ("Foreign tolls: one line
+  'Tolls outside Norway: not included', tagged 'price unknown', so the card's toll total carries the
+  tag (as D-053)").
+- Decision: `normalize.js` keeps Valhalla's maneuver `toll` flag (`route.tollSpans`). A toll
+  maneuver wholly in Norway never counts (Norwegian tolls stay NVDB's, D-032); one wholly outside
+  Norway counts; one that crosses the border counts unless a Norwegian toll explains its flag (a
+  matched passing or a traced toll gantry inside it). Any count gives one item `toll-abroad`
+  ("Tolls outside Norway: not included" / "Bompenger utenfor Norge: ikke med" / "Peajes fuera de
+  Noruega: no incluidos"), price null, tag "price unknown", placed where the first one leaves Norway,
+  with no map marker; `complete` is false and the card's toll sum carries the tag (D-050/D-053).
+- Why: the plan's first rule (the maneuver's midpoint outside Norway) failed on real data: on
+  Trondheim–Madrid one maneuver runs 288 km from Oslo to Gothenburg, flagged by Oslo's tolls; a trace
+  of its Swedish part (checked live) has no toll edge, yet its midpoint is in Sweden. With the
+  refined rule the line starts at the Øresund bridge (km 789); Trondheim–Hamburg's ferry route has
+  none, its two bridge routes have one; no reference route inside Norway gets one. Remaining risk,
+  accepted: a foreign toll inside a border-crossing maneuver that also carries a Norwegian toll is
+  missed (none seen).

@@ -5,14 +5,17 @@ geocoder, Photon for places abroad); `src/model/route/` holds the pure pricing e
 Plan and status: `docs/ROUTE_PLAN.md`; routes across Europe: `docs/EUROPE_PLAN.md`.
 
 ## Rules
-- Routing on the live page: FOSSGIS Valhalla (D-030), at most 1 request per second. The Statens
-  vegvesen route API is an offline test reference only.
+- Routing on the live page: FOSSGIS Valhalla (D-030), at most 1 request per second. Trips over
+  1,400 km: a FOSSGIS OSRM sketch (`osrm.js`) cut into Valhalla pieces, on the same queue (D-097).
+  Traces only inside Norway (`trace.js` `tracePieces`, `data/countries/no-land-border.json`). The
+  Statens vegvesen route API is an offline test reference only.
 - Tolls: NVDB stations + our sourced city tables (D-032). Ferries: the AutoPASS price list; no data
   = "price unknown", never 0 (D-033).
 - Tests never touch the network. Fixtures in `tests/fixtures/` are re-recorded by hand with
   `scripts/record-*.mjs` (1 request per 1.5 s).
 - Check a route's prices by eye:
-  `node scripts/route-receipt.mjs <fixture-id> --at=2026-12-11T07:30 [--trace]`.
+  `node scripts/route-receipt.mjs <fixture-id> --at=2026-12-11T07:30 [--trace]` (long routes too:
+  `trondheim-madrid`, `trondheim-hamburg`; re-record them with `scripts/record-long-routes.mjs`).
 - Rebuild toll/ferry data: `npm run data`.
 - Finished phases' contracts and results: `docs/_archive/route-R0-R3.md` (read only the section needed).
 

@@ -23,10 +23,28 @@ box live in `data/countries/europe.json`; places abroad show their country in th
 Checked in the browser (en/nb/es, light/dark, desktop + 390 px): Sevilla, Hamburg, Bergen and
 "Kongens gate 1 Trondheim" rank as planned; Trondheim–Hamburg (1,422 km) plans with one `/route`
 request (one way), Rødby–Puttgarden shows "price unknown", and a shared link restores it.
-Open for E4: on Trondheim–Hamburg all three `/trace_attributes` calls return 400, so the gantry
-check is "unavailable" on every card (it degrades as designed; long traces probably need cutting
-into pieces). Foreign tolls on the way (Øresund, Storebælt) are not listed yet: E4's one line.
-Next: E4 (long routes, auto-split, and pricing abroad).
+E4 done (D-097, D-098). Long trips: one FOSSGIS OSRM request (`src/route/osrm.js`) gives up to 2
+sketches, each cut every ≤ 1,300 km of road (never on a ferry), each piece routed by Valhalla with a
+heading on both sides of the cut, joined by `stitchTrips`; "Planning a long route… 3/8" meanwhile.
+The E3 trace 400s were FOSSGIS's 16,000-point trace limit (error 153), not distance: traces now go
+only to the route's runs inside Norway (`data/countries/no-land-border.json`, built by
+`scripts/build-no-border.mjs` from Natural Earth; neighbours' land + Baltic box + Swedish
+Skagerrak/Kattegat waters, added after the Uddevalla bridge read as Norway), ≤ 15,000 points each.
+Foreign tolls: one "Tolls outside Norway: not included" line, "price unknown". The plan's midpoint
+rule was refined (D-098): a border-crossing toll maneuver counts only if no Norwegian toll explains
+it (Oslo→Gothenburg is one 288 km maneuver flagged by Oslo's tolls). Receipt
+`trondheim-madrid --trace`: 327 kr Norwegian tolls (= Trondheim–Oslo), the foreign line from the
+Øresund bridge, 3,707 km vs OSRM 3,708 km. Browser (en/nb, light/dark, desktop + 390 px):
+Trondheim–Madrid with progress, 2 routes out and 2 back; a pin dragged in Germany is named by
+Photon ("Yachthafen Münsterdorf, Germany"); Oslo–Bergen as before; no console errors from our code.
+Open: (1) a map pin abroad first asks Kartverket's reverse, which answers 400 before Photon names it
+(E3 path; harmless, one wasted request; skip Kartverket outside Norway). (2) Routes that leave
+Norway keep maneuver timing (partial trace), so Norwegian toll times can differ by a minute or two.
+(3) An OSM toll gantry at the Svinesund bridge shows "possible toll not identified" on routes to
+Sweden; NVDB has no station there: check whether the bridge still charges. (4) Valhalla may route an
+alternative shorter than its OSRM sketch (Madrid route 2: 3,795 vs 3,936 km); that is fine.
+Next: E5 (docs and sources, final pass). Sources `fossgis-osrm` and `natural-earth` are already in
+`data/sources.json` (the registry test needed them); E5 still adds A-25 text, METHODS and B-08.
 
 ## Handoff rule (every session)
 1. Read `CLAUDE.md`, then this file: only "Status/Next", "Findings", and your phase's section.
