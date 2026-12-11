@@ -4,7 +4,8 @@ Planned 2026-12-05. Decisions: D-066 to D-081 in `docs/DECISIONS.md`. Pending wo
 Each phase is its own session; agents when Plan Mode finds them useful (D-093). Update this file as phases finish.
 
 Status (2026-12-11): W0–W2 and W4 done. W3 blocked by the EEA outage (retry check under "W3 stop
-condition"). Plate lookup (D-091, proposed): proxy built and tested offline, not deployed.
+condition"). Plate lookup (D-091, proposed): proxy deployed 2026-12-11 at
+`https://tripcost-plate.tripcost.workers.dev`; not used by the page yet (Vegvesen's written yes pending).
 Next: W3 when EEA answers 200, then W5–W7; "Needs Daniel" lists what waits on Daniel.
 
 ## Context
@@ -253,17 +254,17 @@ proxy.
   `tests/plate-proxy.test.js`, `scripts/plate-check.mjs`. Not deployed.
 
 **Before going live (Daniel):**
-1. Order an API key on vegvesen.no with BankID (free for private persons).
+1. Order an API key on vegvesen.no with BankID (free for private persons). Done.
 2. Email api-kjoretoy@vegvesen.no. Ask whether a free, public, non-commercial site may let users
    look up a plate through our proxy, showing the result without storing or republishing it.
    Ask for the daily quota too. Vegvesen says data fetched by automated lookups "cannot be freely
    redistributed", so this needs a written yes.
-3. Create a Cloudflare account (free).
+3. Create a Cloudflare account (free). Done 2026-12-11 (subdomain `tripcost`).
 
 If Vegvesen says no, drop this plan; the EU-list search stands.
 
 **Remaining build (after the yes):**
-1. Deploy (`proxy/README.md`).
+1. Deploy (`proxy/README.md`). Done 2026-12-11.
 2. One real lookup on the reference car to confirm the trimmed fields.
 3. Plate field in `src/ui/app.js` plus en/nb/es texts.
 4. Map the fields into a car object (CAR_PLAN "Contracts left for W3/W5").
