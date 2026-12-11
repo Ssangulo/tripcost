@@ -279,9 +279,17 @@ If Vegvesen says no, drop this plan; the EU-list search stands.
    `src/model/plate.js`, consumption official + 10 % (D-101), match rule and `pc` key (D-102).
 5. Set the registry entry `vegvesen-kjoretoy-api` to "used" (D-078). Done.
 6. `proxy/trim.js` also passes the WLTP blocks' combined figures and the hybrid fields (newer cars
-   may carry consumption only there). Committed, **not deployed**: Daniel runs
-   `npx wrangler@4 deploy` in `proxy/`. Until then a car with its figure only in the WLTP blocks
-   shows the "no official consumption" note, and every hybrid reads "not supported yet".
+   may carry consumption only there). Committed and pushed 2026-12-11, **not deployed**: this
+   server is not logged in to Cloudflare. Two ways (Daniel picks):
+   a. Daniel creates an API token (dash.cloudflare.com/profile/api-tokens → Create Token →
+      template "Edit Cloudflare Workers") and saves it on the server in
+      `~/.config/cf-workers-token` (mode 600, never pasted in chat); Claude then runs
+      `CLOUDFLARE_API_TOKEN=$(cat ~/.config/cf-workers-token) npx wrangler@4 deploy` in `proxy/`
+      and checks one real lookup.
+   b. Daniel runs `npx wrangler@4 deploy` in `proxy/` on PC D (browser login the first time).
+   Until then a car with its figure only in the WLTP blocks shows the "no official consumption"
+   note, and every hybrid reads "not supported yet". After the deploy: look up one WLTP car and
+   one hybrid to confirm those paths and the `hybridKategori` codes (A-35).
 
 **Depends on W5 for wear.** Until the archetype tables exist, a plate lookup drives fuel, length
 and the label, live on the page; wear stays the placeholder, tagged (D-099, amends D-076).
