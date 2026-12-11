@@ -1,0 +1,132 @@
+{
+  "recorded": "2026-12-11",
+  "url": "https://photon.komoot.io/reverse?lat=53.55034&lon=9.99302&lang=en&limit=5&radius=1",
+  "status": 200,
+  "body": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 427753353,
+          "osm_key": "railway",
+          "osm_value": "subway_entrance",
+          "type": "house",
+          "name": "Rathausmarkt",
+          "district": "Altstadt",
+          "city": "Hamburg",
+          "country": "Germany",
+          "postcode": "20095",
+          "countrycode": "DE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.993154,
+            53.5502959
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 201812125,
+          "osm_key": "office",
+          "osm_value": "government",
+          "type": "house",
+          "housenumber": "1",
+          "name": "Hamburgische Bürgerschaft",
+          "street": "City Hall Marketplace",
+          "district": "Altstadt",
+          "city": "Hamburg",
+          "country": "Germany",
+          "postcode": "20095",
+          "countrycode": "DE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.992872,
+            53.5502503
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 1909891466,
+          "osm_key": "amenity",
+          "osm_value": "restaurant",
+          "type": "house",
+          "housenumber": "1",
+          "name": "Parlament",
+          "street": "City Hall Marketplace",
+          "district": "Altstadt",
+          "city": "Hamburg",
+          "country": "Germany",
+          "postcode": "20095",
+          "countrycode": "DE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.9930938,
+            53.5501738
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 583495258,
+          "osm_key": "amenity",
+          "osm_value": "library",
+          "type": "house",
+          "housenumber": "1",
+          "name": "Parliament Library",
+          "street": "City Hall Marketplace",
+          "district": "Altstadt",
+          "city": "Hamburg",
+          "country": "Germany",
+          "postcode": "20095",
+          "countrycode": "DE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.9927728,
+            53.5502232
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 3675459970,
+          "osm_key": "historic",
+          "osm_value": "memorial",
+          "type": "house",
+          "name": "Georg Philipp Telemann",
+          "street": "City Hall Marketplace",
+          "district": "Altstadt",
+          "city": "Hamburg",
+          "country": "Germany",
+          "postcode": "20095",
+          "countrycode": "DE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.9927818,
+            53.5504859
+          ]
+        }
+      }
+    ]
+  }
+}

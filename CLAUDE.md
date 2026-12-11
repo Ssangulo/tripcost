@@ -83,7 +83,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Assumptions:** one tyre life for all sets in Phase 1 (per-type wear is Phase 2); every assumption is listed in `docs/ASSUMPTIONS.md` with how to fix it. [D-022]
 - **Unidentified tolls:** an OpenStreetMap toll gantry no station explains is shown as a "possible toll not identified" warning; it never changes the price. [D-046]
 - **Way back:** by default it leaves on arrival; the user can pick a return time. [D-047]
-- **Places:** Norway only for now; more countries are coming, so keep the country filter easy to widen. [D-048]
+- **Places:** across Europe: Kartverket for Norway, Photon (OpenStreetMap) abroad; the country list lives in `data/countries/europe.json` (no RU, BY). [D-048] [D-096]
 - **Uncertain prices:** each toll/ferry item carries a small tag (estimate / price unknown / price list ended), no summary line. [D-050]
 - **AutoPASS:** a tick box "I have an AutoPASS tag" in route planning; it sets tag prices for tolls and the with-tag price for ferries; unticked by default, remembered between visits. [D-051]
 - **Route first:** From/To lead the Trip group, no route/by-hand switch (the route's × clears it); the map sits in the left column inside Trip, a full-screen-able strip on phones. [D-052]

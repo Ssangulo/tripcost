@@ -19,14 +19,23 @@
  *   query has a house number.
  * - The ranking is ours (the place-name API has no type filter); see `rankResults`.
  * - Foreign exonyms (place names with no Norwegian kommune, e.g. Danish "Ålborg") are dropped by
- *   `parsePlaces`: the trip costs (tolls, ferries) are Norway-only, so a destination abroad would
- *   produce a wrong total.
+ *   `parsePlaces`: places abroad come from Photon (E3, below), with their country.
  * - Coordinates are rounded to 5 decimals (~1 m), the same rounding as the URL state and the router
  *   cache key.
+ *
+ * Europe (phase E3, D-096): Photon (src/route/photon.js, OpenStreetMap data) runs beside Kartverket
+ * for places abroad. Its Norwegian hits are dropped (Kartverket covers Norway better), and a Photon
+ * failure, timeout or throttle never breaks the Norwegian search: Kartverket's results come back
+ * alone. Reverse lookup asks Photon only when Kartverket names nothing. Photon's hits carry
+ * `country` (ISO code); Kartverket's do not (Norway).
  *
  * Runs in the browser (global fetch) and in Node tests (injected `fetchImpl`). No dependencies.
  */
 import { haversineM } from '../model/route/geo.js';
+import {
+  parsePhoton, photonSearchUrl, photonReverseUrl, regionFrom, DEFAULT_BIAS,
+  PHOTON_MIN_LENGTH, PHOTON_TIMEOUT_MS, PHOTON_PAUSE_MS,
+} from './photon.js';
 
 export const ADDRESS_API = 'https://ws.geonorge.no/adresser/v1';
 export const PLACE_API = 'https://api.kartverket.no/stedsnavn/v1';
@@ -52,9 +61,13 @@ export const PLACE_FILTER = ['skrivemåte', 'navneobjekttype', 'kommuner', 'repr
 export const REVERSE_PLACE_FILTER = ['stedsnavn', 'navneobjekttype', 'representasjonspunkt', 'stedsnummer', 'meterFraPunkt']
   .map((f) => `navn.${f}`).join(',');
 
-/** Settlement types, in the order they rank among themselves. */
+/**
+ * Settlement types, in the order they rank among themselves. Kartverket's Norwegian types, with
+ * Photon's `osm:` types (src/route/photon.js) slotted in beside their nearest Norwegian match.
+ */
 export const SETTLEMENT_TYPES = [
-  'By', 'Tettsted', 'Tettbebyggelse', 'Bydel', 'Tettsteddel', 'Bygdelag (bygd)', 'Bygd', 'Grend', 'Boligfelt', 'Kommune',
+  'By', 'osm:city', 'Tettsted', 'osm:town', 'Tettbebyggelse', 'Bydel', 'Tettsteddel', 'osm:suburb',
+  'Bygdelag (bygd)', 'Bygd', 'osm:village', 'Grend', 'osm:hamlet', 'Boligfelt', 'Kommune', 'osm:municipality',
 ];
 /** Nature features: ranked last (you rarely drive to a fjord). Any other type ranks between. */
 export const NATURE_TYPES = new Set([
@@ -65,7 +78,7 @@ export const NATURE_TYPES = new Set([
   'Kløft', 'Egg', 'Rygg', 'Ur', 'Stein', 'Hylle', 'Slette', 'Vidde', 'Myr', 'Skog', 'Mo', 'Eid', 'Isbre', 'Fonn', 'Bre',
   'Vik i sjø', 'Vik i ferskvann', 'Bukt i sjø', 'Bukt i ferskvann', 'Sund i sjø', 'Sund i ferskvann', 'Sjøstykke', 'Havområde',
   'Havdyp', 'Nes i sjø', 'Nes i ferskvann', 'Nes ved elver', 'Halvøy i sjø', 'Halvøy i ferskvann', 'Strand', 'Botn',
-  'Senkning', 'Klakk', 'Verneområde',
+  'Senkning', 'Klakk', 'Verneområde', 'osm:nature',
 ]);
 
 const ERROR_CODES = ['aborted', 'offline', 'unavailable', 'bad-response'];
@@ -297,7 +310,9 @@ function sameResult(a, b, collapseStreets) {
  * 3. exact name match (case/diacritic-insensitive; "X kommune" counts as "X") before the rest;
  * 4. among settlements, `SETTLEMENT_TYPES` order (By before Tettsted … before Kommune);
  * 5. match tier (prefix, then all words, then fuzzy);
- * 6. the API's own order (input order), except that the house numbers of one street come in
+ * 6. Norway before abroad (Kartverket hits have no `country`): "Bergen" gives Bergen NO before
+ *    Bergen NL when nothing above separates them;
+ * 7. the API's own order (input order), except that the house numbers of one street come in
  *    natural order ("Bergenhus 3" before "Bergenhus 10"; the API sorts them as text).
  * Dedupe keeps the first of: the same id; the same name within `DEDUPE_M`; a town and its
  * "X kommune"; and, when the query has no digit, one address per street and post town.
@@ -319,6 +334,7 @@ export function rankResults(q, results) {
       compareName(r) === nq ? 0 : 1,
       isSettlement(r) ? SETTLEMENT_TYPES.indexOf(r.type) : 0,
       matchTier(nq, r),
+      r.country && r.country !== 'NO' ? 1 : 0,
     ],
   }));
   keyed.sort((x, y) => {
@@ -405,16 +421,64 @@ const cleanQuery = (q) => String(q ?? '').replace(/[*?]/g, ' ').replace(/\s+/g, 
 
 /**
  * The geocoder. `search` returns ranked, deduped results (at most `limit`); `reverse` the nearest
- * address, else the nearest settlement, else null. Successful searches are cached (small LRU) so
- * backspacing does not re-query Kartverket.
+ * address, else the nearest settlement, else (abroad, or where Kartverket has no name) Photon's
+ * nearest hit, else null. Successful searches are cached (small LRU) so backspacing does not
+ * re-query.
+ * Photon options (E3): `region()` -> the parsed data/countries/europe.json (or a promise of it;
+ * null or a failure = no Photon); `lang()` -> Photon `lang` (photonLang); `bias()` -> [lon, lat]
+ * (the map centre; null = DEFAULT_BIAS). `now` and `photonTimeoutMs` are injectable for tests.
  */
-export function createGeocoder({ fetchImpl = globalThis.fetch, limit = 8, cacheSize = 50 } = {}) {
+export function createGeocoder({
+  fetchImpl = globalThis.fetch, limit = 8, cacheSize = 50,
+  region = null, lang = () => 'default', bias = () => null,
+  photonTimeoutMs = PHOTON_TIMEOUT_MS, now = () => Date.now(),
+} = {}) {
   const cache = new Map();
   const remember = (key, value) => {
     cache.delete(key);
     cache.set(key, value);
     if (cache.size > cacheSize) cache.delete(cache.keys().next().value);
   };
+
+  // ---- Photon (Europe). The region is loaded once; a failed load is tried again next time.
+  let regionPromise = null;
+  const getRegion = () => {
+    if (!region) return Promise.resolve(null);
+    regionPromise ??= Promise.resolve().then(region).then((e) => (e ? regionFrom(e) : null))
+      .catch(() => { regionPromise = null; return null; });
+    return regionPromise;
+  };
+  let photonPausedUntil = 0;
+  /** One Photon GET with its own timeout; the caller's abort still cancels it. */
+  async function photonGet(url, signal) {
+    if (now() < photonPausedUntil) throw geoError('unavailable', 'Photon paused after a 429');
+    const ctl = new AbortController();
+    const onAbort = () => ctl.abort();
+    signal?.addEventListener?.('abort', onAbort, { once: true });
+    if (signal?.aborted) ctl.abort();
+    const timer = setTimeout(() => ctl.abort(), photonTimeoutMs);
+    try {
+      return await getJson(fetchImpl, url, ctl.signal);
+    } catch (e) {
+      if (e?.status === 429) photonPausedUntil = now() + PHOTON_PAUSE_MS;
+      throw e;
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener?.('abort', onAbort);
+    }
+  }
+  /** Photon search -> { results } | { error }; never throws. Too short or no region -> no results. */
+  async function photonSearch(text, signal) {
+    try {
+      if (text.length < PHOTON_MIN_LENGTH) return { results: [] };
+      const reg = await getRegion();
+      if (!reg) return { results: [] };
+      const url = photonSearchUrl(text, { lang: lang(), bias: bias() ?? DEFAULT_BIAS, bbox: reg.bbox });
+      return { results: parsePhoton(await photonGet(url, signal), { region: reg, dropNorway: true }) };
+    } catch (error) {
+      return { error };
+    }
+  }
 
   /** Both searches; an API that already failed (`prior[i]`) is not asked again and keeps its error. */
   async function lookup(q, fuzzy, signal, prior = [null, null]) {
@@ -430,43 +494,75 @@ export function createGeocoder({ fetchImpl = globalThis.fetch, limit = 8, cacheS
     if (text.length < MIN_QUERY_LENGTH) return [];
     const coords = parseCoordinates(text);
     if (coords) return [coords];
-    const cacheKey = text.toLowerCase();
+    const cacheKey = `${lang()}|${text.toLowerCase()}`;
     if (cache.has(cacheKey)) {
       const hit = cache.get(cacheKey);
       remember(cacheKey, hit); // most recently used last
       return hit;
     }
 
-    let { ok, errors } = await lookup(text, false, signal);
-    const hits = ok.reduce((n, a) => n + (a ? a.raw : 0), 0);
-    if (hits === 0) {
-      // Typo fallback, only when neither prefix search found anything; skip an API that just failed.
-      ({ ok, errors } = await lookup(text, true, signal, errors));
+    const abroad = photonSearch(text, signal); // in parallel with Kartverket
+    let ok = [null, null];
+    let errors = [null, null];
+    let kartError = null;
+    try {
+      ({ ok, errors } = await lookup(text, false, signal));
+      const hits = ok.reduce((n, a) => n + (a ? a.raw : 0), 0);
+      if (hits === 0) {
+        // Typo fallback, only when neither Kartverket prefix search found anything (Photon's hits do
+        // not count: "Lillehamer" finds Lillemer FR there); skip an API that just failed.
+        ({ ok, errors } = await lookup(text, true, signal, errors));
+      }
+    } catch (e) {
+      if (e?.code === 'aborted') throw e;
+      kartError = e;
     }
+    const photon = await abroad;
     if (signal?.aborted) throw geoError('aborted', 'aborted');
+    // Kartverket failed and Photon has nothing to show (failed, not asked, or empty): report the error.
+    if (kartError && !photon.results?.length) throw kartError;
     const [addresses, places] = ok.map((a) => (a ? a.results : []));
     const shown = looksLikeMatrikkel(text) ? addresses : addresses.filter((r) => !isMatrikkel(r));
-    const ranked = rankResults(text, [...places, ...shown]).slice(0, limit);
-    if (!errors.some(Boolean)) remember(cacheKey, ranked);
+    // Kartverket first: rankResults keeps input order on a tie (Norway first).
+    const ranked = rankResults(text, [...places, ...shown, ...(photon.results ?? [])]).slice(0, limit);
+    if (!kartError && !errors.some(Boolean) && !photon.error) remember(cacheKey, ranked);
     return ranked;
   }
 
   async function reverse(lon, lat, { signal } = {}) {
     if (!validPoint(Number(lat), Number(lon))) throw new RangeError(`not a point: ${lon}, ${lat}`);
     const urls = reverseUrls(lon, lat);
-    const { ok } = await both([
-      getJson(fetchImpl, urls.addresses, signal).then(parseAddresses),
-      getJson(fetchImpl, urls.places, signal).then(parsePlaces),
-    ]);
-    if (signal?.aborted) throw geoError('aborted', 'aborted');
     const here = { lon: Number(lon), lat: Number(lat) };
     const nearest = (list) => list.reduce((best, r) => (!best || dist(here, r) < dist(here, best) ? r : best), null);
-    const [addresses, places] = ok;
-    const adr = addresses ?? [];
-    return nearest(adr.filter((r) => !isMatrikkel(r)))
-      ?? nearest((places ?? []).filter(isSettlement))
-      ?? nearest(adr.filter(isMatrikkel))
-      ?? null;
+    let kartError = null;
+    try {
+      const { ok } = await both([
+        getJson(fetchImpl, urls.addresses, signal).then(parseAddresses),
+        getJson(fetchImpl, urls.places, signal).then(parsePlaces),
+      ]);
+      if (signal?.aborted) throw geoError('aborted', 'aborted');
+      const [addresses, places] = ok;
+      const adr = addresses ?? [];
+      const found = nearest(adr.filter((r) => !isMatrikkel(r)))
+        ?? nearest((places ?? []).filter(isSettlement))
+        ?? nearest(adr.filter(isMatrikkel));
+      if (found) return found;
+    } catch (e) {
+      if (e?.code === 'aborted') throw e;
+      kartError = e;
+    }
+    // Abroad (or nothing named nearby in Norway): Photon's nearest hit, Norway included.
+    try {
+      const reg = await getRegion();
+      if (reg) {
+        const json = await photonGet(photonReverseUrl(lon, lat, { lang: lang() }), signal);
+        const found = nearest(parsePhoton(json, { region: reg }));
+        if (found) return found;
+      }
+    } catch { /* Photon is a fallback: its failure leaves Kartverket's answer */ }
+    if (signal?.aborted) throw geoError('aborted', 'aborted');
+    if (kartError) throw kartError;
+    return null;
   }
 
   return { search, reverse };

@@ -40,6 +40,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-30 one general Norwegian workshop rate | open (D-090) |
 | A-31 reference-car wear lives, labour times and price bounds | open (W4, D-087) |
 | A-32 km items with a time limit counted per km | open (D-082) |
+| A-33 places abroad come from OpenStreetMap (Photon), inside a fixed box | accepted limitation, route planner (D-096) |
 
 ---
 
@@ -374,3 +375,17 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   than the per-km figure: together about 0.03 NOK/km more at 13,500 km a year.
 - **How to fix:** if the time limit should govern, count these items per `min(interval km, annual km
   × months ÷ 12)`; that needs a decision (it would make wear depend on the annual km).
+
+### A-33 Places abroad come from OpenStreetMap (Photon), inside a fixed box
+- **Where:** `data/countries/europe.json` → `bbox` (and `countries`); `src/route/photon.js`
+- **Why assumed:** outside Norway there is no national register like Kartverket's that covers all of
+  Europe, is free, takes autocomplete and needs no key; Photon (komoot, OpenStreetMap data) does
+  (D-096). The box [−32, 27, 50, 75] is drawn by hand around the listed countries, the same as the
+  map's pan limit; it also drops overseas territories that carry a European code (Réunion: FR).
+- **Impact:** only on where a place is put, never on a price. A place abroad is where OpenStreetMap
+  puts it: small villages and house numbers can be missing (then the street is offered), and
+  addresses are written "Street 1" even where the local order is "1 Street" (France, the UK).
+  Photon's public server is fair use: when it is slow (over 4 s) or throttles, search shows Norway
+  only, and after a throttle it is left alone for a minute.
+- **How to fix:** a better source for one country goes beside Photon in `src/route/geocode.js`, as
+  Kartverket does for Norway; to search a wider or narrower area, edit `europe.json`.

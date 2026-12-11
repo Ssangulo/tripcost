@@ -1016,3 +1016,33 @@ Format of an entry:
   on first load (en/nb/es, light/dark, desktop and 390 px); editing it changes the result; a link
   with `fuelPrice=30` restores 30.00 without opening the box; in EUR, 2.5 €/L stores 26.6925 NOK
   and four NOK⇄EUR round trips (and a focus/blur) leave it unchanged.
+
+### D-096 Places across Europe: Photon beside Kartverket, a data-driven country list (widens D-048)
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel's answers of 2026-12-11 in `docs/EUROPE_PLAN.md` ("Daniel's answers" and the
+  E3 section he approved): routes anywhere in Europe; the country list as planned (EU27 + IS, LI,
+  CH, GB, the Western Balkans, AD, MC, SM, VA, UA, MD; not RU or BY).
+- Decision: search runs Kartverket (Norway, unchanged) and Photon (`photon.komoot.io`, OpenStreetMap
+  data, `src/route/photon.js`) in parallel and ranks both with the D-048 rules. Photon types are
+  prefixed `osm:` and slotted into the settlement order next to their nearest Norwegian type
+  (By, osm:city, Tettsted, osm:town, …), and on a full tie Norway comes first: "Bergen" gives Bergen
+  NO, then the Dutch and German Bergens. A Photon hit is kept only when its country is in
+  `data/countries/europe.json` and its point is inside that file's box; in search its Norwegian
+  hits are dropped (Kartverket covers Norway better). Photon is asked from 3 characters, with the
+  map centre (else Trondheim) as location bias, English names for the English page and local names
+  (as on road signs) for nb and es. It is a side source: a Photon failure, a 4 s timeout or a
+  throttle (after a 429 it is left alone for 60 s) returns Kartverket's results alone, and such a
+  partial answer is not cached. Kartverket's fuzzy retry still depends only on Kartverket finding
+  nothing ("Lillehamer" finds Lillemer FR in Photon, and Lillehammer must still come first). A map
+  click asks Photon only when Kartverket names nothing. A place abroad shows its country, named in
+  the page language: suggestions "Town · Sevilla · Spain", the chosen place "Seville, Spain",
+  "Rue de Rivoli, Paris, France". Kartverket's foreign-exonym drop (`parsePlaces`) stays. The map
+  attribution is unchanged: Photon's data is OpenStreetMap's, already credited (D-034).
+- Why: Kartverket has Norwegian data only, and Nominatim forbids autocomplete (D-048). Photon is
+  free, keyless, CORS-open and made for search-as-you-type. The country list lives in data so it
+  can be widened or narrowed without code (D-048's "easy to widen"). Assumption A-33. Checked in
+  the browser (en/nb/es, light/dark, desktop and 390 px): Sevilla → Seville ES first; Hamburg → the
+  German city first; Bergen → Bergen NO first, the Dutch one second; "Kongens gate 1 Trondheim" as
+  before. Trondheim–Hamburg plans with one Valhalla `/route` request, and its Rødby–Puttgarden
+  ferry shows "price unknown"; a shared link to it restores the route.

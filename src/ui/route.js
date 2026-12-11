@@ -9,9 +9,10 @@
 //
 // Decisions: D-047 (progressive plan), D-050/D-053 (tags), D-051/D-057 (AutoPASS + agreement),
 // D-054 (fill), D-056 (per-direction selection), D-058 (Oslo time), D-059 (URL), D-063 (stale guard).
-import { t, money, num, clock, weekdayClock, duration } from './format.js';
+import { t, money, num, clock, weekdayClock, duration, regionName } from './format.js';
 import { segmented } from './controls.js';
 import { createGeocoder, createAutocomplete } from '../route/geocode.js';
+import { photonLang } from '../route/photon.js';
 import { createValhalla } from '../route/valhalla.js';
 import { createQueue } from '../route/http.js';
 import { loadRouteDataOnce } from '../route/data.js';
@@ -74,7 +75,12 @@ const mapLabels = () => ({
  * onChange(): route state changed (the app rewrites the URL).
  */
 export function createRoute({ car, getValues, onFill = () => {}, onChange = () => {} }) {
-  const geocoder = createGeocoder();
+  const geocoder = createGeocoder({
+    // Places abroad (D-096): the allow-list is loaded with the first search; Photon names in the page language.
+    region: () => fetch('data/countries/europe.json').then((r) => r.json()),
+    lang: () => photonLang(document.documentElement.lang),
+    bias: () => mapApi?.center?.() ?? null,
+  });
   const valhalla = createValhalla({ queue: createQueue() });
 
   let storedAgreement = load(STORE.agreement);
@@ -264,7 +270,8 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
           id: `${input.id}-o${i}`, class: 'combo-opt', role: 'option', 'aria-selected': String(i === c.active),
           'data-kind': optKind(r), 'data-i': i,
         });
-        const sub = [t(`route.kind.${placeKind(r)}`), r.sublabel].filter(Boolean).join(' · ');
+        const abroad = r.country && r.country !== 'NO' ? regionName(r.country) : '';
+        const sub = [t(`route.kind.${placeKind(r)}`), r.sublabel, abroad].filter(Boolean).join(' · ');
         li.append(h('span', { class: 'combo-label' }, r.label), h('span', { class: 'combo-sub' }, sub));
         list.append(li);
       });
@@ -287,7 +294,7 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
   function pick(end, r) {
     if (!r) return;
     const c = combos[end];
-    s[end] = placeFromResult(r);
+    s[end] = placeFromResult(r, regionName);
     c.input.value = s[end].label;
     c.clear.hidden = false;
     c.results = [];
@@ -434,7 +441,7 @@ export function createRoute({ car, getValues, onFill = () => {}, onChange = () =
     try {
       const r = await geocoder.reverse(lon, lat);
       if (r && s[end] === p) {
-        p.label = placeFromResult(r).label; // the name only: routing keeps the dragged point (A-23)
+        p.label = placeFromResult(r, regionName).label; // the name only: routing keeps the dragged point (A-23)
         combos[end].input.value = p.label;
         onChange();
       }

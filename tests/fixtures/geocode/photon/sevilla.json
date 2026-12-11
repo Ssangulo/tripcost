@@ -1,0 +1,408 @@
+{
+  "recorded": "2026-12-11",
+  "url": "https://photon.komoot.io/api?q=Sevilla&limit=15&lang=en&lat=63.43&lon=10.395&bbox=-32%2C27%2C50%2C75",
+  "status": 200,
+  "body": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 349008,
+          "osm_key": "place",
+          "osm_value": "province",
+          "type": "county",
+          "name": "Sevilla",
+          "state": "Andalusia",
+          "country": "Spain",
+          "countrycode": "ES",
+          "extra": {
+            "admin_level": "6"
+          },
+          "extent": [
+            -6.5385147,
+            38.1970901,
+            -4.6533503,
+            36.8421915
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -5.6504755,
+            37.5192586
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 342563,
+          "osm_key": "place",
+          "osm_value": "city",
+          "type": "city",
+          "name": "Seville",
+          "county": "Sevilla",
+          "state": "Andalusia",
+          "country": "Spain",
+          "countrycode": "ES",
+          "extra": {
+            "admin_level": "8"
+          },
+          "extent": [
+            -6.0329183,
+            37.4529579,
+            -5.8191571,
+            37.3002036
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -5.9953403,
+            37.3886303
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "W",
+          "osm_id": 347381222,
+          "osm_key": "waterway",
+          "osm_value": "river",
+          "type": "other",
+          "name": "Sevilla",
+          "city": "Singsås",
+          "county": "Trøndelag",
+          "country": "Norway",
+          "countrycode": "NO",
+          "extent": [
+            10.6905032,
+            62.9822444,
+            10.7122064,
+            62.9556084
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.6996235,
+            62.9687712
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "W",
+          "osm_id": 346985580,
+          "osm_key": "waterway",
+          "osm_value": "stream",
+          "type": "other",
+          "name": "Sevilla",
+          "city": "Midtre Gauldal",
+          "county": "Trøndelag",
+          "country": "Norway",
+          "countrycode": "NO",
+          "extent": [
+            10.6421968,
+            63.021354,
+            10.6625815,
+            63.0159475
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.651944,
+            63.017584
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "W",
+          "osm_id": 177694589,
+          "osm_key": "waterway",
+          "osm_value": "stream",
+          "type": "other",
+          "name": "Sevilla",
+          "city": "Midtre Gauldal",
+          "county": "Trøndelag",
+          "country": "Norway",
+          "countrycode": "NO",
+          "extent": [
+            10.6551587,
+            63.0370951,
+            10.6905032,
+            62.9822444
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.6585526,
+            63.0059166
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 5303272231,
+          "osm_key": "railway",
+          "osm_value": "stop",
+          "type": "house",
+          "name": "Sevilla",
+          "street": "Calle Alcalá",
+          "locality": "Sol",
+          "district": "Centro",
+          "city": "Madrid",
+          "state": "Community of Madrid",
+          "country": "Spain",
+          "postcode": "28012",
+          "countrycode": "ES"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -3.6999429,
+            40.417751
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 25903354,
+          "osm_key": "railway",
+          "osm_value": "stop",
+          "type": "house",
+          "name": "Sevilla",
+          "street": "Calle Alcalá",
+          "locality": "Sol",
+          "district": "Centro",
+          "city": "Madrid",
+          "state": "Community of Madrid",
+          "country": "Spain",
+          "postcode": "28012",
+          "countrycode": "ES"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -3.6999479,
+            40.4177772
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 5303271998,
+          "osm_key": "railway",
+          "osm_value": "station",
+          "type": "house",
+          "name": "Sevilla",
+          "street": "Calle Alcalá",
+          "locality": "Sol",
+          "district": "Centro",
+          "city": "Madrid",
+          "state": "Community of Madrid",
+          "country": "Spain",
+          "postcode": "28012",
+          "countrycode": "ES"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -3.6999453,
+            40.4177659
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 1241899164,
+          "osm_key": "place",
+          "osm_value": "locality",
+          "type": "locality",
+          "name": "Sevilla",
+          "district": "Santa Engracia de Loarre",
+          "city": "Loarre",
+          "county": "Hoya de Huesca / Plana de Uesca",
+          "state": "Aragon",
+          "country": "Spain",
+          "postcode": "22809",
+          "countrycode": "ES"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -0.6325678,
+            42.3107454
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 10265033364,
+          "osm_key": "place",
+          "osm_value": "locality",
+          "type": "locality",
+          "name": "Sevilla",
+          "district": "A Graña",
+          "city": "Monterroso",
+          "county": "A Ulloa",
+          "state": "Galicia",
+          "country": "Spain",
+          "postcode": "27569",
+          "countrycode": "ES"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -7.8348123,
+            42.752086
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 1241299283,
+          "osm_key": "place",
+          "osm_value": "locality",
+          "type": "locality",
+          "name": "Sevilla",
+          "city": "Badajoz",
+          "county": "Badajoz",
+          "state": "Extremadura",
+          "country": "Spain",
+          "countrycode": "ES"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -7.0403525,
+            38.8087927
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 1242413597,
+          "osm_key": "place",
+          "osm_value": "locality",
+          "type": "locality",
+          "name": "Sevilla",
+          "city": "Villanueva de Gumiel",
+          "county": "Burgos",
+          "state": "Castile and León",
+          "country": "Spain",
+          "countrycode": "ES"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -3.6433057,
+            41.753553
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 1243201246,
+          "osm_key": "place",
+          "osm_value": "locality",
+          "type": "locality",
+          "name": "Sevilla",
+          "city": "San Román de la Cuba",
+          "county": "Palencia",
+          "state": "Castile and León",
+          "country": "Spain",
+          "countrycode": "ES"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -4.8803824,
+            42.2669299
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 1243085183,
+          "osm_key": "place",
+          "osm_value": "locality",
+          "type": "locality",
+          "name": "Sevilla",
+          "district": "Villavega",
+          "city": "Castrillo de Villavega",
+          "county": "Palencia",
+          "state": "Castile and León",
+          "country": "Spain",
+          "postcode": "34478",
+          "countrycode": "ES"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -4.4783715,
+            42.4581897
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "W",
+          "osm_id": 236556920,
+          "osm_key": "highway",
+          "osm_value": "residential",
+          "type": "street",
+          "name": "Sevilla",
+          "locality": "Bajadilla",
+          "city": "Algeciras",
+          "county": "Campo de Gibraltar",
+          "state": "Andalusia",
+          "country": "Spain",
+          "postcode": "11201",
+          "countrycode": "ES",
+          "extent": [
+            -5.4498823,
+            36.1329132,
+            -5.4481515,
+            36.1284849
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -5.4488294,
+            36.130748
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "recorded": "2026-12-11",
+  "url": "https://photon.komoot.io/api?q=Kongens+gate+1+Trondheim&limit=15&lang=en&lat=63.43&lon=10.395&bbox=-32%2C27%2C50%2C75",
+  "status": 200,
+  "body": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 2957491687,
+          "osm_key": "place",
+          "osm_value": "house",
+          "type": "house",
+          "housenumber": "1",
+          "street": "Kongens gate",
+          "locality": "Nerbyen",
+          "district": "Midtbyen",
+          "city": "Trondheim",
+          "county": "Trøndelag",
+          "country": "Norway",
+          "postcode": "7011",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.4008001,
+            63.4301328
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 2419395276,
+          "osm_key": "highway",
+          "osm_value": "bus_stop",
+          "type": "house",
+          "name": "Kongens gate (K1)",
+          "street": "Kongens gate",
+          "locality": "Kalvskinnet",
+          "district": "Midtbyen",
+          "city": "Trondheim",
+          "county": "Trøndelag",
+          "country": "Norway",
+          "postcode": "7012",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.39072,
+            63.43066
+          ]
+        }
+      }
+    ]
+  }
+}

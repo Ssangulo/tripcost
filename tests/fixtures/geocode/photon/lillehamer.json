@@ -1,0 +1,374 @@
+{
+  "recorded": "2026-12-11",
+  "url": "https://photon.komoot.io/api?q=Lillehamer&limit=15&lang=en&lat=63.43&lon=10.395&bbox=-32%2C27%2C50%2C75",
+  "status": 200,
+  "body": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 412416,
+          "osm_key": "place",
+          "osm_value": "municipality",
+          "type": "city",
+          "name": "Lillehammer",
+          "county": "Innlandet",
+          "country": "Norway",
+          "countrycode": "NO",
+          "extra": {
+            "admin_level": "7"
+          },
+          "extent": [
+            10.0377333,
+            61.2480272,
+            10.7436698,
+            61.0185515
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.4265855,
+            61.1333408
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 31264110,
+          "osm_key": "place",
+          "osm_value": "town",
+          "type": "city",
+          "name": "Lillehammer",
+          "county": "Innlandet",
+          "country": "Norway",
+          "postcode": "2609",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.4670073,
+            61.1145451
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 908154,
+          "osm_key": "place",
+          "osm_value": "village",
+          "type": "city",
+          "name": "Lillemer",
+          "county": "Ille-et-Vilaine",
+          "state": "Brittany",
+          "country": "France",
+          "postcode": "35111",
+          "countrycode": "FR",
+          "extra": {
+            "admin_level": "8"
+          },
+          "extent": [
+            -1.8699296,
+            48.5807812,
+            -1.8377836,
+            48.5598031
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            -1.8612135,
+            48.5642894
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 9914063321,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Lilleaker",
+          "city": "Orkland",
+          "county": "Trøndelag",
+          "country": "Norway",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.5013483,
+            63.5065486
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 1371905195,
+          "osm_key": "place",
+          "osm_value": "suburb",
+          "type": "locality",
+          "name": "Lilleaker",
+          "district": "Ullern",
+          "city": "Oslo",
+          "country": "Norway",
+          "postcode": "0284",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.6395321,
+            59.9231503
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 9405761795,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Lille Hamre",
+          "district": "Eikeland",
+          "city": "Hamre",
+          "county": "Vestland",
+          "country": "Norway",
+          "postcode": "5109",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.3470704,
+            60.5392271
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 9634874619,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Lillesæter",
+          "district": "Søre Brekkom",
+          "city": "Ringebu",
+          "county": "Innlandet",
+          "country": "Norway",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.3411144,
+            61.4599347
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 9660524635,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Veslhågån",
+          "city": "Lillehammer",
+          "county": "Innlandet",
+          "country": "Norway",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.2814694,
+            61.1216889
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 9738189729,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Lillehagen",
+          "city": "Åmot",
+          "county": "Innlandet",
+          "country": "Norway",
+          "postcode": "2450",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.287275,
+            61.1369861
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 10126472175,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Lillehagen",
+          "city": "Gaupen",
+          "county": "Innlandet",
+          "country": "Norway",
+          "postcode": "2355",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.8105787,
+            60.8523891
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 10126473126,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Lillehagen",
+          "district": "Deglum",
+          "city": "Nydal",
+          "county": "Innlandet",
+          "country": "Norway",
+          "postcode": "2320",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.021513,
+            60.8333119
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 10132784309,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Lillehagen",
+          "district": "Rømma",
+          "city": "Brenneriroa",
+          "county": "Innlandet",
+          "country": "Norway",
+          "postcode": "2340",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.3081236,
+            60.8448966
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 9738025702,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Lillehagen",
+          "district": "Ry",
+          "city": "Ridabu",
+          "county": "Innlandet",
+          "country": "Norway",
+          "postcode": "2322",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.1408203,
+            60.8121724
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 10135576303,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Lillehagen",
+          "district": "Smestadlykkja",
+          "city": "Stange",
+          "county": "Innlandet",
+          "country": "Norway",
+          "postcode": "2322",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.1533512,
+            60.7733481
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 9738025725,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Lillehagen",
+          "district": "Ingvoldstad",
+          "city": "Hamar",
+          "county": "Innlandet",
+          "country": "Norway",
+          "postcode": "2344",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.2225917,
+            60.8135777
+          ]
+        }
+      }
+    ]
+  }
+}

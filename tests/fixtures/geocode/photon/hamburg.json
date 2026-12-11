@@ -1,0 +1,365 @@
+{
+  "recorded": "2026-12-11",
+  "url": "https://photon.komoot.io/api?q=Hamburg&limit=15&lang=en&lat=63.43&lon=10.395&bbox=-32%2C27%2C50%2C75",
+  "status": 200,
+  "body": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 62782,
+          "osm_key": "place",
+          "osm_value": "city",
+          "type": "city",
+          "name": "Hamburg",
+          "country": "Germany",
+          "countrycode": "DE",
+          "extra": {
+            "admin_level": "4"
+          },
+          "extent": [
+            8.1044993,
+            54.02765,
+            10.3252805,
+            53.3951118
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            10.0013165,
+            53.5501721
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 1431209783,
+          "osm_key": "place",
+          "osm_value": "hamlet",
+          "type": "district",
+          "name": "Hamburg",
+          "city": "Motala kommun",
+          "county": "Östergötland County",
+          "country": "Sweden",
+          "postcode": "591 75",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            15.2856747,
+            58.5174377
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 7508810638,
+          "osm_key": "place",
+          "osm_value": "hamlet",
+          "type": "district",
+          "name": "Hamburg",
+          "city": "Klippans kommun",
+          "county": "Skåne County",
+          "country": "Sweden",
+          "postcode": "264 21",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            13.2236705,
+            56.1411467
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 535250702,
+          "osm_key": "place",
+          "osm_value": "hamlet",
+          "type": "district",
+          "name": "Hamburg",
+          "city": "Emmaboda kommun",
+          "county": "Kalmar County",
+          "country": "Sweden",
+          "postcode": "361 91",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            15.4209734,
+            56.6325619
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 7483198097,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Hamburg",
+          "district": "Stora Röstorp",
+          "city": "Munkedal",
+          "county": "Västra Götaland County",
+          "country": "Sweden",
+          "postcode": "455 91",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.6261304,
+            58.4577628
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 7484212705,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Hamburg",
+          "district": "Angrimseröd",
+          "city": "Svanesund",
+          "county": "Västra Götaland County",
+          "country": "Sweden",
+          "postcode": "472 91",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.8101132,
+            58.1778278
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 7495736202,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Hamburg",
+          "district": "Undenäs distrikt",
+          "city": "Karlsborgs kommun",
+          "county": "Västra Götaland County",
+          "country": "Sweden",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            14.3793478,
+            58.7276049
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 6853931422,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Hamburg",
+          "district": "Flodmarken",
+          "city": "Västerviks kommun",
+          "county": "Kalmar County",
+          "country": "Sweden",
+          "postcode": "590 91",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            16.3380495,
+            57.6029374
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 7479046033,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Hamburg",
+          "city": "Oskarshamns kommun",
+          "county": "Kalmar County",
+          "country": "Sweden",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            16.6802011,
+            57.4192562
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 7502450691,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Hamburg",
+          "city": "Sövestad",
+          "county": "Skåne County",
+          "country": "Sweden",
+          "postcode": "271 91",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            13.7736596,
+            55.4941631
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 10202530820,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Hamburg",
+          "district": "Langeloh",
+          "city": "Gnutz",
+          "county": "Kreis Rendsburg Eckernförde",
+          "state": "Schleswig-Holstein",
+          "country": "Germany",
+          "postcode": "24622",
+          "countrycode": "DE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.8139455,
+            54.1257263
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 7495337812,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Hamburg",
+          "city": "Dals-Eds kommun",
+          "county": "Västra Götaland County",
+          "country": "Sweden",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.9358788,
+            59.0603103
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 10093333671,
+          "osm_key": "place",
+          "osm_value": "locality",
+          "type": "locality",
+          "name": "Hamburg",
+          "district": "Kongtorp",
+          "city": "Aurskog-Høland",
+          "county": "Akershus",
+          "country": "Norway",
+          "postcode": "1963",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.5358472,
+            59.7830139
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 7495735657,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Hamburg",
+          "city": "Töreboda kommun",
+          "county": "Västra Götaland County",
+          "country": "Sweden",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            14.2816761,
+            58.7303217
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 7477069995,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Hamburg",
+          "district": "Otterslätt",
+          "city": "Orust kommun",
+          "county": "Västra Götaland County",
+          "country": "Sweden",
+          "postcode": "474 93",
+          "countrycode": "SE"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.581805,
+            58.1752105
+          ]
+        }
+      }
+    ]
+  }
+}

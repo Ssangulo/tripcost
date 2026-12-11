@@ -417,6 +417,9 @@ const TYPE_KIND = {
   By: 'city', Tettsted: 'town', Tettbebyggelse: 'town', Tettsteddel: 'district', Bydel: 'district',
   'Bygdelag (bygd)': 'village', Bygd: 'village', Grend: 'village', Boligfelt: 'district', Kommune: 'municipality',
   Flyplass: 'airport', Lufthavn: 'airport', Ferjekai: 'quay', Ferjeleie: 'quay', Gard: 'farm', Bruk: 'farm',
+  // Photon (abroad, D-096): src/route/photon.js types.
+  'osm:city': 'city', 'osm:town': 'city', 'osm:village': 'village', 'osm:hamlet': 'village', 'osm:suburb': 'district',
+  'osm:municipality': 'municipality', 'osm:airport': 'airport', 'osm:quay': 'quay',
 };
 
 /** The kind of a geocoder result, for 'route.kind.<kind>'. */
@@ -429,8 +432,18 @@ export function placeKind(r) {
 }
 export const isSettlementType = (type) => SETTLEMENT_TYPES.includes(type);
 
-/** A chosen geocoder result -> Place. Addresses carry their post town: "Kongens gate 1, Trondheim". */
-export function placeFromResult(r) {
+/**
+ * A chosen geocoder result -> Place. Addresses carry their post town: "Kongens gate 1, Trondheim".
+ * Places abroad (Photon, D-096) also carry their country, named by `countryName(code)` in the page
+ * language (the ISO code without it): "Seville, Spain", "Rue de Rivoli, Paris, France".
+ */
+export function placeFromResult(r, countryName = (code) => code) {
+  if (r.country && r.country !== 'NO') {
+    const parts = [r.label];
+    if (r.town && normName(r.town) !== normName(r.label)) parts.push(r.town);
+    parts.push(countryName(r.country) || r.country);
+    return { lat: round5(r.lat), lon: round5(r.lon), label: parts.join(', ') };
+  }
   let label = r.label;
   if (r.kind === 'address' && r.sublabel) {
     const town = r.sublabel.split(' · ')[0].replace(/^\d{4}\s*/, '').trim();
@@ -438,3 +451,4 @@ export function placeFromResult(r) {
   }
   return { lat: round5(r.lat), lon: round5(r.lon), label };
 }
+const normName = (s) => String(s).trim().toLowerCase();

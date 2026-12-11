@@ -1,0 +1,92 @@
+{
+  "recorded": "2026-12-11",
+  "url": "https://api.kartverket.no/stedsnavn/v1/navn?sok=Sevilla*&treffPerSide=50&utkoordsys=4258",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "side": 1,
+      "sokeStreng": "sok=Sevilla*&treffPerSide=50&utkoordsys=4258",
+      "totaltAntallTreff": 3,
+      "treffPerSide": 50,
+      "viserFra": 1,
+      "viserTil": 50
+    },
+    "navn": [
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Trøndelag - Trööndelage",
+            "fylkesnummer": "50"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Midtre Gauldal",
+            "kommunenummer": "5027"
+          }
+        ],
+        "navneobjekttype": "Elv",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.98784,
+          "øst": 10.67329
+        },
+        "skrivemåte": "Sevilla",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 134557,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Innlandet",
+            "fylkesnummer": "34"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Alvdal",
+            "kommunenummer": "3428"
+          }
+        ],
+        "navneobjekttype": "Bru",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.19614,
+          "øst": 10.63105
+        },
+        "skrivemåte": "Sevilla bru",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 774402,
+        "stedstatus": "aktiv"
+      },
+      {
+        "fylker": [
+          {
+            "fylkesnavn": "Innlandet",
+            "fylkesnummer": "34"
+          }
+        ],
+        "kommuner": [
+          {
+            "kommunenavn": "Alvdal",
+            "kommunenummer": "3428"
+          }
+        ],
+        "navneobjekttype": "Bru",
+        "navnestatus": "hovednavn",
+        "representasjonspunkt": {
+          "nord": 62.20045,
+          "øst": 10.62279
+        },
+        "skrivemåte": "Sevilla bru",
+        "skrivemåtestatus": "godkjent og prioritert",
+        "språk": "Norsk",
+        "stedsnummer": 168353,
+        "stedstatus": "aktiv"
+      }
+    ]
+  }
+}

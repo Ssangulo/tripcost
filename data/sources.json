@@ -153,6 +153,36 @@
       ]
     },
     {
+      "id": "photon",
+      "title": "Photon geocoder (public API)",
+      "publisher": "komoot, on OpenStreetMap data",
+      "url": "https://photon.komoot.io",
+      "licence": "OpenStreetMap data: ODbL 1.0; the public API is fair use (\"extensive usage will be throttled\")",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "retrieved": "2026-12-11",
+      "status": "used",
+      "usedFor": "place and address search outside Norway, and naming a map click abroad (live, D-096)",
+      "files": [
+        "src/route/photon.js"
+      ]
+    },
+    {
+      "id": "eu-countries",
+      "title": "EU countries (the 27 member states)",
+      "publisher": "European Union",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+      "licence": "© European Union; reuse authorised (Commission Decision 2011/833/EU)",
+      "licenceUrl": "https://eur-lex.europa.eu/eli/dec/2011/833/oj",
+      "attribution": "European Union",
+      "retrieved": "2026-12-11",
+      "status": "used",
+      "usedFor": "the countries where the route planner finds places (D-096)",
+      "files": [
+        "data/countries/europe.json"
+      ]
+    },
+    {
       "id": "fossgis-valhalla",
       "title": "FOSSGIS Valhalla routing server",
       "publisher": "FOSSGIS e.V., on OpenStreetMap data",

@@ -1,0 +1,444 @@
+{
+  "recorded": "2026-12-11",
+  "url": "https://photon.komoot.io/api?q=Bergen&limit=15&lang=en&lat=63.43&lon=10.395&bbox=-32%2C27%2C50%2C75",
+  "status": 200,
+  "body": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 404159,
+          "osm_key": "place",
+          "osm_value": "municipality",
+          "type": "city",
+          "name": "Bergen",
+          "county": "Vestland",
+          "country": "Norway",
+          "countrycode": "NO",
+          "extra": {
+            "admin_level": "7"
+          },
+          "extent": [
+            5.1445788,
+            60.5360925,
+            5.6867918,
+            60.1760905
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.3259192,
+            60.3943055
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 2722639,
+          "osm_key": "place",
+          "osm_value": "village",
+          "type": "city",
+          "name": "Bergen",
+          "state": "Limburg",
+          "country": "Netherlands",
+          "countrycode": "NL",
+          "extra": {
+            "admin_level": "10"
+          },
+          "extent": [
+            6.0237471,
+            51.6350326,
+            6.1214873,
+            51.5770097
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            6.0469005,
+            51.6012568
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 297089,
+          "osm_key": "boundary",
+          "osm_value": "administrative",
+          "type": "city",
+          "name": "Bergen",
+          "state": "North Holland",
+          "country": "Netherlands",
+          "countrycode": "NL",
+          "extra": {
+            "admin_level": "8"
+          },
+          "extent": [
+            4.5940745,
+            52.7583289,
+            4.7524647,
+            52.5736999
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.6806595,
+            52.666155
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 2726498,
+          "osm_key": "place",
+          "osm_value": "town",
+          "type": "city",
+          "name": "Bergen",
+          "state": "North Holland",
+          "country": "Netherlands",
+          "countrycode": "NL",
+          "extra": {
+            "admin_level": "10"
+          },
+          "extent": [
+            4.640392,
+            52.6938396,
+            4.7524647,
+            52.6401769
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            4.7011616,
+            52.6702278
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 1245120,
+          "osm_key": "place",
+          "osm_value": "village",
+          "type": "city",
+          "name": "Bergen",
+          "county": "Landkreis Birkenfeld",
+          "state": "Rhineland-Palatinate",
+          "country": "Germany",
+          "postcode": "55608",
+          "countrycode": "DE",
+          "extra": {
+            "admin_level": "8"
+          },
+          "extent": [
+            7.3843326,
+            49.8001476,
+            7.4435968,
+            49.7511645
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            7.4176059,
+            49.7808936
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 405107,
+          "osm_key": "boundary",
+          "osm_value": "administrative",
+          "type": "city",
+          "name": "Bergen",
+          "state": "Limburg",
+          "country": "Netherlands",
+          "countrycode": "NL",
+          "extra": {
+            "admin_level": "8"
+          },
+          "extent": [
+            5.976607,
+            51.6761652,
+            6.2133613,
+            51.5030817
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            6.0786635,
+            51.5896468
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 941749,
+          "osm_key": "boundary",
+          "osm_value": "administrative",
+          "type": "city",
+          "name": "Bergen",
+          "county": "Landkreis Traunstein",
+          "state": "Bavaria",
+          "country": "Germany",
+          "postcode": "83346",
+          "countrycode": "DE",
+          "extra": {
+            "admin_level": "8"
+          },
+          "extent": [
+            12.5194953,
+            47.8352265,
+            12.6290738,
+            47.7542881
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            12.5773366,
+            47.7946863
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 1797917,
+          "osm_key": "place",
+          "osm_value": "town",
+          "type": "city",
+          "name": "Bergen",
+          "county": "Landkreis Celle",
+          "state": "Lower Saxony",
+          "country": "Germany",
+          "postcode": "29303",
+          "countrycode": "DE",
+          "extra": {
+            "admin_level": "8"
+          },
+          "extent": [
+            9.8955083,
+            52.8913847,
+            10.1619343,
+            52.7068142
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.9627795,
+            52.8073915
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 20187276,
+          "osm_key": "place",
+          "osm_value": "town",
+          "type": "district",
+          "name": "Bergen",
+          "city": "Bergen",
+          "county": "Landkreis Celle",
+          "state": "Lower Saxony",
+          "country": "Germany",
+          "postcode": "29303",
+          "countrycode": "DE",
+          "extra": {
+            "admin_level": "9"
+          },
+          "extent": [
+            9.92983,
+            52.8266238,
+            9.9950657,
+            52.7705585
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.9627795,
+            52.8073915
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 5638206557,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Bergen",
+          "district": "Frølandgrenna",
+          "city": "Sauland",
+          "county": "Telemark",
+          "country": "Norway",
+          "postcode": "3692",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            8.9204283,
+            59.6109016
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "R",
+          "osm_id": 7188623,
+          "osm_key": "building",
+          "osm_value": "train_station",
+          "type": "house",
+          "name": "Bergen",
+          "street": "Strømgaten",
+          "locality": "Marken",
+          "district": "Skuteviken",
+          "city": "Bergen",
+          "county": "Vestland",
+          "country": "Norway",
+          "postcode": "5016",
+          "countrycode": "NO",
+          "extent": [
+            5.3325408,
+            60.3906976,
+            5.3345878,
+            60.3896336
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            5.333559,
+            60.3901395
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 9627062406,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Bergene",
+          "district": "Søreinbu",
+          "city": "Lesja",
+          "county": "Innlandet",
+          "country": "Norway",
+          "postcode": "2668",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            8.2949362,
+            62.2321973
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "W",
+          "osm_id": 26248748,
+          "osm_key": "tunnel",
+          "osm_value": "yes",
+          "type": "house",
+          "name": "Bergeng",
+          "street": "Sørsivegen",
+          "city": "Hunn",
+          "county": "Trøndelag",
+          "country": "Norway",
+          "postcode": "7860",
+          "countrycode": "NO",
+          "extent": [
+            11.7260009,
+            64.4633272,
+            11.7289749,
+            64.462892
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.7274961,
+            64.4630548
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 9908936132,
+          "osm_key": "place",
+          "osm_value": "farm",
+          "type": "locality",
+          "name": "Bergenget",
+          "city": "Markabygda",
+          "county": "Trøndelag",
+          "country": "Norway",
+          "postcode": "7622",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            11.2966555,
+            63.6225305
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 9914063540,
+          "osm_key": "place",
+          "osm_value": "isolated_dwelling",
+          "type": "locality",
+          "name": "Bergenget",
+          "city": "Orkland",
+          "county": "Trøndelag",
+          "country": "Norway",
+          "countrycode": "NO"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            9.8138001,
+            63.0102555
+          ]
+        }
+      }
+    ]
+  }
+}

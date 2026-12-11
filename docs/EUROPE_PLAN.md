@@ -16,7 +16,17 @@ link-opening now cover only what is inside it. The unit shows the currency symbo
 field (kr/L, €/L), not the code. Checked in the browser (en/nb/es, light/dark, desktop + 390 px):
 visible on first load, editing changes the result, a `fuelPrice` link restores it without opening
 the box, EUR⇄NOK round trips leave the stored value unchanged.
-Next: E3 (places across Europe, geocoding).
+E3 done (D-096, A-33): Photon (`src/route/photon.js`) runs beside Kartverket; the country list and
+box live in `data/countries/europe.json`; places abroad show their country in the page language
+("Seville, Spain"). Photon is asked from 3 characters, times out at 4 s, and rests 60 s after a
+429; its failure leaves Norwegian search intact. Foreign towns show as "Town"/"By"/"Ciudad".
+Checked in the browser (en/nb/es, light/dark, desktop + 390 px): Sevilla, Hamburg, Bergen and
+"Kongens gate 1 Trondheim" rank as planned; Trondheim–Hamburg (1,422 km) plans with one `/route`
+request (one way), Rødby–Puttgarden shows "price unknown", and a shared link restores it.
+Open for E4: on Trondheim–Hamburg all three `/trace_attributes` calls return 400, so the gantry
+check is "unavailable" on every card (it degrades as designed; long traces probably need cutting
+into pieces). Foreign tolls on the way (Øresund, Storebælt) are not listed yet: E4's one line.
+Next: E4 (long routes, auto-split, and pricing abroad).
 
 ## Handoff rule (every session)
 1. Read `CLAUDE.md`, then this file: only "Status/Next", "Findings", and your phase's section.

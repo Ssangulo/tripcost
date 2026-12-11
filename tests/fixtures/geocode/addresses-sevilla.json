@@ -1,0 +1,17 @@
+{
+  "recorded": "2026-12-11",
+  "url": "https://ws.geonorge.no/adresser/v1/sok?sok=Sevilla*&treffPerSide=20&utkoordsys=4258",
+  "status": 200,
+  "body": {
+    "metadata": {
+      "treffPerSide": 20,
+      "side": 0,
+      "totaltAntallTreff": 0,
+      "viserFra": 0,
+      "viserTil": 20,
+      "sokeStreng": "sok=Sevilla*&treffPerSide=20&utkoordsys=4258",
+      "asciiKompatibel": true
+    },
+    "adresser": []
+  }
+}

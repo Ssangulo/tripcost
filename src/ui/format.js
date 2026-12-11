@@ -20,6 +20,11 @@ export const toDisplay = (v) => v * rate;
 export const fromDisplay = (v) => v / rate;
 export const converted = () => rate !== 1;
 
+/** A country's name in the page language ("ES" -> "Spain" / "Spania" / "España"); the code if unknown. */
+export function regionName(code) {
+  try { return new Intl.DisplayNames([locale], { type: 'region' }).of(code) ?? code; } catch { return code; }
+}
+
 /** t('key', {var: value}) with {var} placeholders. Falls back to the key itself. */
 export function t(key, vars = {}) {
   const s = strings[key] ?? key;

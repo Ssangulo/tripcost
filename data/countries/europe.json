@@ -1,0 +1,30 @@
+{
+  "_comment": "Where the route planner finds places (D-096, widens D-048). The geocoder keeps a Photon hit only when its countrycode is in `countries` and its point is inside `bbox`. Norway is in the list but its Photon hits are dropped in search: Kartverket covers Norway better. To widen or narrow the area, edit this file; no code change is needed.",
+  "id": "europe",
+  "countries": {
+    "value": [
+      "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT",
+      "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+      "NO", "IS", "LI", "CH", "GB",
+      "AL", "BA", "ME", "MK", "RS", "XK",
+      "AD", "MC", "SM", "VA",
+      "UA", "MD"
+    ],
+    "source": {
+      "kind": "official",
+      "text": "ISO 3166-1 alpha-2 codes (XK: Kosovo, the user-assigned code OpenStreetMap uses). The first 27 are the EU member states as listed by the European Union. The rest was Daniel's choice on 2026-12-11 (docs/EUROPE_PLAN.md): EEA/EFTA, the UK, the Western Balkans, the microstates, Ukraine and Moldova. Russia and Belarus are left out.",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
+      "date": "2026-12-11",
+      "ref": "eu-countries"
+    }
+  },
+  "bbox": {
+    "value": [-32, 27, 50, 75],
+    "unit": "degrees [west, south, east, north], WGS84",
+    "source": {
+      "kind": "assumption",
+      "text": "A box around the listed countries, from the Azores and the Canary Islands (west and south) to eastern Ukraine and Svalbard's latitude (east and north). It is the same box as the map's pan limit (src/ui/map.js MAX_BOUNDS). It also drops hits in overseas territories that carry a European country code, such as Réunion (FR). [A-33]",
+      "date": "2026-12-11"
+    }
+  }
+}

@@ -49,6 +49,12 @@ export const CASES = [
   ['places-empty', names('xqzvw*')],
   ['addresses-empty-fuzzy', addr('xqzvw', { fuzzy: true })],
   ['places-empty-fuzzy', names('xqzvw', { fuzzy: true })],
+  // E3 (D-096): places abroad, merged with Photon (scripts/record-photon.mjs). Asked for as many hits
+  // as the client asks (ADDRESS_HITS 20, PLACE_HITS 50). Kartverket has Norwegian namesakes for both.
+  ['addresses-hamburg', addr('Hamburg*', { treffPerSide: 20 })],
+  ['places-hamburg', names('Hamburg*', { treffPerSide: 50 })],
+  ['addresses-sevilla', addr('Sevilla*', { treffPerSide: 20 })],
+  ['places-sevilla', names('Sevilla*', { treffPerSide: 50 })],
   // Reverse lookups (R3 map clicks): Trondheim centre, and a point in a fjord with no address near.
   ['reverse-addresses-trondheim', `${ADDR}/punktsok?${q({ lat: 63.4301, lon: 10.4008, radius: 200, koordsys: 4258, utkoordsys: 4258, treffPerSide: 5 })}`],
   ['reverse-places-trondheim', `${NAMES}/punkt?${q({ nord: 63.4301, ost: 10.4008, radius: 500, koordsys: 4258, utkoordsys: 4258, treffPerSide: 5 })}`],

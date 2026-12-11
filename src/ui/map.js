@@ -366,6 +366,9 @@ export async function createMap(container, { labels = {}, onSelect, onDrag, form
   // for callers that change the layout in one go (full-screen toggle) and want it now.
   const resize = () => { if (!destroyed) map.resize(); };
 
+  /** The view's centre [lon, lat]: the bias point for searches abroad (Photon, D-096). */
+  const center = () => { const c = map.getCenter(); return [c.lng, c.lat]; };
+
   setLabels(currentLabels);
-  return { show, select, setLabels, resize, destroy };
+  return { show, select, setLabels, resize, destroy, center };
 }

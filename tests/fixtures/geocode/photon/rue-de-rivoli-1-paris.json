@@ -1,0 +1,129 @@
+{
+  "recorded": "2026-12-11",
+  "url": "https://photon.komoot.io/api?q=Rue+de+Rivoli+1+Paris&limit=15&lang=en&lat=63.43&lon=10.395&bbox=-32%2C27%2C50%2C75",
+  "status": 200,
+  "body": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "N",
+          "osm_id": 11898915481,
+          "osm_key": "railway",
+          "osm_value": "station",
+          "type": "house",
+          "name": "Louvre - Rivoli",
+          "street": "Rue de Rivoli",
+          "locality": "Les Halles",
+          "district": "Paris",
+          "city": "Paris",
+          "state": "Île-de-France",
+          "country": "France",
+          "postcode": "75001",
+          "countrycode": "FR"
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            2.3411316,
+            48.860809
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "W",
+          "osm_id": 1194326830,
+          "osm_key": "highway",
+          "osm_value": "residential",
+          "type": "street",
+          "name": "Rue de Rivoli",
+          "locality": "Quartier du Palais Royal",
+          "district": "Paris",
+          "city": "Paris",
+          "state": "Île-de-France",
+          "country": "France",
+          "postcode": "75001",
+          "countrycode": "FR",
+          "extent": [
+            2.3351306,
+            48.8628291,
+            2.3352147,
+            48.8628025
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            2.3351727,
+            48.8628158
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "W",
+          "osm_id": 1274070500,
+          "osm_key": "highway",
+          "osm_value": "tertiary",
+          "type": "street",
+          "name": "Rue de Rivoli",
+          "locality": "Quartier Vendôme",
+          "district": "Paris",
+          "city": "Paris",
+          "state": "Île-de-France",
+          "country": "France",
+          "postcode": "75001",
+          "countrycode": "FR",
+          "extent": [
+            2.3234877,
+            48.866445,
+            2.3273072,
+            48.8653522
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            2.3254107,
+            48.8659699
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "osm_type": "W",
+          "osm_id": 294799052,
+          "osm_key": "highway",
+          "osm_value": "cycleway",
+          "type": "street",
+          "name": "Rue de Rivoli",
+          "locality": "Quartier du Palais Royal",
+          "district": "Paris",
+          "city": "Paris",
+          "state": "Île-de-France",
+          "country": "France",
+          "postcode": "75001",
+          "countrycode": "FR",
+          "extent": [
+            2.3313399,
+            48.863996,
+            2.3318306,
+            48.8638381
+          ]
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            2.3315853,
+            48.8639171
+          ]
+        }
+      }
+    ]
+  }
+}
