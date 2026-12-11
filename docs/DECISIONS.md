@@ -994,3 +994,25 @@ Format of an entry:
 - Why: an empty grey box hid what the planner does, and Europe-wide routes (E3, E4) need the
   wider pan limit. The plan guessed zoom 4 / 3.3, but in the browser that showed only central
   Scandinavia, so the zoom was set from the measured map sizes instead.
+
+### D-095 The fuel price is always visible, outside "Use my own numbers" (amends D-066)
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel's answer of 2026-12-11 in `docs/EUROPE_PLAN.md` ("Daniel's answers"): the fuel
+  price must be always visible and editable, outside "Use my own numbers".
+- Decision: the fuel price leaves the box and sits in the "Your car" group, under the line that
+  says whose figures these are and above the DIY switch. It is a plain number field (the slider
+  control without its track, `opts.field` in `src/ui/controls.js`), labelled by the reference
+  car's fuel ("Diesel price"; "Petrol price" ready for a petrol car). It keeps its source badge,
+  reset and source text; its default still comes from `data/countries/no.json` (SSB 09654). It is
+  shown in the display currency (kr/L or €/L, D-026); the model keeps NOK. Consumption stays in
+  the box. The URL key `fuelPrice` and its "changed" rule are unchanged (D-081), but the box's
+  "{n} changed" count, "Reset all" and opening-by-link now cover only the inputs inside the box,
+  so a changed price neither counts there nor opens the box (the field is visible anyway). The
+  box keeps the fuel group's per-km rate in its closed legend: that is a rate, not a count, and
+  consumption still feeds it.
+- Why: the pump price changes week to week and differs by station, so it is the figure people
+  most often want to set; behind a closed box few would find it. Checked in the browser: visible
+  on first load (en/nb/es, light/dark, desktop and 390 px); editing it changes the result; a link
+  with `fuelPrice=30` restores 30.00 without opening the box; in EUR, 2.5 €/L stores 26.6925 NOK
+  and four NOK⇄EUR round trips (and a focus/blur) leave it unchanged.

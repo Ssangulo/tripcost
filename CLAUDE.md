@@ -89,7 +89,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Route first:** From/To lead the Trip group, no route/by-hand switch (the route's × clears it); the map sits in the left column inside Trip, a full-screen-able strip on phones. [D-052]
 - **Unknown in a total:** a card's toll/ferry total carries the "price unknown" tag when an item was left out of it. [D-053]
 - **No range in the result:** the result panel shows no "Likely range"; the model keeps `range()` for later. [D-065]
-- **Car picker:** make/model/year with autocomplete gives sourced fuel, wear and tyre figures; the sliders sit in a collapsible "Use my own numbers" box. Plan: `docs/CAR_PLAN.md`. [D-066]
+- **Car picker:** make/model/year with autocomplete gives sourced fuel, wear and tyre figures; the sliders sit in a collapsible "Use my own numbers" box, except the fuel price, which is always visible and editable under the car (consumption stays in the box). Plan: `docs/CAR_PLAN.md`. [D-066] [D-095]
 - **No season switch:** one consumption figure; the reference car's is 5.7/6.5 weighted by the legal studded-tyre season; old `season=winter` links open at 6.5. [D-067]
 - **First visit:** the reference car, unnamed, with an empty picker. [D-069]
 - **Picker scope:** petrol + diesel (hybrids count as their fuel); EVs, PHEVs and tyre types later. [D-070]

@@ -188,6 +188,8 @@
   "car.notFound": "The car in this link is not in the list, so the reference car is shown.",
   "fuel.petrol": "petrol",
   "fuel.diesel": "diesel",
+  "fuelPrice.diesel": "Diesel price",
+  "fuelPrice.petrol": "Petrol price",
   "own.title": "Use my own numbers",
   "own.intro": "Every figure starts from the car above. Change any of them to match your own.",
   "own.changed": "{n} changed",

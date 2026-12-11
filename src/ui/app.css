@@ -114,6 +114,12 @@ button.badge:hover, button.badge[aria-expanded='true'] { color: var(--ink); back
 .ctl-num:hover { border-bottom-color: var(--line); }
 .ctl-num:focus { outline: none; border-bottom-color: var(--ink); }
 .ctl-unit { font-size: var(--fs-sm); color: var(--muted); }
+/* A plain number field, no track (the always-visible fuel price, D-095): the underline is always
+   drawn, so it reads as editable without a slider beside it. */
+.ctl-field { padding-bottom: var(--s-2); }
+.ctl-field .ctl-num { border-bottom-color: var(--line); }
+.ctl-field .ctl-num:hover { border-bottom-color: var(--line-strong); }
+.ctl-field .ctl-num:focus { border-bottom-color: var(--ink); }
 
 /* Track: drawn in CSS, with the native range input on top for pointer + accessibility */
 .ctl-track { position: relative; height: 30px; }

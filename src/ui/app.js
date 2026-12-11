@@ -12,6 +12,7 @@ import { ROUTE_KEYS } from './routeview.js';
 const CAR_URL = 'data/cars/passat_b6_bkc.json'; // the reference car: never named in the UI (D-068)
 const CATALOGUE_URL = 'data/catalogue/index.json'; // built in CAR_PLAN W3
 const BOX_GROUPS = ['fuel', 'tyres', 'wear', 'ownership']; // inside "Use my own numbers" (D-066)
+const MAIN_KEYS = ['fuelPrice']; // always visible under the car, though their group is in the box (D-095)
 const LANGS = ['en', 'nb', 'es'];
 const COMPONENTS = ['fuel', 'tyres', 'wear', 'extras']; // fixed order = fixed colour slots
 
@@ -179,8 +180,8 @@ async function readCarLink() {
 const carSource = { async search(q) { return searchIndex(await loadCatalogue(), q); } };
 const carName = (c) => `${c.make} ${c.model}`;
 
-/** The inputs that live in "Use my own numbers". */
-const boxParams = () => PARAMS.filter((p) => BOX_GROUPS.includes(p.group));
+/** The inputs that live in "Use my own numbers" (the fuel price sits outside it, D-095). */
+const boxParams = () => PARAMS.filter((p) => BOX_GROUPS.includes(p.group) && !MAIN_KEYS.includes(p.key));
 
 /* ---------------- header ---------------- */
 
@@ -294,12 +295,12 @@ function paintRouteHints() {
   ctl.roundTrip?.setHint?.(routeFill ? t('route.hint.roundTrip') : null);
 }
 
-function makeControl(key) {
+function makeControl(key, opts) {
   const p = PARAM[key];
   const v = state.values[key];
   if (p.type === 'bool') return (ctl[key] = toggle(p, v, onChange));
   if (p.type === 'stepper') return (ctl[key] = stepper(p, v, onChange));
-  return (ctl[key] = slider(p, routeNodes[key] ?? nodes[key], v, onChange));
+  return (ctl[key] = slider(p, routeNodes[key] ?? nodes[key], v, onChange, opts));
 }
 
 const groupRate = {};
@@ -326,7 +327,7 @@ function groupSection(g) {
   sec.append(head, h('p', 'group-desc', t(`group.${g.id}.desc`)));
 
   const body = h('div', 'group-body');
-  const keys = PARAMS.filter((p) => p.group === g.id && !p.advanced).map((p) => p.key);
+  const keys = PARAMS.filter((p) => p.group === g.id && !p.advanced && !MAIN_KEYS.includes(p.key)).map((p) => p.key);
 
   if (g.id === 'car') {
     renderCar(body);
@@ -395,7 +396,10 @@ function resetBox() {
   writeUrl();
 }
 
-/** Car group: the picker (behind ?picker=1, D-076), which car the figures are for, the DIY switch. */
+/**
+ * Car group: the picker (behind ?picker=1, D-076), which car the figures are for, the fuel price
+ * (always visible, D-095; its default is the reference car's fuel), the DIY switch.
+ */
 function renderCar(body) {
   carCombo?.destroy();
   carCombo = null;
@@ -429,6 +433,7 @@ function renderCar(body) {
   const basis = h('div', 'car-basis');
   basis.id = 'car-basis';
   body.append(basis);
+  body.append(makeControl('fuelPrice', { field: true, label: t(`fuelPrice.${car.fuel}`) }).el);
   body.append(makeControl('diy').el);
 }
 

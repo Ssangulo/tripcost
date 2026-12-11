@@ -95,6 +95,10 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   D-068), or "Your car: **Škoda Octavia, 2015**". A dashed note (the estimate vocabulary) says when
   a picked car's own figures are not in yet. The DIY switch lives here: it is about the owner, not
   a number.
+- **Fuel price** (D-095) sits under that sentence, above the DIY switch: the slider control
+  without its track, so a plain number with its badge. The underline is always drawn (other
+  values show it only on hover), because without a track nothing else says "edit me". The label
+  names the fuel ("Diesel price").
 - **"Use my own numbers"** is a `<details>` with the group-title type and a chevron. Closed, its
   summary carries the result bar's legend in miniature: the fuel, tyres and wear swatches with
   their rate per km, so the box says what it holds and the colours keep meaning "feeds that

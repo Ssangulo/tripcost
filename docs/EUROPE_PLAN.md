@@ -10,7 +10,13 @@ scrolls into view; the pan limit covers Europe. Zoom is 3, or 2.5 on the phone s
 first view, Oslo–Bergen fit, shared `from`/`to` link. Seen, not caused by E1: one Valhalla
 `/trace_attributes` call returns 400 on Oslo–Bergen (it was there before E1; the gantry check
 degrades as designed).
-Next: E2 (fuel price always visible).
+E2 done (D-095): the fuel price is a plain number field ("Diesel price") under the car line,
+outside "Use my own numbers", with its badge, reset and source; the box's changed count, reset and
+link-opening now cover only what is inside it. The unit shows the currency symbol like every other
+field (kr/L, €/L), not the code. Checked in the browser (en/nb/es, light/dark, desktop + 390 px):
+visible on first load, editing changes the result, a `fuelPrice` link restores it without opening
+the box, EUR⇄NOK round trips leave the stored value unchanged.
+Next: E3 (places across Europe, geocoding).
 
 ## Handoff rule (every session)
 1. Read `CLAUDE.md`, then this file: only "Status/Next", "Findings", and your phase's section.

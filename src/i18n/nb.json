@@ -188,6 +188,8 @@
   "car.notFound": "Bilen i denne lenken finnes ikke i listen, så referansebilen vises.",
   "fuel.petrol": "bensin",
   "fuel.diesel": "diesel",
+  "fuelPrice.diesel": "Dieselpris",
+  "fuelPrice.petrol": "Bensinpris",
   "own.title": "Bruk egne tall",
   "own.intro": "Alle tallene tar utgangspunkt i bilen over. Endre dem så de passer din.",
   "own.changed": "{n} endret",

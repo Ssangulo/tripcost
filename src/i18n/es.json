@@ -188,6 +188,8 @@
   "car.notFound": "El coche de este enlace no está en la lista, así que se muestra el coche de referencia.",
   "fuel.petrol": "gasolina",
   "fuel.diesel": "diésel",
+  "fuelPrice.diesel": "Precio del diésel",
+  "fuelPrice.petrol": "Precio de la gasolina",
   "own.title": "Usar mis propios datos",
   "own.intro": "Todos los datos parten del coche de arriba. Cambia los que quieras para que encajen con el tuyo.",
   "own.changed": "{n} cambiados",

@@ -46,11 +46,13 @@ function sourceText(node) {
 /**
  * Slider + inline number. `param` from PARAMS; `node` = default data node;
  * `onChange(key, value, { reset })` (reset: true when the reset button restored the node's value).
+ * `opts.field`: a plain number field, no track (the always-visible fuel price, D-095);
+ * `opts.label`: label text in place of `param.<key>`.
  * Returns { el, set(value), setNode(node), setHint(text|null) }.
  * A node of kind 'example' shows no badge, notch, reset or source; `setNode` can switch a slider
  * between example and sourced (e.g. a 'route' node, D-054), so all of them are built up front.
  */
-export function slider(param, node, value, onChange) {
+export function slider(param, node, value, onChange, opts = {}) {
   const id = `in-${param.key}`;
   // Money inputs are stored in the base currency and shown in the display currency (D-026).
   const isMoney = /money/.test(param.unit || '');
@@ -60,11 +62,11 @@ export function slider(param, node, value, onChange) {
     const s = toDisplay(param.step); // one step, in display units
     return s >= 0.5 ? 0 : Math.min(3, Math.ceil(-Math.log10(s)));
   })();
-  const el = h('div', { class: 'ctl', 'data-key': param.key });
+  const el = h('div', { class: opts.field ? 'ctl ctl-field' : 'ctl', 'data-key': param.key });
 
   const head = h('div', { class: 'ctl-head' });
   const label = h('label', { class: 'ctl-label', for: id });
-  label.textContent = t(`param.${param.key}`);
+  label.textContent = opts.label ?? t(`param.${param.key}`);
   // Example defaults (e.g. trip distance) are the user's own input: no badge, notch, reset or source.
   const isSourced = (n) => n.source.kind !== 'example';
   const badge = h('button', { class: 'badge', type: 'button', 'aria-expanded': 'false' });
@@ -83,11 +85,12 @@ export function slider(param, node, value, onChange) {
   const track = h('div', { class: 'ctl-track' });
   const range = h('input', {
     class: 'ctl-range', type: 'range', min: 0, max: P, step: 1, tabindex: 0,
-    'aria-label': t(`param.${param.key}`),
+    'aria-label': label.textContent,
   });
   const tick = h('span', { class: 'ctl-tick' });
   track.append(tick, range);
-  el.append(head, val, track);
+  el.append(head, val);
+  if (!opts.field) el.append(track);
   const hint = hintEl(param.key);
   el.append(hint.el);
   let src = sourceText(node);
