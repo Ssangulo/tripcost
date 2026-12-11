@@ -1,0 +1,14 @@
+{
+  "_comment": "Real-world consumption over the official figure, for a car looked up by plate (D-091, D-099, D-101). consumption = official L/100 km × (1 + realWorldGap). One flat figure for every test method (NEDC, WLTP, other) and fuel. W3 may split it by fuel and test basis later.",
+  "realWorldGap": {
+    "value": 0.1,
+    "low": 0,
+    "high": 0.2,
+    "unit": "fraction of the official figure",
+    "source": {
+      "kind": "assumption",
+      "text": "[A-34] Daniel's rule (D-101, 2026-12-11): official consumption + 10 % for every looked-up car, whatever the test method or fuel; the user can enter their own figure. Bounds: 0 (the official figure itself) to +20 % (about the EU fleet average for WLTP cars, ec-obfcm: diesel +17–18 %, petrol +20–21 %). The reference car measures +5 % over its official 5.8 L/100 km. Fix: docs/ASSUMPTIONS.md.",
+      "date": "2026-12-11"
+    }
+  }
+}

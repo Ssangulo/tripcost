@@ -1122,3 +1122,43 @@ Format of an entry:
   get a "not supported yet" message (D-070).
 - Why: in Norway the plate is the quickest way to the exact car, and fuel is the largest cost; a
   tagged placeholder keeps the wear gap visible instead of hiding the whole feature until W5.
+
+### D-100 "Vehicle data: Statens vegvesen" under a looked-up car (second exception to D-025)
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-11: approved the plate-field plan, which proposed this line and said
+  it would be logged once he confirmed ("I promised Vegvesen to name them as the source").
+- Decision: while a car looked up by plate is shown, one small muted line under the car line says
+  "Vehicle data: Statens vegvesen" (en/nb/es). It is the second exception to D-025, beside the map
+  attribution line (D-034). Nothing else about sources enters the interface.
+- Why: Vegvesen's yes (D-091) was given on the understanding that the source is credited; the
+  line sits next to the figures it qualifies and only while they are shown.
+
+### D-101 A looked-up car's consumption is its official figure + 10 %
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel in the plate-field planning session, 2026-12-11: "Just use official consumption
+  +10% always" and "Just use +10% of reg number hit everywhere with the option of the user
+  entering its own value".
+- Decision: consumption = official L/100 km × 1.10 for every car found by plate, whatever its test
+  method (NEDC, WLTP, Vegvesen's "other") or fuel, the reference model included. The 10 % lives in
+  `data/catalogue/gap.json` (kind assumption, bounds 0 to +20 %, A-34); the user overrides the
+  figure under "Use my own numbers". No per-year or per-method gap (the ICCT NEDC series and the
+  EC WLTP figures were weighed and set aside for now).
+- Why: one simple, visible rule instead of a year-by-method model whose inputs exist only as
+  chart readings; the reference car measures +5 % over its official figure, fleet studies more.
+
+### D-102 A looked-up car in links: one `pc` key; the reference model keeps its wear table
+- Date: 2026-12-11
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-11: approved the plate-field plan (proposals 2 and 4); tyres stay
+  the reference figures, untagged (his answer in the same session).
+- Decision: a shared link carries the looked-up car as one versioned key,
+  `pc=1~make~model~year~fuel~officialL100~lengthMm~cc~kW~engineCode~bodyCode`, which rebuilds the
+  car with no lookup; never the plate, nothing in localStorage. Own numbers keep their own keys
+  (D-081). A reply with make VOLKSWAGEN, a model containing PASSAT, engine code BKC and body code
+  AC is the reference model: it gets the reference car's complete component table (W4) instead of
+  the tagged placeholder; its consumption still follows D-101. Every looked-up car keeps the
+  reference car's tyre figures, untagged (A-35).
+- Why: links must reproduce the sender's figures (D-081) without sending the plate (D-091); the
+  W4 table was built for exactly that model and engine.

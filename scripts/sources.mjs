@@ -59,12 +59,27 @@ ${cars.map(carSection).join('\n')}
 | Currency | Rate | Kind | Source |
 |---|---|---|---|
 ${Object.entries(country.exchangeRates || {}).map(([c, n]) => `| ${c} | 1 ${c} = ${n.value} ${country.currency} | ${n.source.kind} | ${esc(n.source.text)} [${new URL(n.source.url).hostname}](${n.source.url}) |`).join('\n')}
-${datasets()}
+${lookedUp()}${datasets()}
 ## Source registry
 
 All sources, including those looked at and set aside (\`data/sources.json\`, D-078):
 
 ${registryTable()}
+`;
+}
+
+/** Plate lookup (D-091, D-101): the one number a looked-up car's consumption adds to the official figure. */
+function lookedUp() {
+  const f = 'data/catalogue/gap.json';
+  if (!existsSync(new URL(f, root))) return '';
+  const n = read(f).realWorldGap;
+  const pct = (v) => `${Math.round(v * 100)} %`;
+  return `
+## Looked-up cars (plate lookup, \`${f}\`)
+
+| Input | Default (bounds) | Kind | Source |
+|---|---|---|---|
+| Real-world gap over the official consumption | +${pct(n.value)} (${pct(n.low)}–${pct(n.high)}) | ${n.source.kind} | ${esc(n.source.text)} |
 `;
 }
 

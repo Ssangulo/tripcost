@@ -1145,15 +1145,17 @@
       "title": "API for tekniske kjøretøyopplysninger (single lookup by plate)",
       "publisher": "Statens vegvesen",
       "url": "https://www.vegvesen.no/kjoretoy/kjop-og-salg/kjoretoyopplysninger/api-er-for-tekniske-kjoretoyopplysninger/api-for-tekniske-kjoretoyopplysninger/",
-      "licence": "API key per user; terms for use on a public site asked by email (D-091)",
+      "licence": "Written permission by email, 2026-12-11 (free, non-commercial site; the proxy stores and logs nothing; source credited), D-091",
       "licenceUrl": "https://www.vegvesen.no/kjoretoy/kjop-og-salg/kjoretoyopplysninger/om-utlevering-av-kjoretoyopplysninger/",
       "attribution": "Statens vegvesen",
-      "retrieved": "2026-12-05",
-      "status": "planned",
-      "usedFor": "plate lookup (Norway): make, model, year, engine, fuel, official consumption/CO2, kerb mass, length, tyre size; through proxy/",
+      "retrieved": "2026-12-11",
+      "status": "used",
+      "usedFor": "plate lookup (Norway): make, model, year, engine, fuel, official consumption, length (ferry class); through proxy/; credited under a looked-up car (D-100)",
       "files": [
         "proxy/trim.js",
-        "proxy/worker.js"
+        "proxy/worker.js",
+        "src/model/plate.js",
+        "data/countries/no.json"
       ]
     }
   ]

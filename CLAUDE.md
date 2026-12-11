@@ -78,7 +78,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Map:** custom vector style matching the app (MapLibre + OpenFreeMap), light and dark. [D-031]
 - **Toll prices:** NVDB stations and rules + our own sourced price tables for the big city rings; NVDB-only prices are labelled "estimate". [D-032]
 - **Ferry prices:** the AutoPASS price list is copied in with source and date while permission is requested; no data = "price unknown", never 0. [D-033]
-- **Map attribution:** one small attribution line on the map, required by the data licences; the only exception to D-025. [D-034]
+- **Map attribution:** one small attribution line on the map, required by the data licences; an exception to D-025. [D-034]
 - **Return trip with a route:** the way back is fetched and priced as its own route (amends D-017 in route mode). [D-035]
 - **Assumptions:** one tyre life for all sets in Phase 1 (per-type wear is Phase 2); every assumption is listed in `docs/ASSUMPTIONS.md` with how to fix it. [D-022]
 - **Unidentified tolls:** an OpenStreetMap toll gantry no station explains is shown as a "possible toll not identified" warning; it never changes the price. [D-046]
@@ -112,6 +112,9 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Labour:** 1,300 NOK/h as a general Norwegian rate, shown as an estimate; job hours from published labour times (amends D-073). [D-090]
 - **Map on first load:** the base map shows at Trondheim, zoomed out, before any route; the pan limit covers Europe. [D-094]
 - **Plate lookup (Norway):** a plate field with a small flag looks the car up in Vegvesen's API through `proxy/` (Vegvesen said yes, 2026-12-11); live before W5, a looked-up car's wear stays the placeholder, tagged (amends D-076). [D-091] [D-099]
+- **Plate credit:** "Vehicle data: Statens vegvesen" under a looked-up car, the second exception to D-025. [D-100]
+- **Plate consumption:** official figure + 10 % for every looked-up car (any test method or fuel); the user can enter their own. [D-101]
+- **Plate links:** one `pc` key holds the looked-up car (never the plate); the reference model (VW Passat, BKC, estate) keeps its wear table; tyres stay the reference figures. [D-102]
 
 ## Principles
 - An accurate result matters more than a simple one. No assumption stays hidden, and every default value has a documented source.

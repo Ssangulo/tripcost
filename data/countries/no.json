@@ -67,5 +67,9 @@
         "ref": "norges-bank-exr"
       }
     }
+  },
+  "plateLookup": {
+    "_comment": "Plate lookup proxy (proxy/, D-091): GET <url>/<plate> returns the trimmed car (proxy/trim.js). Source: Statens vegvesen, registry id vegvesen-kjoretoy-api.",
+    "url": "https://tripcost-plate.tripcost.workers.dev/no/"
   }
 }

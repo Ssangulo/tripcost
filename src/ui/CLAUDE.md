@@ -4,7 +4,8 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
 
 ## Rules
 - Design rules: `DESIGN.md`. Use the installed `frontend-design` plugin for UI work.
-- No method/sources text in the UI (D-025); the only exception is the map attribution line (D-034).
+- No method/sources text in the UI (D-025); the exceptions are the map attribution line (D-034)
+  and the "Vehicle data: Statens vegvesen" line under a looked-up car (D-100).
 - The reference car is never named in the UI or share card (D-068); `tests/carname.test.js` checks it.
 - Every string in `src/i18n/en.json`, `nb.json` and `es.json` (D-009); a test keeps the keys in sync.
 - URL state keys are part of the contract (D-081); old links must keep working.

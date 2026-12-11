@@ -44,6 +44,8 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-31 reference-car wear lives, labour times and price bounds | open (W4, D-087) |
 | A-32 km items with a time limit counted per km | open (D-082) |
 | A-33 places abroad come from OpenStreetMap (Photon), inside a fixed box | accepted limitation, route planner (D-096) |
+| A-34 a looked-up car uses its official consumption + 10 % | open (D-101) |
+| A-35 a looked-up car keeps the reference car's wear placeholder and tyre figures | open until W5 (D-099) |
 
 ---
 
@@ -410,3 +412,35 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   only, and after a throttle it is left alone for a minute.
 - **How to fix:** a better source for one country goes beside Photon in `src/route/geocode.js`, as
   Kartverket does for Norway; to search a wider or narrower area, edit `europe.json`.
+
+### A-34 A looked-up car uses its official consumption + 10 % (bounds 0 to +20 %)
+- **Where:** `data/catalogue/gap.json` → `realWorldGap`; used by `src/model/plate.js`
+- **Why assumed:** Daniel's rule (D-101, 2026-12-11): one flat uplift for every car found by plate,
+  whatever its test method (NEDC, WLTP, or Vegvesen's "other", `ANNEN`) or fuel. The official figure
+  is the reply's mixed-driving consumption, else its WLTP combined figure, else its NEDC figure.
+- **Impact:** fuel is the largest cost, so this moves the trip cost most. Fleet studies find larger
+  gaps on average: about +17–21 % for WLTP cars (European Commission, ec-obfcm), and for NEDC cars a
+  gap that grew from about 8 % (2001) to 39 % (2016–17) (ICCT, *From laboratory to road*, 2018
+  update). The reference car measures +5 % (6.1 against an official 5.8). Bounds: 0 (the official
+  figure) to +20 % (about the WLTP fleet average).
+- **How to fix:** enter your own consumption under "Use my own numbers"; or replace the flat figure
+  with one by fuel and test basis (CAR_PLAN W3) in `gap.json`, with its source.
+
+### A-35 A looked-up car keeps the reference car's wear placeholder and tyre figures
+- **Where:** `src/model/plate.js` → `carFromPlate()`; values from `data/cars/passat_b6_bkc.json`
+  (`wear.interim`, `tyres`, `ownership`)
+- **Why assumed:** wear tables for other cars come with W5 (archetypes); Vegvesen gives the tyre size
+  but no price. D-099: the plate field goes live before W5, its wear tagged "estimate pending".
+  Tyres stay the reference figures, untagged (Daniel, 2026-12-11). Ownership stays hidden until the
+  user enters insurance and depreciation (D-077).
+- **Match rule:** a reply with make VOLKSWAGEN, a model containing PASSAT, engine code BKC and body
+  code AC (estate) is the reference model, so it gets the reference car's complete component table
+  (W4) instead of the placeholder, and no tag. Its consumption is still official + 10 % (A-34).
+- **Support rule:** petrol (fuel code 1) or diesel (2) only. Electric (5) alone, or electric with
+  petrol/diesel unless the reply says it is not a plug-in, gets "not supported yet" (D-070).
+  Vegvesen's code lists for `hybridKategori` were not available (checked 2026-12-11), so an
+  unknown hybrid category counts as not supported until a real lookup shows its code.
+- **Impact:** wear (0.5 NOK/km parts + 0.3 h per 1,000 km at the placeholder) and tyres can be far off
+  for a large or new car.
+- **How to fix:** W5's archetype tables replace the placeholder; a sourced tyre price by size would
+  replace the tyre figures.
