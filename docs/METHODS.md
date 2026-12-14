@@ -108,6 +108,24 @@ PHEV (D-110)
   energy cost = electric km × kwh100 ÷ 100 × home price
               + (km − electric km) × empty-battery consumption ÷ 100 × fuel price
 ```
+From official figures to the model's (EV_PLAN V2, `src/model/gap.js`, data `data/catalogue/gap.json`):
+```
+fuel L/100 km      = official × (1 + 0.15)                         petrol, diesel, HEV (D-116, A-34)
+kwh100[season]     = official kWh/100 km × 1.05 (summer) | 1.35 (winter)
+                     × 1.15 more for an NEDC figure                 (D-118, A-42; official is
+                                                                     from the mains: no loss factor)
+batteryKwh         = official electric range × official kWh/100 km ÷ 100           (D-115, D-118)
+PHEV empty battery = weighted L/100 km ÷ (1 − UF(range))            WLTP (A-43)
+                   = weighted L/100 km × (range + 25) ÷ 25          NEDC (R101)
+                     then × (1 + 0.15)
+UF(d)              = 1 − exp(−Σᵢ₌₁…₁₀ cᵢ (d/dₙ)ⁱ)                   UN R154 Annex B8 App. 5;
+                     dₙ = 800 km (Euro 6d/6e), 2,200 (6e-bis), 4,260 (6e-bis-FCM), by emission
+                     stage, else by first registration date
+```
+Prices for Norway (`data/countries/no.json` → `energy`, D-117): home = SSB 09387, latest quarter,
+after support (A-38); fast = median of six operators' drop-in prices (A-39); a BEV leaves at 100 %
+and fast-charges from 15 % (A-40); a PHEV "sometimes" leaves with 55 % (A-41).
+
 Electricity is priced where it is charged, leftover charge is not counted, and a PHEV never
 fast-charges (A-37). Battery ageing is never part of the trip cost: it belongs to depreciation, on
 the ownership side, which the user enters (D-077, D-108). Northern Norway's longer studded-tyre

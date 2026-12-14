@@ -3,8 +3,8 @@
 Planned 2026-12-14. Decisions: D-103 to D-115 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-10.
 Absorbs CAR_PLAN W3 (catalogue) and W5 (archetype tables); CAR_PLAN W6 (repairs) and W7 stay there.
 
-Status (2026-12-14): V0 (research, plan, decisions) and V1 (powertrain model) done.
-Next: V2 (energy data, Norway). Daniel, before V4: the proxy deploy (see "Needs Daniel").
+Status (2026-12-14): V0 (research, plan, decisions), V1 (powertrain model) and V2 (energy data) done.
+Next: V3 (catalogue from RDW). Daniel, before V4: the proxy deploy (see "Needs Daniel").
 
 ## Goal
 Any car gets the same honest trip cost as the reference car today, whatever its powertrain:
@@ -48,9 +48,9 @@ Any car gets the same honest trip cost as the reference car today, whatever its 
 | Same, EU-wide | EEA CO2 monitoring (CC BY 4.0) | open | Still down 2026-12-14 (`discodata`, `sdi` 503; downloads only through them). Optional cross-check in V3 if it is back; not on the critical path. |
 | Norwegian car by plate, EV fields | Vegvesen API (already used, D-091) | permission given | The spec has `elEnergiforbruk` (Wh/km), `rekkeviddeKm`, `vektetKombinertDrivstoff` (PHEV weighted), `utelukkendeElektriskDrift`, `hybridKategori`, and WLTP versions of each. `proxy/trim.js` passes none of the electric ones yet: needs a proxy update + deploy (V4). |
 | Home electricity price, Norway | SSB table 09387 (quarterly; power + grid + taxes, øre/kWh; 2026 Q1: 122 øre after support) | CC BY 4.0 | Check Norgespris (fixed-price scheme) handling in V2. |
-| Fast-charging price, Norway | operators' published price lists (Mer: 7.09 north / 7.99 south NOK/kWh, seen 2026-12-14; others to collect) | facts, cited by hand | No official average found. A dated median of the largest operators, kind `published`/`estimate`, low/high from the spread. |
+| Fast-charging price, Norway | operators' published price lists (V2, seen 2026-12-14: Mer 6.99 national, the 7.09/7.99 first seen not confirmed on Mer's page; Tesla, Ionity, Eviny, Recharge, Circle K) | facts, cited by hand | No official average found. A dated median of the largest operators, kind `published`/`estimate`, low/high from the spread. |
 | EV real-world consumption by season | NAF/Motor "El Prix" winter and summer tests (12–32 % over WLTP in winter 2024), Green NCAP cold tests, ÖAMTC report | cite figures only | Needs a sourced summer factor and winter factor (V2). |
-| Charging losses | UN GTR 15 / Reg. (EU) 2017/1151: WLTP electric energy consumption is measured at the mains (AC) | official | If confirmed in V2, the official Wh/km already includes charging losses; a dashboard figure does not (an assumption to list). |
+| Charging losses | UN GTR 15 / Reg. (EU) 2017/1151: WLTP electric energy consumption is measured at the mains (AC) | official | Confirmed in V2 (UN R154 B8 §4.3.4.2; R101 for NEDC): the official Wh/km includes charging losses; a dashboard figure does not (A-42). |
 | PHEV real-world use | ICCT/Fraunhofer ISI 2022 (private cars 45–49 % electric km; 4.0–4.4 L/100 km real vs 1.6–1.7 WLTP); ICCT Sep 2026 OBFCM paper (real CO2 3.5–4.6× type approval) | cite figures | Default electric share for "sometimes" (D-110). |
 | PHEV fuel use with an empty battery | derive: weighted L/100 km ÷ (1 − UF(electric range)), UF curve from Reg. (EU) 2017/1151 Sub-Annex 8 | official formula | V2 checks the formula and the edition (the EU is changing the UF curve in two steps). |
 | EV maintenance | no open per-km table (Ayvens TCO 2024, BEUC 2021, industry pieces) | cite only | Build archetype tables like W4: no oil, belts, clutch; longer brake life (regeneration); heavier car, faster tyre wear. Each item sourced (V5). |
@@ -97,7 +97,7 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   (B-03) bring the season to every car.
 - **BEV, energy for a trip:** `kWh = km × kwh100[season] / 100`. Charging split (D-107): the car
   leaves with a home-charged battery worth `rangeKm[season] × (departure level − reserve)` km
-  (sourced assumptions, e.g. 90 % and 10 %); those km cost the home price, every km after them the
+  (V2: 100 % and 15 %, A-40); those km cost the home price, every km after them the
   fast-charging price. Round trip: the way back continues the same battery, unless "I can charge
   at the destination" is ticked (then the way back starts again at home price). Without a range
   (a user-typed consumption on a car with no range data) the archetype's range is used, tagged.
@@ -123,8 +123,8 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 |---|---|---|---|
 | V0 | Research, this plan, decisions D-103–D-114, router, backlog | – | done 2026-12-14 |
 | V1 | Powertrain model: `energy.js`, `compute()`, PARAMS per powertrain, season, URL keys, tests (no UI change) | V0 | done 2026-12-14 |
-| V2 | Energy data, Norway: home and fast-charging prices, EV summer/winter factors, charging losses, PHEV UF and research share, HEV check; sources + assumptions | V1 | next |
-| V3 | Catalogue from RDW: build script, `data/catalogue/`, `car.js`, coverage report, fixture tests (may split V3a download/join, V3b names/versions) | V0 (parallel to V1/V2 possible) | |
+| V2 | Energy data, Norway: home and fast-charging prices, EV summer/winter factors, charging losses, PHEV UF and research share, HEV check; sources + assumptions | V1 | done 2026-12-14 |
+| V3 | Catalogue from RDW: build script, `data/catalogue/`, `car.js`, coverage report, fixture tests (may split V3a download/join, V3b names/versions) | V0 (parallel to V1/V2 possible) | next |
 | V4 | Plate lookup for BEV/PHEV/HEV: proxy fields + deploy (Daniel), `plate.js`, pc v2, real lookups | V1, V2; Daniel's deploy | |
 | V5 | Archetype wear and tyre tables: petrol, diesel, HEV, PHEV, BEV × size classes (from V3 mass quantiles); replaces the placeholder for looked-up and picked cars | V3 | |
 | V6 | UI: cascading selector (public, D-076 condition met), powertrain-aware Car group and "Use my own numbers", season switch, plug-in choice, destination charging, receipt and thesis line, share card | V1–V5 | |
@@ -182,10 +182,38 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   and point `PARAMS` there); a test then checks a BEV/PHEV trip with the real defaults.
 - **Done when:** every node has a source, `node scripts/sources.mjs` ran, new A-numbers written, tests
   green; a short table of the chosen values in this file's V2 result.
+- **Result (2026-12-14, done):** every V1 stub sourced; Daniel chose the four values that were his
+  (D-116, D-117); Claude's calls in D-118 (proposed). Helpers for V3/V4 in `src/model/gap.js`
+  (`electricKwh100`, `batteryKwh`, `emptyBatteryL100`, `utilityFactor`, `dnFor`), tested.
+
+  | Value | Default (bounds) | Kind | Source, A-number |
+  |---|---|---|---|
+  | Home electricity | 1.23 NOK/kWh (1.09–2.02) | official | SSB 09387 Q3 2026, after support (Norgespris + strømstøtte); A-38 |
+  | Fast charging | 6.24 NOK/kWh (4.20–7.29) | estimate | median: Tesla ≈4.80, Ionity 5.27, Eviny 5.49, Mer 6.99, Recharge 7.19, Circle K 7.29; A-39 |
+  | BEV leaves / fast-charges from | 100 % (80–100) / 15 % (10–20) | assumption | NAF long-trip advice, Tesla manual, ABRP; A-40 |
+  | PHEV "sometimes" | 55 % (28–55) | estimate | TØI 1492/2016; ICCT 2022 45–49 %, OBFCM 42 % / 27.6 %; A-41 |
+  | EV summer / winter | × 1.05 (0.90–1.25) / × 1.35 (1.20–1.60) | estimate | NAF/Motor El Prix, ADAC, ICCT; A-42 |
+  | NEDC EV figure | × 1.15 more (1.10–1.20) | estimate | ADAC e-Golf, Leaf; A-42 |
+  | Charging losses | none added | official | WLTP and NEDC figures are from the mains (R154, R101) |
+  | Winter battery capacity | no factor | estimate | range-based winter factor covers it (A-36 result) |
+  | PHEV empty battery | weighted ÷ (1 − UF), NEDC × (De + 25) ÷ 25, then + 15 % | official formula | R154 App. 5, dₙ 800/2,200/4,260; R101; A-43 |
+  | Fuel cars (petrol, diesel, HEV) | official + 15 % (5–24 %) | assumption | Daniel, D-116 (was +10 %, D-101): OBFCM +18–24 %, owner data +11–12 %; A-34 |
+
+  Checked: a 144 Wh/km car reads 15.1 kWh/100 km in summer, 19.4 in winter; UF(50 km, dₙ 800) =
+  75.5 %; 1.6 L weighted over 50 km → 6.5 L empty (7.5 with the gap); a 500 km summer BEV trip
+  on a 60 kWh / 18 kWh/100 km car = 51 kWh at home + 39 kWh fast = 306.09 NOK; reference car
+  unchanged to the øre. SOURCES.md now lists the electric-driving defaults and factors.
+  **Left open:** the 4,260 km UF step may be frozen (Commission proposal IP/26/2604, not adopted:
+  recheck in V4); Kople's price; Tesla's price read through search only; the home price follows
+  SSB's next quarter (15 Feb 2027). **For V3/V4:** per version keep the emission stage (RDW
+  `uitlaatemissieniveau`, Vegvesen's Euro class) for `dnFor`, the weighted PHEV L/100 km, the
+  electric range and Wh/km with their basis; build the car with `electricKwh100`, `batteryKwh`
+  and `emptyBatteryL100` + `realWorldGap`.
 
 ### V3 Catalogue from RDW
-- **Read first:** `src/model/car.js`, `tests/fixtures/catalogue-index.json`, CAR_PLAN "Architecture"
-  and "Contracts left for W3/W5", `scripts/lib/polite-fetch.mjs`, this file's research table.
+- **Read first:** `src/model/car.js`, `src/model/gap.js` (V2 helpers), `tests/fixtures/catalogue-index.json`,
+  CAR_PLAN "Architecture" and "Contracts left for W3/W5", `scripts/lib/polite-fetch.mjs`, this file's
+  research table and V2 "Result" ("For V3/V4").
 - **Download:** both datasets for `Personenauto`, only the needed columns, paged (`$order=kenteken`)
   or the bulk CSV, one request at a time with back-off, cached under `~/scratch/rdw/<date>/` (never
   in the repo). Run long jobs with `setsid nohup` under the server's CPU cap (`~/CLAUDE.md`).
@@ -194,7 +222,8 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 - **Group:** make → model family (cleaned `handelsbenaming`, alias table
   `data/catalogue/aliases.json` for the big makes) → first-admission year → version (powertrain,
   fuel, kW, cc; for EVs kW + range). Per version: official consumption with its basis (NEDC/WLTP),
-  Wh/km, electric range, median kerb mass and length, registrations count. A minimum count per
+  Wh/km, electric range, PHEV weighted L/100 km, emission stage (for the UF edition, `dnFor`),
+  median kerb mass and length, registrations count. A minimum count per
   version (proposed 3) keeps one-offs out.
 - **Version labels:** "1.5 petrol 110 kW (150 hp)", "electric 150 kW, 420 km", "plug-in hybrid
   1.4 petrol 160 kW". No marketing names (RDW has none).
@@ -205,8 +234,9 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   labels, `car.js` API tested, sources registry entry `rdw-open-data` added.
 
 ### V4 Plate lookup for electric and hybrid cars
-- **Read first:** `proxy/README.md`, `proxy/trim.js`, `src/model/plate.js`, `tests/plate*.test.js`,
-  CAR_PLAN "Plate lookup", `docs/ASSUMPTIONS.md` A-34/A-35.
+- **Read first:** `proxy/README.md`, `proxy/trim.js`, `src/model/plate.js`, `src/model/gap.js`,
+  `tests/plate*.test.js`, CAR_PLAN "Plate lookup", `docs/ASSUMPTIONS.md` A-34/A-35/A-42/A-43,
+  this file's V2 "Result".
 - **Build:** trim passes `elEnergiforbruk`, `rekkeviddeKm`, weighted figures, `utelukkendeElektriskDrift`
   (plain and WLTP blocks); `supportOf` returns the powertrain instead of rejecting EV/PHEV;
   `carFromPlate` builds BEV/PHEV/HEV cars with V2 factors; `pc` version 2 carries the electric
@@ -299,8 +329,9 @@ with sources regenerated, node --test green, EV_PLAN updated and the ready-to-pa
 Tripcost, phase V3 of docs/EV_PLAN.md (catalogue from RDW open data). Read CLAUDE.md, then
 EV_PLAN's "Session protocol", research table and "V3" section and only V3's "Read first" list.
 Use Plan Mode; split into V3a/V3b if needed. Long downloads under the server CPU cap. No plate ever
-leaves the cache. Finish with the coverage report, node --test green, EV_PLAN updated and the
-ready-to-paste prompt for the next part.
+leaves the cache. Keep per version what V2's "For V3/V4" note lists, and build cars with the
+src/model/gap.js helpers. Finish with the coverage report, node --test green, EV_PLAN updated and
+the ready-to-paste prompt for the next part.
 ```
 
 **V4**

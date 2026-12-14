@@ -484,7 +484,8 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   battery is empty it burns fuel, never fast-charges.
 - **Impact:** destination charging at a paid public charger, or a PHEV owner who does fast-charge,
   costs more than shown; a BEV owner who stops at slow chargers on the way pays less.
-- **How to fix:** a destination price input (V6) or a sourced share of PHEV fast charging (V2).
+- **How to fix:** a destination price input (V6) or a sourced share of PHEV fast charging (none
+  found in V2, 2026-12-14).
 
 ### A-38 Home charging costs the national average household price after support: 1.23 NOK/kWh
 - **Where:** `data/countries/no.json` → `energy.electricityPrice.home` (D-117)
