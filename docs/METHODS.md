@@ -118,10 +118,17 @@ batteryKwh         = official electric range × official kWh/100 km ÷ 100      
 PHEV empty battery = weighted L/100 km ÷ (1 − UF(range))            WLTP (A-43)
                    = weighted L/100 km × (range + 25) ÷ 25          NEDC (R101)
                      then × (1 + 0.15)
+PHEV kWh/100 km    = weighted kWh/100 km ÷ UF(range)               WLTP (A-44): registers give the
+                   = weighted kWh/100 km × (range + 25) ÷ range    NEDC (R101)  weighted figure;
+                     then the season factors above                              this is battery only
 UF(d)              = 1 − exp(−Σᵢ₌₁…₁₀ cᵢ (d/dₙ)ⁱ)                   UN R154 Annex B8 App. 5;
                      dₙ = 800 km (Euro 6d/6e), 2,200 (6e-bis), 4,260 (6e-bis-FCM), by emission
                      stage, else by first registration date
 ```
+A picked car (EV_PLAN V3, `src/model/car.js` → `carFromVersion`) takes its official figures from
+its catalogue version: the medians of its registered cars in RDW's register (A-45, D-119), WLTP
+when at least half have one; a PHEV's UF edition follows its first-registration month.
+
 Prices for Norway (`data/countries/no.json` → `energy`, D-117): home = SSB 09387, latest quarter,
 after support (A-38); fast = median of six operators' drop-in prices (A-39); a BEV leaves at 100 %
 and fast-charges from 15 % (A-40); a PHEV "sometimes" leaves with 55 % (A-41).
