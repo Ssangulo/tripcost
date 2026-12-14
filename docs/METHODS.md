@@ -81,6 +81,38 @@ Length (ferry class) comes from the register; wear is the reference car's placeh
 "estimate pending", except for the reference model itself (A-35); tyres are the reference figures.
 A shared link rebuilds the car from its `pc` key with no lookup (D-102).
 
+## Energy by powertrain (EV_PLAN V1, `src/model/energy.js`), D-103, D-105–D-107, D-110, D-115
+
+The trip's energy cost goes in the result's fuel slot (fuel + electricity, one colour); the
+breakdown (litres, kWh at home, kWh at fast chargers) is kept for the receipt. An input marked
+`missing` counts as 0.
+
+```
+season        = winter from 1 November to Easter Sunday + 7 (the first Sunday after Easter Monday),
+                both days included, Europe/Oslo date of the trip's departure (else today); else
+                summer (D-106; the studded-tyre season of A-28, 46.2 % of 2016/17–2025/26)
+kwh100        = the car's real-world kWh/100 km for that season, from the mains      (D-105)
+battery km(s) = batteryKwh × s ÷ kwh100 × 100        batteryKwh = mains energy of one usable charge (A-36)
+
+petrol, diesel, HEV
+  energy cost = km × consumption ÷ 100 × fuel price          (the formula above; HEV: its official
+                                                              figure already includes the hybrid)
+BEV (D-107)
+  budget      = battery km(departure level − reserve)
+  home km     = min(km, budget)                               one way, or round trip on one battery
+              = 2 × min(km ÷ 2, budget)                       round trip, "I can charge at the destination"
+  energy cost = home km × kwh100 ÷ 100 × home price + (km − home km) × kwh100 ÷ 100 × fast price
+PHEV (D-110)
+  charge      = 1 (daily) | research share (sometimes, editable) | 0 (rarely)
+  electric km = min(km, battery km(charge))                   (destination charging as for a BEV)
+  energy cost = electric km × kwh100 ÷ 100 × home price
+              + (km − electric km) × empty-battery consumption ÷ 100 × fuel price
+```
+Electricity is priced where it is charged, leftover charge is not counted, and a PHEV never
+fast-charges (A-37). Battery ageing is never part of the trip cost: it belongs to depreciation, on
+the ownership side, which the user enters (D-077, D-108). Northern Norway's longer studded-tyre
+season is not modelled (A-28).
+
 ## Range, D-012 / D-018
 
 Only inputs whose default is an Assumption or Placeholder have bounds (`low`/`high` in the data).

@@ -46,6 +46,8 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-33 places abroad come from OpenStreetMap (Photon), inside a fixed box | accepted limitation, route planner (D-096) |
 | A-34 a looked-up car uses its official consumption + 10 % | open (D-101) |
 | A-35 a looked-up car keeps the reference car's wear placeholder and tyre figures | open until W5 (D-099) |
+| A-36 an electric car's usable battery energy is the same in summer and winter | open (D-115, V2 checks) |
+| A-37 electricity is priced where it is charged; PHEVs never fast-charge | open (D-107, D-110, D-115) |
 
 ---
 
@@ -444,3 +446,27 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   for a large or new car.
 - **How to fix:** W5's archetype tables replace the placeholder; a sourced tyre price by size would
   replace the tyre figures.
+
+### A-36 An electric car's usable battery energy is the same in summer and winter
+- **Where:** `src/model/energy.js` → `electricKm()`; `batteryKwh` and `kwh100` in the car's
+  `electric` block (EV_PLAN V1, D-115)
+- **Why assumed:** the register gives a WLTP range and consumption, not a winter battery capacity.
+  The model keeps one usable energy figure and lets winter act through the higher consumption
+  (D-105), so winter range = battery ÷ winter consumption.
+- **Impact:** a cold battery also holds and delivers less energy, so the real winter range is
+  somewhat shorter than this gives: slightly too many km at the home price on long winter trips.
+- **How to fix:** V2 checks the winter range tests (NAF/Motor El Prix, Green NCAP) against
+  consumption alone; if range falls more than consumption explains, add a sourced winter capacity
+  factor to `batteryKwh`.
+
+### A-37 Electricity is priced where it is charged; PHEVs never fast-charge
+- **Where:** `src/model/energy.js` → `tripEnergy()` (D-107, D-110, D-115)
+- **Rules:** only the energy the trip uses is priced; charge left in the battery on arrival is not
+  counted. A BEV's home-charged energy between the departure level and the reserve costs the home
+  price, everything after it the fast-charging price. Charging at the destination ("I can charge at
+  the destination") costs the home price. A PHEV's electric km cost the home price; once its
+  battery is empty it burns fuel, never fast-charges.
+- **Impact:** destination charging at a paid public charger, or a PHEV owner who does fast-charge,
+  costs more than shown; a BEV owner who stops at slow chargers on the way pays less.
+- **How to fix:** a destination price input (V6) or a sourced share of PHEV fast charging (V2).
+

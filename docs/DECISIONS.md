@@ -1291,3 +1291,26 @@ Format of an entry:
   V1/V2.
 - Why: the model and its data come first so every UI phase shows real, sourced numbers; the plate
   path (V4) gives Norwegian EV owners the feature before the larger selector work.
+
+### D-115 Powertrain model details (EV_PLAN V1)
+- Date: 2026-12-14
+- Status: proposed
+- Decision: (1) `compute()` takes `powertrain` ('ice' | 'hev' | 'phev' | 'bev', default 'ice') from
+  the car, not from a user input; petrol, diesel and HEV keep the original arithmetic. (2) The
+  result's `fuel` slot is the energy slot (fuel + electricity), so the result shape stays the
+  same; `energy` holds litres, kWh at home and at fast chargers and their costs, for V6's receipt
+  rows. (3) A car's electric block is `{ kwh100: { summer, winter }, batteryKwh }`, the energy from
+  the mains for one full usable charge; a season's range is `batteryKwh ÷ kwh100 × 100`. At the
+  default figures this equals EV_PLAN's `rangeKm[season]`, and a user's own consumption then
+  shortens or lengthens the range as it should (A-36). (4) BEV: km on the home-charged battery
+  between `chargeStart` and `chargeReserve` cost the home price, the rest the fast price; a round
+  trip uses one battery unless `destCharge`, which starts each leg again at the home price (D-107).
+  (5) PHEV: the same battery logic with the D-110 departure charge, and `destCharge` applies to
+  PHEVs too, so a round trip does not silently assume charging at the destination; electric km
+  cost the home price (A-37). (6) Energy inputs not yet sourced are `missing` (value null, counted
+  as 0) in `data/countries/no.json`, not invented placeholders; V2 fills them. (7) New URL keys
+  beyond EV_PLAN's list: `batteryKwh`, `chargeStart`, `chargeReserve` (advanced inputs); choices
+  are written as short codes (`season=s`/`w`, `plugIn=daily|sometimes|rarely`).
+- Why: one battery-energy figure keeps range and consumption consistent whatever the user edits;
+  keeping the `fuel` slot avoids any UI change before V6; `missing` follows the rule never to
+  invent a number (D-079).

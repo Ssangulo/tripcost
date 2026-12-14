@@ -1,10 +1,10 @@
 # Electric cars, hybrids and the make/model selector: plan
 
-Planned 2026-12-14. Decisions: D-103 to D-114 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-10.
+Planned 2026-12-14. Decisions: D-103 to D-115 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-10.
 Absorbs CAR_PLAN W3 (catalogue) and W5 (archetype tables); CAR_PLAN W6 (repairs) and W7 stay there.
 
-Status (2026-12-14): V0 (research, plan, decisions) done.
-Next: V1 (powertrain model). Daniel, before V4: the proxy deploy (see "Needs Daniel").
+Status (2026-12-14): V0 (research, plan, decisions) and V1 (powertrain model) done.
+Next: V2 (energy data, Norway). Daniel, before V4: the proxy deploy (see "Needs Daniel").
 
 ## Goal
 Any car gets the same honest trip cost as the reference car today, whatever its powertrain:
@@ -82,9 +82,9 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 ```
 { id, label, year, country, powertrain: 'ice'|'hev'|'phev'|'bev', fuel: 'petrol'|'diesel'|null,
   consumption,              // L/100 km node (ice, hev, phev with an empty battery)
-  electric: {               // bev, phev
+  electric: {               // bev, phev (V1, D-115: battery energy instead of a range per season)
     kwh100: { summer: node, winter: node },   // from the mains, after the real-world factor
-    rangeKm: { summer: node, winter: node }   // real-world electric range
+    batteryKwh: node          // mains energy of one usable charge; range = batteryKwh ÷ kwh100 × 100
   },
   lengthM, tyres, wear, ownership, sizeClass, pc | v }
 ```
@@ -115,14 +115,15 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   pump, the charger, or both.
 - **New inputs** (keys are part of the URL contract, D-081; old links keep working):
   `kwh100`, `elHome`, `elFast`, `season` (`s`/`w`; the old `season=winter` link rule for the
-  reference car stays), `plugIn` (`daily`/`sometimes`/`rarely`), `phevShare`, `destCharge`.
+  reference car stays), `plugIn` (`daily`/`sometimes`/`rarely`), `phevShare`, `destCharge`; V1
+  added the advanced `batteryKwh`, `chargeStart`, `chargeReserve` (D-115).
 
 ## Phases
 | Phase | Content | Depends on | Status |
 |---|---|---|---|
 | V0 | Research, this plan, decisions D-103–D-114, router, backlog | – | done 2026-12-14 |
-| V1 | Powertrain model: `energy.js`, `compute()`, PARAMS per powertrain, season, URL keys, tests (no UI change) | V0 | next |
-| V2 | Energy data, Norway: home and fast-charging prices, EV summer/winter factors, charging losses, PHEV UF and research share, HEV check; sources + assumptions | V1 | |
+| V1 | Powertrain model: `energy.js`, `compute()`, PARAMS per powertrain, season, URL keys, tests (no UI change) | V0 | done 2026-12-14 |
+| V2 | Energy data, Norway: home and fast-charging prices, EV summer/winter factors, charging losses, PHEV UF and research share, HEV check; sources + assumptions | V1 | next |
 | V3 | Catalogue from RDW: build script, `data/catalogue/`, `car.js`, coverage report, fixture tests (may split V3a download/join, V3b names/versions) | V0 (parallel to V1/V2 possible) | |
 | V4 | Plate lookup for BEV/PHEV/HEV: proxy fields + deploy (Daniel), `plate.js`, pc v2, real lookups | V1, V2; Daniel's deploy | |
 | V5 | Archetype wear and tyre tables: petrol, diesel, HEV, PHEV, BEV × size classes (from V3 mass quantiles); replaces the placeholder for looked-up and picked cars | V3 | |
@@ -143,10 +144,28 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 - **Done when:** tests cover BEV (short trip all home, long trip split, round trip with and without
   destination charging, summer vs winter), PHEV (daily/sometimes/rarely, trip shorter and longer
   than the range), HEV = ICE path, reference car unchanged to the øre; METHODS has the formulas.
+- **Result (2026-12-14, done):** `src/model/energy.js` (`seasonOf`, `departureCharge`,
+  `electricKm`, `tripEnergy`); `compute()` takes `powertrain` (default 'ice') and returns the same
+  shape plus `energy` (litres, kWh home/fast, costs); the `fuel` slot is the energy slot. PARAMS
+  carry `powertrains`; new inputs in group `energy` (not rendered): `season`, `kwh100`,
+  `batteryKwh`, `elHome`, `elFast`, `chargeStart`, `chargeReserve`, `destCharge`, `plugIn`,
+  `phevShare`; `paramsFor()`, `powertrainOf()`; `defaultNodes(car, country, { season | date })`
+  gives every key (unused ones a null `missing` node). Links: type `choice` with short codes;
+  `season=winter` old links unchanged. Checked: reference car 500 km = 1,189.19 NOK marginal,
+  1,666.68 with ownership, same as before (golden test); the season rule reproduces A-28's
+  46.2 %. Design choices in D-115 (proposed): battery energy instead of a range per season (A-36),
+  destination charging for PHEVs too, priced-where-charged rules (A-37).
+  **Left for V2:** the stubs in `data/countries/no.json` → `energy` (home and fast price,
+  departure level, reserve, PHEV "sometimes" share) are `missing` (counted as 0). **For V6:** when
+  the user flips the season, rebuild nodes with `defaultNodes(car, country, { season })` so
+  `kwh100` follows (as `setPlate` does); show only `paramsFor(powertrain)`; pass
+  `powertrain: car.powertrain` into `compute()`.
 
 ### V2 Energy data (Norway)
-- **Read first:** `data/CLAUDE.md`, `data/sources.json` (structure only), `data/countries/no.json`,
-  `data/catalogue/gap.json`, `docs/ASSUMPTIONS.md` A-28 and A-34, this file's research table.
+- **Read first:** `data/CLAUDE.md`, `data/sources.json` (structure only), `data/countries/no.json`
+  (its `energy` block holds V1's `missing` stubs), `data/catalogue/gap.json`, `docs/ASSUMPTIONS.md`
+  A-28, A-34, A-36, A-37, `docs/METHODS.md` "Energy by powertrain", this file's research table and
+  V1 "Result".
 - **Collect** (each a sourced node, kind per D-079, low/high where estimated):
   1. Home electricity price incl. grid, taxes, VAT: SSB 09387 latest quarter; decide how Norgespris
      shows (ask Daniel if it changes the default by more than ~10 %).
@@ -157,6 +176,10 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   5. PHEV: the UF formula (edition and date), the research electric share (ICCT/Fraunhofer, OBFCM).
   6. HEV: is +10 % (D-101) sane against OBFCM by powertrain? Report; Daniel decides.
   7. Departure level and reserve for the charging split (sourced or labelled assumption).
+  8. Winter battery capacity (A-36): does range fall more than consumption explains? If so, a
+     sourced winter factor on `batteryKwh`.
+  Fill the V1 stubs in `data/countries/no.json` → `energy` (or move them to `data/energy/no.json`
+  and point `PARAMS` there); a test then checks a BEV/PHEV trip with the real defaults.
 - **Done when:** every node has a source, `node scripts/sources.mjs` ran, new A-numbers written, tests
   green; a short table of the chosen values in this file's V2 result.
 
@@ -265,9 +288,10 @@ unchanged, and finish with node --test green, EV_PLAN updated and the ready-to-p
 ```
 Tripcost, phase V2 of docs/EV_PLAN.md (energy data, Norway). Read CLAUDE.md, then EV_PLAN's
 "Session protocol", research table and "V2" section and only V2's "Read first" list. Use Plan Mode.
-Research and source every value in V2's list (cite figures, never copy tables), ask me where a
-choice is mine, then finish with sources regenerated, node --test green, EV_PLAN updated and the
-ready-to-paste V3 prompt.
+Research and source every value in V2's list (cite figures, never copy tables), fill the V1
+`missing` stubs in data/countries/no.json → energy, ask me where a choice is mine (Norgespris,
+anything that moves a default by more than ~10 %, and D-115 if you would change it), then finish
+with sources regenerated, node --test green, EV_PLAN updated and the ready-to-paste V3 prompt.
 ```
 
 **V3**
