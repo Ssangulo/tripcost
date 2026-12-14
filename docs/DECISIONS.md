@@ -1362,3 +1362,19 @@ Format of an entry:
   as road trips do; ADAC and ICCT's metered data bound them. Range-based factors give the right
   range, which decides the home/fast split. The UF route is the official formula run backwards,
   as ICCT does.
+
+### D-119 How the RDW catalogue groups cars into versions (EV_PLAN V3)
+- Date: 2026-12-14
+- Status: proposed
+- Decision: (1) A version = make + model family + first-registration year + powertrain + fuel +
+  kW + engine size to 100 cc + body; electric cars add range to 25 km. (2) Its figures are the
+  medians of its cars' official figures, WLTP when at least half have one (A-45). (3) Left out:
+  versions under 3 cars, models under 20, makes under 50, first registration before 1995, bodies
+  that are not cars (campers, hearses, ambulances), fuels other than petrol/diesel/electric (LPG,
+  CNG, hydrogen, ethanol). (4) Old hybrids without RDW's class are plug-in only with a plug-in
+  figure. (5) A PHEV's UF edition is chosen by first-registration month until RDW's emission codes
+  are mapped. (6) A PHEV's register Wh/km is weighted; the battery-only figure is backed out (A-44).
+- Why: the register names no trims, so engine, power and body are what tell versions apart for
+  the selector (V6) and for size classes (V5); medians resist odd records; the minimums keep
+  one-off imports and type codes out of the lists without losing cars people drive.
+

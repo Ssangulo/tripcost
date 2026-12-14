@@ -48,6 +48,14 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-35 a looked-up car keeps the reference car's wear placeholder and tyre figures | open until W5 (D-099) |
 | A-36 an electric car's usable battery energy is the same in summer and winter | open (D-115, V2 checks) |
 | A-37 electricity is priced where it is charged; PHEVs never fast-charge | open (D-107, D-110, D-115) |
+| A-38 home charging costs the national average household price after support | open (D-117) |
+| A-39 fast charging costs the median drop-in price of six large operators | open (D-117) |
+| A-40 a BEV leaves home 100 % charged and fast-charges from 15 % | open (D-118) |
+| A-41 a plug-in hybrid charged "sometimes" leaves with 55 % of a full battery | open (D-117) |
+| A-42 electric consumption = official × 1.05 summer / × 1.35 winter | open (D-118) |
+| A-43 a plug-in hybrid's empty-battery figure is backed out of its weighted figure | open (D-118) |
+| A-44 a plug-in hybrid's battery-only kWh/100 km is backed out of its weighted figure | open (V3) |
+| A-45 a catalogue version's figures are the medians of its registered cars, from the Dutch register | open (D-119) |
 
 ---
 
@@ -586,3 +594,46 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   With dₙ 2,200 instead of 800 the same 1.6 L gives 2.8 L: the edition matters most.
 - **How to fix:** enter your own empty-battery consumption under "Use my own numbers"; a register
   field with the charge-sustaining figure would replace the back-calculation.
+
+### A-44 A plug-in hybrid's battery-only kWh/100 km is backed out of its weighted official figure
+- **Where:** `src/model/gap.js` → `depletingKwh100()`; used by `src/model/car.js` →
+  `carFromVersion()` (EV_PLAN V3; D-115, D-118).
+- **Why assumed:** RDW gives one Wh/km per plug-in hybrid, and it is the weighted figure of the
+  certificate of conformity, not the battery-only one: a BMW 330e (57 km) and a Toyota RAV4
+  plug-in (75 km) both read 171 Wh/km, and range × 171 gives 9.7 and 12.8 kWh, below their usable
+  batteries; read as weighted, they give 12.3 and 15.0 kWh from the mains, which fits. The weighting
+  is official and runs backwards like A-43: WLTP weighted = Σ UFᵢ × EC_CD,ᵢ ≈ UF(range) × EC_CD,
+  so EC_CD = weighted ÷ UF (R154 Annex B8, UF edition by registration date, A-45); NEDC weighted =
+  EC_CD × De ÷ (De + 25), so EC_CD = weighted × (De + 25) ÷ De (R101 Annex 8). Then the season
+  factors (A-42) and `batteryKwh` = range × EC_CD (D-118).
+- **Limits:** UF is applied to the whole range, not phase by phase; the check against batteries is
+  two cars, from makers' usable-capacity figures as remembered, not cited. A register field that
+  is in fact battery-only would make the figure too high by 1 ÷ UF (≈ 1.2 at 57 km).
+- **Impact:** a WLTP car with 170 Wh/km weighted and 50 km range: 22.5 kWh/100 km battery-only
+  (23.6 in summer), 11.3 kWh per charge; read as battery-only it would be 17.0 and 8.5 kWh.
+- **How to fix:** enter the car's own kWh/100 km and battery under "Use my own numbers"; V4's plate
+  lookup reads Vegvesen's fields and can confirm which figure the registers hold (check a car with
+  a published battery-only figure).
+
+### A-45 A catalogue version's figures are the medians of its registered cars, from the Dutch register
+- **Where:** `scripts/build-catalogue.mjs`, `scripts/lib/catalogue.mjs`,
+  `data/catalogue/makes/*.json`, `data/catalogue/aliases.json`; report
+  `docs/data-reports/catalogue.md` (EV_PLAN V3; D-112, D-119).
+- **Why assumed:** no open register names trims, so a version is a group of cars of one make,
+  model family, first-registration year, powertrain, fuel, power (kW), engine size (to 100 cc) and
+  body (electric cars also range to 25 km). Its figures are the medians of the cars' official
+  figures; WLTP when at least half the cars with a figure have one, else NEDC. Model families come
+  from hand-made name rules for the big makes (`aliases.json`); the long tail keeps the first word
+  (or two) of RDW's commercial name. RDW's emission codes ("EURO 6 EA") could not be mapped to
+  Euro 6e/6e-bis (EUR-Lex refused automated reads, 2026-12-14), so a PHEV's UF edition follows the
+  most common first-registration month of its version, by the official dates (A-43). Old hybrids
+  without RDW's hybrid class count as plug-in only when they carry a plug-in figure.
+- **Limits:** cars sold new in Norway and in the Netherlands mostly share versions, but a Norwegian
+  car's exact trim (wheels, options) may differ from the median; versions with fewer than 3 cars,
+  models with fewer than 20 and cars first registered before 1995 are left out; some long-tail
+  names stay odd (old type codes such as Porsche "986").
+- **Impact:** small for consumption (a version's cars usually share one figure); the label may show
+  a model family a little broader than the badge on the car.
+- **How to fix:** pick the car by plate (Norway) for its own figures, or enter your own numbers;
+  better name rules go in `aliases.json` and the build reruns from the cache.
+
