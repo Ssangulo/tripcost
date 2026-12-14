@@ -60,8 +60,8 @@ Daniel's answers this session (confirmed): D-103 scope, D-104 Norwegian prices f
 D-105 summer/winter switch for electric driving (amends D-067), D-106 its default from the trip
 date, D-107 charging split by range, D-108 battery ageing on the ownership side, D-109 cascading
 selector, D-110 PHEV electric share, D-111 full design pass at the end.
-Claude's proposals (open until Daniel confirms): D-112 RDW as the catalogue, D-113 consumption
-rules for picked cars, D-114 phase order.
+Claude's proposals, confirmed by Daniel the same day: D-112 RDW as the catalogue, D-113
+consumption rules for picked cars, D-114 phase order.
 
 ## Architecture (target)
 ```
@@ -241,8 +241,6 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   Cloudflare Workers") and save it on the server as `~/.config/cf-workers-token` (mode 600, never in
   chat); then Claude deploys and checks. Steps in CAR_PLAN "Remaining build" step 6.
 - **In V4:** three Norwegian plates (BEV, PHEV, HEV) for the live check.
-- **Confirm or change:** D-112 (RDW catalogue), D-113 (consumption rules for picked cars), D-114
-  (phase order).
 - **In V5:** SUV by mass only, or another rule (CAR_PLAN "Needs Daniel").
 - **In V8:** approve the redesign screenshots.
 

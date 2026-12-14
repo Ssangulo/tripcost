@@ -1260,7 +1260,8 @@ Format of an entry:
 
 ### D-112 The car catalogue comes from the Dutch register (RDW open data)
 - Date: 2026-12-14
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-14: "I confirm D-112, D-113 and D-114".
 - Decision: `scripts/build-catalogue.mjs` builds `data/catalogue/` from RDW's public-domain
   datasets (Gekentekende voertuigen + Brandstof): every passenger car registered in the
   Netherlands, new and used imports, with official L/100 km (NEDC/WLTP), Wh/km, electric range,
@@ -1272,7 +1273,8 @@ Format of an entry:
 
 ### D-113 Picked cars follow the plate rules for consumption
 - Date: 2026-12-14
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-14: "I confirm D-112, D-113 and D-114".
 - Decision: a car from the selector gets official × (1 + gap) exactly like a looked-up car: +10 %
   for petrol, diesel and HEV (D-101); the V2 summer/winter factors for electric driving (D-105);
   the D-110 rule for PHEVs. Versions with no official figure show the archetype's, tagged.
@@ -1281,7 +1283,8 @@ Format of an entry:
 
 ### D-114 Phase order for EV_PLAN: model, data, catalogue, plate, wear, UI, route, design, release
 - Date: 2026-12-14
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-14: "I confirm D-112, D-113 and D-114".
 - Decision: V1 model → V2 energy data → V3 RDW catalogue → V4 plate for EV/PHEV/HEV → V5
   archetype tables → V6 selector and electric UI → V7 route → V8 design → V9 release; each phase
   one session ending with the next phase's ready-to-paste prompt. V3 may run before or beside

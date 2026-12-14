@@ -96,4 +96,4 @@ the job with B-01 (exchange rates). **Daily** prices: no open, official, license
 Full plan, research, phases V0–V9 and a ready-to-paste prompt per phase: `docs/EV_PLAN.md`.
 Absorbs CAR_PLAN W3 (catalogue, now from RDW open data, D-112) and W5 (archetype tables, now per
 powertrain). Waiting on Daniel: the proxy deploy before V4 (EV fields + the pending WLTP/hybrid
-update); confirm D-112 to D-114.
+update).
