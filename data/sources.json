@@ -1172,6 +1172,186 @@
       "files": [
         "data/catalogue/gap.json"
       ]
+    },
+    {
+      "id": "ssb-09387",
+      "title": "Table 09387: Electricity price, grid rent and taxes for households, by contents and quarter",
+      "publisher": "Statistics Norway (SSB)",
+      "url": "https://www.ssb.no/statbank/table/09387",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://www.ssb.no/en/diverse/lisens",
+      "attribution": "Statistics Norway (SSB)",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "default home charging price: electricity + grid rent incl. taxes, support deducted, latest quarter (A-38, D-117)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "regjeringen-norgespris",
+      "title": "Spørsmål og svar om Norgespris; Regjeringens strømtiltak",
+      "publisher": "Regjeringen (Ministry of Energy)",
+      "url": "https://www.regjeringen.no/no/tema/energi/strom/sporsmal-og-svar-om-norgespris/",
+      "licence": "public information, cited",
+      "licenceUrl": null,
+      "attribution": "Regjeringen",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "Norgespris 40 øre/kWh excl. VAT (the home price's low bound, A-38)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "tesla-supercharger-no",
+      "title": "Supercharger station pages, Norway (price for other makes)",
+      "publisher": "Tesla",
+      "url": "https://www.tesla.com/findus/location/supercharger/skeisupercharger",
+      "licence": "price facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Tesla",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "fast-charging median: about 4.80 NOK/kWh for other makes, 4.20 off-peak (A-39); seen through search, the site refuses automated fetches",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "ionity-no",
+      "title": "IONITY Norge: priser",
+      "publisher": "IONITY",
+      "url": "https://www.ionity.eu/no",
+      "licence": "price facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "IONITY",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "fast-charging median: 5.27 NOK/kWh direct (A-39)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "eviny-prices",
+      "title": "Eviny hurtiglading: priser",
+      "publisher": "Eviny",
+      "url": "https://eviny.no/en/ev-charging",
+      "licence": "price facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Eviny",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "fast-charging median: 5.49 NOK/kWh + 1 NOK/min above 80 % (A-39)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "mer-prices",
+      "title": "Mer: priser i ladenettverket",
+      "publisher": "Mer Norway",
+      "url": "https://no.mer.eco/ladenettverk/priser/",
+      "licence": "price facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Mer",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "fast-charging median: 6.99 NOK/kWh (A-39)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "recharge-prices",
+      "title": "Recharge: priser",
+      "publisher": "Recharge Infra",
+      "url": "https://rechargeinfra.com/no/priser/",
+      "licence": "price facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Recharge",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "fast-charging median: 7.19 NOK/kWh without subscription (A-39)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "circlek-prices",
+      "title": "Circle K: ladepriser",
+      "publisher": "Circle K Norge",
+      "url": "https://www.circlek.no/lading/ladepriser",
+      "licence": "price facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Circle K",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "fast-charging median: 7.29 NOK/kWh by card (A-39)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "elbil-ladeaaret-2025",
+      "title": "Ladeåret 2025: rekordgod kapasitet på hurtigladere (fast chargers per operator)",
+      "publisher": "Norsk elbilforening (NTB press release)",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/18775770/ladearet-2025-rekordgod-kapasitet-pa-hurtigladere-men-4-av-10-mangler-kortbetaling",
+      "licence": "press release, figures cited",
+      "licenceUrl": null,
+      "attribution": "Norsk elbilforening",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "which operators the fast-charging median covers: the largest networks by fast chargers (Tesla 2,559, Recharge 1,661, Eviny 1,577, Mer 1,105, Kople 985, Circle K 915; A-39)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "naf-langtur",
+      "title": "Lading på langtur med elbil",
+      "publisher": "NAF",
+      "url": "https://www.naf.no/elbil/lading/lading-pa-langtur-med-elbil",
+      "licence": "advice, cited",
+      "licenceUrl": null,
+      "attribution": "NAF",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "BEV departure charge 100 % and arrival reserve 10–20 % (A-40)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "toi-1492-2016",
+      "title": "Learning from Norwegian Battery Electric and Plug-in Hybrid Vehicle users (TØI report 1492/2016)",
+      "publisher": "Institute of Transport Economics (TØI); Figenbaum & Kolbenstvedt",
+      "url": "https://www.toi.no/transport-technology-and-environment/plug-in-hybrids-drive-electrically-half-of-the-time-article33891-1314.html",
+      "licence": "figures cited",
+      "licenceUrl": null,
+      "attribution": "TØI",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "PHEV 'sometimes' share: 55 % electric on grid power (A-41, D-117)",
+      "files": [
+        "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "icct-phev-2022",
+      "title": "Real-world usage of plug-in hybrid vehicles in Europe: a 2022 update",
+      "publisher": "ICCT and Fraunhofer ISI",
+      "url": "https://theicct.org/publication/real-world-phev-use-jun22/",
+      "licence": "figures cited by hand, not copied (licence not checked)",
+      "licenceUrl": null,
+      "attribution": "ICCT, Fraunhofer ISI",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "PHEV electric share of private cars 45–49 % (A-41); hybrids 1.23 × WLTP (A-34); charge-sustaining back-calculation FC_comb ÷ (1 − UF) (A-43)",
+      "files": [
+        "data/countries/no.json"
+      ]
     }
   ]
 }

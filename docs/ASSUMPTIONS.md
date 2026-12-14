@@ -480,3 +480,63 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   costs more than shown; a BEV owner who stops at slow chargers on the way pays less.
 - **How to fix:** a destination price input (V6) or a sourced share of PHEV fast charging (V2).
 
+### A-38 Home charging costs the national average household price after support: 1.23 NOK/kWh
+- **Where:** `data/countries/no.json` → `energy.electricityPrice.home` (D-117)
+- **Why assumed:** SSB table 09387 gives one national quarterly price for households: electricity +
+  grid rent incl. taxes and VAT, with the government's support deducted as a consumption-weighted
+  average over Norgespris households and those on ordinary strømstøtte (Q3 2026: 123.4 øre/kWh;
+  201.6 before support; the four quarters to Q3 2026 average 121.7). Daniel chose the price after
+  support (2026-12-14).
+- **Limits:** a national average: prices differ by price area (cheap in the north, where VAT is also
+  0) and by scheme. A Norgespris household pays 40 øre + VAT for power plus grid rent, about 1.09
+  (the low bound); a household without support about 2.02 (the high bound). SSB's grid rent per
+  kWh includes the fixed and capacity parts spread over consumption (NVE's method), so the true
+  extra cost of one more kWh is somewhat lower, unless home charging lifts the capacity step. The
+  quarter's price is used for every season.
+- **Impact:** every 0.10 NOK/kWh is 0.02 NOK/km at 20 kWh/100 km.
+- **How to fix:** enter your own price under "Use my own numbers" (power + grid energy part + VAT
+  from your bill); update with SSB's next quarter (15 Feb 2027).
+
+### A-39 Fast charging costs the median drop-in price of six large operators: 6.24 NOK/kWh
+- **Where:** `data/countries/no.json` → `energy.electricityPrice.fast` (D-117)
+- **Why assumed:** no official average exists (the EU Alternative Fuels Observatory's country
+  figures date from January 2024). The median covers the largest networks by number of fast
+  chargers (Norsk elbilforening, Dec 2025) with a published price, seen 14 Dec 2026: Tesla about
+  4.80 for other makes (Skei, daytime; it varies by station and hour, from 4.20), Ionity 5.27,
+  Eviny 5.49, Mer 6.99, Recharge 7.19, Circle K 7.29. Daniel chose to keep Tesla in (2026-12-14);
+  without it the median is 6.99. Kople (985 chargers) publishes no current price and is left out.
+- **Limits:** not weighted by use; Tesla's price is read from station pages through search (the site
+  refuses automated fetches). Subscriptions (Ionity Power 3.00, Recharge Move 4.79, Tesla's
+  membership) and Tesla-owner prices are lower; minute fees (Eviny above 80 %, Kople after 45–60
+  min, Tesla congestion) are not counted.
+- **Impact:** bounds 4.20–7.29: ±1.5 NOK/kWh is ±0.30 NOK/km on fast-charged km at 20 kWh/100 km.
+- **How to fix:** enter your own price (your operator or subscription); recheck the six price pages
+  every few months.
+
+### A-40 A BEV leaves home 100 % charged and fast-charges from 15 % left
+- **Where:** `data/countries/no.json` → `energy.charging.start`, `.reserve` (D-107, D-118)
+- **Why assumed:** no study measures departure levels on road trips. NAF's long-trip advice: charge to
+  100 % before leaving and plan to reach chargers with 10–20 % left; Tesla's manual keeps about
+  80 % for daily use and 100 % for long drives (the start's low bound); A Better Routeplanner
+  defaults to 10 % on arrival.
+- **Impact:** with a 60 kWh battery at 20 kWh/100 km, 85 % of the battery is 255 km at the home
+  price; start 80 % takes 60 km off that, reserve 10 % or 20 % moves it by ±15 km, each km moving
+  from 0.25 to 1.25 NOK at the default prices.
+- **How to fix:** set your own levels under "Use my own numbers" (advanced).
+
+### A-41 A plug-in hybrid charged "sometimes" leaves with 55 % of a full battery
+- **Where:** `data/countries/no.json` → `energy.phev.sometimesCharge` (D-110, D-117)
+- **Why assumed:** D-110 maps "sometimes" to the research share of electric driving. Daniel chose the
+  Norwegian figure (2026-12-14): plug-in hybrid owners drive electrically on grid power 55 % of the
+  time (TØI report 1492/2016, a survey of 8,000 vehicle owners). Other studies find less: private
+  cars in Europe 45–49 % of km (ICCT/Fraunhofer ISI 2022); all EU plug-in hybrids of 2021, company
+  cars included, 42 % of km in battery mode and 27.6 % of energy (European Commission, OBFCM; the
+  low bound).
+- **Limits:** a share of driving is used as a charge level: on a trip shorter than the range it
+  gives the share of km on electricity, on a longer one the battery is the share of a full charge.
+  The TØI figure is self-reported, from 2016 cars with shorter ranges, and its article does not say
+  whether "time" means km; 55 % is the highest of the studies.
+- **Impact:** with a 60 km range, 0.55 against 0.28 is 16 km more on electricity per trip, about
+  1.0 L of petrol.
+- **How to fix:** choose "daily" or "rarely", or enter your own share under "Use my own numbers".
+

@@ -1329,3 +1329,35 @@ Format of an entry:
 - Why: the EU on-board meter data (+18–24 %, ec-obfcm; ICCT 2026) put +10 % on the low side,
   owner-reported data (+11–12 %) and the reference car (+5 %) lower; +15 % sits between them. The
   data shows hybrids no worse than other petrol cars, so one rule stays for all fuel cars.
+
+### D-117 Norway's energy defaults: home price after support, fast-charging median with Tesla, PHEV "sometimes" 55 %
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel in the V2 planning session, 2026-12-14, choosing among sourced options: home
+  price "1.23, after support", fast price "6.24, with Tesla", PHEV share "55 %, TØI Norway".
+- Decision: (1) home charging = SSB 09387's latest quarter, electricity + grid rent incl. taxes
+  with the government's support (Norgespris and strømstøtte) deducted: 1.23 NOK/kWh for Q3 2026,
+  kind official, bounds 1.09 (Norgespris household) to 2.02 (no support) (A-38). (2) Fast charging
+  = the median of six large operators' drop-in prices, Tesla's station price for other makes
+  included: 6.24 NOK/kWh seen 2026-12-14, kind estimate, bounds 4.20–7.29 (A-39). (3) D-110's
+  "sometimes" = 0.55 of a full battery (TØI 1492/2016), bounds 0.28–0.55 (A-41).
+- Why: what households actually pay on average, the largest network kept in the fast price, and
+  the only Norwegian figure for plug-in hybrid use.
+
+### D-118 Real-world electric consumption, charging levels and a PHEV's empty-battery figure (EV_PLAN V2)
+- Date: 2026-12-14
+- Status: proposed
+- Decision: (1) A car's real-world kWh/100 km = official (WLTP, from the mains) × 1.05 in summer
+  and × 1.35 in winter (bounds 0.90–1.25 and 1.20–1.60), × 1.15 more for an NEDC figure; no
+  separate charging-loss factor, because the official figure is measured at the mains (UN R154;
+  R101 for NEDC) (A-42). (2) The winter factor comes from range tests, so a cold battery's lost
+  capacity is counted as consumption and `batteryKwh` stays one figure (A-36, D-115 unchanged).
+  (3) A BEV leaves at 100 % and fast-charges from 15 % (A-40). (4) A PHEV's empty-battery
+  consumption = its weighted official figure ÷ (1 − UF(electric range)) with the UF curve of the
+  car's emission stage (d_n 800, 2,200 or 4,260 km), or × (De + 25) ÷ 25 for an NEDC figure, then
+  + 15 % (D-116) (A-43). (5) `batteryKwh` = official electric range × official kWh/100 km ÷ 100.
+  Pure helpers in `src/model/gap.js`, data in `data/catalogue/gap.json`.
+- Why: the El Prix range tests are Norwegian, cover both seasons and include motorway driving,
+  as road trips do; ADAC and ICCT's metered data bound them. Range-based factors give the right
+  range, which decides the home/fast split. The UF route is the official formula run backwards,
+  as ICCT does.

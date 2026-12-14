@@ -56,50 +56,73 @@
     }
   },
   "energy": {
-    "_comment": "Electric driving (EV_PLAN V1 stubs, D-107, D-110). V2 sources every value, or moves the block to data/energy/no.json.",
+    "_comment": "Electric driving, Norway (EV_PLAN V2, D-107, D-110, D-117). Prices incl. VAT; levels as a share of the usable battery.",
     "electricityPrice": {
       "home": {
-        "value": null,
+        "value": 1.23,
+        "low": 1.09,
+        "high": 2.02,
         "unit": "NOK/kWh",
         "source": {
-          "kind": "missing",
-          "text": "Home electricity price incl. grid, taxes and VAT (SSB 09387 is the candidate). Not sourced yet: EV_PLAN V2 collects it. Until then the model counts it as 0; no page shows it before V6."
+          "kind": "official",
+          "text": "SSB table 09387: household price of electricity + grid rent incl. taxes and VAT, with the government's support (Norgespris and strømstøtte, weighted by consumption) deducted, Q3 2026: 123.4 øre/kWh (201.6 before support). Published 16 Nov 2026; next update 15 Feb 2027. [A-38] National average; a Norgespris household pays about 1.09, a household without support about 2.02 (the bounds). Fix: docs/ASSUMPTIONS.md.",
+          "url": "https://www.ssb.no/statbank/table/09387",
+          "date": "2026-Q3",
+          "ref": "ssb-09387"
         }
       },
       "fast": {
-        "value": null,
+        "value": 6.24,
+        "low": 4.2,
+        "high": 7.29,
         "unit": "NOK/kWh",
         "source": {
-          "kind": "missing",
-          "text": "Fast-charging price (median of the largest operators' published prices is the candidate). Not sourced yet: EV_PLAN V2 collects it. Until then the model counts it as 0; no page shows it before V6."
+          "kind": "estimate",
+          "text": "[A-39] Median of six operators' published drop-in fast-charging prices, seen 14 Dec 2026: Tesla Supercharger about 4.80 for other makes (station pages; varies by station and hour, from 4.20), Ionity 5.27, Eviny 5.49 (+1 NOK/min above 80 %), Mer 6.99, Recharge 7.19, Circle K 7.29 NOK/kWh. Subscriptions and memberships pay less. Fix: docs/ASSUMPTIONS.md.",
+          "date": "2026-12-14"
         }
       }
     },
     "charging": {
       "start": {
-        "value": null,
+        "value": 1,
+        "low": 0.8,
+        "high": 1,
         "unit": "share of the battery",
         "source": {
-          "kind": "missing",
-          "text": "BEV charge level when leaving home (D-107). Not sourced yet: EV_PLAN V2 collects it. Until then the model counts it as 0; no page shows it before V6."
+          "kind": "assumption",
+          "text": "[A-40] A BEV leaves home on a road trip fully charged: NAF's long-trip advice is to charge to 100 % before leaving; Tesla's manual keeps about 80 % for daily use and 100 % for long drives (the low bound). Fix: docs/ASSUMPTIONS.md.",
+          "url": "https://www.naf.no/elbil/lading/lading-pa-langtur-med-elbil",
+          "date": "2026-12-14",
+          "ref": "naf-langtur"
         }
       },
       "reserve": {
-        "value": null,
+        "value": 0.15,
+        "low": 0.1,
+        "high": 0.2,
         "unit": "share of the battery",
         "source": {
-          "kind": "missing",
-          "text": "BEV charge level kept in reserve on arrival (D-107). Not sourced yet: EV_PLAN V2 collects it. Until then the model counts it as 0; no page shows it before V6."
+          "kind": "assumption",
+          "text": "[A-40] The driver starts fast-charging with 15 % left: NAF advises arriving at chargers with 10–20 % (the bounds; A Better Routeplanner's default is 10 %). Fix: docs/ASSUMPTIONS.md.",
+          "url": "https://www.naf.no/elbil/lading/lading-pa-langtur-med-elbil",
+          "date": "2026-12-14",
+          "ref": "naf-langtur"
         }
       }
     },
     "phev": {
       "sometimesCharge": {
-        "value": null,
+        "value": 0.55,
+        "low": 0.28,
+        "high": 0.55,
         "unit": "share of the battery",
         "source": {
-          "kind": "missing",
-          "text": "PHEV charge at departure for 'sometimes' (D-110: the research share of private PHEVs). Not sourced yet: EV_PLAN V2 collects it. Until then the model counts it as 0; no page shows it before V6."
+          "kind": "estimate",
+          "text": "[A-41] 'Sometimes' (D-110, D-117): Norwegian plug-in hybrid owners drive electrically on grid power 55 % of the time (TØI report 1492/2016, survey of 8,000 vehicle owners). Other studies find less: private cars in Europe 45–49 % of km (ICCT/Fraunhofer ISI 2022); all EU PHEVs of 2021, company cars included, 42 % of km in battery mode and 27.6 % of energy (European Commission, OBFCM; the low bound). Fix: docs/ASSUMPTIONS.md.",
+          "url": "https://www.toi.no/transport-technology-and-environment/plug-in-hybrids-drive-electrically-half-of-the-time-article33891-1314.html",
+          "date": "2016",
+          "ref": "toi-1492-2016"
         }
       }
     }

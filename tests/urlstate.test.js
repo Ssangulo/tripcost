@@ -85,10 +85,25 @@ test('BEV defaults: the season comes from the trip date (or is given) and picks 
   assert.equal(summer.batteryKwh.value, 60);
   assert.equal(summer.consumptionL100.value, null); // no fuel for a BEV, and no crash on fuel: null
   assert.equal(summer.fuelPrice.value, null);
-  assert.equal(summer.elHome.source.kind, 'missing'); // V2 sources the prices
+  assert.equal(summer.elHome.source.kind, 'official'); // V2: SSB 09387
+  assert.equal(summer.elFast.source.kind, 'estimate');
   const r = compute({ ...defaultsFrom(bevCar, country, { date: '2026-07-01' }), powertrain: 'bev', distanceKm: 100 });
   assert.ok(Number.isFinite(r.marginal));
-  assert.equal(r.trip.fuel, 0); // prices missing count as 0 until V2
+  assert.ok(Math.abs(r.trip.fuel - 18 * 1.23) < 1e-9, `${r.trip.fuel}`); // 18 kWh, all at home
+});
+
+test('BEV and PHEV trips with the real Norwegian defaults (V2)', () => {
+  const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ≠ ${b}`);
+  const e = country.energy;
+  // BEV, 500 km in summer: 60 kWh × (1.00 − 0.15) = 51 kWh at home = 283.3 km; 216.7 km × 0.18 = 39 kWh fast.
+  const bev = compute({ ...defaultsFrom(bevCar, country, { date: '2026-07-01' }), powertrain: 'bev', distanceKm: 500 });
+  close(bev.energy.homeKwh, 51);
+  close(bev.energy.fastKwh, 39);
+  close(bev.trip.fuel, 51 * e.electricityPrice.home.value + 39 * e.electricityPrice.fast.value); // 306.09
+  // PHEV 'sometimes', 300 km in summer: 55 % of 60 kWh = 33 kWh = 183.3 km electric, the rest on petrol.
+  const phev = compute({ ...defaultsFrom(phevCar, country, { date: '2026-07-01' }), powertrain: 'phev', distanceKm: 300 });
+  close(phev.energy.electricKm, 33 / 0.18);
+  close(phev.trip.fuel, 33 * 1.23 + (300 - 33 / 0.18) * 0.065 * country.fuelPrice.petrol95.value);
 });
 
 test('choice inputs in links: short codes in and out; unknown codes keep the default', () => {
