@@ -31,13 +31,41 @@ export function createPoliteFetch({ minGapMs = 1500, maxRequests = 40, ua = RECO
     }
   }
 
+  // Text with retries: back-off on 429/5xx and network errors (long bulk downloads, e.g. RDW).
+  async function runText(url, init, { retries = 6, backoffMs = 5000 } = {}) {
+    for (let attempt = 0; ; attempt++) {
+      if (requests >= maxRequests) throw new Error(`request cap (${maxRequests}) reached; stopping`);
+      const host = new URL(url).host;
+      const wait = (lastByHost.get(host) || 0) + minGapMs - Date.now();
+      if (wait > 0) await sleep(wait);
+      requests++;
+      let res, text, netErr;
+      try {
+        res = await fetch(url, { ...init, headers: { 'User-Agent': ua, ...(init.headers || {}) } });
+        text = await res.text();
+      } catch (e) {
+        netErr = e;
+      } finally {
+        lastByHost.set(host, Date.now());
+      }
+      if (!netErr && res.ok) return text;
+      const retry = netErr || res.status === 429 || res.status >= 500;
+      const why = netErr ? netErr.message : `HTTP ${res.status}: ${text.slice(0, 300)}`;
+      if (!retry || attempt >= retries) throw new Error(`${host} ${why}`);
+      await sleep(backoffMs * 2 ** attempt);
+    }
+  }
+
+  const serial = (fn) => {
+    const p = chain.then(fn);
+    chain = p.catch(() => {});
+    return p;
+  };
+
   return {
     // Serialised: a second call waits for the first to finish.
-    fetchJson(url, init = {}, opts) {
-      const p = chain.then(() => run(url, init, opts));
-      chain = p.catch(() => {});
-      return p;
-    },
+    fetchJson: (url, init = {}, opts) => serial(() => run(url, init, opts)),
+    fetchText: (url, init = {}, opts) => serial(() => runText(url, init, opts)),
     count: () => requests,
   };
 }

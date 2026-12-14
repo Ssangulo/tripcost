@@ -259,6 +259,21 @@
       ]
     },
     {
+      "id": "rdw-open-data",
+      "title": "Open Data RDW: Gekentekende voertuigen (m9d7-ebf2) and Gekentekende voertuigen brandstof (8ys7-d773)",
+      "publisher": "RDW (Dienst Wegverkeer, the Dutch vehicle authority)",
+      "url": "https://opendata.rdw.nl/",
+      "licence": "Public Domain (dataset metadata on opendata.rdw.nl, checked 2026-12-14)",
+      "licenceUrl": "https://opendata.rdw.nl/browse?category=Voertuigen",
+      "attribution": "RDW open data",
+      "retrieved": "2026-12-14",
+      "status": "planned",
+      "usedFor": "make/model/year/version catalogue for every powertrain: official consumption (NEDC/WLTP L/100 km, Wh/km, PHEV weighted), electric range, power, engine size, kerb mass, length (EV_PLAN V3; D-112). Only aggregates per version enter the repo; no plate.",
+      "files": [
+        "data/catalogue/"
+      ]
+    },
+    {
       "id": "eea-co2-cars",
       "title": "Monitoring of CO2 emissions from passenger cars (Regulation (EU) 2019/631)",
       "publisher": "European Environment Agency (EEA); European Commission, DG CLIMA",
@@ -268,7 +283,7 @@
       "attribution": "European Environment Agency (EEA); European Commission, DG CLIMA",
       "retrieved": "2026-12-05",
       "status": "planned",
-      "usedFor": "make/model/year catalogue and official consumption (CAR_PLAN W3)",
+      "usedFor": "optional cross-check of the RDW catalogue (EV_PLAN V3); every EEA endpoint was down on 2026-12-05 and 2026-12-14",
       "files": [
         "data/catalogue/"
       ]
