@@ -1,7 +1,7 @@
 // Car catalogue helpers (CAR_PLAN W2/W3). Pure: no DOM, no fetch.
 // Index format (data/catalogue/index.json, built in W3):
 //   { source: {ref, retrieved, …}, columns: ['id','make','model','fuels','yearFrom','yearTo','makeFile'], rows: [[…], …] }
-import { electricKwh100, batteryKwh, emptyBatteryL100, dnFor } from './gap.js';
+import { electricKwh100, batteryKwh, emptyBatteryL100, depletingKwh100, dnFor } from './gap.js';
 
 /** Lower case, no accents, single spaces: "Škoda  Octavia" → "skoda octavia". */
 export const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -101,8 +101,9 @@ const basisName = (b) => String(b ?? '').toUpperCase();
  * defaultNodes(), compute() and the route take it. `meta` = { make, model, year, id }; `ref` the
  * reference car (tyres, ownership, the wear placeholder); `gap` = data/catalogue/gap.json.
  * Figures (D-113, D-116, D-118): fuel = official × (1 + gap); BEV/PHEV kWh/100 km from
- * electricKwh100, battery = range × official kWh/100 km; PHEV empty battery from emptyBatteryL100
- * (UF edition by first-registration date) + gap. A missing figure stays missing (D-115):
+ * electricKwh100, battery = range × official kWh/100 km (a PHEV's battery-only kWh/100 km backed
+ * out of its weighted figure, depletingKwh100); PHEV empty battery from emptyBatteryL100 (UF
+ * edition by first-registration date) + gap. A missing figure stays missing (D-115):
  * consumptionPending / electricPending, never invented.
  */
 export function carFromVersion(v, meta, ref, gap) {
@@ -114,9 +115,9 @@ export function carFromVersion(v, meta, ref, gap) {
     unit: 'L/100 km',
     source: { kind: g.source.kind, text: `[A-34] ${what} + ${pct} % (D-116). Fix: docs/ASSUMPTIONS.md.`, ref: RDW },
   });
+  const dn = dnFor(gap, { date: v.ym ? `${v.ym}-15` : `${meta.year}-07-01` });
   let consumption = null;
   if (v.pt === 'phev' && v.wL100 != null && v.range != null) {
-    const dn = dnFor(gap, { date: v.ym ? `${v.ym}-15` : `${meta.year}-07-01` });
     const empty = emptyBatteryL100(v.wL100, v.range, { basis: v.wL100Basis, dn }, gap);
     if (empty != null) {
       consumption = gapNode(empty, `[A-43] Empty-battery ${round1(empty)} L/100 km from the official weighted ${v.wL100} L/100 km `
@@ -132,14 +133,17 @@ export function carFromVersion(v, meta, ref, gap) {
 
   let electric = null;
   if (v.pt === 'bev' || v.pt === 'phev') {
-    const official = v.wh != null ? v.wh / 10 : null; // Wh/km → kWh/100 km
+    // Wh/km → kWh/100 km; a PHEV's figure is weighted: back out the battery-only one (A-44).
+    const raw = v.wh != null ? v.wh / 10 : null;
+    const cd = v.pt === 'phev' ? depletingKwh100(raw, v.range, { basis: v.whBasis ?? 'wltp', dn }, gap) : raw;
+    const official = cd != null ? round1(cd) : null;
     const kwh100 = official != null ? electricKwh100(official, { basis: v.whBasis ?? 'wltp' }, gap) : null;
     const bat = batteryKwh(v.range, official);
     electric = {
       kwh100,
       batteryKwh: bat != null ? {
         value: bat, unit: 'kWh',
-        source: { kind: 'official', text: `Official ${v.range} km electric range × ${official} kWh/100 km (${basisName(v.rangeBasis)}, from the mains; RDW, ${nCars}) (D-115, D-118).`, ref: RDW },
+        source: { kind: 'official', text: `Official ${v.range} km electric range × ${official} kWh/100 km (${basisName(v.rangeBasis)}, from the mains${v.pt === 'phev' ? `, battery only from the weighted ${raw} [A-44]` : ''}; RDW, ${nCars}) (D-115, D-118).`, ref: RDW },
       } : null,
     };
   }

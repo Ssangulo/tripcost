@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { utilityFactor, dnFor, emptyBatteryL100, electricKwh100, batteryKwh } from '../src/model/gap.js';
+import { utilityFactor, dnFor, emptyBatteryL100, electricKwh100, batteryKwh, depletingKwh100 } from '../src/model/gap.js';
 
 const gap = JSON.parse(readFileSync(new URL('../data/catalogue/gap.json', import.meta.url), 'utf8'));
 const c = gap.phev.utilityFactor.coefficients.value;
@@ -51,4 +51,14 @@ test('electric kWh/100 km: summer × 1.05, winter × 1.35, NEDC × 1.15 more; es
 test('battery energy from the mains = range × kWh/100 km ÷ 100', () => {
   assert.equal(batteryKwh(513, 14.4), 73.9);
   assert.equal(batteryKwh(null, 14.4), null);
+});
+
+test('PHEV battery-only kWh/100 km from the weighted figure (A-44)', () => {
+  const g = gap;
+  const uf = utilityFactor(57, 800, g.phev.utilityFactor.coefficients.value);
+  assert.ok(Math.abs(depletingKwh100(17.1, 57, { dn: 800 }, g) - 17.1 / uf) < 1e-9);
+  assert.equal(Math.round(depletingKwh100(17.1, 57, { dn: 800 }, g) * 57) / 100, 12.34, 'about a 330e: 12.3 kWh from the mains');
+  assert.equal(Math.round(depletingKwh100(13.1, 52, { basis: 'nedc' }, g) * 10) / 10, 19.4, 'NEDC: × (52 + 25) / 52');
+  assert.equal(depletingKwh100(null, 50, {}, g), null);
+  assert.equal(depletingKwh100(17, 0, {}, g), null);
 });

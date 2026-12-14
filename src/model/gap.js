@@ -80,3 +80,19 @@ export function electricKwh100(officialKwh100, { basis = 'wltp' } = {}, gap) {
 export function batteryKwh(rangeKm, officialKwh100) {
   return ok(rangeKm) && ok(officialKwh100) ? round1(rangeKm * officialKwh100 / 100) : null;
 }
+
+/**
+ * A plug-in hybrid's official charge-depleting kWh/100 km (battery only, from the mains) from its
+ * weighted figure (A-44), before the season factors. WLTP (R154): the weighted figure is
+ * Σ UFᵢ × EC_CD,ᵢ ≈ UF(range) × EC_CD, so EC_CD = weighted ÷ UF; NEDC (R101): weighted =
+ * EC_CD × De ÷ (De + 25), so EC_CD = weighted × (range + 25) ÷ range. null when a figure is missing.
+ */
+export function depletingKwh100(weightedKwh100, rangeKm, { basis = 'wltp', dn = 800 } = {}, gap) {
+  if (!ok(weightedKwh100) || !ok(rangeKm)) return null;
+  if (basis === 'nedc') {
+    const dav = gap.phev.utilityFactor.nedcDav.value;
+    return weightedKwh100 * (rangeKm + dav) / rangeKm;
+  }
+  const uf = utilityFactor(rangeKm, dn, gap.phev.utilityFactor.coefficients.value);
+  return uf > 0 ? weightedKwh100 / uf : null;
+}

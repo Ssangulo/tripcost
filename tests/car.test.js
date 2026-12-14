@@ -100,8 +100,10 @@ test('plug-in hybrid: empty-battery figure by the UF, plus the gap', () => {
   const c = carFromVersion(v('phev-petrol-110kW-1400-estate-50km'), meta, ref, gap);
   assert.equal(c.consumption.value, 7.5); // V2 check: 1.6 L weighted over 50 km → 6.5 L empty → 7.5 with the gap
   assert.match(c.consumption.source.text, /A-43/);
-  assert.equal(c.electric.kwh100.summer.value, 17.9); // 17.0 × 1.05
-  assert.equal(c.electric.batteryKwh.value, 8.5);
+  // 170 Wh/km weighted over 50 km: battery only 17.0 ÷ UF(50 km) = 22.5 kWh/100 km (A-44)
+  assert.equal(c.electric.kwh100.summer.value, 23.6); // 22.5 × 1.05
+  assert.equal(c.electric.batteryKwh.value, 11.3); // 50 km × 22.5
+  assert.match(c.electric.batteryKwh.source.text, /A-44/);
 });
 
 test('a missing figure stays missing: the placeholder, tagged, never invented', () => {
