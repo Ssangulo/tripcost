@@ -55,6 +55,55 @@
       }
     }
   },
+  "energy": {
+    "_comment": "Electric driving (EV_PLAN V1 stubs, D-107, D-110). V2 sources every value, or moves the block to data/energy/no.json.",
+    "electricityPrice": {
+      "home": {
+        "value": null,
+        "unit": "NOK/kWh",
+        "source": {
+          "kind": "missing",
+          "text": "Home electricity price incl. grid, taxes and VAT (SSB 09387 is the candidate). Not sourced yet: EV_PLAN V2 collects it. Until then the model counts it as 0; no page shows it before V6."
+        }
+      },
+      "fast": {
+        "value": null,
+        "unit": "NOK/kWh",
+        "source": {
+          "kind": "missing",
+          "text": "Fast-charging price (median of the largest operators' published prices is the candidate). Not sourced yet: EV_PLAN V2 collects it. Until then the model counts it as 0; no page shows it before V6."
+        }
+      }
+    },
+    "charging": {
+      "start": {
+        "value": null,
+        "unit": "share of the battery",
+        "source": {
+          "kind": "missing",
+          "text": "BEV charge level when leaving home (D-107). Not sourced yet: EV_PLAN V2 collects it. Until then the model counts it as 0; no page shows it before V6."
+        }
+      },
+      "reserve": {
+        "value": null,
+        "unit": "share of the battery",
+        "source": {
+          "kind": "missing",
+          "text": "BEV charge level kept in reserve on arrival (D-107). Not sourced yet: EV_PLAN V2 collects it. Until then the model counts it as 0; no page shows it before V6."
+        }
+      }
+    },
+    "phev": {
+      "sometimesCharge": {
+        "value": null,
+        "unit": "share of the battery",
+        "source": {
+          "kind": "missing",
+          "text": "PHEV charge at departure for 'sometimes' (D-110: the research share of private PHEVs). Not sourced yet: EV_PLAN V2 collects it. Until then the model counts it as 0; no page shows it before V6."
+        }
+      }
+    }
+  },
   "exchangeRates": {
     "EUR": {
       "value": 10.677,

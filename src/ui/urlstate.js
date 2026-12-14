@@ -13,19 +13,26 @@ export function valuesFromQuery(q, params, nodes, car) {
     if (!q.has(p.key)) continue;
     const raw = q.get(p.key);
     if (p.type === 'bool') values[p.key] = raw === '1';
-    else if (raw !== '' && Number.isFinite(+raw) && +raw >= 0) values[p.key] = +raw;
+    else if (p.type === 'choice') {
+      const opt = p.options.find((o) => (p.codes?.[o] ?? o) === raw);
+      if (opt) values[p.key] = opt; // an unknown code keeps the default (old `season=winter` included)
+    } else if (raw !== '' && Number.isFinite(+raw) && +raw >= 0) values[p.key] = +raw;
   }
   const winter = car?.context?.consumptionWinter?.value;
   if (q.get('season') === 'winter' && !q.has('consumptionL100') && winter != null) values.consumptionL100 = winter;
   return values;
 }
 
-/** Writes every input that differs from its default into `q` (a URLSearchParams). */
+/**
+ * Writes every input that differs from its default into `q` (a URLSearchParams). A choice is
+ * written as its short code (`season=s`/`w`); an input without a value is never written.
+ */
 export function writeValues(q, params, nodes, values) {
   for (const p of params) {
     const v = values[p.key];
-    if (v === nodes[p.key].value) continue;
-    q.set(p.key, p.type === 'bool' ? (v ? '1' : '0') : String(Number(v.toFixed(6))));
+    if (v === nodes[p.key].value || v == null) continue;
+    if (p.type === 'choice') q.set(p.key, p.codes?.[v] ?? v);
+    else q.set(p.key, p.type === 'bool' ? (v ? '1' : '0') : String(Number(v.toFixed(6))));
   }
   return q;
 }

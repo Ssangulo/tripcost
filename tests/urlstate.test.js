@@ -2,7 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PARAMS, defaultNodes } from '../src/model/defaults.js';
+import { PARAMS, defaultNodes, paramsFor, powertrainOf, defaultsFrom } from '../src/model/defaults.js';
+import { POWERTRAINS } from '../src/model/energy.js';
+import { compute } from '../src/model/cost.js';
 import { valuesFromQuery, writeValues, changedKeys } from '../src/ui/urlstate.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -41,4 +43,70 @@ test('bools, bad numbers and empty values', () => {
   assert.equal(v.parking, nodes.parking.value);
   assert.equal(v.ferries, nodes.ferries.value);
   assert.equal(writeValues(q(''), PARAMS, nodes, v).get('diy'), '1');
+});
+
+/* ---------------- powertrains (EV_PLAN V1) ---------------- */
+
+const node = (value) => ({ value, source: { kind: 'assumption', text: 'test car' }, low: value, high: value });
+// A made-up car in the V1 car shape (no catalogue yet): BEV and PHEV share the electric block.
+const electric = { kwh100: { summer: node(18), winter: node(23) }, batteryKwh: node(60) };
+const bevCar = { ...car, id: 'test-bev', powertrain: 'bev', fuel: null, consumption: null, electric };
+const phevCar = { ...car, id: 'test-phev', powertrain: 'phev', fuel: 'petrol', consumption: node(6.5), electric };
+
+test('every input names the powertrains that use it; energy inputs stay out of petrol/diesel', () => {
+  for (const p of PARAMS) {
+    assert.ok(p.powertrains.length && p.powertrains.every((x) => POWERTRAINS.includes(x)), p.key);
+  }
+  const ice = paramsFor('ice').map((p) => p.key);
+  assert.deepEqual(paramsFor('hev').map((p) => p.key), ice);
+  for (const k of ['season', 'kwh100', 'elHome', 'elFast', 'plugIn', 'destCharge']) assert.ok(!ice.includes(k), k);
+  const bevKeys = paramsFor('bev').map((p) => p.key);
+  for (const k of ['consumptionL100', 'fuelPrice', 'plugIn', 'phevShare']) assert.ok(!bevKeys.includes(k), k);
+  const phevKeys = paramsFor('phev').map((p) => p.key);
+  for (const k of ['consumptionL100', 'fuelPrice', 'kwh100', 'elHome', 'plugIn', 'phevShare']) assert.ok(phevKeys.includes(k), k);
+  assert.equal(powertrainOf(car), 'ice');
+});
+
+test('reference car: every new input is a null node, nothing in a link, result unchanged', () => {
+  for (const k of ['season', 'kwh100', 'batteryKwh', 'elHome', 'elFast', 'plugIn', 'phevShare', 'destCharge']) {
+    assert.equal(nodes[k].value, null, k);
+    assert.equal(nodes[k].source.kind, 'missing', k);
+  }
+});
+
+test('BEV defaults: the season comes from the trip date (or is given) and picks the consumption', () => {
+  const summer = defaultNodes(bevCar, country, { date: '2026-07-01' });
+  assert.equal(summer.season.value, 'summer');
+  assert.equal(summer.kwh100.value, 18);
+  const winter = defaultNodes(bevCar, country, { date: '2026-12-01' });
+  assert.equal(winter.season.value, 'winter');
+  assert.equal(winter.kwh100.value, 23);
+  assert.equal(defaultNodes(bevCar, country, { date: '2026-12-01', season: 'summer' }).kwh100.value, 18);
+  assert.equal(summer.batteryKwh.value, 60);
+  assert.equal(summer.consumptionL100.value, null); // no fuel for a BEV, and no crash on fuel: null
+  assert.equal(summer.fuelPrice.value, null);
+  assert.equal(summer.elHome.source.kind, 'missing'); // V2 sources the prices
+  const r = compute({ ...defaultsFrom(bevCar, country, { date: '2026-07-01' }), powertrain: 'bev', distanceKm: 100 });
+  assert.ok(Number.isFinite(r.marginal));
+  assert.equal(r.trip.fuel, 0); // prices missing count as 0 until V2
+});
+
+test('choice inputs in links: short codes in and out; unknown codes keep the default', () => {
+  const pn = defaultNodes(phevCar, country, { date: '2026-07-01' });
+  assert.equal(pn.plugIn.value, 'sometimes');
+  assert.equal(pn.fuelPrice.value, country.fuelPrice.petrol95.value);
+  const v = valuesFromQuery(q('season=w&plugIn=rarely&destCharge=1&kwh100=21.5'), PARAMS, pn, phevCar);
+  assert.equal(v.season, 'winter');
+  assert.equal(v.plugIn, 'rarely');
+  assert.equal(v.destCharge, true);
+  assert.equal(v.kwh100, 21.5);
+  const out = writeValues(q(''), PARAMS, pn, v);
+  assert.equal(out.toString(), 'season=w&kwh100=21.5&destCharge=1&plugIn=rarely');
+  for (const bad of ['season=winter', 'season=x', 'plugIn=never']) {
+    const b = valuesFromQuery(q(bad), PARAMS, pn, phevCar);
+    assert.equal(b.season, 'summer', bad);
+    assert.equal(b.plugIn, 'sometimes', bad);
+    assert.equal(writeValues(q(''), PARAMS, pn, b).toString(), '', bad);
+  }
+  assert.equal(valuesFromQuery(q('season=s'), PARAMS, defaultNodes(bevCar, country, { date: '2026-12-01' }), bevCar).season, 'summer');
 });

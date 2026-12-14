@@ -2,7 +2,7 @@
 // defaults, datasets and their licences can never drift from what the calculator actually uses.
 // Run: node scripts/sources.mjs
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
-import { PARAMS, defaultNodes, wearNodes } from '../src/model/defaults.js';
+import { defaultNodes, wearNodes, paramsFor, powertrainOf } from '../src/model/defaults.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -26,7 +26,7 @@ export function render() {
     const country = countries.find((c) => c.id === car.country);
     const unit = (u) => (u || '').replace('money', country.currency);
     const nodes = defaultNodes(car, country);
-    const rows = PARAMS.filter((p) => p.type !== 'bool' && nodes[p.key].source.kind !== 'example')
+    const rows = paramsFor(powertrainOf(car)).filter((p) => p.type !== 'bool' && nodes[p.key].source.kind !== 'example')
       .map((p) => {
         const n = nodes[p.key];
         const bounds = n.low !== undefined ? ` (${fmt(n.low)}–${fmt(n.high)})` : '';
