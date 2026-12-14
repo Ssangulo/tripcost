@@ -37,7 +37,8 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 ## Where to go
 | Task | Read first |
 |---|---|
-| What's next, status | `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
+| What's next, status | `docs/EV_PLAN.md`, `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
+| Electric cars, hybrids, make/model selector (V1–V9) | `docs/EV_PLAN.md` ("Session protocol" + the phase's section; a ready-to-paste prompt per phase) |
 | Route planner (tolls, ferries, map), phase R4 | `docs/ROUTE_PLAN.md`; code `src/route/`, `src/model/route/` |
 | Routes across Europe, base map by default, visible fuel price (E1–E5, done) | `docs/BACKLOG.md` B-08; finished plan `docs/_archive/europe-E1-E5.md` (read only the section needed) |
 | Car picker, wear study (W3, W5–W7), plate lookup | `docs/CAR_PLAN.md`; reference car `data/cars/passat_b6_bkc.json` → `wear.items` |
@@ -91,7 +92,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Tolls abroad:** not priced; one line "Tolls outside Norway: not included", tagged "price unknown". [D-098]
 - **No range in the result:** the result panel shows no "Likely range"; the model keeps `range()` for later. [D-065]
 - **Car picker:** make/model/year with autocomplete gives sourced fuel, wear and tyre figures; the sliders sit in a collapsible "Use my own numbers" box, except the fuel price, which is always visible and editable under the car (consumption stays in the box). Plan: `docs/CAR_PLAN.md`. [D-066] [D-095]
-- **No season switch:** one consumption figure; the reference car's is 5.7/6.5 weighted by the legal studded-tyre season; old `season=winter` links open at 6.5. [D-067]
+- **No season switch:** one consumption figure; the reference car's is 5.7/6.5 weighted by the legal studded-tyre season; old `season=winter` links open at 6.5. [D-067] Exception: electric driving gets a Summer/Winter switch, defaulting from the trip date; petrol/diesel follow later with tyre types. [D-105] [D-106]
 - **First visit:** the reference car, unnamed, with an empty picker. [D-069]
 - **Picker scope:** petrol + diesel (hybrids count as their fuel); EVs, PHEVs and tyre types later. [D-070]
 - **Other cars:** archetype component tables (fuel × size class) + a sourced age/km curve, labelled "typical". [D-071]
@@ -114,6 +115,11 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Plate lookup (Norway):** a plate field with a small flag looks the car up in Vegvesen's API through `proxy/` (Vegvesen said yes, 2026-12-11); live before W5, a looked-up car's wear stays the placeholder, tagged (amends D-076). [D-091] [D-099]
 - **Plate credit:** "Vehicle data: Statens vegvesen" under a looked-up car, the second exception to D-025. [D-100]
 - **Plate consumption:** official figure + 10 % for every looked-up car (any test method or fuel); the user can enter their own. [D-101]
+- **All powertrains:** petrol/diesel, HEV, PHEV and BEV, by plate and by a cascading Make → Model → Year → Version selector; Norwegian prices for every car. Plan `docs/EV_PLAN.md`. [D-103] [D-104] [D-109]
+- **EV charging:** a trip's first battery (home-charged) costs the home price, the rest the fast-charging price; "I can charge at the destination" refills for the way back. [D-107]
+- **PHEV:** "How often do you plug in?" (daily / sometimes = research share / rarely) sets the charge at departure; electric km capped by range. [D-110]
+- **Battery ageing:** ownership side only, never the trip cost. [D-108]
+- **Design:** a full design pass over the whole page before the EV release (EV_PLAN V8). [D-111]
 - **Plate links:** one `pc` key holds the looked-up car (never the plate); the reference model (VW Passat, BKC, estate) keeps its wear table; tyres stay the reference figures. [D-102]
 
 ## Principles

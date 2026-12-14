@@ -1,0 +1,330 @@
+# Electric cars, hybrids and the make/model selector: plan
+
+Planned 2026-12-14. Decisions: D-103 to D-114 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-10.
+Absorbs CAR_PLAN W3 (catalogue) and W5 (archetype tables); CAR_PLAN W6 (repairs) and W7 stay there.
+
+Status (2026-12-14): V0 (research, plan, decisions) done.
+Next: V1 (powertrain model). Daniel, before V4: the proxy deploy (see "Needs Daniel").
+
+## Goal
+Any car gets the same honest trip cost as the reference car today, whatever its powertrain:
+- **Norwegian plate:** the plate lookup finds the exact car, its powertrain and its official
+  consumption (L/100 km, kWh/100 km, or both for a plug-in hybrid). Nothing to type but the plate.
+- **No Norwegian plate:** a cascading selector, Make → Model → Year → Version, gives the same
+  figures from an open register.
+- **Light use:** pick the car, set the trip, read the result. Two or three plain choices at most
+  (summer/winter for electric driving, "How often do you plug in?" for a plug-in hybrid,
+  "I can charge at the destination" for an EV).
+- **Careful use:** every default is editable in "Use my own numbers", as today.
+- **Finished product:** a full design pass (V8) and a release with docs and QA (V9). No phase is
+  done until its checks pass; no number without a source (D-078/D-079).
+
+## Session protocol (every V phase)
+1. Start in a fresh session with the phase's ready-to-paste prompt (end of this file). Read the root
+   `CLAUDE.md`, this file's "Session protocol", the phase's section and only its "Read first" list.
+   Do NOT load what the root `CLAUDE.md` lists under "Do NOT load".
+2. Use Plan Mode for the phase. Agents when Plan Mode finds them useful (D-093); give each agent the
+   phase's read list and the "Do NOT load" list.
+3. Every new decision goes in `docs/DECISIONS.md` (proposed, or confirmed with Daniel's words); every
+   new estimate in `docs/ASSUMPTIONS.md` (next free A-number); every dataset in `data/sources.json`,
+   then `node scripts/sources.mjs`.
+4. A phase is done only when: `node --test` passes; UI phases also pass the browser check in
+   `src/ui/CLAUDE.md` (en/nb/es, light/dark, 375 px and 1280 px, no console errors); the phase's
+   "Done when" list holds.
+5. Commit after each logical change (no `Co-Authored-By` trailer, `~/CLAUDE.md`). Daniel pushes.
+6. At the end, update this file: the phase's status line, its "Result" notes (short: what was built,
+   figures checked, anything left open), the top `Status:`/`Next:` lines, and the next phase's
+   prompt if something changed. Then **give Daniel the next phase's prompt, ready to paste**, in a
+   code block, as the last thing in the reply.
+7. If a phase is too big for one session, split it (V3a, V3b …), write the split here, and hand over
+   the prompt for the remaining part.
+8. Stop and ask Daniel when a step needs a decision that is his (anything in "Decided by Daniel",
+   or a new trade-off he has not seen). Never invent a number: a missing value is `missing` (D-079).
+
+## What the research found (2026-12-14)
+| Need | Source | Licence | Notes |
+|---|---|---|---|
+| Make/model/year/version catalogue, all powertrains | **RDW open data** (Dutch vehicle register): `m9d7-ebf2` Gekentekende voertuigen + `8ys7-d773` Brandstof, Socrata API at `opendata.rdw.nl` | **Public domain** (API metadata, checked 2026-12-14) | 10.86 M passenger cars (`voertuigsoort='Personenauto'`), new and used imports, old cars too (a 2006 Passat 1.9 TDI 77 kW reads 5.9 L/100 km NEDC). Fields: make, `handelsbenaming`, first admission date, body, kerb mass, cc, length, list price, type-approval keys; per fuel: kW, NEDC and WLTP L/100 km, PHEV weighted L/100 km, **BEV Wh/km** (`elektrisch_verbruik_enkel_elektrisch_wltp`, e.g. Tesla Model 3 2023: 144), electric range, **hybrid class** (`OVC-HEV` plug-in, `NOVC-HEV` self-charging). Some records lack consumption: coverage to measure in V3. No engine names, no battery capacity. |
+| Same, EU-wide | EEA CO2 monitoring (CC BY 4.0) | open | Still down 2026-12-14 (`discodata`, `sdi` 503; downloads only through them). Optional cross-check in V3 if it is back; not on the critical path. |
+| Norwegian car by plate, EV fields | Vegvesen API (already used, D-091) | permission given | The spec has `elEnergiforbruk` (Wh/km), `rekkeviddeKm`, `vektetKombinertDrivstoff` (PHEV weighted), `utelukkendeElektriskDrift`, `hybridKategori`, and WLTP versions of each. `proxy/trim.js` passes none of the electric ones yet: needs a proxy update + deploy (V4). |
+| Home electricity price, Norway | SSB table 09387 (quarterly; power + grid + taxes, øre/kWh; 2026 Q1: 122 øre after support) | CC BY 4.0 | Check Norgespris (fixed-price scheme) handling in V2. |
+| Fast-charging price, Norway | operators' published price lists (Mer: 7.09 north / 7.99 south NOK/kWh, seen 2026-12-14; others to collect) | facts, cited by hand | No official average found. A dated median of the largest operators, kind `published`/`estimate`, low/high from the spread. |
+| EV real-world consumption by season | NAF/Motor "El Prix" winter and summer tests (12–32 % over WLTP in winter 2024), Green NCAP cold tests, ÖAMTC report | cite figures only | Needs a sourced summer factor and winter factor (V2). |
+| Charging losses | UN GTR 15 / Reg. (EU) 2017/1151: WLTP electric energy consumption is measured at the mains (AC) | official | If confirmed in V2, the official Wh/km already includes charging losses; a dashboard figure does not (an assumption to list). |
+| PHEV real-world use | ICCT/Fraunhofer ISI 2022 (private cars 45–49 % electric km; 4.0–4.4 L/100 km real vs 1.6–1.7 WLTP); ICCT Sep 2026 OBFCM paper (real CO2 3.5–4.6× type approval) | cite figures | Default electric share for "sometimes" (D-110). |
+| PHEV fuel use with an empty battery | derive: weighted L/100 km ÷ (1 − UF(electric range)), UF curve from Reg. (EU) 2017/1151 Sub-Annex 8 | official formula | V2 checks the formula and the edition (the EU is changing the UF curve in two steps). |
+| EV maintenance | no open per-km table (Ayvens TCO 2024, BEUC 2021, industry pieces) | cite only | Build archetype tables like W4: no oil, belts, clutch; longer brake life (regeneration); heavier car, faster tyre wear. Each item sourced (V5). |
+
+## Decisions (2026-12-14)
+Daniel's answers this session (confirmed): D-103 scope, D-104 Norwegian prices for every car,
+D-105 summer/winter switch for electric driving (amends D-067), D-106 its default from the trip
+date, D-107 charging split by range, D-108 battery ageing on the ownership side, D-109 cascading
+selector, D-110 PHEV electric share, D-111 full design pass at the end.
+Claude's proposals (open until Daniel confirms): D-112 RDW as the catalogue, D-113 consumption
+rules for picked cars, D-114 phase order.
+
+## Architecture (target)
+```
+data/catalogue/index.json          V3: makes → models → years (small, loaded on first focus)
+data/catalogue/makes/<make>.json   V3: versions per model and year (lazy, one file per make)
+data/catalogue/gap.json            V2: + EV summer/winter factors, HEV/PHEV rules (sourced nodes)
+data/energy/no.json  (or in data/countries/no.json)  V2: home and fast-charging price, season dates
+data/archetypes/<powertrain>-<size>.json   V5: wear tables (petrol, diesel, hev, phev, bev × size)
+scripts/build-catalogue.mjs        V3: RDW → data/catalogue/ (cached under ~/scratch/rdw/, polite)
+src/model/energy.js                V1: trip energy: fuel, electricity, charging split, PHEV split
+src/model/cost.js                  V1: compute() takes the energy result; components unchanged
+src/model/car.js                   V3: makes(), models(), years(), versions(), carFromVersion()
+src/model/plate.js                 V4: BEV/PHEV/HEV support, pc key v2 (v1 links still work)
+src/ui/selector.js                 V6: the cascading selector (built on combo.js)
+proxy/trim.js                      V4: electric fields
+```
+Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the route take it):
+```
+{ id, label, year, country, powertrain: 'ice'|'hev'|'phev'|'bev', fuel: 'petrol'|'diesel'|null,
+  consumption,              // L/100 km node (ice, hev, phev with an empty battery)
+  electric: {               // bev, phev
+    kwh100: { summer: node, winter: node },   // from the mains, after the real-world factor
+    rangeKm: { summer: node, winter: node }   // real-world electric range
+  },
+  lengthM, tyres, wear, ownership, sizeClass, pc | v }
+```
+
+## Model (V1; formulas go to `docs/METHODS.md`)
+- **Season** (D-105, D-106): `summer` | `winter`. Default: winter when the trip date (the route's
+  departure, else today) falls in the studded-tyre season already used for A-28
+  (`vegvesen-studded-season`: 1 November to the first Sunday after Easter Monday); otherwise
+  summer. The switch shows for BEV and PHEV only. Petrol/diesel keep one figure until tyre types
+  (B-03) bring the season to every car.
+- **BEV, energy for a trip:** `kWh = km × kwh100[season] / 100`. Charging split (D-107): the car
+  leaves with a home-charged battery worth `rangeKm[season] × (departure level − reserve)` km
+  (sourced assumptions, e.g. 90 % and 10 %); those km cost the home price, every km after them the
+  fast-charging price. Round trip: the way back continues the same battery, unless "I can charge
+  at the destination" is ticked (then the way back starts again at home price). Without a range
+  (a user-typed consumption on a car with no range data) the archetype's range is used, tagged.
+- **PHEV:** electric km per leg = `min(km, rangeKm[season] × departure charge)`, departure charge
+  from "How often do you plug in?" (D-110): daily = 100 %, sometimes = the research share
+  (default), rarely = 0; the exact % is editable. Electric km cost the home price (PHEVs rarely
+  fast-charge: an assumption); the rest burns fuel at the empty-battery consumption. Tolls: PHEV
+  pays the petrol price (already in `tolls.js`).
+- **HEV:** like petrol/diesel: its official figure already includes the hybrid system.
+- **Ice and HEV gap:** official + 10 % (D-101), for picked cars too (D-113).
+- **Battery ageing:** ownership side only (D-108): part of depreciation, which the user enters
+  (D-077). Documented in METHODS and ASSUMPTIONS; nothing added to the trip cost.
+- **Result:** the fuel slot becomes the energy slot (same colour). Receipt rows: "Fuel",
+  "Electricity, home", "Electricity, fast charging" (rows at zero fade). The thesis line names the
+  pump, the charger, or both.
+- **New inputs** (keys are part of the URL contract, D-081; old links keep working):
+  `kwh100`, `elHome`, `elFast`, `season` (`s`/`w`; the old `season=winter` link rule for the
+  reference car stays), `plugIn` (`daily`/`sometimes`/`rarely`), `phevShare`, `destCharge`.
+
+## Phases
+| Phase | Content | Depends on | Status |
+|---|---|---|---|
+| V0 | Research, this plan, decisions D-103–D-114, router, backlog | – | done 2026-12-14 |
+| V1 | Powertrain model: `energy.js`, `compute()`, PARAMS per powertrain, season, URL keys, tests (no UI change) | V0 | next |
+| V2 | Energy data, Norway: home and fast-charging prices, EV summer/winter factors, charging losses, PHEV UF and research share, HEV check; sources + assumptions | V1 | |
+| V3 | Catalogue from RDW: build script, `data/catalogue/`, `car.js`, coverage report, fixture tests (may split V3a download/join, V3b names/versions) | V0 (parallel to V1/V2 possible) | |
+| V4 | Plate lookup for BEV/PHEV/HEV: proxy fields + deploy (Daniel), `plate.js`, pc v2, real lookups | V1, V2; Daniel's deploy | |
+| V5 | Archetype wear and tyre tables: petrol, diesel, HEV, PHEV, BEV × size classes (from V3 mass quantiles); replaces the placeholder for looked-up and picked cars | V3 | |
+| V6 | UI: cascading selector (public, D-076 condition met), powertrain-aware Car group and "Use my own numbers", season switch, plug-in choice, destination charging, receipt and thesis line, share card | V1–V5 | |
+| V7 | Route integration: powertrain → tolls and ferries, season from departure date, charging split per leg, long-trip checks | V6 | |
+| V8 | Full design pass over the whole page (frontend-design), keeping D-024 | V7 | |
+| V9 | Release: METHODS, ASSUMPTIONS, README, SOURCES, DESIGN, og image, full QA matrix, performance, archive this plan | V8 | |
+
+### V1 Powertrain model
+- **Read first:** `docs/METHODS.md`, `src/model/cost.js`, `src/model/defaults.js`, `src/model/plate.js`
+  (car shape), `src/ui/urlstate.js`, `tests/model.test.js` (style), this file's "Model".
+- **Build:** `src/model/energy.js` (pure); `compute()` uses it and still returns the same shape for
+  petrol/diesel (every existing test unchanged); `PARAMS` gain the new inputs with a `powertrains`
+  field so the UI shows only the relevant ones; `defaultNodes()` per powertrain; season default
+  from a date (pure function, tested over the 2016–2027 seasons); URL keys parsed/written.
+- **Data stubs:** where V2 values do not exist yet, nodes are `placeholder` with a clear text; no
+  UI shows them before V6.
+- **Done when:** tests cover BEV (short trip all home, long trip split, round trip with and without
+  destination charging, summer vs winter), PHEV (daily/sometimes/rarely, trip shorter and longer
+  than the range), HEV = ICE path, reference car unchanged to the øre; METHODS has the formulas.
+
+### V2 Energy data (Norway)
+- **Read first:** `data/CLAUDE.md`, `data/sources.json` (structure only), `data/countries/no.json`,
+  `data/catalogue/gap.json`, `docs/ASSUMPTIONS.md` A-28 and A-34, this file's research table.
+- **Collect** (each a sourced node, kind per D-079, low/high where estimated):
+  1. Home electricity price incl. grid, taxes, VAT: SSB 09387 latest quarter; decide how Norgespris
+     shows (ask Daniel if it changes the default by more than ~10 %).
+  2. Fast-charging price: the largest operators' published prices (dated), median + spread.
+  3. EV summer and winter real-world factors over WLTP (NAF/Motor El Prix, Green NCAP; cite figures,
+     never copy tables). Split NEDC-era EVs if the data says so.
+  4. Confirm that WLTP Wh/km is measured at the mains (GTR 15 / 2017/1151): settles charging losses.
+  5. PHEV: the UF formula (edition and date), the research electric share (ICCT/Fraunhofer, OBFCM).
+  6. HEV: is +10 % (D-101) sane against OBFCM by powertrain? Report; Daniel decides.
+  7. Departure level and reserve for the charging split (sourced or labelled assumption).
+- **Done when:** every node has a source, `node scripts/sources.mjs` ran, new A-numbers written, tests
+  green; a short table of the chosen values in this file's V2 result.
+
+### V3 Catalogue from RDW
+- **Read first:** `src/model/car.js`, `tests/fixtures/catalogue-index.json`, CAR_PLAN "Architecture"
+  and "Contracts left for W3/W5", `scripts/lib/polite-fetch.mjs`, this file's research table.
+- **Download:** both datasets for `Personenauto`, only the needed columns, paged (`$order=kenteken`)
+  or the bulk CSV, one request at a time with back-off, cached under `~/scratch/rdw/<date>/` (never
+  in the repo). Run long jobs with `setsid nohup` under the server's CPU cap (`~/CLAUDE.md`).
+- **Join** on `kenteken` (fuel rows 1 and 2 for hybrids), classify powertrain from the hybrid class
+  and fuels, keep only aggregates: **no plate ever leaves the cache**.
+- **Group:** make → model family (cleaned `handelsbenaming`, alias table
+  `data/catalogue/aliases.json` for the big makes) → first-admission year → version (powertrain,
+  fuel, kW, cc; for EVs kW + range). Per version: official consumption with its basis (NEDC/WLTP),
+  Wh/km, electric range, median kerb mass and length, registrations count. A minimum count per
+  version (proposed 3) keeps one-offs out.
+- **Version labels:** "1.5 petrol 110 kW (150 hp)", "electric 150 kW, 420 km", "plug-in hybrid
+  1.4 petrol 160 kW". No marketing names (RDW has none).
+- **Output and size:** `index.json` small (target < 150 kB gzip), one file per make, lazy.
+  Coverage report `docs/data-reports/catalogue.md` (share of versions with a consumption figure, per
+  powertrain and year band; top makes checked by hand against Vegvesen or the maker).
+- **Done when:** the build is reproducible from the cache, fixture tests cover parse/join/group/
+  labels, `car.js` API tested, sources registry entry `rdw-open-data` added.
+
+### V4 Plate lookup for electric and hybrid cars
+- **Read first:** `proxy/README.md`, `proxy/trim.js`, `src/model/plate.js`, `tests/plate*.test.js`,
+  CAR_PLAN "Plate lookup", `docs/ASSUMPTIONS.md` A-34/A-35.
+- **Build:** trim passes `elEnergiforbruk`, `rekkeviddeKm`, weighted figures, `utelukkendeElektriskDrift`
+  (plain and WLTP blocks); `supportOf` returns the powertrain instead of rejecting EV/PHEV;
+  `carFromPlate` builds BEV/PHEV/HEV cars with V2 factors; `pc` version 2 carries the electric
+  fields (version 1 still decodes).
+- **Daniel:** deploy the proxy (both the pending update and this one), then give three plates to
+  check: one BEV, one PHEV, one HEV (plates are never written to the repo or logs).
+- **Done when:** recorded, anonymised fixtures for the three, `hybridKategori` codes confirmed (A-35
+  closed), live lookups checked in the browser.
+
+### V5 Archetype wear and tyres
+- **Read first:** CAR_PLAN "Component-table item", "Wear from a table", "Result of W4";
+  `data/cars/passat_b6_bkc.json` → `wear.items` (as the pattern); `src/model/wear.js`.
+- **Classes:** size classes from V3 kerb-mass quantiles (and length); SUV by mass only unless Daniel
+  says otherwise (CAR_PLAN "Needs Daniel").
+- **Tables:** petrol, diesel, HEV, PHEV, BEV per size class. Every item sourced like W4 (maker
+  intervals, dated parts prices, published labour times, 1,300 NOK/h D-090). BEV: no oil, belts,
+  clutch, exhaust; brake life from regeneration studies; coolant and cabin filter by maker
+  schedules; tyre life shortened by mass/torque only with a source. Agents per table if Plan Mode
+  finds them useful; each price re-checked before merging.
+- **Tyres:** price per size class (dated retailer citations) + life.
+- **Done when:** every table complete (D-080), looked-up and picked cars get their archetype (wear
+  tag gone), tests for the mapping rule.
+
+### V6 Selector and electric UI
+- **Read first:** `DESIGN.md`, `src/ui/CLAUDE.md`, `src/ui/app.js` (Car group: `renderCar`,
+  `paintCar`, `plateField`), `src/ui/combo.js`, `src/i18n/en.json` (keys only).
+- **Selector (D-109):** below the plate field, "No Norwegian plate? Choose make and model":
+  Make (autocomplete) → Model → Year → Version; each step enables the next; keyboard and screen
+  reader complete; a clear × back to the reference car. URL keys `car`, `yr` + `v` (version).
+- **Electric controls:** season switch (BEV/PHEV), "How often do you plug in?" (PHEV),
+  "I can charge at the destination" (BEV), the energy inputs in "Use my own numbers".
+- **Result:** receipt rows, thesis line, share card texts. All en/nb/es.
+- **Done when:** browser matrix passes; picker live without `?picker=1` (the key stays harmless).
+
+### V7 Route integration
+- **Read first:** `src/route/CLAUDE.md`, `src/ui/route.js` (`priceOptsFor`, getCar), `src/model/route/index.js`.
+- Powertrain → `fuel` for tolls (`ev`, `phev`) and ferries (zero-emission prices); season from the
+  departure date; the charging split per leg (out and back); check a real long trip (Trondheim–Oslo,
+  Oslo–Bergen, a trip abroad) by hand against the receipt.
+
+### V8 Full design pass (D-111)
+- Use the `frontend-design` skill. Review the whole page: layout and rhythm, the Car group with
+  plate + selector, the "Use my own numbers" box, receipt, phone view, empty and error states,
+  motion, focus states. Keep the pump-display direction (D-024) unless Daniel agrees to change it.
+- Show Daniel before/after screenshots; he approves before the commit lands.
+
+### V9 Release
+- METHODS, ASSUMPTIONS, README (incl. RDW credit), SOURCES regenerated, DESIGN updated, `og.png`
+  if the look changed, full QA matrix (each powertrain × plate/selector/reference × en/nb/es ×
+  light/dark × phone/desktop), performance (catalogue load), accessibility pass.
+- Move this file to `docs/_archive/`, update the root `CLAUDE.md` router and BACKLOG.
+
+## Needs Daniel
+- **Before V4:** deploy the proxy. Recommended: create a Cloudflare API token (template "Edit
+  Cloudflare Workers") and save it on the server as `~/.config/cf-workers-token` (mode 600, never in
+  chat); then Claude deploys and checks. Steps in CAR_PLAN "Remaining build" step 6.
+- **In V4:** three Norwegian plates (BEV, PHEV, HEV) for the live check.
+- **Confirm or change:** D-112 (RDW catalogue), D-113 (consumption rules for picked cars), D-114
+  (phase order).
+- **In V5:** SUV by mass only, or another rule (CAR_PLAN "Needs Daniel").
+- **In V8:** approve the redesign screenshots.
+
+## Out of scope (logged, not planned)
+- Prices per country for cars abroad (D-104: Norwegian prices for every car).
+- Hydrogen, LPG, CNG, E85 cars: "not supported yet".
+- Summer/winter for petrol/diesel: with tyre types (B-03), Daniel's wish 2026-12-14.
+- Depreciation defaults from RDW list prices (`catalogusprijs`): idea for later.
+
+## Ready-to-paste prompts
+Each phase's last step hands Daniel the next one (updated if the phase changed something).
+
+**V1**
+```
+Tripcost, phase V1 of docs/EV_PLAN.md (powertrain model). Read CLAUDE.md, then EV_PLAN's
+"Session protocol", "Model" and "V1" sections and only V1's "Read first" list. Use Plan Mode.
+Build the model for petrol/diesel/HEV/PHEV/BEV with no UI change, keep the reference car's result
+unchanged, and finish with node --test green, EV_PLAN updated and the ready-to-paste V2 prompt.
+```
+
+**V2**
+```
+Tripcost, phase V2 of docs/EV_PLAN.md (energy data, Norway). Read CLAUDE.md, then EV_PLAN's
+"Session protocol", research table and "V2" section and only V2's "Read first" list. Use Plan Mode.
+Research and source every value in V2's list (cite figures, never copy tables), ask me where a
+choice is mine, then finish with sources regenerated, node --test green, EV_PLAN updated and the
+ready-to-paste V3 prompt.
+```
+
+**V3**
+```
+Tripcost, phase V3 of docs/EV_PLAN.md (catalogue from RDW open data). Read CLAUDE.md, then
+EV_PLAN's "Session protocol", research table and "V3" section and only V3's "Read first" list.
+Use Plan Mode; split into V3a/V3b if needed. Long downloads under the server CPU cap. No plate ever
+leaves the cache. Finish with the coverage report, node --test green, EV_PLAN updated and the
+ready-to-paste prompt for the next part.
+```
+
+**V4**
+```
+Tripcost, phase V4 of docs/EV_PLAN.md (plate lookup for electric and hybrid cars). Read CLAUDE.md,
+then EV_PLAN's "Session protocol" and "V4" section and only V4's "Read first" list. Use Plan Mode.
+First check whether ~/.config/cf-workers-token exists for the proxy deploy; ask me for three
+plates (BEV, PHEV, HEV) when you reach the live check. Finish with node --test green, a browser
+check, EV_PLAN updated and the ready-to-paste V5 prompt.
+```
+
+**V5**
+```
+Tripcost, phase V5 of docs/EV_PLAN.md (archetype wear and tyre tables for every powertrain and
+size class). Read CLAUDE.md, then EV_PLAN's "Session protocol" and "V5" section and only V5's
+"Read first" list. Use Plan Mode, agents per table if useful; re-check every price before merging.
+Finish with node --test green, EV_PLAN and CAR_PLAN updated and the ready-to-paste V6 prompt.
+```
+
+**V6**
+```
+Tripcost, phase V6 of docs/EV_PLAN.md (cascading make/model selector and the electric UI). Read
+CLAUDE.md, then EV_PLAN's "Session protocol" and "V6" section and only V6's "Read first" list.
+Use Plan Mode and the frontend-design skill. Finish with the full browser check (en/nb/es,
+light/dark, phone/desktop), node --test green, EV_PLAN updated and the ready-to-paste V7 prompt.
+```
+
+**V7**
+```
+Tripcost, phase V7 of docs/EV_PLAN.md (route integration for electric and hybrid cars). Read
+CLAUDE.md, then EV_PLAN's "Session protocol" and "V7" section and only V7's "Read first" list.
+Use Plan Mode. Check real long trips by hand against the receipt. Finish with node --test green,
+a browser check with the map, EV_PLAN updated and the ready-to-paste V8 prompt.
+```
+
+**V8**
+```
+Tripcost, phase V8 of docs/EV_PLAN.md (full design pass). Read CLAUDE.md, DESIGN.md,
+src/ui/CLAUDE.md, then EV_PLAN's "Session protocol" and "V8" section. Use Plan Mode and the
+frontend-design skill. Show me before/after screenshots and wait for my approval before
+committing. Finish with node --test green, EV_PLAN updated and the ready-to-paste V9 prompt.
+```
+
+**V9**
+```
+Tripcost, phase V9 of docs/EV_PLAN.md (release). Read CLAUDE.md, then EV_PLAN's "Session
+protocol" and "V9" section. Use Plan Mode. Run the full QA matrix, update every doc, archive the
+plan, and tell me what to push and check on the live page.
+```

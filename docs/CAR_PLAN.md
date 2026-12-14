@@ -9,6 +9,9 @@ pushes. Next (Daniel): deploy the proxy's new trim fields (WLTP blocks, hybrid),
 WLTP car and one hybrid to confirm those paths and the `hybridKategori` codes.
 Next: W3 when EEA answers 200, then W5–W7; "Needs Daniel" lists what waits on Daniel.
 
+**2026-12-14: W3 and W5 move to `docs/EV_PLAN.md`** (V3 catalogue from RDW open data, D-112; V5
+archetype tables for every powertrain). W6 (repairs) and W7 stay here. EEA still 503 on 2026-12-14.
+
 ## Context
 Until now the calculator has known one car, the reference car (a 2006 VW Passat B6 Variant 1.9 TDI,
 BKC). Its wear figure is a placeholder (D-021, A-07). The goal (D-066):

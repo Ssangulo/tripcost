@@ -43,6 +43,8 @@ serves the right `og:image`. Needs hosting beyond GitHub Pages: a business decis
 
 ## B-03 Tyre wear by type (from A-02, D-022)
 Separate price and life for summer, studless and studded sets. The season switch picks the set.
+Daniel, 2026-12-14: the EV Summer/Winter switch (D-105) later extends to every car here, with
+winter consumption tied to winter tyres.
 
 ## B-04 Installable app (PWA), then Play Store
 Add a manifest and service worker so the page installs with an icon and works offline. Then wrap it
@@ -89,3 +91,9 @@ API, so a **monthly** scheduled GitHub Action is feasible: fetch the latest mont
 into `fuelPrice`, run `node scripts/sources.mjs` and `node --test`, commit only if green. It can share
 the job with B-01 (exchange rates). **Daily** prices: no open, official, licensed source found yet
 (station-level apps are closed); needs research before deciding. Keep the source-kind rules (D-079).
+
+## B-10 Electric cars, hybrids and the make/model selector (D-103 to D-114)
+Full plan, research, phases V0–V9 and a ready-to-paste prompt per phase: `docs/EV_PLAN.md`.
+Absorbs CAR_PLAN W3 (catalogue, now from RDW open data, D-112) and W5 (archetype tables, now per
+powertrain). Waiting on Daniel: the proxy deploy before V4 (EV fields + the pending WLTP/hybrid
+update); confirm D-112 to D-114.

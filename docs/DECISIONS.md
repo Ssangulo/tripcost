@@ -693,6 +693,7 @@ Format of an entry:
   Old links with `season=winter` open at 6.5.
 - Why: one figure is simpler for a general user; a weighted mean of Daniel's own figures is closer
   to a year-round average than either season alone.
+- Note: amended by D-105 (2026-12-14): electric driving gets a Summer/Winter switch.
 
 ### D-068 The interface may name the car the user picked; never the reference car (supersedes D-029)
 - Date: 2026-12-05
@@ -722,6 +723,7 @@ Format of an entry:
   diesel). Electric cars and plug-in hybrids are a later phase (kWh, electricity price, charging),
   and so are tyre types (B-03).
 - Why: combustion cars need no new inputs; EVs and PHEVs need their own model and data.
+- Note: the later phase is D-103 (2026-12-14), `docs/EV_PLAN.md`.
 
 ### D-071 Cars without their own table: archetype tables plus an age curve
 - Date: 2026-12-05
@@ -1162,3 +1164,127 @@ Format of an entry:
   reference car's tyre figures, untagged (A-35).
 - Why: links must reproduce the sender's figures (D-081) without sending the plate (D-091); the
   W4 table was built for exactly that model and engine.
+
+### D-103 Electric cars, plug-in hybrids and hybrids come into scope (follows D-070)
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-14: "I would like to expand this tool for electric and
+  hybrids", with a make/model/year/engine selector for cars without a Norwegian plate.
+- Decision: the calculator prices four powertrains: petrol/diesel, self-charging hybrids (HEV),
+  plug-in hybrids (PHEV) and battery-electric cars (BEV), both by plate and by the selector.
+  Hydrogen, LPG, CNG and E85 stay "not supported yet". Plan: `docs/EV_PLAN.md` (V0–V9). D-070
+  described the first picker release; this is the later phase it named.
+- Why: most new cars in Norway are electric; a trip-cost tool that refuses them misses most users.
+
+### D-104 Cars without a Norwegian plate get Norwegian prices
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-14: chose "Norwegian prices for all" over energy prices per country
+  and full country profiles.
+- Decision: the selector only identifies the car (consumption, size, powertrain). Every price
+  (fuel, electricity, labour, parts, tyres, tolls) stays the Norwegian default; users abroad edit
+  them in "Use my own numbers".
+- Why: smallest scope with no unsourced country data; country profiles can come later.
+
+### D-105 A summer/winter switch for electric driving (amends D-067)
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-14, answering how the EV consumption default should be set:
+  "Implement a summer / winter switch - Visible for now for EVs, but later we will incorporate
+  this with summer / winter tires logic for all other cars consumption".
+- Decision: BEVs (and the electric part of PHEVs) get a visible Summer/Winter switch, each season
+  with its own sourced real-world factor over the official figure. Petrol and diesel keep D-067's
+  single weighted figure until tyre types (B-03) bring the season to every car. Amends D-067 for
+  electric driving only.
+- Why: winter tests in Norway put EVs 12–32 % over their WLTP figure, far more than the
+  petrol/diesel seasonal swing; one averaged figure would be wrong half the year.
+
+### D-106 The season defaults from the trip date
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-14: chose "From the trip date".
+- Decision: the switch starts on Winter when the route's departure date (else today) falls in the
+  studded-tyre season already used for A-28 (1 November to the first Sunday after Easter Monday);
+  otherwise Summer. The user can flip it.
+- Why: the right season with no input for most users, from a source the project already cites.
+
+### D-107 EV electricity price: home battery first, then fast charging
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-14: chose "Automatic split by range".
+- Decision: a BEV leaves with a home-charged battery; the km it covers (real-world range for the
+  season, between a sourced departure level and reserve) cost the home price, every km after them
+  the fast-charging price. Round trips continue the same battery unless the user ticks "I can
+  charge at the destination". The receipt shows the two electricity rows; both prices are editable.
+- Why: a long trip is mostly fast-charged at several times the home price; one blended price
+  would misprice both short and long trips.
+
+### D-108 Battery ageing counts on the ownership side only
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-14: chose "Ownership side only".
+- Decision: EV/PHEV battery ageing is part of depreciation (ownership, D-008, entered by the user
+  per D-077), never the headline trip cost. Documented in METHODS and ASSUMPTIONS.
+- Why: battery capacity loss is driven mostly by time and is priced into resale value; like
+  repairs (D-074), it is not what one trip adds.
+
+### D-109 The selector is cascading: Make → Model → Year → Version
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-14: chose "Cascading steps".
+- Decision: cars without a Norwegian plate are found in four steps, make by autocomplete, then
+  model, year and version (powertrain, size, power; range for EVs), each step narrowing the next.
+  It sits under the plate field. It goes public when the archetype tables exist (D-076 condition).
+- Why: most users know make, model and year but not the engine code; four short steps finish
+  quickly and never show an impossible combination.
+
+### D-110 PHEV electric share: research default plus "How often do you plug in?"
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-14: chose "Research figure + simple choice".
+- Decision: a PHEV's battery charge at departure comes from a choice: daily (full), sometimes
+  (default: the real-world share of private PHEVs from published studies, sourced in V2) or rarely
+  (empty); the exact share is editable. On a trip, electric km are capped by the real-world
+  electric range; the rest burns fuel at the empty-battery consumption.
+- Why: the official weighted figure underestimates real use 3–4×; real use depends on charging
+  habits the user knows in one click.
+
+### D-111 A full design pass over the whole page before release
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-14: chose "Full design pass at the end".
+- Decision: phase V8 of `docs/EV_PLAN.md` reviews the whole page with the frontend-design skill,
+  keeping the pump-display direction (D-024); Daniel approves before/after screenshots.
+- Why: Daniel wants a professional-looking finished product; doing it after the new parts exist
+  designs the page as it will really be.
+
+### D-112 The car catalogue comes from the Dutch register (RDW open data)
+- Date: 2026-12-14
+- Status: proposed
+- Decision: `scripts/build-catalogue.mjs` builds `data/catalogue/` from RDW's public-domain
+  datasets (Gekentekende voertuigen + Brandstof): every passenger car registered in the
+  Netherlands, new and used imports, with official L/100 km (NEDC/WLTP), Wh/km, electric range,
+  hybrid class, kW, cc, mass and length. Only aggregates per version are kept (no plates). The EEA
+  dataset (CAR_PLAN W3) becomes an optional cross-check. Supersedes CAR_PLAN W3's EEA source.
+- Why: the EEA endpoints have been down since 2026-12-05 (still 503 on 2026-12-14); RDW is live,
+  public domain, covers older cars and imports, and has the electric fields the EEA files lack
+  before 2021.
+
+### D-113 Picked cars follow the plate rules for consumption
+- Date: 2026-12-14
+- Status: proposed
+- Decision: a car from the selector gets official × (1 + gap) exactly like a looked-up car: +10 %
+  for petrol, diesel and HEV (D-101); the V2 summer/winter factors for electric driving (D-105);
+  the D-110 rule for PHEVs. Versions with no official figure show the archetype's, tagged.
+- Why: one rule whatever the route to the car, so plate and selector give the same figure for the
+  same version.
+
+### D-114 Phase order for EV_PLAN: model, data, catalogue, plate, wear, UI, route, design, release
+- Date: 2026-12-14
+- Status: proposed
+- Decision: V1 model → V2 energy data → V3 RDW catalogue → V4 plate for EV/PHEV/HEV → V5
+  archetype tables → V6 selector and electric UI → V7 route → V8 design → V9 release; each phase
+  one session ending with the next phase's ready-to-paste prompt. V3 may run before or beside
+  V1/V2.
+- Why: the model and its data come first so every UI phase shows real, sourced numbers; the plate
+  path (V4) gives Norwegian EV owners the feature before the larger selector work.
