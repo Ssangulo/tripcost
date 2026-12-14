@@ -328,6 +328,8 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 - Move this file to `docs/_archive/`, update the root `CLAUDE.md` router and BACKLOG.
 
 ## Needs Daniel
+- **Any time before V6:** confirm or change D-119 (how the catalogue groups cars into versions:
+  minimums 3/20/50 cars, from 1995, range split at 10 km for electric cars).
 - **In V4:** three Norwegian plates (BEV, PHEV, HEV) for the live check.
 - **In V5:** SUV by mass only, or another rule (CAR_PLAN "Needs Daniel").
 - **In V8:** approve the redesign screenshots.
@@ -373,9 +375,11 @@ the ready-to-paste prompt for the next part.
 ```
 Tripcost, phase V4 of docs/EV_PLAN.md (plate lookup for electric and hybrid cars). Read CLAUDE.md,
 then EV_PLAN's "Session protocol" and "V4" section and only V4's "Read first" list. Use Plan Mode.
-Deploy the proxy with ~/.config/tripcost/cloudflare.token (CAR_PLAN step 6); ask me for three
-plates (BEV, PHEV, HEV) when you reach the live check. Finish with node --test green, a browser
-check, EV_PLAN updated and the ready-to-paste V5 prompt.
+The proxy deploy uses ~/.config/tripcost/cloudflare.token (never print it). Build BEV/PHEV/HEV
+cars the way carFromVersion does, and settle whether Vegvesen's plug-in Wh/km is weighted (A-44)
+before using depletingKwh100. Ask me for three plates (BEV, PHEV, HEV) when you reach the live
+check. Finish with node --test green, a browser check, EV_PLAN updated and the ready-to-paste V5
+prompt.
 ```
 
 **V5**
