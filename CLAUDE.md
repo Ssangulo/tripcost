@@ -117,6 +117,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Plate consumption:** official figure + 10 % for every looked-up car (any test method or fuel); the user can enter their own. [D-101]
 - **All powertrains:** petrol/diesel, HEV, PHEV and BEV, by plate and by a cascading Make → Model → Year → Version selector; Norwegian prices for every car; the selector's list is built from the Dutch register (RDW open data); picked cars follow the plate consumption rules; phases V1–V9 in order. Plan `docs/EV_PLAN.md`. [D-103] [D-104] [D-109] [D-112] [D-113] [D-114]
 - **EV charging:** a trip's first battery (home-charged) costs the home price, the rest the fast-charging price; "I can charge at the destination" refills for the way back. [D-107]
+- **Powertrain model:** range = the car's battery energy ÷ consumption; the fuel slot holds fuel + electricity; destination charging applies to PHEVs too; unsourced energy inputs stay `missing` (0), never invented. [D-115]
 - **PHEV:** "How often do you plug in?" (daily / sometimes = research share / rarely) sets the charge at departure; electric km capped by range. [D-110]
 - **Battery ageing:** ownership side only, never the trip cost. [D-108]
 - **Design:** a full design pass over the whole page before the EV release (EV_PLAN V8). [D-111]

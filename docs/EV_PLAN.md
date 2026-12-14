@@ -153,7 +153,7 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   gives every key (unused ones a null `missing` node). Links: type `choice` with short codes;
   `season=winter` old links unchanged. Checked: reference car 500 km = 1,189.19 NOK marginal,
   1,666.68 with ownership, same as before (golden test); the season rule reproduces A-28's
-  46.2 %. Design choices in D-115 (proposed): battery energy instead of a range per season (A-36),
+  46.2 %. Design choices in D-115 (confirmed): battery energy instead of a range per season (A-36),
   destination charging for PHEVs too, priced-where-charged rules (A-37).
   **Left for V2:** the stubs in `data/countries/no.json` → `energy` (home and fast price,
   departure level, reserve, PHEV "sometimes" share) are `missing` (counted as 0). **For V6:** when

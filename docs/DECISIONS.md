@@ -1294,7 +1294,8 @@ Format of an entry:
 
 ### D-115 Powertrain model details (EV_PLAN V1)
 - Date: 2026-12-14
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel in chat, 2026-12-14: "I confirm D-115".
 - Decision: (1) `compute()` takes `powertrain` ('ice' | 'hev' | 'phev' | 'bev', default 'ice') from
   the car, not from a user input; petrol, diesel and HEV keep the original arithmetic. (2) The
   result's `fuel` slot is the energy slot (fuel + electricity), so the result shape stays the
