@@ -2,7 +2,7 @@
 // the calculator needs. Pure: no fetch. Nothing that identifies the car or an owner is passed on:
 // no plate, no VIN, no engine number, no exact dates (years only).
 // Field paths: https://akfell-datautlevering.atlas.vegvesen.no/v3/api-docs (checked 2026-12-05;
-// WLTP blocks and hybrid fields checked 2026-12-11).
+// WLTP blocks and hybrid fields checked 2026-12-11; electric fields 2026-12-14).
 
 const first = (a) => (Array.isArray(a) ? a[0] : undefined);
 const code = (k) => (k ? { code: k.kodeVerdi ?? null, name: k.kodeNavn ?? null } : null);
@@ -25,15 +25,25 @@ export function trimVehicle(reply) {
   const consumption = (td.miljodata?.miljoOgdrivstoffGruppe ?? []).map((g) => {
     const f = first(g.forbrukOgUtslipp) ?? {};
     // Newer cars may carry their figure only in the WLTP blocks (vehicle-specific first).
-    const wltp = num(f.wltpKjoretoyspesifikk?.forbrukKombinert) ?? num(f.wltpTypegodkjenningMedium?.forbrukKombinert);
-    const nedc = num(f.wltpKjoretoyspesifikk?.nedcForbrukBlandetKjoring) ?? num(f.wltpTypegodkjenningMedium?.nedcForbrukBlandetKjoring);
+    const w = (k) => num(f.wltpKjoretoyspesifikk?.[k]) ?? num(f.wltpTypegodkjenningMedium?.[k]);
     return {
       fuel: code(g.drivstoffKodeMiljodata),
       lPer100km: num(f.forbrukBlandetKjoring),
       co2GPerKm: num(f.co2BlandetKjoring),
       method: code(f.malemetode),
-      wltpLPer100km: wltp,
-      nedcLPer100km: nedc,
+      wltpLPer100km: w('forbrukKombinert'),
+      nedcLPer100km: w('nedcForbrukBlandetKjoring'),
+      // Electric and plug-in figures (EV_PLAN V4): Wh/km from the mains, electric range, a
+      // plug-in hybrid's weighted L/100 km; plain block, WLTP block and the NEDC figures within it.
+      whPerKm: num(f.elEnergiforbruk),
+      rangeKm: num(f.rekkeviddeKm),
+      weightedLPer100km: num(f.vektetKombinertDrivstoff),
+      wltpWhPerKm: w('elEnergiforbruk'),
+      wltpRangeKm: w('rekkeviddeKmBlandetkjoring'),
+      wltpWeightedLPer100km: w('forbrukVektetKombinert'),
+      nedcWhPerKm: w('nedcEnergiforbruk'),
+      nedcRangeKm: w('nedcRekkeviddeKm'),
+      nedcWeightedLPer100km: w('nedcVektetKombinertDrivstoff'),
     };
   });
   const axle = first(first(td.dekkOgFelg?.akselDekkOgFelgKombinasjon)?.akselDekkOgFelg);
@@ -48,6 +58,7 @@ export function trimVehicle(reply) {
     engine: { cc: num(motor?.slagvolum), code: motor?.motorKode ?? null, fuels },
     gearbox: code(td.motorOgDrivverk?.girkassetype),
     // Plug-in or not decides support (D-070); code list not published, checked on real lookups.
+    electricOnly: typeof td.motorOgDrivverk?.utelukkendeElektriskDrift === 'boolean' ? td.motorOgDrivverk.utelukkendeElektriskDrift : null,
     hybrid: {
       electric: typeof td.motorOgDrivverk?.hybridElektriskKjoretoy === 'boolean' ? td.motorOgDrivverk.hybridElektriskKjoretoy : null,
       category: code(td.motorOgDrivverk?.hybridKategori),

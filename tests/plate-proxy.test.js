@@ -47,8 +47,10 @@ test('trimVehicle keeps the needed fields and drops anything identifying', () =>
   assert.equal(c.firstRegisteredNorwayYear, 2010);
   assert.equal(c.usedImport, true);
   assert.deepEqual(c.engine, { cc: 1896, code: 'XYZ', fuels: [{ fuel: { code: '2', name: 'Diesel' }, kW: 77 }] });
-  assert.deepEqual(c.consumption, [{ fuel: { code: '2', name: 'Diesel' }, lPer100km: 5.9, co2GPerKm: 157, method: { code: 'NEDC', name: 'NEDC' }, wltpLPer100km: null, nedcLPer100km: null }]);
+  const none = { whPerKm: null, rangeKm: null, weightedLPer100km: null, wltpWhPerKm: null, wltpRangeKm: null, wltpWeightedLPer100km: null, nedcWhPerKm: null, nedcRangeKm: null, nedcWeightedLPer100km: null };
+  assert.deepEqual(c.consumption, [{ fuel: { code: '2', name: 'Diesel' }, lPer100km: 5.9, co2GPerKm: 157, method: { code: 'NEDC', name: 'NEDC' }, wltpLPer100km: null, nedcLPer100km: null, ...none }]);
   assert.deepEqual(c.hybrid, { electric: null, category: null });
+  assert.equal(c.electricOnly, null);
   assert.equal(c.kerbMassKg, 1540);
   assert.equal(c.lengthMm, 4774);
   assert.equal(c.tyre, '215/55R16');
@@ -74,6 +76,29 @@ test('trimVehicle reads the WLTP blocks and the hybrid fields (made-up reply)', 
   assert.equal(c.consumption[0].wltpLPer100km, 6.2); // vehicle-specific before type-approval medium
   assert.equal(c.consumption[0].nedcLPer100km, 5.1);
   assert.deepEqual(c.hybrid, { electric: true, category: { code: 'X', name: 'Test' } });
+});
+
+test('trimVehicle reads the electric and plug-in fields (made-up reply, EV_PLAN V4)', () => {
+  const r = structuredClone(reply);
+  const t = r.kjoretoydataListe[0].godkjenning.tekniskGodkjenning.tekniskeData;
+  t.motorOgDrivverk = { ...t.motorOgDrivverk, utelukkendeElektriskDrift: false, hybridElektriskKjoretoy: true, hybridKategori: kv('LADBAR', 'Ladbar hybrid') };
+  t.miljodata.miljoOgdrivstoffGruppe = [
+    { drivstoffKodeMiljodata: kv('1', 'Bensin'), forbrukOgUtslipp: [{ malemetode: kv('WLTP', 'WLTP'), vektetKombinertDrivstoff: 1.4,
+      wltpTypegodkjenningMedium: { forbrukKombinert: 6.9, forbrukVektetKombinert: 1.5, elEnergiforbruk: 170, rekkeviddeKmBlandetkjoring: 50,
+        nedcVektetKombinertDrivstoff: 1.2, nedcEnergiforbruk: 120, nedcRekkeviddeKm: 55 },
+      wltpKjoretoyspesifikk: { forbrukVektetKombinert: 1.6 } }] },
+    { drivstoffKodeMiljodata: kv('5', 'Elektrisk'), forbrukOgUtslipp: [{ elEnergiforbruk: 168, rekkeviddeKm: 52 }] },
+  ];
+  const c = trimVehicle(r);
+  const [p, e] = c.consumption;
+  assert.equal(p.wltpLPer100km, 6.9);
+  assert.equal(p.weightedLPer100km, 1.4);
+  assert.equal(p.wltpWeightedLPer100km, 1.6); // vehicle-specific before type-approval medium
+  assert.deepEqual([p.wltpWhPerKm, p.wltpRangeKm], [170, 50]);
+  assert.deepEqual([p.nedcWhPerKm, p.nedcRangeKm, p.nedcWeightedLPer100km], [120, 55, 1.2]);
+  assert.deepEqual([e.whPerKm, e.rangeKm], [168, 52]);
+  assert.equal(c.electricOnly, false);
+  assert.deepEqual(c.hybrid.category, { code: 'LADBAR', name: 'Ladbar hybrid' });
 });
 
 const env = { ALLOWED_ORIGINS: 'https://ssangulo.github.io', VEGVESEN_KEY: 'test-key' };
