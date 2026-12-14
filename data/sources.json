@@ -1352,6 +1352,111 @@
       "files": [
         "data/countries/no.json"
       ]
+    },
+    {
+      "id": "naf-elprix",
+      "title": "El Prix range tests, winter 2020–2026 and summer 2024–2026 (NAF and Motor)",
+      "publisher": "NAF / Motor",
+      "url": "https://www.naf.no/elbil/elprix-nytt/elprix-vinter-2024",
+      "licence": "test results, figures cited",
+      "licenceUrl": null,
+      "attribution": "NAF / Motor",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "EV summer and winter factors over WLTP (A-42): winter range shortfall 18.5 % (2020), 21 % (2024), 19.4 % (2025), 38 % (2026); summer 2026 about at WLTP (tek.no's table of the test)",
+      "files": [
+        "data/catalogue/gap.json"
+      ]
+    },
+    {
+      "id": "adac-ev-consumption",
+      "title": "Stromverbrauch Elektroautos: ADAC Test",
+      "publisher": "ADAC",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/tests/stromverbrauch-elektroautos-adac-test/",
+      "licence": "test results, figures cited",
+      "licenceUrl": null,
+      "attribution": "ADAC",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "EV consumption from the mains about +26 % over WLTP (summer factor's high bound); NEDC-era e-Golf +43 %, Leaf +45 % (NEDC extra) (A-42)",
+      "files": [
+        "data/catalogue/gap.json"
+      ]
+    },
+    {
+      "id": "icct-ev-real-world-2024",
+      "title": "What 3 years of driving an electric car taught me about range serenity and energy consumption",
+      "publisher": "ICCT (Peter Mock, blog)",
+      "url": "https://theicct.org/what-3-years-of-driving-an-electric-car-taught-me-about-range-serenity-and-energy-consumption-july24",
+      "licence": "figures cited by hand, not copied (licence not checked)",
+      "licenceUrl": null,
+      "attribution": "ICCT",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "one EV metered at the wallbox: 1.12 × WLTP year-round, about 0.84 in summer, 1.56 in December; the trip computer reads 19 % low (A-42)",
+      "files": [
+        "data/catalogue/gap.json"
+      ]
+    },
+    {
+      "id": "unece-r154",
+      "title": "UN Regulation No. 154 (WLTP), 01 series, Rev.1 (E/ECE/TRANS/505/Rev.3/Add.153/Rev.1), Annex B8",
+      "publisher": "UNECE WP.29",
+      "url": "https://unece.org/transport/standards/transport/vehicle-regulations-wp29/un-regulations-addenda-1958-agreement",
+      "licence": "official regulation, cited",
+      "licenceUrl": null,
+      "attribution": "UNECE",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "electric energy consumption measured at the mains (B8 §3.2.4.6.2, §4.3.4.2): no charging-loss factor; utility factor formula and coefficients (Appendix 5) (A-42, A-43)",
+      "files": [
+        "data/catalogue/gap.json"
+      ]
+    },
+    {
+      "id": "unece-r101",
+      "title": "UN Regulation No. 101, Rev.3, Annex 8 (NEDC hybrids)",
+      "publisher": "UNECE WP.29",
+      "url": "https://unece.org/transport/standards/transport/vehicle-regulations-wp29/un-regulations-addenda-1958-agreement",
+      "licence": "official regulation, cited",
+      "licenceUrl": null,
+      "attribution": "UNECE",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "NEDC plug-in hybrid weighting with Dav = 25 km, run backwards for the empty-battery figure (A-43); NEDC electric energy measured at the mains",
+      "files": [
+        "data/catalogue/gap.json"
+      ]
+    },
+    {
+      "id": "icct-euro6e-2022",
+      "title": "Euro 6e: technical amendments to the type-approval regulation (policy update, Dec 2022)",
+      "publisher": "ICCT (J. Dornoff)",
+      "url": "https://theicct.org/wp-content/uploads/2022/12/euro6e-type-approval-dec22.pdf",
+      "licence": "figures cited by hand, not copied (licence not checked)",
+      "licenceUrl": null,
+      "attribution": "ICCT",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "utility factor editions: dₙ 800 / 2,200 / 4,260 km and their dates; only dₙ changes (A-43)",
+      "files": [
+        "data/catalogue/gap.json"
+      ]
+    },
+    {
+      "id": "icct-phev-2026",
+      "title": "Fair game: real-world use of plug-in hybrids (working paper, Sep 2026)",
+      "publisher": "ICCT (J. Dornoff)",
+      "url": "https://theicct.org/wp-content/uploads/2026/09/Report-PHEV-Sep-26.pdf",
+      "licence": "figures cited by hand, not copied (licence not checked)",
+      "licenceUrl": null,
+      "attribution": "ICCT",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "4,260 km step moved to 29 Nov 2026 / 2027 (Reg. (EU) 2026/1764); empty-battery real use +6–16 % over official (A-34, A-43)",
+      "files": [
+        "data/catalogue/gap.json"
+      ]
     }
   ]
 }

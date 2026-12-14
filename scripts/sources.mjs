@@ -59,7 +59,7 @@ ${cars.map(carSection).join('\n')}
 | Currency | Rate | Kind | Source |
 |---|---|---|---|
 ${Object.entries(country.exchangeRates || {}).map(([c, n]) => `| ${c} | 1 ${c} = ${n.value} ${country.currency} | ${n.source.kind} | ${esc(n.source.text)} [${new URL(n.source.url).hostname}](${n.source.url}) |`).join('\n')}
-${lookedUp()}${datasets()}
+${energy(country, en)}${lookedUp()}${datasets()}
 ## Source registry
 
 All sources, including those looked at and set aside (\`data/sources.json\`, D-078):
@@ -68,18 +68,60 @@ ${registryTable()}
 `;
 }
 
-/** Plate lookup (D-091, D-101): the one number a looked-up car's consumption adds to the official figure. */
+/** Electric figures over the official kWh/100 km and the PHEV utility factor (D-118, A-42, A-43). */
+function electricRows(g) {
+  const rows = [];
+  const f = (label, n) => n && rows.push(`| ${label} | × ${n.value}${n.low !== undefined ? ` (${n.low}–${n.high})` : ''} | ${n.source.kind} | ${esc(n.source.text)} |`);
+  f('Electric consumption, summer', g.electric?.summer);
+  f('Electric consumption, winter', g.electric?.winter);
+  f('Electric consumption, NEDC figure', g.electric?.nedcExtra);
+  const uf = g.phev?.utilityFactor;
+  if (uf) {
+    const dn = uf.editions.value.map((e) => `${e.dn.toLocaleString('en-GB')} km (${e.stages})`).join(', ');
+    rows.push(`| PHEV utility factor dₙ | ${dn} | ${uf.editions.source.kind} | ${esc(uf.editions.source.text)} |`);
+    rows.push(`| PHEV utility factor curve | c₁…c₁₀ = ${uf.coefficients.value.join(', ')} | ${uf.coefficients.source.kind} | ${esc(uf.coefficients.source.text)} |`);
+    rows.push(`| PHEV NEDC weighting distance | ${uf.nedcDav.value} km | ${uf.nedcDav.source.kind} | ${esc(uf.nedcDav.source.text)} |`);
+  }
+  return rows.length ? `${rows.join('\n')}\n` : '';
+}
+
+/** Plate lookup and picked cars (D-091, D-113, D-116): what turns an official figure into the model's. */
 function lookedUp() {
   const f = 'data/catalogue/gap.json';
   if (!existsSync(new URL(f, root))) return '';
   const n = read(f).realWorldGap;
   const pct = (v) => `${Math.round(v * 100)} %`;
   return `
-## Looked-up cars (plate lookup, \`${f}\`)
+## Looked-up and picked cars (\`${f}\`)
 
 | Input | Default (bounds) | Kind | Source |
 |---|---|---|---|
 | Real-world gap over the official consumption | +${pct(n.value)} (${pct(n.low)}–${pct(n.high)}) | ${n.source.kind} | ${esc(n.source.text)} |
+${electricRows(read(f))}`;
+}
+
+/** Electric driving (EV_PLAN V2): the country's prices and charging levels; shown in the page from V6. */
+function energy(country, en) {
+  const e = country.energy;
+  if (!e) return '';
+  const rows = [
+    ['elHome', e.electricityPrice?.home], ['elFast', e.electricityPrice?.fast],
+    ['chargeStart', e.charging?.start], ['chargeReserve', e.charging?.reserve], ['phevShare', e.phev?.sometimesCharge],
+  ].filter(([, n]) => n).map(([k, n]) => {
+    const unit = n.unit === 'NOK/kWh' ? ` ${n.unit}` : '';
+    const v = n.value == null ? '*missing*' : `${n.value}${unit}`;
+    const bounds = n.low !== undefined ? ` (${n.low}–${n.high})` : '';
+    const link = n.source.url ? ` [${new URL(n.source.url).hostname}](${n.source.url})` : '';
+    return `| ${en[`param.${k}`]} | ${v}${bounds} | ${n.source.kind} | ${esc(n.source.text)}${link} |`;
+  });
+  return `
+## Electric driving, country ${country.id.toUpperCase()} (\`data/countries/${country.id}.json\` → \`energy\`)
+
+Levels are shares of a full usable battery.
+
+| Input | Default (bounds) | Kind | Source |
+|---|---|---|---|
+${rows.join('\n')}
 `;
 }
 

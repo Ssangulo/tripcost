@@ -465,9 +465,15 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   (D-105), so winter range = battery ÷ winter consumption.
 - **Impact:** a cold battery also holds and delivers less energy, so the real winter range is
   somewhat shorter than this gives: slightly too many km at the home price on long winter trips.
-- **How to fix:** V2 checks the winter range tests (NAF/Motor El Prix, Green NCAP) against
-  consumption alone; if range falls more than consumption explains, add a sourced winter capacity
-  factor to `batteryKwh`.
+- **V2 result (2026-12-14):** range does fall more than consumption explains in NAF/Motor's
+  winter 2024 test (range 21 % short of WLTP, trip-computer consumption only 13 % over), but the
+  trip computer leaves out charging losses, so most of the difference is not lost capacity; a
+  heated pack loses an estimated 0–8 % at −5 to −10 °C (no study separates it). The winter factor
+  (A-42) is therefore taken from range tests: winter range = battery ÷ winter consumption comes out
+  right, and any lost capacity is counted as consumption, so winter cost is slightly high
+  (at most a few per cent), never too low. No separate factor on `batteryKwh` (D-118).
+- **How to fix:** a sourced pack-level winter capacity figure would move part of the winter factor
+  to `batteryKwh` (lower cost per km, same range).
 
 ### A-37 Electricity is priced where it is charged; PHEVs never fast-charge
 - **Where:** `src/model/energy.js` → `tripEnergy()` (D-107, D-110, D-115)
@@ -540,3 +546,42 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   1.0 L of petrol.
 - **How to fix:** choose "daily" or "rarely", or enter your own share under "Use my own numbers".
 
+### A-42 An electric car uses its official kWh/100 km × 1.05 in summer and × 1.35 in winter
+- **Where:** `data/catalogue/gap.json` → `electric`; `src/model/gap.js` → `electricKwh100()` (D-105, D-118)
+- **Why assumed:** the official (WLTP) figure is measured from the mains, so it already includes
+  charging losses (UN R154 Annex B8 §4.3.4.2; NEDC cars under R101 too): no loss factor is added.
+  Real use differs by season. Summer: NAF/Motor's El Prix summer range tests come out about at the
+  WLTP range (2026: −0.4 % on average, ±12 % between cars); one car metered at the wallbox for three
+  years used about 0.84 × WLTP in summer months and 1.12 year-round (ICCT blog, 2024); ADAC's test
+  from the mains, with motorway driving, about +26 %. Winter: El Prix range falls short of WLTP by
+  18.5 % (2020), 21 % (2024), 19.4 % (2025) and 38 % (2026, −7 to −32 °C), × 1.23–1.61 as
+  consumption, mean 1.34; the metered car about 1.56 in December. Road trips mean motorway speeds,
+  so the summer factor sits a little above WLTP. NEDC figures (EVs approved before about 2018) are
+  further from real use: ADAC measured an e-Golf at +43 % and a Leaf at +45 % over NEDC against
+  about +26 % over WLTP today, so an NEDC figure takes × 1.15 more.
+- **Limits:** cars differ by ±10 points around these means; short winter trips without preheating
+  use far more (Green NCAP at −7 °C: +70 % on a short cycle). The El Prix factors are range-based
+  (A-36). One figure per season, not per temperature.
+- **Impact:** bounds 0.90–1.25 (summer) and 1.20–1.60 (winter); at 15 kWh/100 km official, ±0.15 is
+  ±2.3 kWh/100 km: ±0.03 NOK/km at home, ±0.14 NOK/km fast-charged.
+- **How to fix:** enter your own consumption under "Use my own numbers" (from the mains: kWh on the
+  charger's bill ÷ km, not the dashboard, which reads about 15–20 % low).
+
+### A-43 A plug-in hybrid's empty-battery consumption is backed out of its weighted official figure
+- **Where:** `data/catalogue/gap.json` → `phev.utilityFactor`; `src/model/gap.js` →
+  `emptyBatteryL100()`, `dnFor()` (D-110, D-118)
+- **Why assumed:** the registers give one weighted L/100 km, not the empty-battery figure. The
+  weighting is official and can be run backwards: WLTP weighted = UF × charged + (1 − UF) × empty,
+  UF from the R154 curve for the car's electric range with the dₙ of its emission stage (800 km
+  Euro 6d/6e, 2,200 km Euro 6e-bis, 4,260 km Euro 6e-bis-FCM; by registration date when the stage
+  is unknown); NEDC weighted = (De × charged + 25 × empty) ÷ (De + 25) (R101). Taking the fuel
+  used on a charged battery as 0 gives empty = weighted ÷ (1 − UF), or weighted × (De + 25) ÷ 25,
+  as ICCT does. The real-world +15 % (D-116) then applies, close to the +6–16 % ICCT measures for
+  empty-battery driving (Sep 2026).
+- **Limits:** UF is applied to the whole electric range rather than phase by phase; a PHEV whose
+  engine starts on a charged battery burns some fuel there, so the empty figure comes out slightly
+  high. A 2025 registration may be either edition; by date it gets 800 km.
+- **Impact:** a WLTP car with 1.6 L/100 km and 50 km range: 6.5 L/100 km empty (7.5 with the gap).
+  With dₙ 2,200 instead of 800 the same 1.6 L gives 2.8 L: the edition matters most.
+- **How to fix:** enter your own empty-battery consumption under "Use my own numbers"; a register
+  field with the charge-sustaining figure would replace the back-calculation.
