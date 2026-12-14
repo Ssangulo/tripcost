@@ -1,6 +1,7 @@
 // Car catalogue helpers (CAR_PLAN W2/W3). Pure: no DOM, no fetch.
 // Index format (data/catalogue/index.json, built in W3):
 //   { source: {ref, retrieved, …}, columns: ['id','make','model','fuels','yearFrom','yearTo','makeFile'], rows: [[…], …] }
+import { electricKwh100, batteryKwh, emptyBatteryL100, dnFor } from './gap.js';
 
 /** Lower case, no accents, single spaces: "Škoda  Octavia" → "skoda octavia". */
 export const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -36,3 +37,139 @@ export const yearsOf = (entry) => Array.from({ length: entry.yearTo - entry.year
 
 /** The entry with this id, or null. */
 export const findEntry = (index, id) => indexEntries(index).find((e) => e.id === id) ?? null;
+
+// ---------------------------------------------------------------------------------------------
+// Versions (EV_PLAN V3): data/catalogue/makes/<make>.json, built from RDW open data by
+// scripts/build-catalogue.mjs. Shape: { make, source, columns, models: { <id>: { name, years:
+// { <year>: [row, …] } } } }; a row's columns are listed in `columns`.
+
+/** Makes in the index, A–Z: [{ make, makeFile }]. */
+export function makes(index) {
+  const seen = new Map();
+  for (const e of indexEntries(index)) if (!seen.has(e.make)) seen.set(e.make, e.makeFile);
+  return [...seen].map(([make, makeFile]) => ({ make, makeFile })).sort((a, b) => fold(a.make).localeCompare(fold(b.make)));
+}
+
+/** A make's models in the index, A–Z. */
+export const models = (index, make) => indexEntries(index).filter((e) => e.make === make)
+  .sort((a, b) => fold(a.model).localeCompare(fold(b.model), undefined, { numeric: true }));
+
+/** A model's versions for one year, as objects, most registered first; [] when none. */
+export function versions(makeData, modelId, year) {
+  const rows = makeData?.models?.[modelId]?.years?.[year] ?? [];
+  const cols = makeData.columns;
+  return rows.map((r) => Object.fromEntries(cols.map((c, i) => [c, r[i] ?? null])))
+    .sort((a, b) => b.n - a.n || String(a.v).localeCompare(String(b.v)));
+}
+
+/** English words for labels; the UI passes its own (en/nb/es) in V6. */
+export const LABEL_WORDS = {
+  petrol: 'petrol', diesel: 'diesel', electric: 'electric', hybrid: 'hybrid', phev: 'plug-in hybrid',
+  hp: 'hp', kmElectric: 'km electric',
+  body: { estate: 'estate', hatchback: 'hatchback', saloon: 'saloon', mpv: 'MPV', coupe: 'coupé',
+    convertible: 'convertible', suv: 'SUV', pickup: 'pick-up', van: 'van', other: '' },
+};
+
+const hp = (kW) => Math.round(kW * 1.35962);
+
+/**
+ * "1.9 diesel 77 kW (105 hp), estate", "hybrid 1.8 petrol 73 kW (99 hp), hatchback",
+ * "plug-in hybrid 1.4 petrol 110 kW, 60 km electric, estate", "electric 158 kW, 491 km, saloon".
+ */
+export function versionLabel(v, w = LABEL_WORDS) {
+  const body = v.body ? w.body?.[v.body] : '';
+  const litres = v.cc ? (v.cc / 1000).toFixed(1) : '';
+  const power = v.kW ? `${v.kW} kW` : '';
+  let main;
+  if (v.pt === 'bev') {
+    main = [w.electric, [power, v.range ? `${v.range} km` : ''].filter(Boolean).join(', ')].filter(Boolean).join(' ');
+  } else {
+    const engine = [litres, w[v.fuel], power && `${power}${v.pt === 'phev' ? '' : ` (${hp(v.kW)} ${w.hp})`}`].filter(Boolean).join(' ');
+    const pre = v.pt === 'hev' ? w.hybrid : v.pt === 'phev' ? w.phev : '';
+    main = [pre, engine].filter(Boolean).join(' ');
+    if (v.pt === 'phev' && v.range) main += `, ${v.range} ${w.kmElectric}`;
+  }
+  return [main, body].filter(Boolean).join(', ');
+}
+
+const round1 = (x) => Math.round(x * 10) / 10;
+const RDW = 'rdw-open-data';
+const basisName = (b) => String(b ?? '').toUpperCase();
+
+/**
+ * A catalogue version → a car in the reference car's shape (like plate.js carFromPlate), so
+ * defaultNodes(), compute() and the route take it. `meta` = { make, model, year, id }; `ref` the
+ * reference car (tyres, ownership, the wear placeholder); `gap` = data/catalogue/gap.json.
+ * Figures (D-113, D-116, D-118): fuel = official × (1 + gap); BEV/PHEV kWh/100 km from
+ * electricKwh100, battery = range × official kWh/100 km; PHEV empty battery from emptyBatteryL100
+ * (UF edition by first-registration date) + gap. A missing figure stays missing (D-115):
+ * consumptionPending / electricPending, never invented.
+ */
+export function carFromVersion(v, meta, ref, gap) {
+  const g = gap.realWorldGap;
+  const pct = Math.round(g.value * 100);
+  const nCars = `median of ${v.n} registered cars`;
+  const gapNode = (official, what) => ({
+    value: round1(official * (1 + g.value)), low: round1(official * (1 + g.low)), high: round1(official * (1 + g.high)),
+    unit: 'L/100 km',
+    source: { kind: g.source.kind, text: `[A-34] ${what} + ${pct} % (D-116). Fix: docs/ASSUMPTIONS.md.`, ref: RDW },
+  });
+  let consumption = null;
+  if (v.pt === 'phev' && v.wL100 != null && v.range != null) {
+    const dn = dnFor(gap, { date: v.ym ? `${v.ym}-15` : `${meta.year}-07-01` });
+    const empty = emptyBatteryL100(v.wL100, v.range, { basis: v.wL100Basis, dn }, gap);
+    if (empty != null) {
+      consumption = gapNode(empty, `[A-43] Empty-battery ${round1(empty)} L/100 km from the official weighted ${v.wL100} L/100 km `
+        + `(${basisName(v.wL100Basis)}, RDW, ${nCars}) and ${v.range} km electric range`);
+    }
+  } else if (v.pt !== 'bev' && v.L100 != null) {
+    consumption = gapNode(v.L100, `Official ${v.L100} L/100 km (${basisName(v.L100Basis)}, RDW, ${nCars})`);
+  }
+  const consumptionPending = v.pt !== 'bev' && consumption == null;
+  if (consumptionPending) {
+    consumption = { ...ref.consumption, source: { kind: 'placeholder', text: '[A-35] No official consumption in the register for this car: the reference car\'s figure, not this car\'s. Fix: docs/ASSUMPTIONS.md.' } };
+  }
+
+  let electric = null;
+  if (v.pt === 'bev' || v.pt === 'phev') {
+    const official = v.wh != null ? v.wh / 10 : null; // Wh/km → kWh/100 km
+    const kwh100 = official != null ? electricKwh100(official, { basis: v.whBasis ?? 'wltp' }, gap) : null;
+    const bat = batteryKwh(v.range, official);
+    electric = {
+      kwh100,
+      batteryKwh: bat != null ? {
+        value: bat, unit: 'kWh',
+        source: { kind: 'official', text: `Official ${v.range} km electric range × ${official} kWh/100 km (${basisName(v.rangeBasis)}, from the mains; RDW, ${nCars}) (D-115, D-118).`, ref: RDW },
+      } : null,
+    };
+  }
+  const electricPending = electric != null && (electric.kwh100 == null || electric.batteryKwh == null);
+
+  const placeholder = (n) => ({
+    ...n,
+    source: { ...n.source, kind: 'placeholder', text: '[A-35] The reference car\'s wear placeholder, not this car\'s figure: wear tables for other cars come with V5. Fix: docs/ASSUMPTIONS.md.' },
+  });
+  return {
+    id: 'version',
+    label: `${meta.make} ${meta.model}`,
+    year: meta.year,
+    country: 'no',
+    powertrain: v.pt === 'ice' ? 'ice' : v.pt,
+    fuel: v.pt === 'bev' ? null : v.fuel,
+    consumption: v.pt === 'bev' ? null : consumption,
+    electric,
+    lengthM: v.cm ? {
+      value: v.cm / 100, unit: 'm',
+      source: { kind: 'official', text: `Length, ${nCars} (RDW).`, ref: RDW },
+    } : null,
+    context: {},
+    tyres: ref.tyres,
+    wear: { interim: { partsPerKm: placeholder(ref.wear.interim.partsPerKm), labourHoursPer1000Km: placeholder(ref.wear.interim.labourHoursPer1000Km) }, items: [] },
+    ownership: ref.ownership,
+    referenceModel: false,
+    wearPending: true,
+    consumptionPending,
+    electricPending,
+    v: meta.id ?? null,
+  };
+}

@@ -74,3 +74,102 @@ test('record: no plate, figures merged across a PHEV\'s rows, zeros are missing'
   assert.equal(ice.kW, 77);
   assert.equal(ice.L100w, null);
 });
+
+// ---------------------------------------------------------------------------------------------
+// V3b: names, versions, build (scripts/lib/catalogue.mjs, catalogue-build.mjs) on made-up records.
+import { readFileSync } from 'node:fs';
+import { makeName, cleanName, familyOf, familyName, bodyOf, versionKey, figure, summarise, tidy } from '../scripts/lib/catalogue.mjs';
+import { buildCatalogue, versionId } from '../scripts/lib/catalogue-build.mjs';
+
+const aliases = JSON.parse(readFileSync(new URL('../data/catalogue/aliases.json', import.meta.url), 'utf8'));
+const fam = (rdw, hb, counts = {}) => {
+  const make = makeName(rdw, aliases);
+  const f = familyOf(make, cleanName(rdw, make, hb, aliases), aliases, (p) => counts[p] ?? 0);
+  return f && familyName(make, f, aliases);
+};
+
+test('makes: display names, merges', () => {
+  assert.equal(makeName('VOLKSWAGEN', aliases), 'Volkswagen');
+  assert.equal(makeName('BMW I', aliases), 'BMW');
+  assert.equal(makeName('CITROEN', aliases), 'Citroën');
+  assert.equal(makeName('ALFA ROMEO', aliases), 'Alfa Romeo');
+  assert.equal(makeName('SOMEMAKE', aliases), 'Somemake', 'unknown makes are tidied');
+  assert.equal(tidy('LAND CRUISER'), 'Land Cruiser');
+  assert.equal(tidy('ID.3 C4'), 'ID.3 C4', 'words with digits stay');
+});
+
+test('model families: make prefix, engine tokens, per-make rules, type codes', () => {
+  assert.equal(fam('TOYOTA', 'TOYOTA YARIS HYBRID'), 'Yaris');
+  assert.equal(fam('TOYOTA', 'TOYOTA RAV 4'), 'RAV4');
+  assert.equal(fam('VOLKSWAGEN', 'PASSAT; 1.9 TDI'), 'Passat');
+  assert.equal(fam('VOLKSWAGEN', 'GOLF 1.4 TSI'), 'Golf');
+  assert.equal(fam('VOLKSWAGEN', 'ID.3 PRO'), 'ID.3');
+  assert.equal(fam('VOLKSWAGEN', 'E-UP!'), 'up!');
+  assert.equal(fam('BMW', '3ER REIHE'), '3 Series');
+  assert.equal(fam('BMW', '320D'), '3 Series');
+  assert.equal(fam('BMW', 'X1 SDRIVE 18I'), 'X1');
+  assert.equal(fam('BMW I', 'I3'), 'i3');
+  assert.equal(fam('MERCEDES-BENZ', 'C 180 KOMPRESSOR'), 'C-Class');
+  assert.equal(fam('MERCEDES-BENZ', 'GLC 300 E 4MATIC'), 'GLC');
+  assert.equal(fam('MERCEDES-BENZ', 'CLA 180'), 'CLA');
+  assert.equal(fam('MERCEDES-BENZ', 'ML 350 CDI'), 'M-Class (ML)');
+  assert.equal(fam('TESLA', 'MODEL 3'), 'Model 3');
+  assert.equal(fam('PEUGEOT', 'PEUGEOT 107'), '107');
+  assert.equal(fam('PEUGEOT', 'E-208'), '208');
+  assert.equal(fam('VOLKSWAGEN', '113021'), null, 'type code');
+  assert.equal(fam('PEUGEOT', '3*NFU*'), null);
+});
+
+test('two-word models only when common in their own right, never with a trim word', () => {
+  const counts = { COROLLA: 22000, 'COROLLA VERSO': 12000, GOLF: 80000, 'GOLF COMFORTLINE': 900, 'GOLF ODD': 100, ASTRA: 50000, 'ASTRA SPORTS': 9000 };
+  assert.equal(fam('TOYOTA', 'TOYOTA COROLLA VERSO', counts), 'Corolla Verso');
+  assert.equal(fam('VOLKSWAGEN', 'GOLF COMFORTLINE', counts), 'Golf', 'trim word');
+  assert.equal(fam('VOLKSWAGEN', 'GOLF ODD', counts), 'Golf', 'too rare');
+  assert.equal(fam('OPEL', 'ASTRA SPORTS TOURER', counts), 'Astra');
+});
+
+test('bodies: mapped, unknown kept blank, campers left out', () => {
+  assert.equal(bodyOf('stationwagen', aliases), 'estate');
+  assert.equal(bodyOf('Sedan', aliases), 'saloon');
+  assert.equal(bodyOf('Niet geregistreerd', aliases), '');
+  assert.equal(bodyOf('kampeerwagen', aliases), null);
+  assert.equal(bodyOf('lijkwagen', aliases), null);
+});
+
+test('versions: key, basis by majority, medians', () => {
+  const r = { pt: 'ice', fuel: 'diesel', kW: 77, cc: 1896, b: 'estate' };
+  assert.equal(versionKey(r), 'ice|diesel|77|1900|estate|');
+  assert.equal(versionId(versionKey(r)), 'ice-diesel-77kW-1900-estate');
+  assert.equal(versionKey({ pt: 'bev', kWe: 158, kW: 5, b: 'saloon', rngw: 491 }), 'bev||158||saloon|500');
+  assert.deepEqual(figure([{ L100n: 5.9 }, { L100n: 6.1 }, { L100n: 6.0 }], 'L100n', 'L100w'), { value: 6, basis: 'nedc', n: 3 });
+  assert.deepEqual(figure([{ L100n: 5.9, L100w: 6.6 }, { L100w: 6.8 }, { L100n: 6.0 }], 'L100n', 'L100w'), { value: 6.7, basis: 'wltp', n: 2 });
+  assert.equal(figure([{}, {}], 'L100n', 'L100w'), null);
+  const s = summarise([{ pt: 'phev', fuel: 'petrol', kW: 110, kWe: 80, cc: 1395, b: 'estate', wLw: 1.6, rngPw: 60, whPw: 170, kg: 1600, cm: 477, ym: '2021-03' },
+    { pt: 'phev', fuel: 'petrol', kW: 110, kWe: 80, cc: 1395, b: 'estate', wLw: 1.8, rngPw: 58, whPw: 180, kg: 1620, cm: 477, ym: '2021-03' }]);
+  assert.deepEqual([s.wL100, s.range, s.wh, s.kg, s.ym], [{ value: 1.7, basis: 'wltp', n: 2 }, { value: 59, basis: 'wltp', n: 2 },
+    { value: 175, basis: 'wltp', n: 2 }, 1610, '2021-03']);
+});
+
+test('build: groups, minimums, index and make files, no plate anywhere', async () => {
+  const car = (o) => ({ mk: 'TOYOTA', hb: 'TOYOTA YARIS', ym: '2015-05', body: 'hatchback', cc: 1329, kg: 1000, cm: 395,
+    pt: 'ice', fuel: 'petrol', kW: 73, L100n: 5.0, ...o });
+  const recs = [
+    ...Array.from({ length: 25 }, () => car({})),
+    ...Array.from({ length: 2 }, () => car({ kW: 99 })), // under the version minimum
+    ...Array.from({ length: 30 }, () => car({ hb: 'YARIS HYBRID', pt: 'hev', kW: 55, L100n: 3.5 })),
+    car({ pt: 'other' }), car({ ym: '1990-01' }), car({ body: 'kampeerwagen' }),
+    ...Array.from({ length: 5 }, () => car({ hb: 'TOYOTA RARE' })), // model under 20 cars
+  ];
+  const cat = await buildCatalogue(() => recs, aliases, { retrieved: '2026-12-14' });
+  assert.deepEqual(cat.index.rows, [['toyota-yaris', 'Toyota', 'Yaris', ['petrol'], 2015, 2015, 'toyota.json', ['ice', 'hev']]]);
+  const vs = cat.makes['toyota.json'].models.yaris.years['2015'];
+  assert.equal(vs.length, 2);
+  const cols = cat.makes['toyota.json'].columns;
+  const hev = Object.fromEntries(cols.map((c, i) => [c, vs.find((r) => r[1] === 'hev')[i]]));
+  assert.deepEqual([hev.v, hev.n, hev.L100, hev.L100Basis, hev.body], ['hev-petrol-55kW-1300-hatchback', 30, 3.5, 'nedc', 'hatchback']);
+  assert.equal(cat.stats.dropped['version under 3 cars'], 2);
+  assert.equal(cat.stats.dropped['model under 20 cars'], 5);
+  assert.equal(cat.stats.dropped['fuel: other'], 1);
+  assert.equal(cat.stats.dropped['body: kampeerwagen'], 1);
+  assert.match(cat.report, /# Car catalogue: coverage report/);
+});

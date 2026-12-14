@@ -27,6 +27,7 @@ import { gzipSync, createGzip } from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
 import { Readable } from 'node:stream';
 import { createPoliteFetch } from './lib/polite-fetch.mjs';
+import { buildCatalogue, writeCatalogue } from './lib/catalogue-build.mjs';
 import {
   DATASETS, VEHICLE_COLS, FUEL_COLS, parseCsvLine, rowOf, pageTail, mergeJoin, carRecord, compact,
 } from './lib/rdw.mjs';
@@ -125,7 +126,24 @@ async function joinStage() {
   log('join done', counts);
 }
 
-const stages = { download, join: joinStage };
+/** Plate-free records from the join, one object at a time. */
+async function* records() {
+  const file = join(CACHE, 'records.ndjson.gz');
+  if (!existsSync(file)) throw new Error('run the join stage first');
+  const p = spawn('zcat', [file], { stdio: ['ignore', 'pipe', 'inherit'] });
+  for await (const line of createInterface({ input: p.stdout, crlfDelay: Infinity })) if (line) yield JSON.parse(line);
+}
+
+async function build() {
+  const ROOT = new URL('..', import.meta.url);
+  const aliases = JSON.parse(readFileSync(new URL('data/catalogue/aliases.json', ROOT), 'utf8'));
+  const dl = JSON.parse(readFileSync(join(CACHE, 'download.json'), 'utf8'));
+  const cat = await buildCatalogue(records, aliases, { retrieved: dl.date, log });
+  writeCatalogue(cat, ROOT);
+  log('build done', cat.stats.summary);
+}
+
+const stages = { download, join: joinStage, build };
 if (!stages[stage]) {
   console.error('usage: node scripts/build-catalogue.mjs <download|join|build> [--date YYYY-MM-DD] [--max-pages N]');
   process.exit(2);

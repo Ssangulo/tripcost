@@ -1,0 +1,87 @@
+{
+  "_comment": "Name rules for the RDW catalogue build (scripts/lib/catalogue.mjs, EV_PLAN V3). Hand-made, no figures. makes: RDW make → display make (merges variants). bodies: RDW 'inrichting' (lower case) → body key; a body not listed is left out (campers, hearses, ambulances …). models: per display make, [regex on the cleaned upper-case name, family] tried in order, '$1' takes a group. display: per make, FAMILY → display name. upper: words kept in upper case. trimWords: a second word that never makes a two-word model.",
+  "makes": {
+    "VOLKSWAGEN": "Volkswagen", "VW": "Volkswagen", "VOLKSWAGEN-VW": "Volkswagen",
+    "MERCEDES-BENZ": "Mercedes-Benz", "MERCEDES": "Mercedes-Benz", "MERCEDES BENZ": "Mercedes-Benz", "MERCEDES-AMG": "Mercedes-Benz",
+    "BMW": "BMW", "BMW I": "BMW", "BMW ALPINA": "Alpina", "ALPINA": "Alpina",
+    "CITROEN": "Citroën", "CITROËN": "Citroën", "SKODA": "Škoda", "ŠKODA": "Škoda",
+    "KIA": "Kia", "SEAT": "SEAT", "CUPRA": "Cupra", "MINI": "MINI", "MG": "MG", "DS": "DS", "BYD": "BYD", "NIO": "NIO",
+    "XPENG": "XPeng", "LYNK & CO": "Lynk & Co", "LYNK&CO": "Lynk & Co",
+    "ALFA ROMEO": "Alfa Romeo", "LAND ROVER": "Land Rover", "ROVER": "Rover", "SMART": "Smart",
+    "TESLA": "Tesla", "TESLA MOTORS": "Tesla", "POLESTAR": "Polestar", "DACIA": "Dacia", "SSANGYONG": "SsangYong",
+    "KGM": "SsangYong", "GWM": "GWM", "ORA": "GWM", "JAC": "JAC", "LEVC": "LEVC", "DFSK": "DFSK", "MAXUS": "Maxus"
+  },
+  "bodies": {
+    "hatchback": "hatchback", "mpv": "mpv", "stationwagen": "estate", "sedan": "saloon", "limousine": "saloon",
+    "cabriolet": "convertible", "coupe": "coupe", "terreinvoertuig": "suv", "truckstationwagen": "suv",
+    "pick-up truck": "pickup", "niet geregistreerd": "", "": ""
+  },
+  "makePrefixes": {
+    "Volkswagen": ["VW"], "Mercedes-Benz": ["MERCEDES", "MERCEDES BENZ", "MB"], "Citroën": ["CITROEN"],
+    "Škoda": ["SKODA"], "Smart": ["SMART"], "Polestar": []
+  },
+  "models": {
+    "BMW": [
+      ["^(\\d)ER(-| )?REIHE", "$1 SERIES"], ["^(\\d) ?SERIES", "$1 SERIES"], ["^SERIE (\\d)", "$1 SERIES"], ["^(\\d)ER\\b", "$1 SERIES"],
+      ["^X ?REIHE", "X SERIES"], ["^Z ?REIHE|^Z SERIES", "Z SERIES"],
+      ["^I(X\\d|\\d|X)(?=[ \\d-]|$)", "I$1"], ["^(X\\d)", "$1"], ["^(Z\\d)", "$1"], ["^(M\\d)", "$1"],
+      ["^(\\d)\\d\\d(I|D|E|IS|SD|XD|ED|TI|CI|LI|XI)?\\b", "$1 SERIES"]
+    ],
+    "Mercedes-Benz": [
+      ["^ML ?\\d{2,3}|^M-?KLASSE|^ML\\b", "M-CLASS"],
+      ["^(CLA|CLS|CLK|CLC|SLK|SLC|SLR|SLS|GLA|GLB|GLC|GLE|GLS|GLK|EQA|EQB|EQC|EQE|EQS|EQV|EQT|CL|SL|GL)(?=[ \\d-]|$)", "$1"],
+      ["^(A|B|C|E|S|G|V|R|X|T)[ -]?(\\d{2,3}|KLASSE|CLASS)", "$1-CLASS"],
+      ["^AMG GT", "AMG GT"]
+    ],
+    "Toyota": [["^RAV ?4", "RAV4"], ["^LAND ?CRUISER", "LAND CRUISER"], ["^C-?HR", "C-HR"], ["^BZ ?4X", "BZ4X"],
+      ["^YARIS CROSS", "YARIS CROSS"], ["^YARIS VERSO", "YARIS VERSO"], ["^COROLLA VERSO", "COROLLA VERSO"], ["^COROLLA CROSS", "COROLLA CROSS"]],
+    "Volkswagen": [["^ID\\.? ?BUZZ", "ID. BUZZ"], ["^ID\\.? ?(\\d)", "ID.$1"], ["^E-?GOLF", "GOLF"], ["^E-?UP", "UP"],
+      ["^(NEW )?BEETLE", "BEETLE"], ["^T-?ROC", "T-ROC"], ["^T-?CROSS", "T-CROSS"], ["^GOLF[- ]?CABR", "GOLF"],
+      ["^GOLF SPORTSVAN", "GOLF SPORTSVAN"], ["^GOLF PLUS", "GOLF PLUS"], ["^PASSAT CC|^CC\\b", "CC"]],
+    "Tesla": [["^MODEL ?(3|S|X|Y)", "MODEL $1"], ["^ROADSTER|^RAODSTER", "ROADSTER"]],
+    "Peugeot": [["^E-?(208|2008|308|3008|408|5008|RIFTER|PARTNER|EXPERT|TRAVELLER)\\b", "$1"], ["^(\\d{3,4})\\+?", "$1"]],
+    "Opel": [["^(CORSA|MOKKA|ZAFIRA|VIVARO|COMBO|ASTRA|GRANDLAND|FRONTERA)-?E\\b", "$1"], ["^AMPERA-?E", "AMPERA-E"]],
+    "Renault": [["^ZOE", "ZOE"], ["^GRAND SC[EÉ]NIC", "GRAND SCENIC"], ["^SC[EÉ]NIC", "SCENIC"], ["^M[EÉ]GANE", "MEGANE"]],
+    "Hyundai": [["^IONIQ ?(5|6|9)", "IONIQ $1"], ["^IONIQ", "IONIQ"], ["^KONA", "KONA"], ["^I ?(10|20|30|40)\\b", "I$1"], ["^INSTER", "INSTER"]],
+    "Kia": [["^E-?NIRO|^NIRO", "NIRO"], ["^E-?SOUL|^SOUL", "SOUL"], ["^(PRO_?)?CEE'?D|^XCEED", "CEED"], ["^EV ?(\\d)", "EV$1"], ["^PICANTO", "PICANTO"]],
+    "Citroën": [["^E-?C4 X", "C4 X"], ["^E-C4\\b", "C4"], ["^E-(BERLINGO|JUMPY|SPACETOURER|C3)\\b", "$1"], ["^C(\\d)", "C$1"]],
+    "Škoda": [["^ENYAQ", "ENYAQ"], ["^E?-?CITIGO", "CITIGO"], ["^ELROQ", "ELROQ"]],
+    "Volvo": [["^(XC|EX|EC|EM|V|S|C)(\\d{2,3})", "$1$2"]],
+    "Audi": [["^E-?TRON GT", "E-TRON GT"], ["^Q(\\d) (SPORTBACK )?E-?TRON", "Q$1 E-TRON"], ["^E-?TRON", "E-TRON"], ["^(RS|SQ|A|Q|S)(\\d)", "$1$2"], ["^TT", "TT"]],
+    "Mazda": [["^MAZDA ?(\\d)", "MAZDA$1"], ["^(\\d)\\b", "MAZDA$1"], ["^MX-?(\\d{1,2})", "MX-$1"], ["^CX-?(\\d{1,2})", "CX-$1"]],
+    "Mitsubishi": [["^OUTLANDER", "OUTLANDER"], ["^ECLIPSE CROSS", "ECLIPSE CROSS"], ["^SPACE ?STAR", "SPACE STAR"], ["^I-?MIEV", "I-MIEV"]],
+    "Nissan": [["^E-?NV ?200|^NV ?200", "NV200"], ["^LEAF", "LEAF"], ["^QASHQAI", "QASHQAI"], ["^X-?TRAIL", "X-TRAIL"], ["^NOTE", "NOTE"], ["^ARIYA", "ARIYA"]],
+    "Polestar": [["^(POLESTAR )?(\\d)", "$2"]],
+    "Fiat": [["^500 ?E\\b|^500E\\b|^NEW 500", "500"], ["^500 ?X", "500X"], ["^500 ?L", "500L"], ["^(GRANDE )?PUNTO", "PUNTO"]],
+    "Ford": [["^MUSTANG MACH-?E", "MUSTANG MACH-E"], ["^(FOCUS|GRAND)? ?C-?MAX", "C-MAX"], ["^S-?MAX", "S-MAX"], ["^B-?MAX", "B-MAX"], ["^TOURNEO", "TOURNEO"]],
+    "Honda": [["^CR-?V", "CR-V"], ["^HR-?V", "HR-V"], ["^ZR-?V", "ZR-V"], ["^E:?NY1", "E:NY1"], ["^E\\b|^HONDA E\\b", "E"]],
+    "Lexus": [["^(LBX|CT|IS|ES|GS|LS|NX|RX|UX|RZ|LC|RC|LM)(?=[ \\d-]|$)", "$1"]],
+    "Land Rover": [["^RANGE ROVER (SPORT|EVOQUE|VELAR)", "RANGE ROVER $1"], ["^RANGE ROVER", "RANGE ROVER"], ["^DISCOVERY SPORT", "DISCOVERY SPORT"],
+      ["^DISCOVERY", "DISCOVERY"], ["^DEFENDER", "DEFENDER"], ["^FREELANDER", "FREELANDER"]],
+    "Smart": [["^FOR ?TWO", "FORTWO"], ["^FOR ?FOUR", "FORFOUR"], ["^#(\\d)", "#$1"]],
+    "MINI": [["^COUNTRYMAN", "COUNTRYMAN"], ["^CLUBMAN", "CLUBMAN"], ["^PACEMAN", "PACEMAN"], ["^ACEMAN", "ACEMAN"]]
+  },
+  "display": {
+    "BMW": { "IX": "iX", "IX1": "iX1", "IX2": "iX2", "IX3": "iX3", "I3": "i3", "I4": "i4", "I5": "i5", "I7": "i7", "I8": "i8", "X SERIES": "X (model not given)", "Z SERIES": "Z (model not given)" },
+    "Volkswagen": { "UP": "up!", "ID. BUZZ": "ID. Buzz" },
+    "Toyota": { "BZ4X": "bZ4X", "IQ": "iQ" },
+    "Hyundai": { "I10": "i10", "I20": "i20", "I30": "i30", "I40": "i40", "IONIQ 5": "Ioniq 5", "IONIQ 6": "Ioniq 6", "IONIQ 9": "Ioniq 9" },
+    "Mazda": { "MAZDA2": "Mazda2", "MAZDA3": "Mazda3", "MAZDA5": "Mazda5", "MAZDA6": "Mazda6" },
+    "Mitsubishi": { "I-MIEV": "i-MiEV" },
+    "Honda": { "E": "e", "E:NY1": "e:Ny1" },
+    "Smart": { "FORTWO": "fortwo", "FORFOUR": "forfour" },
+    "Audi": { "E-TRON": "e-tron", "E-TRON GT": "e-tron GT", "Q4 E-TRON": "Q4 e-tron", "Q8 E-TRON": "Q8 e-tron" },
+    "Mercedes-Benz": { "M-CLASS": "M-Class (ML)" }
+  },
+  "upper": ["BMW", "MG", "DS", "BYD", "GT", "GTI", "SUV", "CR-V", "HR-V", "ZR-V", "RCZ", "MPV", "AMG", "AMG GT",
+    "CLA", "CLS", "CLK", "CLC", "SLK", "SLC", "SLR", "SLS", "SL", "CL", "GLA", "GLB", "GLC", "GLE", "GLS", "GLK", "GL",
+    "EQA", "EQB", "EQC", "EQE", "EQS", "EQV", "EQT", "CT", "IS", "ES", "GS", "LS", "NX", "RX", "UX", "RZ", "LC", "RC", "LM", "LBX",
+    "TT", "C-HR", "NV200", "ZOE", "MX-5", "C-MAX", "S-MAX", "B-MAX", "ID.", "XC", "UP!", "ZS", "HS", "SQ", "RS",
+    "T-ROC", "T-CROSS", "X-TRAIL", "IONIQ", "KA", "XF", "XE", "XJ", "XK", "DS3", "EV", "BRZ", "XV", "GR86", "CX", "MX", "RAV4"],
+  "trimWords": ["VARIANT", "AVANT", "SPORTWAGON", "KOMBI", "SW", "BREAK", "ESTATE", "TOURING", "SPORTS", "SPORTSTOURER", "ST",
+    "STATION", "WAGON", "SEDAN", "LIMOUSINE", "HATCHBACK", "CABRIO", "CABRIOLET", "CABR.", "COUPE", "CONVERTIBLE", "GT", "GTI",
+    "R", "RS", "R-LINE", "COMFORTLINE", "TRENDLINE", "HIGHLINE", "STYLE", "LIFE", "ACTIVE", "ALLURE", "TITANIUM", "TREND",
+    "SPORT", "PREMIUM", "BUSINESS", "EDITION", "LIMITED", "EXECUTIVE", "ELEGANCE", "AMBIENTE", "LUXURY", "E-TECH", "TURBO",
+    "COMFORT", "DYNAMIC", "SE", "S", "SX", "GL", "GLX", "LX", "EX", "DX", "XL", "XS", "XR", "ZETEC", "GHIA", "CL", "SPORTBACK",
+    "LIFTBACK", "COMBI", "BERLINE", "5D", "3D", "5-DEURS", "3-DEURS", "SEDAN", "STW", "TOURER", "KOMPRESSOR"]
+}
