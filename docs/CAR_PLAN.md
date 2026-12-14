@@ -7,7 +7,7 @@ Status (2026-12-11): W0–W2 and W4 done. W3 blocked by the EEA outage (retry ch
 condition"). Plate field live (D-099–D-102). Proxy update (WLTP blocks, hybrid fields) deployed
 2026-12-14 and checked with two real plates (a non-plug-in hybrid, a diesel). Still unconfirmed: a
 WLTP-only car and the plug-in `hybridKategori` code (EV_PLAN V4).
-Next: W3 when EEA answers 200, then W5–W7; "Needs Daniel" lists what waits on Daniel.
+Next: W6–W7 (W3 done as EV_PLAN V3 from RDW, 2026-12-14; W5 is EV_PLAN V5); "Needs Daniel" lists what waits on Daniel.
 
 **2026-12-14: W3 and W5 move to `docs/EV_PLAN.md`** (V3 catalogue from RDW open data, D-112; V5
 archetype tables for every powertrain). W6 (repairs) and W7 stay here. EEA still 503 on 2026-12-14.
