@@ -1,4 +1,4 @@
-// Plate lookup model (D-091, D-099, D-101): reply → car, support rule, match rule, `pc` URL key.
+// Plate lookup model (D-091, D-099, D-101, D-116): reply → car, support rule, match rule, `pc` URL key.
 // passat-bkc.json is a real proxy reply for the reference car (2026-12-11) with no plate and no VIN.
 // Every other reply below is MADE UP in the proxy's shape; it is not data.
 import { test } from 'node:test';
@@ -54,12 +54,12 @@ test('label: make and model tidied, engine size in litres; no trim name invented
   assert.equal(carLabel(made({ make: 'BMW', model: '320D TOURING', engine: {} })), 'BMW 320D Touring');
 });
 
-test('the reference car by plate: official + 10 %, its own wear table, length from the register', () => {
+test('the reference car by plate: official + 15 %, its own wear table, length from the register', () => {
   assert.ok(isReferenceModel(passat));
   const car = carFromPlate(passat, ref, gap);
   assert.equal(car.fuel, 'diesel');
   assert.equal(car.year, 2006);
-  assert.deepEqual([car.consumption.value, car.consumption.low, car.consumption.high], [6.4, 5.8, 7]);
+  assert.deepEqual([car.consumption.value, car.consumption.low, car.consumption.high], [6.7, 6.1, 7.2]);
   assert.equal(car.consumption.source.kind, 'assumption');
   assert.equal(car.lengthM.value, 4.77);
   assert.equal(car.lengthM.source.kind, 'official');
@@ -77,7 +77,7 @@ test('match rule needs make, model, engine and body: a BKC Golf or a Passat salo
 test('another car: wear is the placeholder, tagged pending, never 0; tyres are the reference figures', () => {
   const car = carFromPlate(made(), ref, gap);
   assert.equal(car.fuel, 'petrol');
-  assert.equal(car.consumption.value, 7.2); // 6.5 × 1.1 = 7.15
+  assert.equal(car.consumption.value, 7.5); // 6.5 × 1.15 = 7.475
   assert.equal(car.wearPending, true);
   const w = wearNodes(car);
   assert.equal(w.status, 'empty');
@@ -87,7 +87,7 @@ test('another car: wear is the placeholder, tagged pending, never 0; tyres are t
   assert.equal(car.tyres, ref.tyres);
   const nodes = defaultNodes(car, country);
   assert.equal(nodes.fuelPrice, country.fuelPrice.petrol95);
-  assert.equal(nodes.consumptionL100.value, 7.2);
+  assert.equal(nodes.consumptionL100.value, 7.5);
   const r = compute(Object.fromEntries(Object.entries(nodes).map(([k, n]) => [k, n.value])));
   assert.ok(r.trip.wear > 0 && r.trip.fuel > 0);
 });
@@ -112,7 +112,7 @@ test('pc key: round trip gives the same car without a lookup, and never holds a 
   assert.deepEqual(back.consumption, orig.consumption);
   assert.deepEqual(back.lengthM, orig.lengthM);
   const wltp = carFromPlate(decodePc(encodePc(made())), ref, gap);
-  assert.equal(wltp.consumption.value, 7.2);
+  assert.equal(wltp.consumption.value, 7.5);
   assert.equal(supportOf(decodePc(encodePc(hybrid({ code: 'NOVC' })))), 'ok');
   for (const bad of ['', '2~A~B~2006~diesel~5~1~1~1~X~Y', '1~A~B~2006~electric~5~1~1~1~X~Y', '1~~B~2006~diesel~5~1~1~1~X~Y', '1~A']) {
     assert.equal(decodePc(bad), null, bad);

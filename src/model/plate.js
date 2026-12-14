@@ -1,4 +1,4 @@
-// Plate lookup (D-091, D-099, D-101): Statens vegvesen's trimmed reply (proxy/trim.js) → a car in
+// Plate lookup (D-091, D-099, D-101, D-116): Statens vegvesen's trimmed reply (proxy/trim.js) → a car in
 // the reference car's shape, so defaultNodes(), compute() and the route take it unchanged.
 // Pure: no DOM, no fetch. The plate itself never reaches this module.
 
@@ -77,7 +77,7 @@ export function carFromPlate(trim, ref, gap) {
       unit: 'L/100 km',
       source: {
         kind: g.source.kind, // official × assumption: the weaker kind (D-079)
-        text: `[A-34] Official ${official} L/100 km (Statens vegvesen, plate lookup) + ${Math.round(g.value * 100)} % (D-101). Fix: docs/ASSUMPTIONS.md.`,
+        text: `[A-34] Official ${official} L/100 km (Statens vegvesen, plate lookup) + ${Math.round(g.value * 100)} % (D-116). Fix: docs/ASSUMPTIONS.md.`,
         ref: VEGVESEN,
       },
     }

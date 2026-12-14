@@ -279,7 +279,7 @@ If Vegvesen says no, drop this plan; the EU-list search stands.
    plate reloads with no lookup; a made-up non-matching car by link shows the "estimate pending"
    tag; en/nb/es, light/dark, phone).
 4. Map the fields into a car object (CAR_PLAN "Contracts left for W3/W5"). Done:
-   `src/model/plate.js`, consumption official + 10 % (D-101), match rule and `pc` key (D-102).
+   `src/model/plate.js`, consumption official + 10 % (D-101; +15 % since D-116), match rule and `pc` key (D-102).
 5. Set the registry entry `vegvesen-kjoretoy-api` to "used" (D-078). Done.
 6. `proxy/trim.js` also passes the WLTP blocks' combined figures and the hybrid fields (newer cars
    may carry consumption only there). Committed and pushed 2026-12-11, **not deployed**: this

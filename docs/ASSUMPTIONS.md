@@ -415,18 +415,28 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **How to fix:** a better source for one country goes beside Photon in `src/route/geocode.js`, as
   Kartverket does for Norway; to search a wider or narrower area, edit `europe.json`.
 
-### A-34 A looked-up car uses its official consumption + 10 % (bounds 0 to +20 %)
-- **Where:** `data/catalogue/gap.json` → `realWorldGap`; used by `src/model/plate.js`
-- **Why assumed:** Daniel's rule (D-101, 2026-12-11): one flat uplift for every car found by plate,
-  whatever its test method (NEDC, WLTP, or Vegvesen's "other", `ANNEN`) or fuel. The official figure
-  is the reply's mixed-driving consumption, else its WLTP combined figure, else its NEDC figure.
-- **Impact:** fuel is the largest cost, so this moves the trip cost most. Fleet studies find larger
-  gaps on average: about +17–21 % for WLTP cars (European Commission, ec-obfcm), and for NEDC cars a
-  gap that grew from about 8 % (2001) to 39 % (2016–17) (ICCT, *From laboratory to road*, 2018
-  update). The reference car measures +5 % (6.1 against an official 5.8). Bounds: 0 (the official
-  figure) to +20 % (about the WLTP fleet average).
+### A-34 A looked-up or picked fuel car uses its official consumption + 15 % (bounds +5 % to +24 %)
+- **Where:** `data/catalogue/gap.json` → `realWorldGap`; used by `src/model/plate.js` (and by the
+  selector from V3/V6, D-113)
+- **Why assumed:** Daniel's rule (D-116, 2026-12-14, amending D-101's +10 % of 2026-12-11): one flat
+  uplift for every petrol, diesel and hybrid car found by plate or picked, and for a plug-in
+  hybrid's empty-battery figure, whatever its test method (NEDC, WLTP, or Vegvesen's "other",
+  `ANNEN`). The official figure is the reply's mixed-driving consumption, else its WLTP combined
+  figure, else its NEDC figure.
+- **Evidence:** EU on-board fuel meters put the WLTP fleet gap at about +17–21 % (ec-obfcm: 2021
+  petrol +23.7 %, +19.8 % in their second year, 2022 petrol +21.1 %, diesel +17–18 %) and +18–19 %
+  for 2021–2023 cars including hybrids (ICCT, *Real-world CO2 emission values of vehicles in
+  Europe*, June 2026); owner-reported Spritmonitor data gives +11–12 % (same ICCT paper). The EU
+  data groups self-charging hybrids with petrol cars, so no hybrid-only gap exists; ICCT (2022)
+  assumes 1.23 × WLTP for them. For a PHEV running on an empty battery ICCT (Sep 2026) measures
+  +6–16 % over its official charge-sustaining figure. NEDC cars: a gap that grew from about 8 %
+  (2001) to 39 % (2016–17) (ICCT, *From laboratory to road*, 2018 update). The reference car
+  measures +5 % (6.1 against an official 5.8).
+- **Impact:** fuel is the largest cost, so this moves the trip cost most: ±10 points on the gap is
+  about ±9 % on a fuel car's energy cost. Bounds: +5 % (the reference car) to +24 % (2021 petrol
+  cars, ec-obfcm).
 - **How to fix:** enter your own consumption under "Use my own numbers"; or replace the flat figure
-  with one by fuel and test basis (CAR_PLAN W3) in `gap.json`, with its source.
+  with one by fuel and test basis in `gap.json`, with its source.
 
 ### A-35 A looked-up car keeps the reference car's wear placeholder and tyre figures
 - **Where:** `src/model/plate.js` → `carFromPlate()`; values from `data/cars/passat_b6_bkc.json`

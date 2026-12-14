@@ -281,9 +281,9 @@
       "licence": "CC BY 4.0 (Commission legal notice)",
       "licenceUrl": "https://commission.europa.eu/legal-notice_en",
       "attribution": "European Commission",
-      "retrieved": "2026-12-05",
-      "status": "planned",
-      "usedFor": "real-world uplift over WLTP consumption: petrol +19.8 % / +21.1 %, diesel +18.2 % / +17.1 % (CAR_PLAN W3)",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "real-world gap over the official consumption (A-34, D-116): 2021 petrol +23.7 % (+19.8 % in the second year), 2022 petrol +21.1 %, diesel +17–18 %; PHEV real-world electric share (SWD(2024) 59: 42 % of km in battery mode, 27.6 % energy-based) as the low bound of A-42",
       "files": [
         "data/catalogue/gap.json"
       ]
@@ -1156,6 +1156,21 @@
         "proxy/worker.js",
         "src/model/plate.js",
         "data/countries/no.json"
+      ]
+    },
+    {
+      "id": "icct-real-world-2026",
+      "title": "Real-world CO2 emission values of vehicles in Europe (June 2026)",
+      "publisher": "International Council on Clean Transportation (ICCT)",
+      "url": "https://theicct.org/publication/real-world-co2-emission-values-vehicles-europe-jun26/",
+      "licence": "figures cited by hand, not copied (licence not checked)",
+      "licenceUrl": null,
+      "attribution": "ICCT",
+      "retrieved": "2026-12-14",
+      "status": "used",
+      "usedFor": "real-world gap of combustion cars incl. hybrids: on-board meters +18 % (2021) / +19 % (2023), owner-reported +11–12 % (A-34, D-116)",
+      "files": [
+        "data/catalogue/gap.json"
       ]
     }
   ]

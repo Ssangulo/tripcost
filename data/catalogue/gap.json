@@ -1,14 +1,15 @@
 {
-  "_comment": "Real-world consumption over the official figure, for a car looked up by plate (D-091, D-099, D-101). consumption = official L/100 km × (1 + realWorldGap). One flat figure for every test method (NEDC, WLTP, other) and fuel. W3 may split it by fuel and test basis later.",
+  "_comment": "Real-world consumption over the official figure. Fuel (petrol, diesel, HEV, a PHEV's empty battery): consumption = official L/100 km × (1 + realWorldGap), one flat figure for every test method and fuel (D-101, D-116), for looked-up and picked cars (D-113).",
   "realWorldGap": {
-    "value": 0.1,
-    "low": 0,
-    "high": 0.2,
+    "value": 0.15,
+    "low": 0.05,
+    "high": 0.24,
     "unit": "fraction of the official figure",
     "source": {
       "kind": "assumption",
-      "text": "[A-34] Daniel's rule (D-101, 2026-12-11): official consumption + 10 % for every looked-up car, whatever the test method or fuel; the user can enter their own figure. Bounds: 0 (the official figure itself) to +20 % (about the EU fleet average for WLTP cars, ec-obfcm: diesel +17–18 %, petrol +20–21 %). The reference car measures +5 % over its official 5.8 L/100 km. Fix: docs/ASSUMPTIONS.md.",
-      "date": "2026-12-11"
+      "text": "[A-34] Daniel's rule (D-116, 2026-12-14, amends D-101's +10 %): official consumption + 15 % for every looked-up or picked petrol, diesel and hybrid car (and a plug-in hybrid's empty-battery figure), whatever the test method; the user can enter their own figure. Fleet data: +18–24 % (EU on-board meters, ec-obfcm; ICCT 2026), +11–12 % (owner-reported, ICCT 2026). Bounds: +5 % (the reference car's measured gap) to +24 % (2021 petrol cars, ec-obfcm). Fix: docs/ASSUMPTIONS.md.",
+      "date": "2026-12-14",
+      "ref": "ec-obfcm"
     }
   }
 }

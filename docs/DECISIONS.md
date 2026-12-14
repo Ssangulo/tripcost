@@ -1138,7 +1138,7 @@ Format of an entry:
 
 ### D-101 A looked-up car's consumption is its official figure + 10 %
 - Date: 2026-12-11
-- Status: confirmed
+- Status: superseded-by D-116
 - Confirmed: Daniel in the plate-field planning session, 2026-12-11: "Just use official consumption
   +10% always" and "Just use +10% of reg number hit everywhere with the option of the user
   entering its own value".
@@ -1315,3 +1315,17 @@ Format of an entry:
 - Why: one battery-energy figure keeps range and consumption consistent whatever the user edits;
   keeping the `fuel` slot avoids any UI change before V6; `missing` follows the rule never to
   invent a number (D-079).
+
+### D-116 A fuel car's consumption is its official figure + 15 % (amends D-101)
+- Date: 2026-12-14
+- Status: confirmed
+- Confirmed: Daniel in the V2 planning session, 2026-12-14, asked whether to change the +10 % for
+  hybrids after the OBFCM and ICCT figures: "+15% for all fuel cars".
+- Decision: consumption = official L/100 km × 1.15 for every looked-up or picked petrol, diesel
+  and HEV car, and for a plug-in hybrid's empty-battery figure (D-113's rule, now at 15 %), whatever
+  the test method; the reference car keeps Daniel's own figure. The 15 % lives in
+  `data/catalogue/gap.json` (kind assumption, bounds +5 % to +24 %, A-34); the user overrides it
+  under "Use my own numbers". Still one flat figure, no split by fuel or test method.
+- Why: the EU on-board meter data (+18–24 %, ec-obfcm; ICCT 2026) put +10 % on the low side,
+  owner-reported data (+11–12 %) and the reference car (+5 %) lower; +15 % sits between them. The
+  data shows hybrids no worse than other petrol cars, so one rule stays for all fuel cars.

@@ -114,7 +114,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Map on first load:** the base map shows at Trondheim, zoomed out, before any route; the pan limit covers Europe. [D-094]
 - **Plate lookup (Norway):** a plate field with a small flag looks the car up in Vegvesen's API through `proxy/` (Vegvesen said yes, 2026-12-11); live before W5, a looked-up car's wear stays the placeholder, tagged (amends D-076). [D-091] [D-099]
 - **Plate credit:** "Vehicle data: Statens vegvesen" under a looked-up car, the second exception to D-025. [D-100]
-- **Plate consumption:** official figure + 10 % for every looked-up car (any test method or fuel); the user can enter their own. [D-101]
+- **Plate consumption:** official figure + 15 % for every looked-up or picked fuel car (any test method or fuel; a PHEV's empty-battery figure too); the user can enter their own. [D-116]
 - **All powertrains:** petrol/diesel, HEV, PHEV and BEV, by plate and by a cascading Make → Model → Year → Version selector; Norwegian prices for every car; the selector's list is built from the Dutch register (RDW open data); picked cars follow the plate consumption rules; phases V1–V9 in order. Plan `docs/EV_PLAN.md`. [D-103] [D-104] [D-109] [D-112] [D-113] [D-114]
 - **EV charging:** a trip's first battery (home-charged) costs the home price, the rest the fast-charging price; "I can charge at the destination" refills for the way back. [D-107]
 - **Powertrain model:** range = the car's battery energy ÷ consumption; the fuel slot holds fuel + electricity; destination charging applies to PHEVs too; unsourced energy inputs stay `missing` (0), never invented. [D-115]

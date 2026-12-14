@@ -107,7 +107,7 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   fast-charge: an assumption); the rest burns fuel at the empty-battery consumption. Tolls: PHEV
   pays the petrol price (already in `tolls.js`).
 - **HEV:** like petrol/diesel: its official figure already includes the hybrid system.
-- **Ice and HEV gap:** official + 10 % (D-101), for picked cars too (D-113).
+- **Ice and HEV gap:** official + 15 % (D-116, amends D-101), for picked cars too (D-113), and for a PHEV's empty-battery figure.
 - **Battery ageing:** ownership side only (D-108): part of depreciation, which the user enters
   (D-077). Documented in METHODS and ASSUMPTIONS; nothing added to the trip cost.
 - **Result:** the fuel slot becomes the energy slot (same colour). Receipt rows: "Fuel",
