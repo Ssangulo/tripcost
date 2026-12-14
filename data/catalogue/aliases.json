@@ -42,7 +42,32 @@
     "JAC": "JAC",
     "LEVC": "LEVC",
     "DFSK": "DFSK",
-    "MAXUS": "Maxus"
+    "MAXUS": "Maxus",
+    "JAGUAR CARS": "Jaguar",
+    "JAGUAR LAND ROVER": "Land Rover",
+    "JAGUAR LAND ROVER LIMITED": "Land Rover",
+    "DS AUTOMOBILES": "DS",
+    "CITROEN-DS": "Citroën",
+    "MICRO COMPACT CAR SMART": "Smart",
+    "MICRO COMPACT CAR": "Smart",
+    "QUATTRO": "Audi",
+    "AUTO UNION": "Audi",
+    "DAIMLERCHRYSLER AG": "Mercedes-Benz",
+    "DAIMLER BENZ": "Mercedes-Benz",
+    "DAIMLERCHRYSLER": "Mercedes-Benz",
+    "DAIMLERCHRYSLER (USA)": "Chrysler",
+    "AUTOMOBILI LAMBORGHINI S.": "Lamborghini",
+    "LAMBORGHINI": "Lamborghini",
+    "LADA-VAZ": "Lada",
+    "LADA AUTOMOBILE GMBH": "Lada",
+    "MC LAREN": "McLaren",
+    "LUCID MOTORS": "Lucid",
+    "KG MOBILITY": "SsangYong",
+    "GENERAL MOTORS-GMC": "GMC",
+    "GMC": "GMC",
+    "FORD CNG TECHNIK": "Ford",
+    "FORD-CNG-TECHNIK": "Ford",
+    "G.M.C.": "GMC"
   },
   "bodies": {
     "hatchback": "hatchback",
@@ -76,11 +101,22 @@
       "SKODA"
     ],
     "Smart": [
-      "SMART"
+      "SMART",
+      "MICRO COMPACT CAR"
     ],
     "Polestar": [],
     "Peugeot": [
       "PEUGOT"
+    ],
+    "SsangYong": [
+      "KG MOBILITY",
+      "KGM"
+    ],
+    "McLaren": [
+      "MCLAREN"
+    ],
+    "Lucid": [
+      "LUCID"
     ]
   },
   "models": {
@@ -512,6 +548,10 @@
     ],
     "Ford": [
       [
+        "^C-?MAX ENERGI",
+        "C-MAX"
+      ],
+      [
         "^MUSTANG MACH-?E",
         "MUSTANG MACH-E"
       ],
@@ -614,6 +654,10 @@
       [
         "^#(\\d)",
         "#$1"
+      ],
+      [
+        "^SMART( |$)|^MC01|^CITY ?COUPE",
+        "FORTWO"
       ]
     ],
     "MINI": [
@@ -664,6 +708,16 @@
       [
         "^TAYCAN",
         "TAYCAN"
+      ]
+    ],
+    "DS": [
+      [
+        "^N\\W?\\s?(\\d)",
+        "N°$1"
+      ],
+      [
+        "^DS ?(\\d)",
+        "DS $1"
       ]
     ]
   },

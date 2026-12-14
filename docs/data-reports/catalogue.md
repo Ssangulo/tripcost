@@ -3,7 +3,7 @@
 Built by `scripts/build-catalogue.mjs build` from RDW open data retrieved 2026-12-14 (public domain; `m9d7-ebf2` passenger cars joined with `8ys7-d773` fuel rows). Generated: do not edit.
 
 - Records (passenger cars in the register): 10,856,451
-- Kept: 10,078,869 cars in 54,523 versions of 1,269 models from 107 makes
+- Kept: 10,079,744 cars in 54,377 versions of 1,247 models from 94 makes
 - Limits: first registered 1995 or later; ≥ 3 cars per version, ≥ 20 per model, ≥ 50 per make
 - Hybrids without RDW's hybrid class (older cars), classed by their figures: 3 self-charging, 0 plug-in
 
@@ -14,11 +14,11 @@ Built by `scripts/build-catalogue.mjs build` from RDW open data retrieved 2026-1
 | first registered before 1995 or no date | 403,151 |
 | body: kampeerwagen | 168,207 |
 | fuel: other | 125,213 |
-| version under 3 cars | 48,493 |
+| version under 3 cars | 47,916 |
 | body: voor rolstoelen toegankelijk voertuig | 14,049 |
-| model under 20 cars | 8,572 |
-| no model name (type codes) | 4,301 |
-| make under 50 cars | 1,769 |
+| model under 20 cars | 8,356 |
+| no model name (type codes) | 4,302 |
+| make under 50 cars | 1,686 |
 | body: ambulance | 1,622 |
 | body: lijkwagen | 1,114 |
 | fuel: none | 859 |
@@ -44,19 +44,19 @@ Needed: petrol/diesel and hybrid = combined L/100 km; plug-in hybrid = weighted 
 
 | Powertrain | 1995–2004 | 2005–2014 | 2015–2019 | 2020–2026 | All |
 |---|---:|---:|---:|---:|---:|
-| ice | 90.2 % (69.7 %) of 657,233 | 99.8 % (94.9 %) of 3,516,071 | 100.0 % (98.3 %) of 2,218,088 | 99.9 % (97.4 %) of 1,017,168 | 99.0 % (89.6 %) of 7,408,560 |
-| hev | 100.0 % (100.0 %) of 621 | 100.0 % (97.1 %) of 84,494 | 100.0 % (97.8 %) of 146,848 | 100.0 % (99.2 %) of 768,205 | 100.0 % (98.9 %) of 1,000,168 |
-| phev | 0.0 % (0.0 %) of 4 | 98.9 % (53.7 %) of 19,025 | 99.4 % (80.4 %) of 76,662 | 99.6 % (95.6 %) of 634,812 | 99.6 % (91.9 %) of 730,503 |
-| bev | 0.0 % (0.0 %) of 4 | 92.4 % (70.4 %) of 5,091 | 99.0 % (88.7 %) of 84,756 | 99.8 % (96.4 %) of 849,787 | 99.7 % (95.0 %) of 939,638 |
+| ice | 90.2 % (69.9 %) of 657,659 | 99.8 % (95.0 %) of 3,516,384 | 100.0 % (98.3 %) of 2,218,133 | 99.9 % (97.4 %) of 1,017,180 | 99.0 % (89.7 %) of 7,409,356 |
+| hev | 100.0 % (100.0 %) of 621 | 100.0 % (97.1 %) of 84,495 | 100.0 % (97.8 %) of 146,854 | 100.0 % (99.2 %) of 768,223 | 100.0 % (98.9 %) of 1,000,193 |
+| phev | 0.0 % (0.0 %) of 4 | 98.9 % (53.7 %) of 19,025 | 99.4 % (80.4 %) of 76,662 | 99.6 % (95.6 %) of 634,845 | 99.6 % (91.9 %) of 730,536 |
+| bev | 0.0 % (0.0 %) of 4 | 92.5 % (71.4 %) of 5,092 | 99.0 % (88.7 %) of 84,756 | 99.8 % (96.4 %) of 849,807 | 99.7 % (95.0 %) of 939,659 |
 
 ## Test basis of the figures (cars in versions with a figure)
 
 | Figure | NEDC | WLTP |
 |---|---:|---:|
-| L/100 km (petrol, diesel, hybrid) | 6,146,678 | 2,474,504 |
-| weighted L/100 km (plug-in) | 80,086 | 649,863 |
-| Wh/km (electric, plug-in) | 113,218 | 1,553,277 |
-| electric range | 134,005 | 1,530,362 |
+| L/100 km (petrol, diesel, hybrid) | 6,147,664 | 2,474,555 |
+| weighted L/100 km (plug-in) | 80,086 | 649,896 |
+| Wh/km (electric, plug-in) | 113,222 | 1,553,329 |
+| electric range | 134,009 | 1,530,414 |
 
 ## Largest makes and their largest models
 
@@ -67,14 +67,14 @@ Needed: petrol/diesel and hybrid = combined L/100 km; plug-in hybrid = weighted 
 | Peugeot | 626,354 | 33 | 208 (113,523), 107 (101,161), 2008 (79,096), 308 (60,983), 108 (57,114), 3008 (48,433), 206 (41,246), 207 (38,043) |
 | Renault | 624,400 | 30 | Clio (165,605), Captur (116,288), Twingo (105,087), Megane (68,245), Scenic (51,553), Kadjar (17,093), ZOE (15,277), Modus (12,847) |
 | Opel | 608,404 | 30 | Corsa (180,283), Astra (117,060), Meriva (46,916), Agila (42,451), Mokka (42,241), Karl (31,777), Zafira (30,606), Crossland (29,368) |
-| Ford | 592,751 | 35 | Fiesta (166,359), Focus (149,496), Kuga (60,153), Ka (53,720), C-MAX (33,703), Puma (32,329), Mondeo (18,407), Fusion (14,679) |
+| Ford | 596,390 | 35 | Fiesta (166,361), Focus (150,071), Kuga (60,153), Ka (53,720), C-MAX (34,538), Puma (32,329), Mondeo (20,634), Fusion (14,679) |
 | Kia | 514,633 | 30 | Picanto (170,511), Niro (88,785), Ceed (60,260), Sportage (52,000), Rio (38,280), Stonic (24,237), Venga (18,345), EV3 (17,256) |
 | BMW | 496,249 | 47 | 3 Series (115,196), 1 Series (69,941), 5 Series (60,917), X1 (37,709), 2 Series (29,497), X5 (27,260), X3 (25,834), iX1 (15,863) |
 | Volvo | 427,561 | 29 | XC40 (70,508), XC60 (61,901), V60 (55,358), V70 (43,477), V40 (42,045), XC90 (32,032), EX30 (21,150), V50 (17,807) |
-| Audi | 424,524 | 55 | A3 (94,924), A4 (52,771), A1 (46,228), A6 (35,257), Q5 (25,962), Q3 (22,250), Q4 (21,304), A5 (20,603) |
-| Mercedes-Benz | 405,667 | 50 | C-Class (76,827), A-Class (72,312), B-Class (45,693), E-Class (40,150), CLA (32,021), GLC (26,431), GLA (18,406), GLE (9,935) |
+| Audi | 425,988 | 57 | A3 (94,928), A4 (52,825), A1 (46,228), A6 (35,259), Q5 (25,963), Q3 (22,250), Q4 (21,304), A5 (20,603) |
+| Mercedes-Benz | 406,371 | 50 | C-Class (76,920), A-Class (72,366), B-Class (45,725), E-Class (40,284), CLA (32,021), GLC (26,434), GLA (18,406), GLE (9,935) |
 | Hyundai | 362,969 | 33 | i10 (97,184), Kona (52,957), i20 (44,831), Tucson (43,007), i30 (21,176), ix20 (16,663), ix35 (13,346), Getz (12,589) |
-| Citroën | 344,030 | 41 | C1 (113,205), C3 (82,716), C4 (18,929), C4 Picasso (18,883), C4 Cactus (17,573), C3 Aircross (14,938), Berlingo (12,411), C5 Aircross (11,434) |
+| Citroën | 344,043 | 41 | C1 (113,205), C3 (82,729), C4 (18,929), C4 Picasso (18,883), C4 Cactus (17,573), C3 Aircross (14,938), Berlingo (12,411), C5 Aircross (11,434) |
 | Škoda | 314,228 | 16 | Octavia (70,545), Fabia (62,083), Kodiaq (32,825), Enyaq (27,592), Citigo (19,963), Karoq (19,512), Elroq (18,411), Superb (18,180) |
 | Suzuki | 290,734 | 20 | Swift (95,296), Alto (47,399), Vitara (30,189), Ignis (28,918), SX4 (25,246), Splash (14,600), Celerio (12,849), Wagon R (11,841) |
 
