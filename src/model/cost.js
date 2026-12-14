@@ -1,6 +1,8 @@
 // Trip cost model. Pure functions only: no DOM, no fetch. Formulas are documented in docs/METHODS.md.
 // All money is in the country's currency; all distances in km.
 
+import { tripEnergy } from './energy.js';
+
 /** Fuel cost per km. consumption in L/100 km, price per litre. */
 export const fuelPerKm = ({ consumptionL100, fuelPrice }) => (consumptionL100 / 100) * fuelPrice;
 
@@ -41,18 +43,24 @@ export const labourRate = ({ diy, workshopRate, diyRate }) => (diy ? diyRate : w
 /**
  * Full point calculation for one set of inputs.
  * Returns per-km rates, trip amounts by component, marginal total, total incl. ownership, per person.
+ * `p.powertrain` ('ice' | 'hev' | 'phev' | 'bev', default 'ice') picks the energy path
+ * (src/model/energy.js). The `fuel` slot is the energy slot: fuel plus electricity; `energy` holds
+ * the breakdown (litres, kWh at home and at fast chargers, and their costs). Petrol, diesel and
+ * HEV keep the original arithmetic, so their result is unchanged to the last digit.
  */
 export function compute(p) {
   const km = p.distanceKm * (p.roundTrip ? 2 : 1);
   const rate = labourRate(p);
+  const energy = tripEnergy(p, km);
+  const electric = p.powertrain === 'bev' || p.powertrain === 'phev';
   const perKm = {
-    fuel: fuelPerKm(p),
+    fuel: electric ? (km > 0 ? energy.cost / km : 0) : fuelPerKm(p),
     tyres: tyresPerKm(p),
     wear: wearPerKm({ ...p, labourRate: rate }),
   };
   const extras = (p.tolls || 0) + (p.ferries || 0) + (p.parking || 0);
   const trip = {
-    fuel: perKm.fuel * km,
+    fuel: electric ? energy.cost : perKm.fuel * km,
     tyres: perKm.tyres * km,
     wear: perKm.wear * km,
     extras,
@@ -72,6 +80,7 @@ export function compute(p) {
     people,
     perPerson: { marginal: marginal / people, total: (marginal + ownership) / people },
     fuelOnly: trip.fuel,
+    energy,
   };
 }
 

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   fuelPerKm, tyresPerKm, wearPerKm, ownershipPerKm, compute, range, relativeBounds,
 } from '../src/model/cost.js';
-import { defaultsFrom } from '../src/model/defaults.js';
+import { defaultsFrom, serviceInputs } from '../src/model/defaults.js';
 import { carFiles } from '../scripts/sources.mjs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -98,6 +98,19 @@ test('data: every number in the car and country files carries a source', () => {
   };
   for (const f of carFiles()) walk(read(f), f);
   walk(country, 'country');
+});
+
+test('reference car: the default 500 km trip is unchanged to the øre by the powertrain model (V1)', () => {
+  // Golden values from compute() before EV_PLAN V1 (commit d3c7f85), the page's own inputs.
+  const p = { ...defaultsFrom(car, country), ...serviceInputs(car), distanceKm: 500 };
+  const one = compute(p);
+  assert.equal(one.marginal.toFixed(2), '1189.19');
+  assert.equal(one.total.toFixed(2), '1666.68');
+  assert.equal(one.trip.fuel.toFixed(2), '831.43');
+  const back = compute({ ...p, roundTrip: true });
+  assert.equal(back.marginal.toFixed(2), '2378.37');
+  assert.equal(back.total.toFixed(2), '3333.37');
+  assert.deepEqual(compute({ ...p, powertrain: 'ice' }), one);
 });
 
 test('defaults: reference car produces a sane trip (Trondheim-Oslo ~ 500 km)', () => {
