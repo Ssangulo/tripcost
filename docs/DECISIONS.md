@@ -1346,7 +1346,8 @@ Format of an entry:
 
 ### D-118 Real-world electric consumption, charging levels and a PHEV's empty-battery figure (EV_PLAN V2)
 - Date: 2026-12-14
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-14, after the V2 summary: "I confirm D-118".
 - Decision: (1) A car's real-world kWh/100 km = official (WLTP, from the mains) × 1.05 in summer
   and × 1.35 in winter (bounds 0.90–1.25 and 1.20–1.60), × 1.15 more for an NEDC figure; no
   separate charging-loss factor, because the official figure is measured at the mains (UN R154;

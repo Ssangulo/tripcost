@@ -183,7 +183,7 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 - **Done when:** every node has a source, `node scripts/sources.mjs` ran, new A-numbers written, tests
   green; a short table of the chosen values in this file's V2 result.
 - **Result (2026-12-14, done):** every V1 stub sourced; Daniel chose the four values that were his
-  (D-116, D-117); Claude's calls in D-118 (proposed). Helpers for V3/V4 in `src/model/gap.js`
+  (D-116, D-117); Claude's calls in D-118 (confirmed by Daniel). Helpers for V3/V4 in `src/model/gap.js`
   (`electricKwh100`, `batteryKwh`, `emptyBatteryL100`, `utilityFactor`, `dnFor`), tested.
 
   | Value | Default (bounds) | Kind | Source, A-number |
