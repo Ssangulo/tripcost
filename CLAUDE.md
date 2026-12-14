@@ -51,7 +51,8 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 ## Do NOT load (grep them instead, or skip)
 - `docs/SOURCES.md` and the README source table: generated from `data/` by `node scripts/sources.mjs`.
 - `docs/DECISIONS.md` whole (grep, as above); `docs/_archive/` (finished plans: history only).
-- `docs/data-reports/`, `vendor/`, `tests/fixtures/**`, `data/tolls/` and `data/ferries/` JSON.
+- `docs/data-reports/`, `vendor/`, `tests/fixtures/**`, `data/tolls/` and `data/ferries/` JSON,
+  `data/catalogue/index.json` and `data/catalogue/makes/` (built from RDW).
 - `/home/daniel/Passat/` beyond the files `data/CLAUDE.md` lists; never its `raw/`.
 
 ## Decided by Daniel

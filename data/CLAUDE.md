@@ -12,6 +12,9 @@ One job: every number the calculator uses lives here, each with its source (D-01
 - Toll and ferry datasets are built, not hand-edited: `npm run data` (scripts `build-tolls.mjs`,
   `build-ferries.mjs`). Hand-curated city tables live in `tolls/projects/` with source and valid-from date; `ferries/manual.json` holds hand-entered ferry data.
 - Reference car: `cars/passat_b6_bkc.json` → `wear.items` (component table, D-080).
+- Catalogue (`catalogue/index.json`, `catalogue/makes/`) is built from RDW open data, not
+  hand-edited: `node scripts/build-catalogue.mjs download|join|build` (cache `~/scratch/rdw/<date>/`,
+  plates never leave it; long runs under the CPU cap). Name rules: `catalogue/aliases.json`.
 
 ## Car data from Daniel's Passat project (read-only)
 `/home/daniel/Passat/` is a separate, large VCDS diagnostics project: **do not scan it, and never
@@ -23,4 +26,5 @@ open `raw/`**. For costs read only:
 - `CLAUDE.md` there: driving profile (~13,500 km/yr, Steinkjer/Trondheim, salted winters, towing).
 Copy figures into `data/` with a `source`; never write to that folder.
 
-Do NOT load: the whole `tolls/` or `ferries/` JSON (grep for the station or route), `docs/SOURCES.md`.
+Do NOT load: the whole `tolls/` or `ferries/` JSON (grep for the station or route), `docs/SOURCES.md`,
+`catalogue/index.json` and `catalogue/makes/*.json` (built; read one model with a script).

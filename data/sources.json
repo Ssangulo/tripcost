@@ -267,10 +267,12 @@
       "licenceUrl": "https://opendata.rdw.nl/browse?category=Voertuigen",
       "attribution": "RDW open data",
       "retrieved": "2026-12-14",
-      "status": "planned",
+      "status": "used",
       "usedFor": "make/model/year/version catalogue for every powertrain: official consumption (NEDC/WLTP L/100 km, Wh/km, PHEV weighted), electric range, power, engine size, kerb mass, length (EV_PLAN V3; D-112). Only aggregates per version enter the repo; no plate.",
       "files": [
-        "data/catalogue/"
+        "data/catalogue/index.json",
+        "data/catalogue/makes/",
+        "docs/data-reports/catalogue.md"
       ]
     },
     {

@@ -78,7 +78,7 @@ test('record: no plate, figures merged across a PHEV\'s rows, zeros are missing'
 // ---------------------------------------------------------------------------------------------
 // V3b: names, versions, build (scripts/lib/catalogue.mjs, catalogue-build.mjs) on made-up records.
 import { readFileSync } from 'node:fs';
-import { makeName, cleanName, familyOf, familyName, bodyOf, versionKey, figure, summarise, tidy } from '../scripts/lib/catalogue.mjs';
+import { makeName, cleanName, familyOf, familyName, bodyOf, versionKey, figure, summarise, tidy, splitByRange } from '../scripts/lib/catalogue.mjs';
 import { buildCatalogue, versionId } from '../scripts/lib/catalogue-build.mjs';
 
 const aliases = JSON.parse(readFileSync(new URL('../data/catalogue/aliases.json', import.meta.url), 'utf8'));
@@ -138,9 +138,10 @@ test('bodies: mapped, unknown kept blank, campers left out', () => {
 
 test('versions: key, basis by majority, medians', () => {
   const r = { pt: 'ice', fuel: 'diesel', kW: 77, cc: 1896, b: 'estate' };
-  assert.equal(versionKey(r), 'ice|diesel|77|1900|estate|');
+  assert.equal(versionKey(r), 'ice|diesel|77|1900|estate');
   assert.equal(versionId(versionKey(r)), 'ice-diesel-77kW-1900-estate');
-  assert.equal(versionKey({ pt: 'bev', kWe: 158, kW: 5, b: 'saloon', rngw: 491 }), 'bev||158||saloon|500');
+  assert.equal(versionKey({ pt: 'bev', kWe: 158, kW: 5, b: 'saloon', rngw: 491 }), 'bev||158||saloon');
+  assert.equal(versionId('bev||158||saloon', 491), 'bev-158kW-saloon-491km');
   assert.deepEqual(figure([{ L100n: 5.9 }, { L100n: 6.1 }, { L100n: 6.0 }], 'L100n', 'L100w'), { value: 6, basis: 'nedc', n: 3 });
   assert.deepEqual(figure([{ L100n: 5.9, L100w: 6.6 }, { L100w: 6.8 }, { L100n: 6.0 }], 'L100n', 'L100w'), { value: 6.7, basis: 'wltp', n: 2 });
   assert.equal(figure([{}, {}], 'L100n', 'L100w'), null);
@@ -172,4 +173,23 @@ test('build: groups, minimums, index and make files, no plate anywhere', async (
   assert.equal(cat.stats.dropped['fuel: other'], 1);
   assert.equal(cat.stats.dropped['body: kampeerwagen'], 1);
   assert.match(cat.report, /# Car catalogue: coverage report/);
+});
+
+test('a plug-in hybrid without the external-charge range takes the register\'s other range field', () => {
+  const s = summarise([{ pt: 'phev', fuel: 'petrol', kW: 110, wLn: 1.7, rngn: 48 }, { pt: 'phev', fuel: 'petrol', kW: 110, wLn: 1.7, rngn: 50 }]);
+  assert.deepEqual(s.range, { value: 49, basis: 'nedc', n: 2 });
+  assert.equal(versionKey({ pt: 'phev', fuel: 'petrol', kW: 110, cc: 1395, b: 'hatchback', rngn: 48 }), 'phev|petrol|110|1400|hatchback',
+    'a range never splits a version: cars without one stay with their twins');
+});
+
+test('electric versions split by battery (range clusters); cars without a range join the largest', () => {
+  const car = (rngw) => ({ pt: 'bev', kWe: 150, rngw });
+  const parts = splitByRange([car(424), car(420), car(549), car(426), car(undefined), car(551)]);
+  assert.deepEqual(parts.map((c) => c.map((r) => r.rngw ?? null)), [[420, 424, 426, null], [549, 551]]);
+  assert.deepEqual(splitByRange([car(undefined), car(undefined)]).map((c) => c.length), [2]);
+});
+
+test('a facelift with a new range is its own version (2023 Model 3: 491 → 513 km)', () => {
+  const car = (rngw) => ({ pt: 'bev', kWe: 208, rngw });
+  assert.equal(splitByRange([car(491), car(491), car(513), car(513), car(495)]).length, 2);
 });

@@ -2,7 +2,7 @@
 // docs/data-reports/catalogue.md (EV_PLAN V3b). Deterministic: same records, same bytes.
 import { mkdirSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import {
-  slug, makeName, cleanName, modelWords, familyOf, familyName, bodyOf, yearOf, versionKey, summarise,
+  slug, makeName, cleanName, modelWords, familyOf, familyName, bodyOf, yearOf, versionKey, summarise, splitByRange,
 } from './catalogue.mjs';
 
 export const LIMITS = {
@@ -15,10 +15,10 @@ export const POWERTRAINS = ['ice', 'hev', 'phev', 'bev'];
 export const VERSION_COLS = ['v', 'pt', 'fuel', 'kW', 'kWe', 'cc', 'body', 'n', 'L100', 'L100Basis', 'wL100', 'wL100Basis',
   'wh', 'whBasis', 'range', 'rangeBasis', 'kg', 'cm', 'em', 'ym'];
 
-/** Version id inside a model-year: "ice-diesel-77kW-1900-estate", "bev-158kW-saloon-500km". */
-export const versionId = (key) => {
-  const [pt, fuel, kW, cc, body, rng] = key.split('|');
-  return [pt, fuel, kW && `${kW}kW`, cc, body, rng && `${rng}km`].filter(Boolean).join('-');
+/** Version id inside a model-year: "ice-diesel-77kW-1900-estate", "bev-158kW-saloon-491km". */
+export const versionId = (key, rangeKm) => {
+  const [pt, fuel, kW, cc, body] = key.split('|');
+  return [pt, fuel, kW && `${kW}kW`, cc, body, rangeKm != null && `${Math.round(rangeKm)}km`].filter(Boolean).join('-');
 };
 
 const SLIM = ['pt', 'fuel', 'kW', 'kWe', 'cc', 'b', 'kg', 'cm', 'L100n', 'L100w', 'wLn', 'wLw', 'Whn', 'Whw', 'whPn', 'whPw',
@@ -83,7 +83,12 @@ export async function buildCatalogue(records, aliases, { retrieved, limits = LIM
   const makesOut = {};
   const rows = [];
   const cover = []; // per kept version: { pt, year, n, has: {…} }
+  const parts = [];
   for (const [k, g] of [...groups].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    if (k.split('\t')[3].startsWith('bev|')) for (const c of splitByRange(g)) parts.push([k, c]);
+    else parts.push([k, g]);
+  }
+  for (const [k, g] of parts) {
     const [make, fam, year, key] = k.split('\t');
     if ((makeCars.get(make) ?? 0) < limits.minMake) { inc(dropped, `make under ${limits.minMake} cars`, g.length); continue; }
     if ((modelCars.get(`${make}\t${fam}`) ?? 0) < limits.minModel) { inc(dropped, `model under ${limits.minModel} cars`, g.length); continue; }
@@ -97,7 +102,10 @@ export async function buildCatalogue(records, aliases, { retrieved, limits = LIM
     model.fuels.add(v.pt === 'bev' ? 'electric' : v.fuel);
     if (v.pt === 'phev') model.fuels.add('electric');
     model.n += v.n;
-    (model.years[year] ??= []).push([versionId(key), v.pt, v.fuel, v.kW, v.kWe, v.cc, v.body, v.n,
+    const list = (model.years[year] ??= []);
+    let vid = versionId(key, v.pt === 'bev' ? v.range?.value : null);
+    for (let i = 2; list.some((r) => r[0] === vid); i++) vid = `${versionId(key, v.pt === 'bev' ? v.range?.value : null)}-${i}`;
+    list.push([vid, v.pt, v.fuel, v.kW, v.kWe, v.cc, v.body, v.n,
       v.L100?.value ?? null, v.L100?.basis ?? null, v.wL100?.value ?? null, v.wL100?.basis ?? null,
       v.wh?.value ?? null, v.wh?.basis ?? null, v.range?.value ?? null, v.range?.basis ?? null, v.kg, v.cm, v.em, v.ym]);
     cover.push({ make, model: model.name, year: +year, v });
@@ -194,26 +202,28 @@ function report({ stats, cover, retrieved, limits }) {
   L.push('');
   L.push('## Spot checks (the most registered version of each)', '');
   L.push('| Car | Version | Cars | Figure (basis) | Range | Mass, length |', '|---|---|---:|---|---:|---|');
-  for (const [make, model, year, pt] of SPOT) {
-    const vs = cover.filter((c) => c.make === make && c.model === model && c.year === year && (!pt || c.v.pt === pt))
+  for (const [make, model, year, pt, fuel, kW] of SPOT) {
+    const vs = cover.filter((c) => c.make === make && c.model === model && c.year === year && (!pt || c.v.pt === pt)
+      && (!fuel || c.v.fuel === fuel) && (!kW || c.v.kW === kW))
       .sort((a, b) => b.v.n - a.v.n);
     const c = vs[0];
-    if (!c) { L.push(`| ${make} ${model} ${year} | not found | | | | |`); continue; }
+    const name = `${make} ${model} ${year}${fuel ? ` ${fuel}` : ''}${kW ? ` ${kW} kW` : ''}`;
+    if (!c) { L.push(`| ${name} | not found | | | | |`); continue; }
     const v = c.v;
     const fig = v.pt === 'bev' ? v.wh && `${v.wh.value} Wh/km (${v.wh.basis})`
       : v.pt === 'phev' ? [v.wL100 && `${v.wL100.value} L weighted (${v.wL100.basis})`, v.wh && `${v.wh.value} Wh/km`].filter(Boolean).join(', ')
         : v.L100 && `${v.L100.value} L/100 km (${v.L100.basis})`;
-    L.push(`| ${make} ${model} ${year} | ${v.pt} ${v.fuel ?? ''} ${v.kW ?? '?'} kW ${v.cc ?? ''} ${v.body ?? ''} | ${v.n} | ${fig || 'none'} | ${v.range ? `${v.range.value} km` : ''} | ${v.kg ?? '?'} kg, ${v.cm ?? '?'} cm |`);
+    L.push(`| ${name} | ${v.pt} ${v.fuel ?? ''} ${v.kW ?? '?'} kW ${v.cc ?? ''} ${v.body ?? ''} | ${v.n} | ${fig || 'none'} | ${v.range ? `${v.range.value} km` : ''} | ${v.kg ?? '?'} kg, ${v.cm ?? '?'} cm |`);
   }
   L.push('');
   return `${L.join('\n')}\n`;
 }
 
-// Cars checked by hand in EV_PLAN V3 "Result" (make, model, year, powertrain).
+// Cars checked by hand in EV_PLAN V3 "Result" (make, model, year, powertrain, fuel, kW).
 const SPOT = [
-  ['Volkswagen', 'Passat', 2006, 'ice'], ['Volkswagen', 'Golf', 2015, 'ice'], ['Toyota', 'Prius', 2010, 'hev'],
+  ['Volkswagen', 'Passat', 2006, 'ice', 'diesel', 77], ['Volkswagen', 'Golf', 2015, 'ice'], ['Toyota', 'Prius', 2010, 'hev'],
   ['Toyota', 'Yaris', 2020, 'hev'], ['Mitsubishi', 'Outlander', 2015, 'phev'], ['Volkswagen', 'Golf', 2021, 'phev'],
-  ['Tesla', 'Model 3', 2023, 'bev'], ['Volkswagen', 'ID.3', 2021, 'bev'], ['Nissan', 'Leaf', 2014, 'bev'],
+  ['Tesla', 'Model 3', 2023, 'bev'], ['Tesla', 'Model 3', 2024, 'bev'], ['Volkswagen', 'ID.3', 2021, 'bev'], ['Nissan', 'Leaf', 2014, 'bev'],
 ];
 
 /** Writes the catalogue under `root` (a file URL to the repo); old make files are removed first. */

@@ -90,13 +90,34 @@ export const bodyOf = (b, aliases) => {
 /** First-admission year from 'YYYY-MM'. */
 export const yearOf = (rec) => (rec.ym ? +rec.ym.slice(0, 4) : null);
 
-/** The version key (powertrain, fuel, kW, cc to 100, body; electric cars also range to 25 km). */
+/** The version key: powertrain, fuel, kW, engine size to 100 cc, body (D-119). Electric cars are
+ * split further by range (splitByRange); a range is never part of the key, so a car whose record
+ * lacks one is not set apart from its twins. */
 export function versionKey(rec) {
   const kW = rec.pt === 'bev' ? rec.kWe : rec.kW;
   const cc = rec.pt === 'bev' ? null : (rec.cc ? Math.round(rec.cc / 100) * 100 : null);
-  const rng = rec.pt === 'bev' ? (rec.rngw ?? rec.rngn) : rec.pt === 'phev' ? (rec.rngPw ?? rec.rngPn) : null;
-  return [rec.pt, rec.fuel ?? '', kW != null ? Math.round(kW) : '', cc ?? '', rec.b ?? '',
-    rng != null ? Math.round(rng / 25) * 25 : ''].join('|');
+  return [rec.pt, rec.fuel ?? '', kW != null ? Math.round(kW) : '', cc ?? '', rec.b ?? ''].join('|');
+}
+
+/** A record's electric range (km): BEV all-electric; PHEV external-charge, else the other fields. */
+export const rangeOf = (r) => (r.pt === 'bev' ? (r.rngw ?? r.rngn) : r.pt === 'phev' ? (r.rngPw ?? r.rngPn ?? r.rngw ?? r.rngn) : null) ?? null;
+
+/**
+ * An electric car's version split by battery: ranges sorted, a new cluster where the next range is
+ * more than `gapKm` above the last (10 km: a facelift such as the 2023 Model 3, 491 → 513 km, is
+ * its own version); cars without a range join the largest cluster. → [[cars], …].
+ */
+export function splitByRange(recs, gapKm = 10) {
+  const withR = recs.filter((r) => rangeOf(r) != null).sort((x, y) => rangeOf(x) - rangeOf(y));
+  if (!withR.length) return [recs];
+  const clusters = [[withR[0]]];
+  for (const r of withR.slice(1)) {
+    const c = clusters[clusters.length - 1];
+    if (rangeOf(r) - rangeOf(c[c.length - 1]) > gapKm) clusters.push([r]); else c.push(r);
+  }
+  const big = clusters.reduce((m, c) => (c.length > m.length ? c : m));
+  big.push(...recs.filter((r) => rangeOf(r) == null));
+  return clusters;
 }
 
 /**
@@ -128,7 +149,10 @@ export function summarise(recs) {
     L100: pt === 'bev' ? null : figure(recs, 'L100n', 'L100w'),
     wL100: pt === 'phev' ? figure(recs, 'wLn', 'wLw') : null,
     wh: pt === 'bev' ? figure(recs, 'Whn', 'Whw', 0) : pt === 'phev' ? figure(recs, 'whPn', 'whPw', 0) : null,
-    range: pt === 'bev' ? figure(recs, 'rngn', 'rngw', 0) : pt === 'phev' ? figure(recs, 'rngPn', 'rngPw', 0) : null,
+    // A PHEV's range: the external-charge (equivalent all-electric) range, else the register's other
+    // range fields, which some makers fill instead (BMW X1 25e, Golf GTE 2015).
+    range: pt === 'bev' ? figure(recs, 'rngn', 'rngw', 0)
+      : pt === 'phev' ? figure(recs, 'rngPn', 'rngPw', 0) ?? figure(recs, 'rngn', 'rngw', 0) : null,
     kg: round(median(recs.map((r) => r.kg).filter((x) => x != null)), 0),
     cm: round(median(recs.map((r) => r.cm).filter((x) => x != null)), 0),
     em: mode(recs.map((r) => r.em)),

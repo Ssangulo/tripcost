@@ -45,8 +45,8 @@ const makeData = {
   make: 'Testmake', columns: COLS,
   models: { estate: { name: 'Estate', years: { 2021: [
     ['ice-diesel-77kW-1900-estate', 'ice', 'diesel', 77, null, 1896, 'estate', 40, 5.9, 'nedc', null, null, null, null, null, null, 1500, 477, 'EURO 4', '2021-04'],
-    ['phev-petrol-110kW-1400-estate-50km', 'phev', 'petrol', 110, 80, 1395, 'estate', 12, null, null, 1.6, 'wltp', 170, 'wltp', 50, 'wltp', 1650, 477, 'EURO 6 AP', '2021-06'],
-    ['bev-158kW-saloon-500km', 'bev', null, 158, null, null, 'saloon', 90, null, null, null, null, 144, 'wltp', 491, 'wltp', 1819, 469, 'AX', '2021-01'],
+    ['phev-petrol-110kW-1400-estate', 'phev', 'petrol', 110, 80, 1395, 'estate', 12, null, null, 1.6, 'wltp', 170, 'wltp', 50, 'wltp', 1650, 477, 'EURO 6 AP', '2021-06'],
+    ['bev-158kW-saloon-491km', 'bev', null, 158, null, null, 'saloon', 90, null, null, null, null, 144, 'wltp', 491, 'wltp', 1819, 469, 'AX', '2021-01'],
     ['hev-petrol-73kW-1800-hatchback', 'hev', 'petrol', 73, 53, 1798, 'hatchback', 5, null, null, null, null, null, null, null, null, 1400, 446, null, '2021-02'],
   ] } } },
 };
@@ -66,8 +66,8 @@ test('versions: most registered first; none for an unknown year', () => {
 
 test('version labels', () => {
   assert.equal(versionLabel(v('ice-diesel-77kW-1900-estate')), '1.9 diesel 77 kW (105 hp), estate');
-  assert.equal(versionLabel(v('phev-petrol-110kW-1400-estate-50km')), 'plug-in hybrid 1.4 petrol 110 kW, 50 km electric, estate');
-  assert.equal(versionLabel(v('bev-158kW-saloon-500km')), 'electric 158 kW, 491 km, saloon');
+  assert.equal(versionLabel(v('phev-petrol-110kW-1400-estate')), 'plug-in hybrid 1.4 petrol 110 kW, 50 km electric, estate');
+  assert.equal(versionLabel(v('bev-158kW-saloon-491km')), 'electric 158 kW, 491 km, saloon');
   assert.equal(versionLabel(v('hev-petrol-73kW-1800-hatchback')), 'hybrid 1.8 petrol 73 kW (99 hp), hatchback');
 });
 
@@ -86,7 +86,7 @@ test('fuel car: official + 15 %, length, wear placeholder tagged', () => {
 });
 
 test('electric car: kWh/100 km per season and battery from the V2 helpers', () => {
-  const c = carFromVersion(v('bev-158kW-saloon-500km'), meta, ref, gap);
+  const c = carFromVersion(v('bev-158kW-saloon-491km'), meta, ref, gap);
   assert.equal(c.powertrain, 'bev');
   assert.equal(c.fuel, null);
   assert.equal(c.consumption, null);
@@ -97,7 +97,7 @@ test('electric car: kWh/100 km per season and battery from the V2 helpers', () =
 });
 
 test('plug-in hybrid: empty-battery figure by the UF, plus the gap', () => {
-  const c = carFromVersion(v('phev-petrol-110kW-1400-estate-50km'), meta, ref, gap);
+  const c = carFromVersion(v('phev-petrol-110kW-1400-estate'), meta, ref, gap);
   assert.equal(c.consumption.value, 7.5); // V2 check: 1.6 L weighted over 50 km → 6.5 L empty → 7.5 with the gap
   assert.match(c.consumption.source.text, /A-43/);
   // 170 Wh/km weighted over 50 km: battery only 17.0 ÷ UF(50 km) = 22.5 kWh/100 km (A-44)
@@ -110,7 +110,7 @@ test('a missing figure stays missing: the placeholder, tagged, never invented', 
   const c = carFromVersion(v('hev-petrol-73kW-1800-hatchback'), meta, ref, gap);
   assert.equal(c.consumptionPending, true);
   assert.equal(c.consumption.source.kind, 'placeholder');
-  const bev = carFromVersion({ ...v('bev-158kW-saloon-500km'), wh: null }, meta, ref, gap);
+  const bev = carFromVersion({ ...v('bev-158kW-saloon-491km'), wh: null }, meta, ref, gap);
   assert.equal(bev.electric.kwh100, null);
   assert.equal(bev.electric.batteryKwh, null);
   assert.equal(bev.electricPending, true);
