@@ -4,9 +4,9 @@ Planned 2026-12-05. Decisions: D-066 to D-081 in `docs/DECISIONS.md`. Pending wo
 Each phase is its own session; agents when Plan Mode finds them useful (D-093). Update this file as phases finish.
 
 Status (2026-12-11): W0–W2 and W4 done. W3 blocked by the EEA outage (retry check under "W3 stop
-condition"). Plate field built and checked locally (D-099–D-102): live on the page once Daniel
-pushes. Next (Daniel): deploy the proxy's new trim fields (WLTP blocks, hybrid), then look up one
-WLTP car and one hybrid to confirm those paths and the `hybridKategori` codes.
+condition"). Plate field live (D-099–D-102). Proxy update (WLTP blocks, hybrid fields) deployed
+2026-12-14 and checked with two real plates (a non-plug-in hybrid, a diesel). Still unconfirmed: a
+WLTP-only car and the plug-in `hybridKategori` code (EV_PLAN V4).
 Next: W3 when EEA answers 200, then W5–W7; "Needs Daniel" lists what waits on Daniel.
 
 **2026-12-14: W3 and W5 move to `docs/EV_PLAN.md`** (V3 catalogue from RDW open data, D-112; V5
@@ -255,7 +255,7 @@ proxy.
   length, tyre size, used-import flag and first-registration dates.
 - The API sends no CORS headers, so a browser cannot call it: the proxy is needed.
 - **Built:** `proxy/` (Worker + `trim.js`; the Cloudflare dry-run build passes),
-  `tests/plate-proxy.test.js`, `scripts/plate-check.mjs`. Not deployed.
+  `tests/plate-proxy.test.js`, `scripts/plate-check.mjs`. Deployed 2026-12-11; trim update 2026-12-14.
 
 **Before going live (Daniel):**
 1. Order an API key on vegvesen.no with BankID (free for private persons). Done.
@@ -282,17 +282,12 @@ If Vegvesen says no, drop this plan; the EU-list search stands.
    `src/model/plate.js`, consumption official + 10 % (D-101; +15 % since D-116), match rule and `pc` key (D-102).
 5. Set the registry entry `vegvesen-kjoretoy-api` to "used" (D-078). Done.
 6. `proxy/trim.js` also passes the WLTP blocks' combined figures and the hybrid fields (newer cars
-   may carry consumption only there). Committed and pushed 2026-12-11, **not deployed**: this
-   server is not logged in to Cloudflare. Two ways (Daniel picks):
-   a. Daniel creates an API token (dash.cloudflare.com/profile/api-tokens → Create Token →
-      template "Edit Cloudflare Workers") and saves it on the server in
-      `~/.config/cf-workers-token` (mode 600, never pasted in chat); Claude then runs
-      `CLOUDFLARE_API_TOKEN=$(cat ~/.config/cf-workers-token) npx wrangler@4 deploy` in `proxy/`
-      and checks one real lookup.
-   b. Daniel runs `npx wrangler@4 deploy` in `proxy/` on PC D (browser login the first time).
-   Until then a car with its figure only in the WLTP blocks shows the "no official consumption"
-   note, and every hybrid reads "not supported yet". After the deploy: look up one WLTP car and
-   one hybrid to confirm those paths and the `hybridKategori` codes (A-35).
+   may carry consumption only there). Done: committed 2026-12-11, deployed 2026-12-14 (Claude, with
+   the token in `~/.config/tripcost/cloudflare.token`: `CLOUDFLARE_API_TOKEN=$(cat …) npx -y
+   wrangler@4 deploy` in `proxy/`). Live check with two real plates: a 2012 non-plug-in hybrid
+   returns `hybridKategori` code `IKKE_LADBAR` ("Ikke ladbar hybrid") and `supportOf` gives `ok`;
+   a 2007 diesel returns as before. Both are NEDC-era (method `ANNEN`), so a WLTP-only car and the
+   plug-in code are still to check in EV_PLAN V4.
 
 **Depends on W5 for wear.** Until the archetype tables exist, a plate lookup drives fuel, length
 and the label, live on the page; wear stays the placeholder, tagged (D-099, amends D-076).

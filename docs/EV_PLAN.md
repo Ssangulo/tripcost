@@ -4,7 +4,7 @@ Planned 2026-12-14. Decisions: D-103 to D-115 in `docs/DECISIONS.md`. Pending wo
 Absorbs CAR_PLAN W3 (catalogue) and W5 (archetype tables); CAR_PLAN W6 (repairs) and W7 stay there.
 
 Status (2026-12-14): V0 (research, plan, decisions), V1 (powertrain model) and V2 (energy data) done.
-Next: V3 (catalogue from RDW). Daniel, before V4: the proxy deploy (see "Needs Daniel").
+Next: V3 (catalogue from RDW). Proxy WLTP/hybrid update deployed 2026-12-14; V4 adds the EV fields.
 
 ## Goal
 Any car gets the same honest trip cost as the reference car today, whatever its powertrain:
@@ -241,8 +241,9 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   (plain and WLTP blocks); `supportOf` returns the powertrain instead of rejecting EV/PHEV;
   `carFromPlate` builds BEV/PHEV/HEV cars with V2 factors; `pc` version 2 carries the electric
   fields (version 1 still decodes).
-- **Daniel:** deploy the proxy (both the pending update and this one), then give three plates to
-  check: one BEV, one PHEV, one HEV (plates are never written to the repo or logs).
+- **Daniel:** give three plates to
+  check: one BEV, one PHEV, one HEV (plates are never written to the repo or logs). Claude deploys
+  the proxy with the token in `~/.config/tripcost/cloudflare.token` (CAR_PLAN "Remaining build" 6).
 - **Done when:** recorded, anonymised fixtures for the three, `hybridKategori` codes confirmed (A-35
   closed), live lookups checked in the browser.
 
@@ -290,9 +291,6 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 - Move this file to `docs/_archive/`, update the root `CLAUDE.md` router and BACKLOG.
 
 ## Needs Daniel
-- **Before V4:** deploy the proxy. Recommended: create a Cloudflare API token (template "Edit
-  Cloudflare Workers") and save it on the server as `~/.config/cf-workers-token` (mode 600, never in
-  chat); then Claude deploys and checks. Steps in CAR_PLAN "Remaining build" step 6.
 - **In V4:** three Norwegian plates (BEV, PHEV, HEV) for the live check.
 - **In V5:** SUV by mass only, or another rule (CAR_PLAN "Needs Daniel").
 - **In V8:** approve the redesign screenshots.
@@ -338,7 +336,7 @@ the ready-to-paste prompt for the next part.
 ```
 Tripcost, phase V4 of docs/EV_PLAN.md (plate lookup for electric and hybrid cars). Read CLAUDE.md,
 then EV_PLAN's "Session protocol" and "V4" section and only V4's "Read first" list. Use Plan Mode.
-First check whether ~/.config/cf-workers-token exists for the proxy deploy; ask me for three
+Deploy the proxy with ~/.config/tripcost/cloudflare.token (CAR_PLAN step 6); ask me for three
 plates (BEV, PHEV, HEV) when you reach the live check. Finish with node --test green, a browser
 check, EV_PLAN updated and the ready-to-paste V5 prompt.
 ```

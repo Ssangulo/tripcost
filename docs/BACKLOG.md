@@ -95,5 +95,4 @@ the job with B-01 (exchange rates). **Daily** prices: no open, official, license
 ## B-10 Electric cars, hybrids and the make/model selector (D-103 to D-118)
 Full plan, research, phases V0–V9 and a ready-to-paste prompt per phase: `docs/EV_PLAN.md`. Status 2026-12-14: V0–V2 done, V3 next.
 Absorbs CAR_PLAN W3 (catalogue, now from RDW open data, D-112) and W5 (archetype tables, now per
-powertrain). Waiting on Daniel: the proxy deploy before V4 (EV fields + the pending WLTP/hybrid
-update).
+powertrain). Proxy WLTP/hybrid update deployed 2026-12-14; the EV fields follow in V4.
