@@ -286,7 +286,7 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   - **Proxy:** `trim.js` passes Wh/km, range and weighted L/100 km from the plain fields, the WLTP
     block and its NEDC fields, plus `utelukkendeElektriskDrift`; deployed 2026-12-15 (Claude, token
     file). Spec checked: `ForbrukOgUtslipp`, `WLTP`, `MotorOgDrivverk` in `/v3/api-docs`.
-  - **Model** (`plate.js`, D-120 proposed): `supportOf` returns the powertrain (`ice`/`hev`/`phev`/
+  - **Model** (`plate.js`, D-120 confirmed): `supportOf` returns the powertrain (`ice`/`hev`/`phev`/
     `bev`) or `hybrid`/`fuel`; `canPrice` gates electric and plug-in to the preview (D-121,
     Daniel's choice); readers with basis (`officialWhPerKm`, `electricRange`, `weightedL100`, A-46);
     `carFromPlate` builds every powertrain the way `carFromVersion` does; `pc` version 2 (v1 still
@@ -309,7 +309,7 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
     thesis line ("at the pump") and the "Fuel" row label are V6. `priceOptsFor` already maps
     `bev`/`phev` to the `ev`/`phev` toll and ferry classes (V7 checks it on real routes).
   - **Left open:** a 2018–2020 car with method `ANNEN` (WLTP or NEDC? A-46); the UF freeze
-    (IP/26/2604) still a proposal on 2026-12-15, recheck in V9; D-120 to confirm.
+    (IP/26/2604) still a proposal on 2026-12-15, recheck in V9. D-120 confirmed by Daniel the same day.
 
 ### V5 Archetype wear and tyres
 - **Read first:** CAR_PLAN "Component-table item", "Wear from a table", "Result of W4";
@@ -362,7 +362,6 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 ## Needs Daniel
 - **Any time before V6:** confirm or change D-119 (how the catalogue groups cars into versions:
   minimums 3/20/50 cars, from 1995, range split at 10 km for electric cars).
-- **Any time before V6:** confirm or change D-120 (plate powertrain rule, figure order, `pc` v2).
 - **In V5:** SUV by mass only, or another rule (CAR_PLAN "Needs Daniel").
 - **In V8:** approve the redesign screenshots.
 

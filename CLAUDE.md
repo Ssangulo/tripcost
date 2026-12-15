@@ -124,6 +124,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Battery ageing:** ownership side only, never the trip cost. [D-108]
 - **Design:** a full design pass over the whole page before the EV release (EV_PLAN V8). [D-111]
 - **Plate links:** one `pc` key holds the looked-up car (never the plate); the reference model (VW Passat, BKC, estate) keeps its wear table; tyres stay the reference figures. [D-102]
+- **Plate powertrains:** fuel codes + `hybridKategori` decide BEV/PHEV/HEV (other hybrids unsupported); figures read WLTP block → plain fields (NEDC unless the method says WLTP) → NEDC fields; a plug-in's register figures are weighted and backed out; built like a picked car; `pc` version 2, version 1 still opens. [D-120]
 
 ## Principles
 - An accurate result matters more than a simple one. No assumption stays hidden, and every default value has a documented source.

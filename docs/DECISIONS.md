@@ -1381,7 +1381,8 @@ Format of an entry:
 
 ### D-120 Electric and hybrid cars by plate: powertrain rule, figures and `pc` version 2 (EV_PLAN V4)
 - Date: 2026-12-15
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-15: "I confirm d120" (after the plain explanation of its five parts).
 - Decision: (1) The powertrain comes from the fuel codes and `hybridKategori`: electric only (code 5)
   = BEV; petrol/diesel + `IKKE_LADBAR` = HEV; + `LADBAR` = PHEV; a hybrid with any other category
   stays unsupported (A-35). (2) Figures with their basis: the WLTP block first, then the plain
