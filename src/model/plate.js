@@ -3,6 +3,7 @@
 // Pure: no DOM, no fetch. The plate itself never reaches this module.
 
 import { electricKwh100, batteryKwh, emptyBatteryL100, depletingKwh100, dnFor } from './gap.js';
+import { archetypeFields } from './archetype.js';
 
 /** Vegvesen fuel codes seen so far (Tesla answers 5); other codes are not supported yet. */
 export const FUEL_CODE = { 1: 'petrol', 2: 'diesel', 5: 'electric' };
@@ -130,10 +131,12 @@ const BASIS = (b) => String(b ?? '').toUpperCase();
 /**
  * The car for a supported reply (built the way car.js carFromVersion builds a catalogue version).
  * `ref` is the reference car (tyres, ownership, the wear placeholder or, for the reference model,
- * its whole table), `gap` is data/catalogue/gap.json. Flags: wearPending (wear is the placeholder,
- * tagged), consumptionPending (no official fuel figure), electricPending (no official kWh or range).
+ * its whole table), `gap` is data/catalogue/gap.json, `arch` the archetype tables
+ * (data/archetypes/*.json, EV_PLAN V5): wear and tyres for the car's powertrain and kerb mass.
+ * Flags: wearPending (wear is the placeholder, tagged), consumptionPending (no official fuel
+ * figure), electricPending (no official kWh or range).
  */
-export function carFromPlate(trim, ref, gap) {
+export function carFromPlate(trim, ref, gap, arch = null) {
   const support = supportOf(trim);
   const pt = ['ice', 'hev', 'phev', 'bev'].includes(support) ? support : 'ice';
   const fuel = pt === 'bev' ? null : (fuelOf(trim) ?? 'petrol');
@@ -197,14 +200,9 @@ export function carFromPlate(trim, ref, gap) {
   }
   const electricPending = electric != null && (electric.kwh100 == null || electric.batteryKwh == null);
 
-  const placeholder = (n) => ({
-    ...n,
-    source: { ...n.source, kind: 'placeholder', text: '[A-35] The reference car\'s wear placeholder, not this car\'s figure: wear tables for other cars come with V5. Fix: docs/ASSUMPTIONS.md.' },
-  });
-  const wear = match ? ref.wear : {
-    interim: { partsPerKm: placeholder(ref.wear.interim.partsPerKm), labourHoursPer1000Km: placeholder(ref.wear.interim.labourHoursPer1000Km) },
-    items: [],
-  };
+  // The reference model keeps the reference car's table and tyres (D-102, D-123); others their archetype.
+  const worn = match ? { wear: ref.wear, tyres: ref.tyres, wearPending: false, archetype: null }
+    : archetypeFields({ powertrain: pt, fuel, kg: trim.kerbMassKg }, arch, ref);
   return {
     id: 'plate',
     label: carLabel(trim),
@@ -219,11 +217,12 @@ export function carFromPlate(trim, ref, gap) {
     consumption: pt === 'bev' ? null : consumption,
     electric,
     context: {},
-    tyres: ref.tyres,
-    wear,
+    tyres: worn.tyres,
+    wear: worn.wear,
     ownership: ref.ownership,
     referenceModel: match,
-    wearPending: !match,
+    wearPending: worn.wearPending,
+    archetype: worn.archetype,
     consumptionPending,
     electricPending,
     pc: encodePc(trim),
@@ -234,9 +233,11 @@ export function carFromPlate(trim, ref, gap) {
  * URL key `pc` (D-102, D-120): every field the figures need, so a shared link rebuilds the car with
  * no lookup. Never the plate.
  * Version 1 (petrol/diesel, still read): 1~make~model~year~fuel~officialL100~lengthMm~cc~kW~engineCode~bodyCode.
- * Version 2 (every powertrain, written since EV_PLAN V4):
+ * Version 2 (every powertrain, EV_PLAN V4; still read):
  *   2~make~model~year~powertrain~fuel~officialL100~lengthMm~cc~kW~engineCode~bodyCode~
  *   whPerKm~whBasis~rangeKm~rangeBasis~weightedL100~weightedBasis~stage   (basis: w = WLTP, n = NEDC)
+ * Version 3 (written since EV_PLAN V5): version 2's fields + ~kerbMassKg (the archetype band, D-124).
+ * Versions 1 and 2 carry no mass: their car gets its group's fallback band (A-47).
  */
 const clean = (s) => String(s ?? '').replace(/~/g, '-').trim();
 const B = { wltp: 'w', nedc: 'n' };
@@ -253,14 +254,14 @@ export function encodePc(trim) {
   const wh = pt === 'bev' || pt === 'phev' ? officialWhPerKm(trim) : null;
   const range = wh ? electricRange(trim, wh.basis) : null;
   const w = pt === 'phev' ? weightedL100(trim) : null;
-  return ['2', clean(trim.make), clean(trim.model), trim.firstRegisteredYear ?? '', pt, fuel,
+  return ['3', clean(trim.make), clean(trim.model), trim.firstRegisteredYear ?? '', pt, fuel,
     fuel && pt !== 'phev' ? (officialL100(trim, fuel) ?? '') : '', trim.lengthMm ?? '', trim.engine?.cc ?? '', kW ?? '',
     clean(trim.engine?.code), clean(trim.body?.code),
     wh?.value ?? '', B[wh?.basis] ?? '', range?.value ?? '', B[range?.basis] ?? '', w?.value ?? '', B[w?.basis] ?? '',
-    pt === 'phev' ? clean(stageOf(trim)) : ''].join('~');
+    pt === 'phev' ? clean(stageOf(trim)) : '', trim.kerbMassKg ?? ''].join('~');
 }
 
-/** A `pc` value (version 1 or 2) back into a reply-shaped object for carFromPlate(); null if it is not one. */
+/** A `pc` value (version 1, 2 or 3) back into a reply-shaped object for carFromPlate(); null if it is not one. */
 export function decodePc(s) {
   const p = String(s ?? '').split('~');
   const n = (x) => (x === '' || !Number.isFinite(+x) || +x < 0 ? null : +x);
@@ -277,7 +278,9 @@ export function decodePc(s) {
       hybrid: { electric: false, category: null },
     };
   }
-  if (p.length !== 19 || p[0] !== '2' || !p[1] || !PT.includes(p[4])) return null;
+  const v2 = p.length === 19 && p[0] === '2';
+  const v3 = p.length === 20 && p[0] === '3';
+  if (!(v2 || v3) || !p[1] || !PT.includes(p[4])) return null;
   const pt = p[4];
   const fuel = p[5];
   if (pt === 'bev' ? fuel !== '' : !CODE_OF[fuel]) return null;
@@ -313,5 +316,6 @@ export function decodePc(s) {
     consumption,
     hybrid: { electric: null, category: CATEGORY[pt] ?? null },
     euroClass: p[18] ? { name: p[18] } : null,
+    kerbMassKg: v3 ? n(p[19]) : null,
   };
 }

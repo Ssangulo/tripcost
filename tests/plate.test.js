@@ -126,17 +126,18 @@ const same = (a, b) => {
   for (const k of ['consumption', 'electric', 'lengthM']) assert.deepEqual(a[k], b[k], k);
 };
 
-test('pc key v2: round trip gives the same car without a lookup, for every powertrain, and never holds a plate', () => {
+test('pc key v3: round trip gives the same car without a lookup, for every powertrain, and never holds a plate', () => {
   const pc = encodePc(passat);
-  assert.equal(pc, '2~VOLKSWAGEN~PASSAT~2006~ice~diesel~5.8~4770~1896~77~BKC~AC~~~~~~~');
+  assert.equal(pc, '3~VOLKSWAGEN~PASSAT~2006~ice~diesel~5.8~4770~1896~77~BKC~AC~~~~~~~~1477');
   for (const t of [passat, made(), bevNedc, bevWltp, hev, phev]) {
     const orig = carFromPlate(t, ref, gap);
     same(carFromPlate(decodePc(orig.pc), ref, gap), orig);
   }
   assert.equal(carFromPlate(decodePc(encodePc(made())), ref, gap).consumption.value, 7.5);
-  assert.match(encodePc(phev), /^2~TOYOTA~TOYOTA RAV4~2023~phev~petrol~~4600~2487~136~A25A~AC~166~w~75~w~1~w~Euro 6L$/);
+  assert.match(encodePc(phev), /^3~TOYOTA~TOYOTA RAV4~2023~phev~petrol~~4600~2487~136~A25A~AC~166~w~75~w~1~w~Euro 6L~1928$/);
   for (const bad of ['', '2~A~B~2006~diesel~5~1~1~1~X~Y', '1~A~B~2006~electric~5~1~1~1~X~Y', '1~~B~2006~diesel~5~1~1~1~X~Y', '1~A',
-    '2~A~B~2020~bev~diesel~~~~~~~150~w~400~w~~~', '2~A~B~2020~ufo~~~~~~~~~~~~~~', '2~A~B~2020~phev~~~~~~~~~~~~~~']) {
+    '2~A~B~2020~bev~diesel~~~~~~~150~w~400~w~~~', '2~A~B~2020~ufo~~~~~~~~~~~~~~', '2~A~B~2020~phev~~~~~~~~~~~~~~',
+    '3~A~B~2020~bev~~~~~~~~150~w~400~w~~~', '2~A~B~2020~bev~~~~~~~~150~w~400~w~~~~1500']) {
     assert.equal(decodePc(bad), null, bad);
   }
 });
@@ -145,9 +146,22 @@ test('pc key v1 (links written before V4) still opens the same petrol/diesel car
   const v1 = '1~VOLKSWAGEN~PASSAT~2006~diesel~5.8~4770~1896~77~BKC~AC';
   const back = carFromPlate(decodePc(v1), ref, gap);
   const orig = carFromPlate(passat, ref, gap);
-  for (const k of ['label', 'year', 'fuel', 'powertrain', 'referenceModel', 'wearPending', 'pc']) assert.deepEqual(back[k], orig[k], k);
+  for (const k of ['label', 'year', 'fuel', 'powertrain', 'referenceModel', 'wearPending']) assert.deepEqual(back[k], orig[k], k);
   assert.deepEqual(back.consumption, orig.consumption);
+  assert.equal(back.pc, `${orig.pc.replace(/~1477$/, '~')}`); // v1 has no kerb mass: rewritten as v3 without it
   assert.equal(supportOf(decodePc('1~A~B~2010~petrol~6~4000~1400~70~X~AB')), 'ice');
+});
+
+test('pc key v2 (links written in V4) still opens the same car; no kerb mass in it', () => {
+  for (const t of [bevWltp, hev, phev]) {
+    const v3 = encodePc(t);
+    const v2 = `2${v3.slice(1, v3.lastIndexOf('~'))}`;
+    const back = decodePc(v2);
+    assert.equal(back.kerbMassKg, null);
+    const a = carFromPlate(back, ref, gap);
+    const b = carFromPlate(t, ref, gap);
+    for (const k of ['label', 'year', 'fuel', 'powertrain', 'consumption', 'electric']) assert.deepEqual(a[k], b[k], k);
+  }
 });
 
 test('electric car, WLTP (real reply): kWh/100 km by season, battery = range × official', () => {

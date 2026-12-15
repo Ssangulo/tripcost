@@ -2,6 +2,7 @@
 // Index format (data/catalogue/index.json, built in W3):
 //   { source: {ref, retrieved, …}, columns: ['id','make','model','fuels','yearFrom','yearTo','makeFile'], rows: [[…], …] }
 import { electricKwh100, batteryKwh, emptyBatteryL100, depletingKwh100, dnFor } from './gap.js';
+import { archetypeFields } from './archetype.js';
 
 /** Lower case, no accents, single spaces: "Škoda  Octavia" → "skoda octavia". */
 export const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -104,9 +105,11 @@ const basisName = (b) => String(b ?? '').toUpperCase();
  * electricKwh100, battery = range × official kWh/100 km (a PHEV's battery-only kWh/100 km backed
  * out of its weighted figure, depletingKwh100); PHEV empty battery from emptyBatteryL100 (UF
  * edition by first-registration date) + gap. A missing figure stays missing (D-115):
- * consumptionPending / electricPending, never invented.
+ * consumptionPending / electricPending, never invented. Wear and tyres (EV_PLAN V5): the archetype
+ * table for its powertrain and kerb mass when `arch` (data/archetypes/*.json) is given and the
+ * table is complete; otherwise the reference car's placeholder, tagged (wearPending).
  */
-export function carFromVersion(v, meta, ref, gap) {
+export function carFromVersion(v, meta, ref, gap, arch = null) {
   const g = gap.realWorldGap;
   const pct = Math.round(g.value * 100);
   const nCars = `median of ${v.n} registered cars`;
@@ -149,17 +152,16 @@ export function carFromVersion(v, meta, ref, gap) {
   }
   const electricPending = electric != null && (electric.kwh100 == null || electric.batteryKwh == null);
 
-  const placeholder = (n) => ({
-    ...n,
-    source: { ...n.source, kind: 'placeholder', text: '[A-35] The reference car\'s wear placeholder, not this car\'s figure: wear tables for other cars come with V5. Fix: docs/ASSUMPTIONS.md.' },
-  });
+  const powertrain = v.pt === 'ice' ? 'ice' : v.pt;
+  const fuel = v.pt === 'bev' ? null : v.fuel;
+  const worn = archetypeFields({ powertrain, fuel, kg: v.kg }, arch, ref);
   return {
     id: 'version',
     label: `${meta.make} ${meta.model}`,
     year: meta.year,
     country: 'no',
-    powertrain: v.pt === 'ice' ? 'ice' : v.pt,
-    fuel: v.pt === 'bev' ? null : v.fuel,
+    powertrain,
+    fuel,
     consumption: v.pt === 'bev' ? null : consumption,
     electric,
     lengthM: v.cm ? {
@@ -167,11 +169,12 @@ export function carFromVersion(v, meta, ref, gap) {
       source: { kind: 'official', text: `Length, ${nCars} (RDW).`, ref: RDW },
     } : null,
     context: {},
-    tyres: ref.tyres,
-    wear: { interim: { partsPerKm: placeholder(ref.wear.interim.partsPerKm), labourHoursPer1000Km: placeholder(ref.wear.interim.labourHoursPer1000Km) }, items: [] },
+    tyres: worn.tyres,
+    wear: worn.wear,
     ownership: ref.ownership,
     referenceModel: false,
-    wearPending: true,
+    wearPending: worn.wearPending,
+    archetype: worn.archetype,
     consumptionPending,
     electricPending,
     v: meta.id ?? null,

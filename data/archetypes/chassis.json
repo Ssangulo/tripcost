@@ -1,0 +1,4 @@
+{
+  "_comment": "Chassis items shared by every powertrain in a kerb-mass band (EV_PLAN V5, D-122, D-124), priced on the band's representative car (classes.json), and the band's tyres (D-123). Item shape: docs/CAR_PLAN.md 'Component-table item'. Being researched.",
+  "bands": {}
+}

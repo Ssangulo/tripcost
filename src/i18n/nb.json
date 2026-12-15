@@ -230,5 +230,7 @@
   "plate.credit": "Kjøretøydata: Statens vegvesen",
   "plate.noConsumption": "Bilen har ikke noe offisielt forbrukstall; legg inn ditt under «Bruk egne tall».",
   "wear.platePending": "Slitasjetall for denne bilen er ikke på plass ennå: dette er referansebilens plassholdere, ikke denne bilens tall.",
-  "tag.pending": "anslag kommer"
+  "tag.pending": "anslag kommer",
+  "wear.typical": "Typiske tall for en bil med denne drivlinjen og vekten, ikke denne bilens egen servicehistorikk.",
+  "tag.typical": "typisk"
 }

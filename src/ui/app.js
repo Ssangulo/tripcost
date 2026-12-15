@@ -14,6 +14,8 @@ import { lookupPlate } from './plate.js';
 const CAR_URL = 'data/cars/passat_b6_bkc.json'; // the reference car: never named in the UI (D-068)
 const CATALOGUE_URL = 'data/catalogue/index.json'; // built in CAR_PLAN W3
 const GAP_URL = 'data/catalogue/gap.json'; // a looked-up car's real-world gap (D-101)
+// Archetype wear and tyre tables for cars without their own table (EV_PLAN V5, D-122 to D-124).
+const ARCH_URLS = ['classes', 'chassis', 'powertrain'].map((f) => `data/archetypes/${f}.json`);
 const BOX_GROUPS = ['fuel', 'tyres', 'wear', 'ownership']; // inside "Use my own numbers" (D-066)
 const MAIN_KEYS = ['fuelPrice']; // always visible under the car, though their group is in the box (D-095)
 const LANGS = ['en', 'nb', 'es'];
@@ -38,7 +40,7 @@ const state = {
   boxOpen: false,
 };
 // refCar: the reference car. car: the car the figures are for (refCar or state.plate).
-let refCar, car, country, nodes, gap;
+let refCar, car, country, nodes, gap, arch;
 const ctl = {}; // key -> control API
 
 // Route planner (R3). `route` owns From/To, the plan and the map; the app owns the values.
@@ -79,7 +81,7 @@ function readUrl() {
   // Electric cars and plug-in hybrids only in the preview (?picker=1) until V6 (EV_PLAN V4).
   state.picker = q.get('picker') === '1';
   const pc = decodePc(q.get('pc'));
-  state.plate = pc && canPrice(supportOf(pc), state.picker) ? carFromPlate(pc, refCar, gap) : null;
+  state.plate = pc && canPrice(supportOf(pc), state.picker) ? carFromPlate(pc, refCar, gap, arch) : null;
   car = state.plate ?? refCar;
   nodes = defaultNodes(car, country);
   state.values = valuesFromQuery(q, PARAMS, nodes, car);
@@ -121,7 +123,10 @@ function writeUrl() {
 }
 
 async function init() {
-  [refCar, country, gap] = await Promise.all([CAR_URL, `data/countries/${'no'}.json`, GAP_URL].map((u) => fetch(u).then((r) => r.json())));
+  let classes, chassis, powertrain;
+  [refCar, country, gap, classes, chassis, powertrain] = await Promise.all([CAR_URL, `data/countries/${'no'}.json`, GAP_URL, ...ARCH_URLS]
+    .map((u) => fetch(u).then((r) => r.json())));
+  arch = { classes, chassis, powertrain };
   car = refCar;
   state.lang = pickLang();
   state.currency = pickCurrency();
@@ -362,6 +367,7 @@ function groupSection(g) {
     adv.append(makeControl('wearLabourHoursPer1000Km').el);
     body.append(adv);
     if (car.wearPending) body.append(h('p', 'note', t('wear.platePending')));
+    else if (car.archetype) body.append(h('p', 'note', t('wear.typical')));
     else if (wearNodes(car).status !== 'complete') body.append(h('p', 'note', t('wear.placeholder')));
   } else {
     const multi = ['extras', 'ownership', 'tyres'].includes(g.id);
@@ -584,7 +590,7 @@ async function doLookup() {
   // say so, and the figures go back to the reference car.
   const ok = canPrice(support, state.picker);
   state.plateNote = ok ? null : support;
-  setPlate(ok ? carFromPlate(res.trim, refCar, gap) : null);
+  setPlate(ok ? carFromPlate(res.trim, refCar, gap, arch) : null);
   $('#plate-in')?.focus({ preventScroll: true });
 }
 
@@ -854,12 +860,15 @@ function renderReceipt(r) {
   const placeholder = wearNodes(car).status !== 'complete';
   // A looked-up car's stand-in figures (D-099): "estimate pending", never shown as its own.
   const pending = { wear: !!car.wearPending, fuel: !!car.consumptionPending };
+  // An archetype's figures (D-071): typical for a car of this powertrain and weight, not this car's own.
+  const typical = { wear: !!car.archetype && !car.wearPending, tyres: !!car.archetype?.tyresFromBand };
   for (const c of COMPONENTS) {
     const li = h('li', r.trip[c] > 0 ? null : 'zero');
     const sw = h('span', 'swatch');
     sw.style.setProperty('--c', `var(--p-${c})`);
     const name = h('span', 'name', t(`comp.${c}`));
     if (pending[c]) name.append(h('span', 'tag', t('tag.pending')));
+    else if (typical[c]) name.append(h('span', 'tag', t('tag.typical')));
     else if (c === 'wear' && placeholder) name.append(h('span', 'tag', t('kind.placeholder')));
     const pk = h('span', 'pk', c === 'extras' ? '' : `${moneyPerKm(r.perKm[c])}/km`);
     li.append(sw, name, h('span', 'lead'), pk, h('span', 'amt', money(r.trip[c])));

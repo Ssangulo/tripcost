@@ -1,0 +1,41 @@
+{
+  "_comment": "Archetype classes (EV_PLAN V5, D-122, D-124): four kerb-mass bands shared by every powertrain (SUVs by mass only), the representative cars the tables are priced on, each group's fallback band when the mass is unknown, and the regeneration factor on brake intervals. Masses are RDW massa_ledig_voertuig (catalogue `kg`) or Statens vegvesen egenvekt (plate `kerbMassKg`), compared directly [A-47]. Read by src/model/archetype.js.",
+  "bands": [
+    { "id": "S", "minKg": null, "maxKg": 1150, "chassisCar": "VW Polo VI (AW, 2017–)" },
+    { "id": "M", "minKg": 1150, "maxKg": 1450, "chassisCar": "VW Golf VII (5G, 2013–2020)" },
+    { "id": "L", "minKg": 1450, "maxKg": 1800, "chassisCar": "VW Tiguan II (AD1, 2016–)" },
+    { "id": "XL", "minKg": 1800, "maxKg": null, "chassisCar": "Volvo XC60 II (2017–)" }
+  ],
+  "cutoffs": {
+    "value": [1150, 1450, 1800],
+    "unit": "kg",
+    "source": {
+      "kind": "assumption",
+      "text": "[A-47] Round cut-offs near the fleet's kerb-mass quantiles in the RDW catalogue (registration-weighted, cars from 2010: terciles 1,105 and 1,404 kg, 90th percentile 1,860 kg), chosen so each powertrain has a band holding most of its cars. Fix: docs/ASSUMPTIONS.md.",
+      "ref": "rdw-open-data",
+      "date": "2026-12-15"
+    }
+  },
+  "shares": {
+    "_comment": "Share of each group's registered cars per band (RDW catalogue, registration-weighted, all years; computed 2026-12-15).",
+    "petrol": { "S": 0.55, "M": 0.36, "L": 0.09, "XL": 0.01 },
+    "diesel": { "S": 0.18, "M": 0.37, "L": 0.32, "XL": 0.12 },
+    "hev": { "S": 0.21, "M": 0.57, "L": 0.19, "XL": 0.03 },
+    "phev": { "S": 0.0, "M": 0.0, "L": 0.46, "XL": 0.54 },
+    "bev": { "S": 0.02, "M": 0.11, "L": 0.34, "XL": 0.53 }
+  },
+  "fallbackBand": {
+    "_comment": "[A-47] A car with no usable kerb mass (a pc link written before V5, a register row without mass) gets the band that holds its group's median car (medians: petrol 1,115, diesel 1,403, HEV 1,311, PHEV 1,817, BEV 1,831 kg).",
+    "petrol": "S",
+    "diesel": "M",
+    "hev": "M",
+    "phev": "XL",
+    "bev": "XL"
+  },
+  "brakeItems": ["front-pads", "front-discs", "rear-pads", "rear-discs", "rear-shoes"],
+  "regen": {
+    "hev": { "value": null, "source": { "kind": "missing", "text": "[A-50] Regeneration factor being researched (EV_PLAN V5)." } },
+    "phev": { "value": null, "source": { "kind": "missing", "text": "[A-50] Regeneration factor being researched (EV_PLAN V5)." } },
+    "bev": { "value": null, "source": { "kind": "missing", "text": "[A-50] Regeneration factor being researched (EV_PLAN V5)." } }
+  }
+}

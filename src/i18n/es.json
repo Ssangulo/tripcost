@@ -230,5 +230,7 @@
   "plate.credit": "Datos del vehículo: Statens vegvesen",
   "plate.noConsumption": "Este coche no tiene un consumo oficial; pon el tuyo en «Usar mis propios datos».",
   "wear.platePending": "Los datos de desgaste de este coche aún no están: son los valores provisionales del coche de referencia, no los de este coche.",
-  "tag.pending": "estimación pendiente"
+  "tag.pending": "estimación pendiente",
+  "wear.typical": "Cifras típicas de un coche con este tipo de motor y este peso, no el historial de mantenimiento de este coche.",
+  "tag.typical": "típico"
 }

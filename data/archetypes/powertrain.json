@@ -1,0 +1,4 @@
+{
+  "_comment": "Engine and powertrain items per group (petrol, diesel, hev, phev, bev) and kerb-mass band (EV_PLAN V5, D-124); a band may point to another with sameAs. Item shape: docs/CAR_PLAN.md 'Component-table item'. Being researched.",
+  "groups": {}
+}
