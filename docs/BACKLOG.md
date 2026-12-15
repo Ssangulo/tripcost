@@ -92,7 +92,7 @@ into `fuelPrice`, run `node scripts/sources.mjs` and `node --test`, commit only 
 the job with B-01 (exchange rates). **Daily** prices: no open, official, licensed source found yet
 (station-level apps are closed); needs research before deciding. Keep the source-kind rules (D-079).
 
-## B-10 Electric cars, hybrids and the make/model selector (D-103 to D-119)
-Full plan, research, phases V0–V9 and a ready-to-paste prompt per phase: `docs/EV_PLAN.md`. Status 2026-12-14: V0–V3 done (catalogue from RDW built), V4 next.
+## B-10 Electric cars, hybrids and the make/model selector (D-103 to D-121)
+Full plan, research, phases V0–V9 and a ready-to-paste prompt per phase: `docs/EV_PLAN.md`. Status 2026-12-15: V0–V4 done (catalogue from RDW built; plate lookup for every powertrain), V5 next.
 Absorbs CAR_PLAN W3 (catalogue, now from RDW open data, D-112) and W5 (archetype tables, now per
-powertrain). Proxy WLTP/hybrid update deployed 2026-12-14; the EV fields follow in V4.
+powertrain). Proxy WLTP/hybrid update deployed 2026-12-14; the EV fields 2026-12-15 (V4).

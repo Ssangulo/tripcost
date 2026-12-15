@@ -3,9 +3,10 @@
 Planned 2026-12-14. Decisions: D-103 to D-115 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-10.
 Absorbs CAR_PLAN W3 (catalogue) and W5 (archetype tables); CAR_PLAN W6 (repairs) and W7 stay there.
 
-Status (2026-12-14): V0 (research, plan, decisions), V1 (powertrain model), V2 (energy data) and V3
-(catalogue from RDW, one session: V3a + V3b) done.
-Next: V4 (plate lookup for electric and hybrid cars). Proxy WLTP/hybrid update deployed 2026-12-14; V4 adds the EV fields.
+Status (2026-12-15): V0 (research, plan, decisions), V1 (powertrain model), V2 (energy data), V3
+(catalogue from RDW, one session: V3a + V3b) and V4 (plate lookup for every powertrain; proxy with
+the EV fields deployed 2026-12-15) done.
+Next: V5 (archetype wear and tyre tables).
 
 ## Goal
 Any car gets the same honest trip cost as the reference car today, whatever its powertrain:
@@ -127,8 +128,8 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 | V1 | Powertrain model: `energy.js`, `compute()`, PARAMS per powertrain, season, URL keys, tests (no UI change) | V0 | done 2026-12-14 |
 | V2 | Energy data, Norway: home and fast-charging prices, EV summer/winter factors, charging losses, PHEV UF and research share, HEV check; sources + assumptions | V1 | done 2026-12-14 |
 | V3 | Catalogue from RDW: build script, `data/catalogue/`, `car.js`, coverage report, fixture tests (V3a download/join, V3b names/versions, both in one session) | V0 (parallel to V1/V2 possible) | done 2026-12-14 |
-| V4 | Plate lookup for BEV/PHEV/HEV: proxy fields + deploy (Daniel), `plate.js`, pc v2, real lookups | V1, V2; Daniel's deploy | next |
-| V5 | Archetype wear and tyre tables: petrol, diesel, HEV, PHEV, BEV × size classes (from V3 mass quantiles); replaces the placeholder for looked-up and picked cars | V3 | |
+| V4 | Plate lookup for BEV/PHEV/HEV: proxy fields + deploy (Daniel), `plate.js`, pc v2, real lookups | V1, V2; Daniel's deploy | done 2026-12-15 |
+| V5 | Archetype wear and tyre tables: petrol, diesel, HEV, PHEV, BEV × size classes (from V3 mass quantiles); replaces the placeholder for looked-up and picked cars | V3 | next |
 | V6 | UI: cascading selector (public, D-076 condition met), powertrain-aware Car group and "Use my own numbers", season switch, plug-in choice, destination charging, receipt and thesis line, share card | V1–V5 | |
 | V7 | Route integration: powertrain → tolls and ferries, season from departure date, charging split per leg, long-trip checks | V6 | |
 | V8 | Full design pass over the whole page (frontend-design), keeping D-024 | V7 | |
@@ -281,10 +282,41 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   the proxy with the token in `~/.config/tripcost/cloudflare.token` (CAR_PLAN "Remaining build" 6).
 - **Done when:** recorded, anonymised fixtures for the three, `hybridKategori` codes confirmed (A-35
   closed), live lookups checked in the browser.
+- **Result (2026-12-15, done):**
+  - **Proxy:** `trim.js` passes Wh/km, range and weighted L/100 km from the plain fields, the WLTP
+    block and its NEDC fields, plus `utelukkendeElektriskDrift`; deployed 2026-12-15 (Claude, token
+    file). Spec checked: `ForbrukOgUtslipp`, `WLTP`, `MotorOgDrivverk` in `/v3/api-docs`.
+  - **Model** (`plate.js`, D-120 proposed): `supportOf` returns the powertrain (`ice`/`hev`/`phev`/
+    `bev`) or `hybrid`/`fuel`; `canPrice` gates electric and plug-in to the preview (D-121,
+    Daniel's choice); readers with basis (`officialWhPerKm`, `electricRange`, `weightedL100`, A-46);
+    `carFromPlate` builds every powertrain the way `carFromVersion` does; `pc` version 2 (v1 still
+    opens); the label drops a make repeated in the model ("Toyota C-HR").
+  - **Live lookups (Daniel's plates; four real fixtures, no plate):** Mercedes-Benz B 250 e 2016
+    (BEV, method `ANNEN`, 166 Wh/km, 200 km NEDC → 20.0/25.8 kWh/100 km, 33.2 kWh); Toyota C-HR
+    2026 (BEV, WLTP 157 Wh/km, 501 km → 16.5/21.2, 78.7 kWh); Toyota RAV4 plug-in 2023 (`LADBAR`,
+    weighted 1 L/100 km and 166 Wh/km, 75 km → 7.8 L empty with the gap, 20.5/26.3 kWh/100 km,
+    14.6 kWh); Toyota Yaris hybrid 2022 (`IKKE_LADBAR`, 4.0 → 4.6 L). Electric cars read `INGEN`.
+    `hybridElektriskKjoretoy` is null on all four (the fuel codes decide).
+  - **A-44 for Vegvesen:** weighted, as RDW: 166 Wh/km × 75 km = 12.5 kWh would not fill the
+    RAV4's 18.1 kWh battery; backed out it is 14.6 kWh a charge. No maker page gives the
+    battery-only figure (Toyota UK lists capacity, range, weighted only). Vegvesen has no
+    charge-sustaining figure for the RAV4 and rounds its weighted L/100 km to a whole litre (A-43).
+  - **Browser check** (localhost against the deployed proxy): public page prices the HEV ("petrol
+    hybrid") and keeps the message for BEV/PHEV, and ignores a BEV `pc` link; `?picker=1` prices
+    all three, `pc` links reload with no lookup and never hold the plate; hand check of the C-HR
+    (500 km winter: 66.9 kWh home 82 kr + 39.1 kWh fast 244 kr = 326 kr) and the RAV4 (950 kr);
+    en/nb/es, light/dark, 375/1280 px, no console errors. Fuel inputs are hidden for a BEV; the
+    thesis line ("at the pump") and the "Fuel" row label are V6. `priceOptsFor` already maps
+    `bev`/`phev` to the `ev`/`phev` toll and ferry classes (V7 checks it on real routes).
+  - **Left open:** a 2018–2020 car with method `ANNEN` (WLTP or NEDC? A-46); the UF freeze
+    (IP/26/2604) still a proposal on 2026-12-15, recheck in V9; D-120 to confirm.
 
 ### V5 Archetype wear and tyres
 - **Read first:** CAR_PLAN "Component-table item", "Wear from a table", "Result of W4";
-  `data/cars/passat_b6_bkc.json` → `wear.items` (as the pattern); `src/model/wear.js`.
+  `data/cars/passat_b6_bkc.json` → `wear.items` (as the pattern); `src/model/wear.js`; the wear
+  placeholder in `carFromVersion` (`src/model/car.js`) and `carFromPlate` (`src/model/plate.js`):
+  both set `powertrain`, and a plate reply carries `kerbMassKg` and `lengthMm` for the size class
+  (add them to `pc` v2 only if the class needs them: bump the version, D-120).
 - **Classes:** size classes from V3 kerb-mass quantiles (and length): every version row has median
   `kg`, `cm`, `body` and `n` (`data/catalogue/makes/*.json`; read with a script, not whole); RDW's
   body "MPV" holds many SUVs. SUV by mass only unless Daniel says otherwise (CAR_PLAN "Needs Daniel").
@@ -330,7 +362,7 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 ## Needs Daniel
 - **Any time before V6:** confirm or change D-119 (how the catalogue groups cars into versions:
   minimums 3/20/50 cars, from 1995, range split at 10 km for electric cars).
-- **In V4:** three Norwegian plates (BEV, PHEV, HEV) for the live check.
+- **Any time before V6:** confirm or change D-120 (plate powertrain rule, figure order, `pc` v2).
 - **In V5:** SUV by mass only, or another rule (CAR_PLAN "Needs Daniel").
 - **In V8:** approve the redesign screenshots.
 
@@ -387,6 +419,8 @@ prompt.
 Tripcost, phase V5 of docs/EV_PLAN.md (archetype wear and tyre tables for every powertrain and
 size class). Read CLAUDE.md, then EV_PLAN's "Session protocol" and "V5" section and only V5's
 "Read first" list. Use Plan Mode, agents per table if useful; re-check every price before merging.
+Ask me the SUV rule (EV_PLAN "Needs Daniel"). Map both picked cars (carFromVersion) and looked-up
+cars (carFromPlate, kerb mass from the plate) to their archetype, keeping old pc links working.
 Finish with node --test green, EV_PLAN and CAR_PLAN updated and the ready-to-paste V6 prompt.
 ```
 
