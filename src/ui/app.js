@@ -1,5 +1,5 @@
 import { compute } from '../model/cost.js';
-import { PARAMS, PARAM, defaultNodes, wearNodes, serviceInputs } from '../model/defaults.js';
+import { PARAMS, PARAM, defaultNodes, wearNodes, serviceInputs, powertrainOf } from '../model/defaults.js';
 import { t, loadStrings, setLocale, money, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
 import { slider, toggle, stepper } from './controls.js';
@@ -8,7 +8,7 @@ import { createCombo } from './combo.js';
 import { searchIndex, findEntry, yearsOf } from '../model/car.js';
 import { createRoute } from './route.js';
 import { ROUTE_KEYS } from './routeview.js';
-import { supportOf, carFromPlate, decodePc } from '../model/plate.js';
+import { supportOf, canPrice, carFromPlate, decodePc } from '../model/plate.js';
 import { lookupPlate } from './plate.js';
 
 const CAR_URL = 'data/cars/passat_b6_bkc.json'; // the reference car: never named in the UI (D-068)
@@ -76,12 +76,13 @@ function pickCurrency() {
 function readUrl() {
   const q = new URLSearchParams(location.search);
   // A shared looked-up car (D-102): rebuilt from the link, no lookup and no plate.
+  // Electric cars and plug-in hybrids only in the preview (?picker=1) until V6 (EV_PLAN V4).
+  state.picker = q.get('picker') === '1';
   const pc = decodePc(q.get('pc'));
-  state.plate = pc && supportOf(pc) === 'ok' ? carFromPlate(pc, refCar, gap) : null;
+  state.plate = pc && canPrice(supportOf(pc), state.picker) ? carFromPlate(pc, refCar, gap) : null;
   car = state.plate ?? refCar;
   nodes = defaultNodes(car, country);
   state.values = valuesFromQuery(q, PARAMS, nodes, car);
-  state.picker = q.get('picker') === '1';
   // A link that carries own numbers opens the box, so the reader sees what was changed (D-081).
   state.boxOpen = changedKeys(boxParams(), nodes, state.values).length > 0;
   for (const k of (q.get('own') || '').split(',')) if (ROUTE_KEYS.includes(k)) state.own.add(k);
@@ -108,6 +109,7 @@ function stateQuery() {
  */
 const modelValues = () => ({
   ...state.values,
+  powertrain: powertrainOf(car), // the energy path (EV_PLAN V1); 'ice' for the reference car
   ...(state.car ? { servicePartsPerYear: 0, serviceHoursPerYear: 0 } : serviceInputs(car)),
 });
 const shareUrl = () => `${location.origin}${location.pathname}?${stateQuery()}`;
@@ -340,7 +342,8 @@ function groupSection(g) {
   sec.append(head, h('p', 'group-desc', t(`group.${g.id}.desc`)));
 
   const body = h('div', 'group-body');
-  const keys = PARAMS.filter((p) => p.group === g.id && !p.advanced && !MAIN_KEYS.includes(p.key)).map((p) => p.key);
+  const pt = powertrainOf(car);
+  const keys = PARAMS.filter((p) => p.group === g.id && !p.advanced && !MAIN_KEYS.includes(p.key) && p.powertrains.includes(pt)).map((p) => p.key);
 
   if (g.id === 'car') {
     renderCar(body);
@@ -395,7 +398,11 @@ function ownBox() {
   reset.id = 'own-reset';
   reset.addEventListener('click', resetBox);
   tools.append(h('p', 'ownbox-intro', t('own.intro')), reset);
-  box.append(sum, tools, ...BOX_GROUPS.map((id) => groupSection(GROUPS[id])));
+  // A group with no input for this powertrain (fuel for an electric car) is left out; the energy
+  // inputs come with V6.
+  const pt = powertrainOf(car);
+  const ids = BOX_GROUPS.filter((id) => PARAMS.some((p) => p.group === id && p.powertrains.includes(pt)));
+  box.append(sum, tools, ...ids.map((id) => groupSection(GROUPS[id])));
   return box;
 }
 
@@ -448,7 +455,9 @@ function renderCar(body) {
   const basis = h('div', 'car-basis');
   basis.id = 'car-basis';
   body.append(basis);
-  body.append(makeControl('fuelPrice', { field: true, label: t(`fuelPrice.${car.fuel}`) }).el);
+  if (PARAM.fuelPrice.powertrains.includes(powertrainOf(car))) {
+    body.append(makeControl('fuelPrice', { field: true, label: t(`fuelPrice.${car.fuel}`) }).el);
+  }
   body.append(makeControl('diy').el);
 }
 
@@ -472,10 +481,12 @@ function paintCar() {
   const line = h('p', 'car-line');
   if (state.plate) {
     const pc = state.plate;
-    const name = [pc.label, pc.year, t(`fuel.${pc.fuel}`)].filter(Boolean).join(', ');
+    const kind = pc.powertrain === 'bev' ? t('car.pt.bev')
+      : ['hev', 'phev'].includes(pc.powertrain) ? t(`car.pt.${pc.powertrain}.${pc.fuel}`) : t(`fuel.${pc.fuel}`);
+    const name = [pc.label, pc.year, kind].filter(Boolean).join(', ');
     line.append(t('car.yours.before'), h('strong', null, name));
     basis.append(line, h('p', 'plate-credit', t('plate.credit'))); // the source credit Vegvesen asked for (D-100)
-    if (pc.consumptionPending) basis.append(h('p', 'note', t('plate.noConsumption')));
+    if (pc.consumptionPending || pc.electricPending) basis.append(h('p', 'note', t('plate.noConsumption')));
   } else if (state.car) {
     line.append(t('car.yours.before'), h('strong', null, `${carName(state.car)}, ${state.car.year}`));
     basis.append(line, h('p', 'note', t('car.pending')));
@@ -569,9 +580,11 @@ async function doLookup() {
   if (ctrl !== plateAbort) return;
   if (res.error) { state.plateNote = res.error; paintPlateMsg(); return; }
   const support = supportOf(res.trim);
-  // Not a petrol/diesel car (D-070): say so, and the figures go back to the reference car.
-  state.plateNote = support === 'ok' ? null : support;
-  setPlate(support === 'ok' ? carFromPlate(res.trim, refCar, gap) : null);
+  // A car the page cannot price yet (D-070; electric and plug-in outside the preview, EV_PLAN V4):
+  // say so, and the figures go back to the reference car.
+  const ok = canPrice(support, state.picker);
+  state.plateNote = ok ? null : support;
+  setPlate(ok ? carFromPlate(res.trim, refCar, gap) : null);
   $('#plate-in')?.focus({ preventScroll: true });
 }
 

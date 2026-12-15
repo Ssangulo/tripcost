@@ -187,7 +187,7 @@ export function priceOptsFor({ car, dep, ret, tag, agreement }, outAlt) {
   return {
     departure,
     returnDeparture,
-    fuel: car.fuel,
+    fuel: car.powertrain === 'bev' ? 'ev' : car.powertrain === 'phev' ? 'phev' : car.fuel, // toll/ferry classes (V7 checks)
     tag: !!tag,
     ferryDiscount: discountChain({ tag, agreement }),
     lengthM: car.lengthM?.value ?? car.lengthM,
