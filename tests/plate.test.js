@@ -1,19 +1,25 @@
 // Plate lookup model (D-091, D-099, D-101, D-116): reply → car, support rule, match rule, `pc` URL key.
-// passat-bkc.json is a real proxy reply for the reference car (2026-12-11) with no plate and no VIN.
+// passat-bkc.json is a real proxy reply for the reference car (2026-12-11) with no plate and no VIN;
+// bev-nedc, bev-wltp, hev and phev.json are real proxy replies of 2026-12-15 (EV_PLAN V4), the same.
 // Every other reply below is MADE UP in the proxy's shape; it is not data.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { supportOf, officialL100, isReferenceModel, carLabel, carFromPlate, encodePc, decodePc } from '../src/model/plate.js';
+import { supportOf, canPrice, officialL100, officialWhPerKm, electricRange, weightedL100, isReferenceModel, carLabel, carFromPlate, encodePc, decodePc } from '../src/model/plate.js';
 import { defaultNodes, wearNodes } from '../src/model/defaults.js';
 import { compute } from '../src/model/cost.js';
 
 const root = new URL('../', import.meta.url);
+const round1 = (x) => Math.round(x * 10) / 10;
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
 const ref = read('data/cars/passat_b6_bkc.json');
 const country = read('data/countries/no.json');
 const gap = read('data/catalogue/gap.json');
 const passat = read('tests/fixtures/plate/passat-bkc.json');
+const bevNedc = read('tests/fixtures/plate/bev-nedc.json'); // Mercedes-Benz B 250 e, 2016
+const bevWltp = read('tests/fixtures/plate/bev-wltp.json'); // Toyota C-HR (electric), 2026
+const hev = read('tests/fixtures/plate/hev.json'); // Toyota Yaris hybrid, 2022
+const phev = read('tests/fixtures/plate/phev.json'); // Toyota RAV4 plug-in hybrid, 2023
 
 const f = (code, name) => ({ fuel: { code, name } });
 const made = (o = {}) => ({
@@ -30,15 +36,25 @@ const hybrid = (category) => made({
   hybrid: { electric: true, category },
 });
 
-test('support rule (D-070): petrol/diesel yes; EV, plug-in, unread hybrid and other fuels no', () => {
-  assert.equal(supportOf(passat), 'ok');
-  assert.equal(supportOf(made()), 'ok');
-  assert.equal(supportOf(tesla), 'ev');
-  assert.equal(supportOf(hybrid({ code: 'NOVC', name: 'Ikke ladbar hybrid' })), 'ok');
+test('support rule (D-070, D-103): the powertrain, or why a car cannot be priced', () => {
+  assert.equal(supportOf(passat), 'ice');
+  assert.equal(supportOf(made()), 'ice');
+  assert.equal(supportOf(tesla), 'bev');
+  assert.equal(supportOf(hybrid({ code: 'NOVC', name: 'Ikke ladbar hybrid' })), 'hev');
   assert.equal(supportOf(hybrid({ code: 'OVC', name: 'Ladbar hybrid' })), 'phev');
   assert.equal(supportOf(hybrid(null)), 'hybrid');
-  assert.equal(supportOf(made({ hybrid: undefined })), 'ok'); // an old proxy reply without the field
+  assert.equal(supportOf(hybrid({ code: 'INGEN', name: 'Ingen' })), 'hybrid');
+  assert.equal(supportOf(made({ hybrid: undefined })), 'ice'); // an old proxy reply without the field
   assert.equal(supportOf(made({ engine: { fuels: [f('9', 'Annet')] }, consumption: [] })), 'fuel');
+  // Real replies: the codes Vegvesen uses (A-35), seen 2026-12-15.
+  assert.deepEqual([bevNedc, bevWltp, hev, phev].map((t) => t.hybrid.category.code), ['INGEN', 'INGEN', 'IKKE_LADBAR', 'LADBAR']);
+  assert.deepEqual([bevNedc, bevWltp, hev, phev].map(supportOf), ['bev', 'bev', 'hev', 'phev']);
+});
+
+test('the page prices fuel cars and self-charging hybrids; electric and plug-in only in the preview', () => {
+  for (const s of ['ice', 'hev']) assert.ok(canPrice(s) && canPrice(s, true), s);
+  for (const s of ['bev', 'phev']) assert.ok(!canPrice(s) && canPrice(s, true), s);
+  for (const s of ['hybrid', 'fuel']) assert.ok(!canPrice(s, true), s);
 });
 
 test('official figure: mixed driving, else WLTP combined, else NEDC', () => {
@@ -52,6 +68,8 @@ test('label: make and model tidied, engine size in litres; no trim name invented
   assert.equal(carLabel(passat), 'Volkswagen Passat 1.9');
   assert.equal(carLabel(made({ make: 'MERCEDES-BENZ', model: 'E 220 CDI', engine: { cc: 2143 } })), 'Mercedes-Benz E 220 CDI 2.1');
   assert.equal(carLabel(made({ make: 'BMW', model: '320D TOURING', engine: {} })), 'BMW 320D Touring');
+  assert.equal(carLabel(phev), 'Toyota RAV4 2.5'); // the make repeated in the model is dropped
+  assert.equal(carLabel(bevNedc), 'Mercedes-Benz B 250 e');
 });
 
 test('the reference car by plate: official + 15 %, its own wear table, length from the register', () => {
@@ -103,20 +121,102 @@ test('unknown length: no length node, so the ferry class falls back to AP1', () 
   assert.equal(carFromPlate(made({ lengthMm: null }), ref, gap).lengthM, null);
 });
 
-test('pc key: round trip gives the same car without a lookup, and never holds a plate', () => {
+const same = (a, b) => {
+  for (const k of ['label', 'year', 'powertrain', 'fuel', 'referenceModel', 'wearPending', 'consumptionPending', 'electricPending', 'pc']) assert.deepEqual(a[k], b[k], k);
+  for (const k of ['consumption', 'electric', 'lengthM']) assert.deepEqual(a[k], b[k], k);
+};
+
+test('pc key v2: round trip gives the same car without a lookup, for every powertrain, and never holds a plate', () => {
   const pc = encodePc(passat);
-  assert.equal(pc, '1~VOLKSWAGEN~PASSAT~2006~diesel~5.8~4770~1896~77~BKC~AC');
-  const back = carFromPlate(decodePc(pc), ref, gap);
-  const orig = carFromPlate(passat, ref, gap);
-  for (const k of ['label', 'year', 'fuel', 'referenceModel', 'wearPending', 'pc']) assert.deepEqual(back[k], orig[k], k);
-  assert.deepEqual(back.consumption, orig.consumption);
-  assert.deepEqual(back.lengthM, orig.lengthM);
-  const wltp = carFromPlate(decodePc(encodePc(made())), ref, gap);
-  assert.equal(wltp.consumption.value, 7.5);
-  assert.equal(supportOf(decodePc(encodePc(hybrid({ code: 'NOVC' })))), 'ok');
-  for (const bad of ['', '2~A~B~2006~diesel~5~1~1~1~X~Y', '1~A~B~2006~electric~5~1~1~1~X~Y', '1~~B~2006~diesel~5~1~1~1~X~Y', '1~A']) {
+  assert.equal(pc, '2~VOLKSWAGEN~PASSAT~2006~ice~diesel~5.8~4770~1896~77~BKC~AC~~~~~~~');
+  for (const t of [passat, made(), bevNedc, bevWltp, hev, phev]) {
+    const orig = carFromPlate(t, ref, gap);
+    same(carFromPlate(decodePc(orig.pc), ref, gap), orig);
+  }
+  assert.equal(carFromPlate(decodePc(encodePc(made())), ref, gap).consumption.value, 7.5);
+  assert.match(encodePc(phev), /^2~TOYOTA~TOYOTA RAV4~2023~phev~petrol~~4600~2487~136~A25A~AC~166~w~75~w~1~w~Euro 6L$/);
+  for (const bad of ['', '2~A~B~2006~diesel~5~1~1~1~X~Y', '1~A~B~2006~electric~5~1~1~1~X~Y', '1~~B~2006~diesel~5~1~1~1~X~Y', '1~A',
+    '2~A~B~2020~bev~diesel~~~~~~~150~w~400~w~~~', '2~A~B~2020~ufo~~~~~~~~~~~~~~', '2~A~B~2020~phev~~~~~~~~~~~~~~']) {
     assert.equal(decodePc(bad), null, bad);
   }
+});
+
+test('pc key v1 (links written before V4) still opens the same petrol/diesel car', () => {
+  const v1 = '1~VOLKSWAGEN~PASSAT~2006~diesel~5.8~4770~1896~77~BKC~AC';
+  const back = carFromPlate(decodePc(v1), ref, gap);
+  const orig = carFromPlate(passat, ref, gap);
+  for (const k of ['label', 'year', 'fuel', 'powertrain', 'referenceModel', 'wearPending', 'pc']) assert.deepEqual(back[k], orig[k], k);
+  assert.deepEqual(back.consumption, orig.consumption);
+  assert.equal(supportOf(decodePc('1~A~B~2010~petrol~6~4000~1400~70~X~AB')), 'ice');
+});
+
+test('electric car, WLTP (real reply): kWh/100 km by season, battery = range × official', () => {
+  assert.deepEqual(officialWhPerKm(bevWltp), { value: 157, basis: 'wltp' });
+  assert.deepEqual(electricRange(bevWltp), { value: 501, basis: 'wltp' });
+  const car = carFromPlate(bevWltp, ref, gap);
+  assert.equal(car.powertrain, 'bev');
+  assert.equal(car.fuel, null);
+  assert.equal(car.consumption, null);
+  assert.deepEqual([car.electric.kwh100.summer.value, car.electric.kwh100.winter.value], [16.5, 21.2]); // 15.7 × 1.05, × 1.35
+  assert.equal(car.electric.batteryKwh.value, 78.7); // 501 × 15.7 / 100
+  assert.equal(car.electric.kwh100.summer.source.kind, 'estimate');
+  assert.equal(car.electric.batteryKwh.source.kind, 'official');
+  assert.equal(car.electricPending, false);
+  assert.equal(car.wearPending, true);
+  assert.equal(car.label, 'Toyota C-HR');
+});
+
+test('electric car, 2016 with method ANNEN (real reply): the plain figures are NEDC', () => {
+  assert.deepEqual(officialWhPerKm(bevNedc), { value: 166, basis: 'nedc' });
+  assert.deepEqual(electricRange(bevNedc, 'nedc'), { value: 200, basis: 'nedc' });
+  const car = carFromPlate(bevNedc, ref, gap);
+  assert.deepEqual([car.electric.kwh100.summer.value, car.electric.kwh100.winter.value], [20, 25.8]); // × 1.15 for NEDC
+  assert.equal(car.electric.batteryKwh.value, 33.2);
+  assert.match(car.electric.kwh100.summer.source.text, /NEDC/);
+});
+
+test('plug-in hybrid (real reply): weighted Wh/km and L/100 km backed out (A-43, A-44)', () => {
+  assert.deepEqual(weightedL100(phev), { value: 1, basis: 'wltp' });
+  assert.equal(officialL100(phev, 'petrol'), null); // no charge-sustaining figure in the register
+  const car = carFromPlate(phev, ref, gap);
+  assert.equal(car.powertrain, 'phev');
+  assert.equal(car.fuel, 'petrol');
+  // UF(75 km, dₙ 800) = 0.852: 1.0 ÷ (1 − UF) = 6.78 L, + 15 % = 7.8; 16.6 ÷ UF = 19.5 kWh/100 km.
+  assert.equal(car.consumption.value, 7.8);
+  assert.match(car.consumption.source.text, /\[A-43\]/);
+  assert.deepEqual([car.electric.kwh100.summer.value, car.electric.kwh100.winter.value], [20.5, 26.3]);
+  assert.equal(car.electric.batteryKwh.value, 14.6);
+  assert.match(car.electric.batteryKwh.source.text, /\[A-44\]/);
+  const nodes = defaultNodes(car, country);
+  const r = compute({ ...Object.fromEntries(Object.entries(nodes).map(([k, n]) => [k, n.value])), powertrain: 'phev' });
+  assert.ok(r.trip.fuel > 0);
+});
+
+test('plug-in hybrid, NEDC: the plain mixed figure is the weighted one (R101)', () => {
+  const old = hybrid({ code: 'LADBAR', name: 'Ladbar hybrid' });
+  old.consumption = [{ ...f('1'), lPer100km: 1.9, method: { code: 'ANNEN' } }, { ...f('5'), whPerKm: 134, rangeKm: 52, method: { code: 'ANNEN' } }];
+  assert.deepEqual(weightedL100(old), { value: 1.9, basis: 'nedc' });
+  const car = carFromPlate(old, ref, gap);
+  assert.equal(car.consumption.value, round1(1.9 * (52 + 25) / 25 * 1.15));
+  const wltp = hybrid({ code: 'LADBAR' });
+  wltp.consumption = [{ ...f('1'), lPer100km: 1.9, method: { code: 'WLTP' } }];
+  assert.equal(weightedL100(wltp), null); // a WLTP plain figure is not taken as the weighted one
+  assert.equal(carFromPlate(wltp, ref, gap).consumptionPending, true);
+});
+
+test('self-charging hybrid (real reply): a fuel car with powertrain hev, official + 15 %', () => {
+  const car = carFromPlate(hev, ref, gap);
+  assert.equal(car.powertrain, 'hev');
+  assert.equal(car.fuel, 'petrol');
+  assert.equal(car.consumption.value, 4.6); // 4.0 × 1.15
+  assert.equal(car.electric, null);
+});
+
+test('electric car without figures: flagged, never invented', () => {
+  const car = carFromPlate(tesla, ref, gap);
+  assert.equal(car.electricPending, true);
+  assert.equal(car.electric.kwh100, null);
+  assert.equal(car.electric.batteryKwh, null);
 });
 
 test('UI client: proxy answers map to the car or a message key', async () => {

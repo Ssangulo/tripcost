@@ -1,0 +1,94 @@
+{
+  "make": "TOYOTA",
+  "model": "YARIS",
+  "firstRegisteredYear": 2022,
+  "firstRegisteredNorwayYear": 2022,
+  "usedImport": false,
+  "body": {
+    "code": "AB",
+    "name": "Kombikupé (AB)"
+  },
+  "engine": {
+    "cc": 1490,
+    "code": "M15A-FXE",
+    "fuels": [
+      {
+        "fuel": {
+          "code": "1",
+          "name": "Bensin"
+        },
+        "kW": 68
+      }
+    ]
+  },
+  "gearbox": {
+    "code": "A",
+    "name": "Automat"
+  },
+  "electricOnly": null,
+  "hybrid": {
+    "electric": null,
+    "category": {
+      "code": "IKKE_LADBAR",
+      "name": "Ikke ladbar hybrid"
+    }
+  },
+  "euroClass": {
+    "code": "6L",
+    "name": "Euro 6L - EF 715/2007*EF 459/2012 (med bokstavene N til ZC)"
+  },
+  "kerbMassKg": 1131,
+  "lengthMm": 3940,
+  "tyre": "185/65R15",
+  "consumption": [
+    {
+      "fuel": {
+        "code": "1",
+        "name": "Bensin"
+      },
+      "lPer100km": null,
+      "co2GPerKm": null,
+      "method": {
+        "code": "WLTP",
+        "name": "MALEMETODETYPE_WLTP"
+      },
+      "wltpLPer100km": 4,
+      "nedcLPer100km": null,
+      "whPerKm": null,
+      "rangeKm": null,
+      "weightedLPer100km": null,
+      "wltpWhPerKm": null,
+      "wltpRangeKm": null,
+      "wltpWeightedLPer100km": null,
+      "nedcWhPerKm": null,
+      "nedcRangeKm": null,
+      "nedcWeightedLPer100km": null
+    },
+    {
+      "fuel": {
+        "code": "5",
+        "name": "Elektrisk"
+      },
+      "lPer100km": null,
+      "co2GPerKm": null,
+      "method": {
+        "code": "WLTP",
+        "name": "MALEMETODETYPE_WLTP"
+      },
+      "wltpLPer100km": null,
+      "nedcLPer100km": null,
+      "whPerKm": null,
+      "rangeKm": null,
+      "weightedLPer100km": null,
+      "wltpWhPerKm": null,
+      "wltpRangeKm": null,
+      "wltpWeightedLPer100km": null,
+      "nedcWhPerKm": null,
+      "nedcRangeKm": null,
+      "nedcWeightedLPer100km": null
+    }
+  ],
+  "source": {
+    "ref": "vegvesen-kjoretoy-api"
+  }
+}

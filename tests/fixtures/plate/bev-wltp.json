@@ -1,0 +1,71 @@
+{
+  "make": "TOYOTA",
+  "model": "TOYOTA C-HR",
+  "firstRegisteredYear": 2026,
+  "firstRegisteredNorwayYear": 2026,
+  "usedImport": false,
+  "body": {
+    "code": "AC",
+    "name": "Stasjonsvogn (AC)"
+  },
+  "engine": {
+    "cc": null,
+    "code": "2XM/3XM",
+    "fuels": [
+      {
+        "fuel": {
+          "code": "5",
+          "name": "Elektrisk"
+        },
+        "kW": 255.3
+      }
+    ]
+  },
+  "gearbox": {
+    "code": "A",
+    "name": "Automat"
+  },
+  "electricOnly": true,
+  "hybrid": {
+    "electric": null,
+    "category": {
+      "code": "INGEN",
+      "name": "Ingen"
+    }
+  },
+  "euroClass": {
+    "code": "0",
+    "name": "0-utslipp"
+  },
+  "kerbMassKg": 2046,
+  "lengthMm": 4530,
+  "tyre": "235/50R20",
+  "consumption": [
+    {
+      "fuel": {
+        "code": "5",
+        "name": "Elektrisk"
+      },
+      "lPer100km": null,
+      "co2GPerKm": null,
+      "method": {
+        "code": "WLTP",
+        "name": "MALEMETODETYPE_WLTP"
+      },
+      "wltpLPer100km": null,
+      "nedcLPer100km": null,
+      "whPerKm": null,
+      "rangeKm": null,
+      "weightedLPer100km": null,
+      "wltpWhPerKm": 157,
+      "wltpRangeKm": 501,
+      "wltpWeightedLPer100km": null,
+      "nedcWhPerKm": null,
+      "nedcRangeKm": null,
+      "nedcWeightedLPer100km": null
+    }
+  ],
+  "source": {
+    "ref": "vegvesen-kjoretoy-api"
+  }
+}

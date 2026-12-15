@@ -1,0 +1,71 @@
+{
+  "make": "MERCEDES-BENZ",
+  "model": "B 250 e",
+  "firstRegisteredYear": 2016,
+  "firstRegisteredNorwayYear": 2016,
+  "usedImport": false,
+  "body": {
+    "code": "AC",
+    "name": "Stasjonsvogn (AC)"
+  },
+  "engine": {
+    "cc": null,
+    "code": "EM0004",
+    "fuels": [
+      {
+        "fuel": {
+          "code": "5",
+          "name": "Elektrisk"
+        },
+        "kW": null
+      }
+    ]
+  },
+  "gearbox": {
+    "code": "A",
+    "name": "Automat"
+  },
+  "electricOnly": null,
+  "hybrid": {
+    "electric": null,
+    "category": {
+      "code": "INGEN",
+      "name": "Ingen"
+    }
+  },
+  "euroClass": {
+    "code": "0",
+    "name": "0-utslipp"
+  },
+  "kerbMassKg": 1650,
+  "lengthMm": 4358,
+  "tyre": "205/60R16",
+  "consumption": [
+    {
+      "fuel": {
+        "code": "5",
+        "name": "Elektrisk"
+      },
+      "lPer100km": null,
+      "co2GPerKm": null,
+      "method": {
+        "code": "ANNEN",
+        "name": "MALEMETODETYPE_ANNEN"
+      },
+      "wltpLPer100km": null,
+      "nedcLPer100km": null,
+      "whPerKm": 166,
+      "rangeKm": 200,
+      "weightedLPer100km": null,
+      "wltpWhPerKm": null,
+      "wltpRangeKm": null,
+      "wltpWeightedLPer100km": null,
+      "nedcWhPerKm": null,
+      "nedcRangeKm": null,
+      "nedcWeightedLPer100km": null
+    }
+  ],
+  "source": {
+    "ref": "vegvesen-kjoretoy-api"
+  }
+}
