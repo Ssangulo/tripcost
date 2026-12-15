@@ -70,16 +70,24 @@ count with the longest interval, its high end the reverse.
 One figure per car. The reference car's is the owner's summer and winter figures weighted by the
 legal studded-tyre season (A-28). Old links that carry `season=winter` open at the winter figure.
 
-### A car looked up by plate (D-099, D-101, `src/model/plate.js`)
+### A car looked up by plate (D-099, D-116, D-120, `src/model/plate.js`)
 ```
 official    = mixed-driving L/100 km ?? WLTP combined ?? NEDC mixed   (Statens vegvesen, for the car's fuel)
-consumption = official × (1 + gap),  gap = 0.10 (low 0, high 0.20)  (data/catalogue/gap.json, A-34)
+consumption = official × (1 + gap),  gap = 0.15 (low 0.05, high 0.24)  (data/catalogue/gap.json, A-34)
 ```
-Rounded to 0.1 L/100 km; kind assumption (official × assumption, D-079). The same 10 % for every
+Rounded to 0.1 L/100 km; kind assumption (official × assumption, D-079). The same 15 % for every
 test method and fuel. No official figure: the reference car's figure, kind placeholder, tagged.
 Length (ferry class) comes from the register; wear is the reference car's placeholder, tagged
 "estimate pending", except for the reference model itself (A-35); tyres are the reference figures.
-A shared link rebuilds the car from its `pc` key with no lookup (D-102).
+A shared link rebuilds the car from its `pc` key with no lookup (D-102; version 2 since V4, D-120).
+
+Electric and hybrid cars (EV_PLAN V4, D-120): the powertrain comes from the fuel codes and
+`hybridKategori` (`LADBAR` plug-in, `IKKE_LADBAR` self-charging). A self-charging hybrid is a fuel
+car as above. Electric figures are read with their basis: the WLTP block, then the plain fields
+(NEDC unless the method is WLTP, A-46), then the NEDC fields. From there the car is built as a
+picked car is (below): kWh/100 km by season (A-42), battery = range × kWh/100 km; a plug-in's
+register Wh/km and L/100 km are weighted, so the battery-only kWh and the empty-battery L/100 km
+are backed out (A-43, A-44), with the UF edition from the Euro class, else the registration year.
 
 ## Energy by powertrain (EV_PLAN V1, `src/model/energy.js`), D-103, D-105–D-107, D-110, D-115
 
