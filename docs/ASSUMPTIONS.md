@@ -456,10 +456,11 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Match rule:** a reply with make VOLKSWAGEN, a model containing PASSAT, engine code BKC and body
   code AC (estate) is the reference model, so it gets the reference car's complete component table
   (W4) instead of the placeholder, and no tag. Its consumption is still official + 10 % (A-34).
-- **Support rule:** petrol (fuel code 1) or diesel (2) only. Electric (5) alone, or electric with
-  petrol/diesel unless the reply says it is not a plug-in, gets "not supported yet" (D-070).
-  Vegvesen's code lists for `hybridKategori` were not available (checked 2026-12-11), so an
-  unknown hybrid category counts as not supported until a real lookup shows its code.
+- **Support rule:** petrol (fuel code 1), diesel (2) and electric (5). `hybridKategori` codes seen
+  on real lookups (2026-12-11 and 2026-12-15): `IKKE_LADBAR` (self-charging hybrid, priced as a
+  fuel car), `LADBAR` (plug-in hybrid), `INGEN` (electric cars). Petrol/diesel with electric and
+  any other category is "not supported yet"; other fuels too (D-070, D-120). Electric cars and
+  plug-in hybrids are priced only in the `?picker=1` preview until V6 (D-121).
 - **Impact:** wear (0.5 NOK/km parts + 0.3 h per 1,000 km at the placeholder) and tyres can be far off
   for a large or new car.
 - **How to fix:** W5's archetype tables replace the placeholder; a sourced tyre price by size would
@@ -592,12 +593,17 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   high. A 2025 registration may be either edition; by date it gets 800 km.
 - **Impact:** a WLTP car with 1.6 L/100 km and 50 km range: 6.5 L/100 km empty (7.5 with the gap).
   With dₙ 2,200 instead of 800 the same 1.6 L gives 2.8 L: the edition matters most.
+- **Plate lookup (V4, 2026-12-15):** Vegvesen's spec has the WLTP charge-sustaining field
+  (`forbrukKombinert`), but a 2023 Toyota RAV4 plug-in returns only the weighted figure, rounded to
+  a whole litre (1 L/100 km; Toyota UK: 282.5 mpg weighted ≈ 1.0), so the plate lookup backs it out
+  the same way (`src/model/plate.js`): 1.0 L over 75 km gives 6.8 L/100 km empty, 7.8 with the gap.
+  A whole-litre figure is ±0.5 L before the back-calculation (±3.4 L at UF 0.85): large.
 - **How to fix:** enter your own empty-battery consumption under "Use my own numbers"; a register
   field with the charge-sustaining figure would replace the back-calculation.
 
 ### A-44 A plug-in hybrid's battery-only kWh/100 km is backed out of its weighted official figure
 - **Where:** `src/model/gap.js` → `depletingKwh100()`; used by `src/model/car.js` →
-  `carFromVersion()` (EV_PLAN V3; D-115, D-118).
+  `carFromVersion()` (EV_PLAN V3) and `src/model/plate.js` → `carFromPlate()` (V4; D-115, D-118, D-120).
 - **Why assumed:** RDW gives one Wh/km per plug-in hybrid, and it is the weighted figure of the
   certificate of conformity, not the battery-only one: a BMW 330e (57 km) and a Toyota RAV4
   plug-in (75 km) both read 171 Wh/km, and range × 171 gives 9.7 and 12.8 kWh, below their usable
@@ -611,9 +617,14 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   is in fact battery-only would make the figure too high by 1 ÷ UF (≈ 1.2 at 57 km).
 - **Impact:** a WLTP car with 170 Wh/km weighted and 50 km range: 22.5 kWh/100 km battery-only
   (23.6 in summer), 11.3 kWh per charge; read as battery-only it would be 17.0 and 8.5 kWh.
-- **How to fix:** enter the car's own kWh/100 km and battery under "Use my own numbers"; V4's plate
-  lookup reads Vegvesen's fields and can confirm which figure the registers hold (check a car with
-  a published battery-only figure).
+- **Vegvesen holds the weighted figure too (V4, 2026-12-15):** a 2023 Toyota RAV4 plug-in by
+  plate reads 166 Wh/km and 75 km (ADAC's catalogue lists the same 16.6 kWh/100 km; RDW reads 171).
+  Read as battery-only, one charge would take 12.5 kWh from the mains, less than its 18.1 kWh
+  battery (Toyota UK tech spec, 23 Jan 2023) can hold after losses; read as weighted (UF 0.852 at
+  75 km, dₙ 800) it is 19.5 kWh/100 km and 14.6 kWh a charge, which fits. No maker page found gives
+  the battery-only figure itself (Toyota UK lists only capacity, range and the weighted figures), so
+  the check is by battery energy, as for RDW. `carFromPlate` uses `depletingKwh100` for plates too.
+- **How to fix:** enter the car's own kWh/100 km and battery under "Use my own numbers".
 
 ### A-45 A catalogue version's figures are the medians of its registered cars, from the Dutch register
 - **Where:** `scripts/build-catalogue.mjs`, `scripts/lib/catalogue.mjs`,
@@ -637,3 +648,17 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **How to fix:** pick the car by plate (Norway) for its own figures, or enter your own numbers;
   better name rules go in `aliases.json` and the build reruns from the cache.
 
+### A-46 A plate reply's plain electric figures are NEDC unless its method says WLTP
+- **Where:** `src/model/plate.js` → `officialWhPerKm()`, `electricRange()`, `weightedL100()` (EV_PLAN V4, D-120)
+- **Why assumed:** Vegvesen's reply has figures in three places: the WLTP block (always WLTP), the
+  NEDC fields inside it, and the plain fields, whose test basis follows `malemetode` (WLTP, NEDC
+  or `ANNEN`, "other"). Cars approved before WLTP carry `ANNEN` with NEDC figures: the reference
+  car (5.8 L/100 km, its NEDC figure) and a 2016 Mercedes-Benz B 250 e (166 Wh/km and 200 km; EV
+  Database lists 200 km NEDC for it; the 166 Wh/km was not found online; WLTP figures became
+  mandatory for new cars only from September 2018). So plain figures count as NEDC unless the method is WLTP, and the
+  NEDC extra factor (× 1.15, A-42) applies to them.
+- **Limits:** cars registered 2018–2020 may carry WLTP-measured figures under `ANNEN`; not seen yet.
+  Then their kWh/100 km would come out 15 % high.
+- **Impact:** an electric car's energy cost ±15 % for a car read on the wrong basis.
+- **How to fix:** enter your own kWh/100 km under "Use my own numbers"; a lookup of a 2018–2020 car
+  with `ANNEN` would show which basis it carries.

@@ -1378,3 +1378,32 @@ Format of an entry:
   the selector (V6) and for size classes (V5); medians resist odd records; the minimums keep
   one-off imports and type codes out of the lists without losing cars people drive.
 
+
+### D-120 Electric and hybrid cars by plate: powertrain rule, figures and `pc` version 2 (EV_PLAN V4)
+- Date: 2026-12-15
+- Status: proposed
+- Decision: (1) The powertrain comes from the fuel codes and `hybridKategori`: electric only (code 5)
+  = BEV; petrol/diesel + `IKKE_LADBAR` = HEV; + `LADBAR` = PHEV; a hybrid with any other category
+  stays unsupported (A-35). (2) Figures with their basis: the WLTP block first, then the plain
+  fields (WLTP when the reply's method says WLTP, else NEDC, A-46), then the NEDC figures of the
+  WLTP block. (3) A PHEV's register Wh/km and L/100 km are both weighted: the battery-only kWh and
+  the empty-battery L/100 km are backed out as for the catalogue (A-43, A-44); an NEDC PHEV's plain
+  mixed figure counts as weighted (R101); a WLTP plain figure without a weighted field does not.
+  (4) The cars are built like `carFromVersion` (D-113, D-116, D-118), with Vegvesen as the source.
+  (5) The `pc` link key gets version 2 for every looked-up car:
+  `2~make~model~year~powertrain~fuel~officialL100~lengthMm~cc~kW~engineCode~bodyCode~whPerKm~whBasis~rangeKm~rangeBasis~weightedL100~weightedBasis~stage`
+  (basis `w`/`n`); version 1 links keep opening the same petrol/diesel car (D-081, D-102).
+- Why: four real lookups (2026-12-15) showed the codes, that a 2016 electric car carries NEDC
+  figures in the plain fields under method `ANNEN`, and that a 2023 plug-in has no
+  charge-sustaining figure, only weighted ones; one key per car keeps links plate-free (D-091).
+
+### D-121 Electric and plug-in plates: priced only in the preview until V6
+- Date: 2026-12-15
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-15, chose "Preview behind ?picker=1" for V4.
+- Decision: until the electric UI (EV_PLAN V6) is live, a BEV or PHEV plate (or `pc` link) on the
+  public page keeps the "not supported yet" message and the reference car's figures; with
+  `?picker=1` it is priced with the defaults (season from the date, plug-in "sometimes"). Petrol,
+  diesel and self-charging hybrids are priced on the public page as before.
+- Why: the season switch, plug-in choice and electricity rows come with V6; showing a cost now
+  would hide inputs that change it.

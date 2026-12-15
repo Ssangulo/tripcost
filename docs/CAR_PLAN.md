@@ -288,6 +288,10 @@ If Vegvesen says no, drop this plan; the EU-list search stands.
    returns `hybridKategori` code `IKKE_LADBAR` ("Ikke ladbar hybrid") and `supportOf` gives `ok`;
    a 2007 diesel returns as before. Both are NEDC-era (method `ANNEN`), so a WLTP-only car and the
    plug-in code are still to check in EV_PLAN V4.
+7. Electric fields (EV_PLAN V4): `trim.js` passes Wh/km, range and weighted figures (plain, WLTP,
+   NEDC) and `utelukkendeElektriskDrift`; deployed 2026-12-15. Four real lookups: codes `LADBAR`
+   (plug-in), `IKKE_LADBAR` (self-charging), `INGEN` (electric); BEV/PHEV/HEV cars built in
+   `plate.js` (D-120), `pc` version 2; electric and plug-in priced only with `?picker=1` until V6 (D-121).
 
 **Depends on W5 for wear.** Until the archetype tables exist, a plate lookup drives fuel, length
 and the label, live on the page; wear stays the placeholder, tagged (D-099, amends D-076).

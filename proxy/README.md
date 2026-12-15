@@ -6,7 +6,8 @@ returns only the fields the calculator needs (`trim.js`).
 - Only the origins in `wrangler.toml` get an answer, at most 10 lookups per minute per IP.
 - Nothing is stored or logged.
 
-The site calls `GET https://tripcost-plate.tripcost.workers.dev/no/<plate>` (deployed 2026-12-11).
+The site calls `GET https://tripcost-plate.tripcost.workers.dev/no/<plate>` (deployed 2026-12-11;
+electric fields since 2026-12-15, EV_PLAN V4).
 Tests: `tests/plate-proxy.test.js`, offline.
 
 ## One-time setup (Daniel)

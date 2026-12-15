@@ -113,7 +113,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **No tyre-swap item.** [D-085]
 - **Labour:** 1,300 NOK/h as a general Norwegian rate, shown as an estimate; job hours from published labour times (amends D-073). [D-090]
 - **Map on first load:** the base map shows at Trondheim, zoomed out, before any route; the pan limit covers Europe. [D-094]
-- **Plate lookup (Norway):** a plate field with a small flag looks the car up in Vegvesen's API through `proxy/` (Vegvesen said yes, 2026-12-11); live before W5, a looked-up car's wear stays the placeholder, tagged (amends D-076). [D-091] [D-099]
+- **Plate lookup (Norway):** a plate field with a small flag looks the car up in Vegvesen's API through `proxy/` (Vegvesen said yes, 2026-12-11); live before W5, a looked-up car's wear stays the placeholder, tagged (amends D-076); electric and plug-in plates are priced only behind `?picker=1` until V6. [D-091] [D-099] [D-121]
 - **Plate credit:** "Vehicle data: Statens vegvesen" under a looked-up car, the second exception to D-025. [D-100]
 - **Plate consumption:** official figure + 15 % for every looked-up or picked fuel car (any test method or fuel; a PHEV's empty-battery figure too); the user can enter their own. [D-116]
 - **Energy defaults (Norway, V2):** home 1.23 NOK/kWh (SSB, after support), fast 6.24 (operator median); PHEV "sometimes" 55 %; EV kWh = official × 1.05 summer / × 1.35 winter (× 1.15 more for NEDC), no extra charging loss; BEV leaves at 100 %, fast-charges from 15 %; a PHEV's empty-battery figure from its weighted figure by the official utility factor. [D-117] [D-118]
