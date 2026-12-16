@@ -37,8 +37,8 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 ## Where to go
 | Task | Read first |
 |---|---|
-| What's next, status | `docs/EV_PLAN.md`, `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
-| Electric cars, hybrids, make/model selector (V1–V9) | `docs/EV_PLAN.md` ("Session protocol" + the phase's section; a ready-to-paste prompt per phase) |
+| What's next, status | `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
+| Electric cars, hybrids, make/model selector (V0–V9, done) | `docs/BACKLOG.md` B-10; finished plan `docs/_archive/ev-V0-V9.md` (read only the section needed) |
 | Route planner (tolls, ferries, map), phase R4 | `docs/ROUTE_PLAN.md`; code `src/route/`, `src/model/route/` |
 | Routes across Europe, base map by default, visible fuel price (E1–E5, done) | `docs/BACKLOG.md` B-08; finished plan `docs/_archive/europe-E1-E5.md` (read only the section needed) |
 | Car picker, wear study (W3, W5–W7), plate lookup | `docs/CAR_PLAN.md`; reference car `data/cars/passat_b6_bkc.json` → `wear.items` |
@@ -117,7 +117,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Plate credit:** "Vehicle data: Statens vegvesen" under a looked-up car, the second exception to D-025. [D-100]
 - **Plate consumption:** official figure + 15 % for every looked-up or picked fuel car (any test method or fuel; a PHEV's empty-battery figure too); the user can enter their own. [D-116]
 - **Energy defaults (Norway, V2):** home 1.23 NOK/kWh (SSB, after support), fast 6.24 (operator median); PHEV "sometimes" 55 %; EV kWh = official × 1.05 summer / × 1.35 winter (× 1.15 more for NEDC), no extra charging loss; BEV leaves at 100 %, fast-charges from 15 %; a PHEV's empty-battery figure from its weighted figure by the official utility factor. [D-117] [D-118]
-- **All powertrains:** petrol/diesel, HEV, PHEV and BEV, by plate and by a cascading Make → Model → Year → Version selector; Norwegian prices for every car; the selector's list is built from the Dutch register (RDW open data); picked cars follow the plate consumption rules; phases V1–V9 in order. Plan `docs/EV_PLAN.md`. [D-103] [D-104] [D-109] [D-112] [D-113] [D-114]
+- **All powertrains:** petrol/diesel, HEV, PHEV and BEV, by plate and by a cascading Make → Model → Year → Version selector; Norwegian prices for every car; the selector's list is built from the Dutch register (RDW open data); picked cars follow the plate consumption rules; phases V1–V9 in order. Plan (done) `docs/_archive/ev-V0-V9.md`. [D-103] [D-104] [D-109] [D-112] [D-113] [D-114]
 - **EV charging:** a trip's first battery (home-charged) costs the home price, the rest the fast-charging price; "I can charge at the destination" refills for the way back. [D-107]
 - **Powertrain model:** range = the car's battery energy ÷ consumption; the fuel slot holds fuel + electricity; destination charging applies to PHEVs too; unsourced energy inputs stay `missing` (0), never invented. [D-115]
 - **PHEV:** "How often do you plug in?" (daily / sometimes = research share / rarely) sets the charge at departure; electric km capped by range. [D-110]

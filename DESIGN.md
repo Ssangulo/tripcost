@@ -25,7 +25,8 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
   only examples (distance, tolls) carry no badge, notch or source.
 - **Structure only where it means something.** No step numbers (the groups are not a sequence), no
   dot-joined meta strings: the panel uses labelled figures (Distance, Per person).
-- **Receipt.** Components are listed like a receipt with dotted leaders; rows at zero fade. A tag
+- **Receipt.** Components are listed like a receipt with dotted leaders; rows at zero fade by colour
+  (text in the panel's faint step, swatch and leader at 45 %), never by opacity, so they stay 4.5:1. A tag
   (typical, estimate pending) sits beside its name and drops under it only when the line is full;
   the swatch stays on the name's first line. The
   energy row names what it holds ("Fuel", "Electricity", "Fuel & electricity"); for an electric car
@@ -157,11 +158,14 @@ Page chrome, like the route block: the pump panel stays the one bold element.
 
 The data colours pass a colour-blindness check on every surface they sit on: white, `#1c2024`,
 `#212327`, `#18191b`. The worst adjacent pair has CVD ΔE 11.1, against a target of ≥ 8. On the dark
-panel all four clear 3:1 contrast, and the receipt names each slice anyway.
+panel all four clear 3:1 contrast, and the receipt names each slice anyway. The share printed in a
+slice is ink `#111113` on every colour (5.5–6.8:1; white read 3.0–3.4:1, V9); each slice is a
+focusable `img` with its label, inside the bar's labelled `group`.
 
 Type scale (minor third from 15.5px): 12.5 / 13.5 / 15.5 / 18 / 22 / 30, h1 34–48, hero 64–92.
 Radius: 6 (controls), 10 (boxes), 18 (only the result panel). Motion: 160 ms, Open Props
-ease-3; one count-up on the hero when it changes; nothing under `prefers-reduced-motion`.
+ease-3; one count-up on the hero when it changes; nothing under `prefers-reduced-motion` (the bar's
+slices and the phone mini bar included since V9).
 
 ## Layout
 Desktop: title and controls on the left (max 640px), result panel sticky on the right, starting at
@@ -190,3 +194,9 @@ once the panel scrolls away.
   ring at ~1.1:1 (now an ink ring with a page gap). Considered and left: collapsing a long
   selected-route list (the card is a radio, so a toggle inside it would be nested interactive, and
   the list is the receipt); a bolder panel (the pump display still carries the page).
+- V9 (2026-12-16): release QA. axe-core (WCAG 2.1 AA) on the reference car, a BEV, a PHEV, a car with
+  no official figure and a plate link, light and dark: fixed the bar's white share labels (ink now,
+  Daniel's choice), zero rows faded by opacity (4.1:1), the panel's faint step (#7d828b, 4.2:1 →
+  #8a8f98, 5.0:1), the grey "Advanced" summary (3.5:1 → muted), a labelled slice with no role, and the
+  bar still sliding under reduced motion. Number fields show focus by their ink underline and sliders
+  by the thumb ring (V8); both checked by keyboard.

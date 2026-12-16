@@ -3,13 +3,12 @@
 Planned 2026-12-05. Decisions: D-066 to D-081 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-07.
 Each phase is its own session; agents when Plan Mode finds them useful (D-093). Update this file as phases finish.
 
-Status (2026-12-11): W0–W2 and W4 done. W3 blocked by the EEA outage (retry check under "W3 stop
-condition"). Plate field live (D-099–D-102). Proxy update (WLTP blocks, hybrid fields) deployed
-2026-12-14 and checked with two real plates (a non-plug-in hybrid, a diesel). Still unconfirmed: a
-WLTP-only car and the plug-in `hybridKategori` code (EV_PLAN V4).
+Status (2026-12-16): W0–W2 and W4 done; W3 and W5 done as EV_PLAN V3 and V5 (archived). Plate
+field live for every powertrain (D-099–D-102, D-128). A WLTP-only car and the plug-in
+`hybridKategori` code (LADBAR) were confirmed on real plates in EV_PLAN V4 (2026-12-15).
 Next: W6–W7 (W3 done as EV_PLAN V3 from RDW, 2026-12-14; W5 done as EV_PLAN V5, 2026-12-16); "Needs Daniel" lists what waits on Daniel.
 
-**2026-12-14: W3 and W5 move to `docs/EV_PLAN.md`** (V3 catalogue from RDW open data, D-112; V5
+**2026-12-14: W3 and W5 moved to EV_PLAN, now `docs/_archive/ev-V0-V9.md`** (V3 catalogue from RDW open data, D-112; V5
 archetype tables for every powertrain). W6 (repairs) and W7 stay here. EEA still 503 on 2026-12-14.
 
 ## Context

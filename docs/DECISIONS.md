@@ -723,7 +723,7 @@ Format of an entry:
   diesel). Electric cars and plug-in hybrids are a later phase (kWh, electricity price, charging),
   and so are tyre types (B-03).
 - Why: combustion cars need no new inputs; EVs and PHEVs need their own model and data.
-- Note: the later phase is D-103 (2026-12-14), `docs/EV_PLAN.md`.
+- Note: the later phase is D-103 (2026-12-14), `docs/_archive/ev-V0-V9.md`.
 
 ### D-071 Cars without their own table: archetype tables plus an age curve
 - Date: 2026-12-05
@@ -1174,7 +1174,7 @@ Format of an entry:
   hybrids", with a make/model/year/engine selector for cars without a Norwegian plate.
 - Decision: the calculator prices four powertrains: petrol/diesel, self-charging hybrids (HEV),
   plug-in hybrids (PHEV) and battery-electric cars (BEV), both by plate and by the selector.
-  Hydrogen, LPG, CNG and E85 stay "not supported yet". Plan: `docs/EV_PLAN.md` (V0–V9). D-070
+  Hydrogen, LPG, CNG and E85 stay "not supported yet". Plan: `docs/_archive/ev-V0-V9.md` (V0–V9). D-070
   described the first picker release; this is the later phase it named.
 - Why: most new cars in Norway are electric; a trip-cost tool that refuses them misses most users.
 
@@ -1255,7 +1255,7 @@ Format of an entry:
 - Date: 2026-12-14
 - Status: confirmed
 - Confirmed: Daniel, 2026-12-14: chose "Full design pass at the end".
-- Decision: phase V8 of `docs/EV_PLAN.md` reviews the whole page with the frontend-design skill,
+- Decision: phase V8 of `docs/_archive/ev-V0-V9.md` reviews the whole page with the frontend-design skill,
   keeping the pump-display direction (D-024); Daniel approves before/after screenshots.
 - Why: Daniel wants a professional-looking finished product; doing it after the new parts exist
   designs the page as it will really be.

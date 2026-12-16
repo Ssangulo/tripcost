@@ -23,5 +23,9 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
   Chromium otherwise draws a 15 px scrollbar that hides overflow); overflow = `scrollWidth >
   clientWidth`, also at 320 px in Spanish (the longest strings). The map loads only when scrolled
   into view (IntersectionObserver), so scroll to `.map-wrap` before a phone shot of it.
+- Accessibility: axe-core 4 injected with `page.addScriptTag`, tags wcag2a/aa + wcag21a/aa, every
+  `<details>` opened first. Install it and playwright-core together in one scratch folder
+  (`npm install playwright-core@1.46.1 axe-core@4`); an `npm install` in a folder with no
+  `package.json` prunes packages it did not install (V9, 2026-12-16).
 
 Do NOT load: `vendor/maplibre/`, `og.png`.

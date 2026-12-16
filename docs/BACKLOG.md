@@ -92,13 +92,24 @@ into `fuelPrice`, run `node scripts/sources.mjs` and `node --test`, commit only 
 the job with B-01 (exchange rates). **Daily** prices: no open, official, licensed source found yet
 (station-level apps are closed); needs research before deciding. Keep the source-kind rules (D-079).
 
-## B-10 Electric cars, hybrids and the make/model selector (D-103 to D-130)
-Full plan, research, phases V0–V9 and a ready-to-paste prompt per phase: `docs/EV_PLAN.md`. Status 2026-12-16: V0–V6 done (catalogue from RDW built; plate lookup for every powertrain; archetype wear and tyre tables; public selector and electric UI), V7 next.
-Absorbs CAR_PLAN W3 (catalogue, now from RDW open data, D-112) and W5 (archetype tables, now per
-powertrain). Proxy WLTP/hybrid update deployed 2026-12-14; the EV fields 2026-12-15 (V4).
+## B-10 Electric cars, hybrids and the make/model selector (D-103 to D-134; V0–V9 done 2026-12-16)
+Plan, research and results: `docs/_archive/ev-V0-V9.md` (finished, archived 2026-12-16; read only
+the section needed). Every powertrain (petrol, diesel, HEV, PHEV, BEV) by Norwegian plate or by
+Make → Model → Year → Version from RDW open data; archetype wear and tyres per size class and
+powertrain; electricity at home and at fast chargers; route integration; design pass. Absorbed
+CAR_PLAN W3 and W5. Proxy with the EV fields deployed 2026-12-15.
 - Later (from V5): AdBlue for SCR diesels (about 22–33 NOK per 1,000 km) needs a year rule, since only
   diesels from about 2015 use it; the plate reply's gearbox type (`girkassetype`, already in
   `proxy/trim.js`) could leave the clutch out for automatics (D-126 counts it for all).
-- Later (from V6): RDW's body "stationwagen" covers most five-door hatchbacks, so selector labels say
-  "estate" for many hatchbacks (Golf 2019: 12,827 "estate", 12 "hatchback"); fix the label rule or
-  merge the two bodies in the catalogue build (EV_PLAN V6 "Left open").
+- Later (from V5, re-checked in V9): petrol S (Polo VI 1.0 TSI manual) most likely has a single-mass
+  flywheel (OE 04C 105 269 E/J), not counted; no readable page states it for the 95 hk car. Petrol L
+  counts a DMF at the M band's price (no Norwegian price for LuK 415 0702 10). The XC60 D4 fuel-filter
+  interval (30,000 km) still rests on one publisher.
+- Later (from V7): a way back across 1 November or the end of Easter week keeps the way out's season
+  (A-51); EV tolls at NVDB-only stations are an upper bound (a project may give more than 30 %); fast
+  charging abroad is priced at Norwegian prices (D-104) and foreign ferries stay "price unknown"; a
+  chosen season equal to the date's default is not written to the link.
+- Later (from V8): the selected route's item list can be long (Trondheim–Oslo: 14 rows) and pushes
+  the Car group down on desktop; collapsing it needs the list outside the radio card.
+- Idea: depreciation defaults from RDW list prices (`catalogusprijs`); summer/winter for petrol and
+  diesel with tyre types (B-03).
