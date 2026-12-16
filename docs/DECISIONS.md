@@ -1162,6 +1162,7 @@ Format of an entry:
   AC is the reference model: it gets the reference car's complete component table (W4) instead of
   the tagged placeholder; its consumption still follows D-101. Every looked-up car keeps the
   reference car's tyre figures, untagged (A-35).
+- Amended: D-123 (2026-12-15): looked-up cars other than the reference model take their band's tyre price.
 - Why: links must reproduce the sender's figures (D-081) without sending the plate (D-091); the
   W4 table was built for exactly that model and engine.
 
@@ -1408,3 +1409,29 @@ Format of an entry:
   diesel and self-charging hybrids are priced on the public page as before.
 - Why: the season switch, plug-in choice and electricity rows come with V6; showing a cost now
   would hide inputs that change it.
+
+### D-122 Archetype classes: four kerb-mass bands shared by every powertrain; SUVs by mass only (EV_PLAN V5)
+- Date: 2026-12-15
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-15: chose "Mass only" for SUVs and "Shared mass bands" over thirds per
+  powertrain (V5 questions).
+- Decision: a car without its own table is classed by kerb mass into S < 1,150 kg, M 1,150–1,449,
+  L 1,450–1,799 and XL ≥ 1,800 kg (A-47), the same bands for petrol, diesel, HEV, PHEV and BEV.
+  Chassis items (brakes, shocks, cabin filter, 12 V battery, wipers, brake fluid) and tyres are
+  priced once per band and shared; engine items differ by group (petrol, diesel, hev, phev, bev).
+  No SUV class: RDW files SUVs as MPV or estate (679 of 10.9 M cars carry "SUV"), and an SUV falls
+  into its band by mass. A car with no usable mass gets its group's median band.
+- Why: mass drives brake, tyre and suspension wear and is known for every picked and looked-up car;
+  shared chassis prices keep a 1,900 kg petrol SUV and a 1,900 kg electric car consistent and halve
+  the research. Thirds per powertrain would have needed 15 separately priced representative cars.
+
+### D-123 Tyres for picked and looked-up cars: a price per band (amends D-102)
+- Date: 2026-12-15
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-15: chose "Price per band" (V5 question; flagged as amending D-102).
+- Decision: a picked or looked-up car's tyre set price is its band's (D-122): a dated mid-range
+  retailer price for a set of four in the band's common size, summer and non-studded winter
+  averaged. Life stays 40,000 km for every set (A-01, D-022). The reference car, and a plate that
+  matches the reference model, keep Daniel's 6,000 NOK (D-102).
+- Why: a 15" small-car set and a 19" heavy-EV set differ by a factor of two or more; the
+  reference price would understate the big cars and overstate the small ones.
