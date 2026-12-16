@@ -6,9 +6,12 @@ A calculator for the true cost of a car trip: fuel, tyres, wear and maintenance,
 ferries and parking, with the cost of owning the car shown alongside. Every default has a
 documented source.
 
-Defaults come from a reference car (a 2006 VW Passat B6 1.9 TDI in Norway; the page never names
-it). A make/model/year picker with sourced figures for any petrol or diesel car is being built
-(`docs/CAR_PLAN.md`). Tolls and ferries come from the planned route.
+Any car, whatever it runs on: petrol, diesel, hybrid, plug-in hybrid or electric. Find it by its
+Norwegian plate, or choose make, model, year and version; its official consumption, battery and
+range set the figures, and its size class and powertrain set the wear and tyre costs. With no car
+chosen, the defaults come from a reference car (a 2006 VW Passat B6 1.9 TDI in Norway; the page
+never names it). Tolls and ferries come from the planned route; electric cars are priced for
+charging at home and at fast chargers.
 
 ## Run it
 
@@ -29,11 +32,15 @@ Tests (Node 20+): `node --test`. Rebuild the route datasets: `npm run data`.
 | `src/model/` | the calculation (pure functions) and the parameter schema |
 | `src/ui/` | controls, rendering, design tokens |
 | `src/i18n/` | English, Norwegian (bokmål), Spanish strings |
-| `data/cars/`, `data/countries/` | presets; every number carries a `source` |
+| `data/cars/`, `data/countries/` | the reference car and country prices (fuel, electricity); every number carries a `source` |
+| `data/catalogue/` | the make/model/year/version list, built from RDW open data (`node scripts/build-catalogue.mjs`) |
+| `data/archetypes/` | wear and tyre tables per size class and powertrain, for cars without their own table |
+| `proxy/` | the plate-lookup proxy (Cloudflare Worker) in front of Statens vegvesen's API |
 | `docs/METHODS.md` | the formulas |
 | `docs/SOURCES.md` | every default and its source (generated: `node scripts/sources.mjs`, which also writes the README's source table) |
 | `data/sources.json` | registry of every source: publisher, licence, date checked, what it is used for |
-| `docs/CAR_PLAN.md` | car picker and wear study: plan and phases |
+| `docs/CAR_PLAN.md` | wear study (repairs, W6–W7): plan and phases |
+| `docs/_archive/` | finished plans: electric cars, hybrids and the selector (V0–V9), routes (R0–R3), Europe (E1–E5) |
 | `docs/ASSUMPTIONS.md` | every assumption, its impact, and how to replace it |
 | `docs/BACKLOG.md` | pending fixes and future work |
 | `docs/DECISIONS.md` | decision log (what, why, when, confirmed or not) |
@@ -66,6 +73,15 @@ The planner fetches routes and place names live, from the browser:
 The map shows one attribution line for these sources (D-034).
 
 Recorded answers from both, used by the tests, are in `tests/fixtures/` with the same licences.
+
+## Car data (plate lookup and make/model selector)
+
+| what | source | licence |
+|---|---|---|
+| plate lookup (Norway): make, model, year, powertrain, official consumption, electric range, kerb mass | Statens vegvesen, API for tekniske kjøretøyopplysninger, through `proxy/` (stores and logs nothing) | written permission, 2026-12-11; credited under a looked-up car |
+| make/model/year/version list with official figures (`data/catalogue/`) | RDW open data, the Dutch vehicle register (datasets m9d7-ebf2 and 8ys7-d773); no plate is kept | public domain |
+
+Vehicle data: Statens vegvesen. Car catalogue built from RDW open data (Dienst Wegverkeer).
 
 ## Data sources
 

@@ -96,9 +96,10 @@ consumption = official × (1 + gap),  gap = 0.15 (low 0.05, high 0.24)  (data/ca
 ```
 Rounded to 0.1 L/100 km; kind assumption (official × assumption, D-079). The same 15 % for every
 test method and fuel. No official figure: the reference car's figure, kind placeholder, tagged.
-Length (ferry class) comes from the register; wear is the reference car's placeholder, tagged
-"estimate pending", except for the reference model itself (A-35); tyres are the reference figures.
-A shared link rebuilds the car from its `pc` key with no lookup (D-102; version 2 since V4, D-120).
+Length (ferry class) comes from the register. Wear and tyres come from the car's archetype (kerb
+mass from the register, below; D-122, D-123); the reference model itself keeps its own table (A-35).
+A shared link rebuilds the car from its `pc` key with no lookup (D-102; version 3 since V5 adds the
+kerb mass; versions 1 and 2 still open, D-120).
 
 Electric and hybrid cars (EV_PLAN V4, D-120): the powertrain comes from the fuel codes and
 `hybridKategori` (`LADBAR` plug-in, `IKKE_LADBAR` self-charging). A self-charging hybrid is a fuel

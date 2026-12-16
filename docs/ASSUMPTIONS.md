@@ -44,8 +44,8 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-31 reference-car wear lives, labour times and price bounds | open (W4, D-087) |
 | A-32 km items with a time limit counted per km | open (D-082) |
 | A-33 places abroad come from OpenStreetMap (Photon), inside a fixed box | accepted limitation, route planner (D-096) |
-| A-34 a looked-up car uses its official consumption + 10 % | open (D-101) |
-| A-35 a looked-up car keeps the reference car's wear placeholder and tyre figures | open until W5 (D-099) |
+| A-34 a looked-up or picked fuel car uses its official consumption + 15 % | open (D-116) |
+| A-35 a car with no official fuel figure uses the reference car's (tagged); wear and tyres from its archetype since V5 | open, narrowed 2026-12-16 (D-122, D-134) |
 | A-36 an electric car's usable battery energy is the same in summer and winter | open (D-115, V2 checks) |
 | A-37 electricity is priced where it is charged; PHEVs never fast-charge | open (D-107, D-110, D-115) |
 | A-38 home charging costs the national average household price after support | open (D-117) |
@@ -454,25 +454,27 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **How to fix:** enter your own consumption under "Use my own numbers"; or replace the flat figure
   with one by fuel and test basis in `gap.json`, with its source.
 
-### A-35 A looked-up car keeps the reference car's wear placeholder and tyre figures
-- **Where:** `src/model/plate.js` → `carFromPlate()`; values from `data/cars/passat_b6_bkc.json`
-  (`wear.interim`, `tyres`, `ownership`)
-- **Why assumed:** wear tables for other cars come with W5 (archetypes); Vegvesen gives the tyre size
-  but no price. D-099: the plate field goes live before W5, its wear tagged "estimate pending".
-  Tyres stay the reference figures, untagged (Daniel, 2026-12-11). Ownership stays hidden until the
-  user enters insurance and depreciation (D-077).
+### A-35 A car with no official fuel figure uses the reference car's (wear and tyres: its archetype)
+- **Where:** `src/model/plate.js` → `carFromPlate()`, `src/model/car.js` → `carFromVersion()`;
+  stand-in values from `data/cars/passat_b6_bkc.json` (`consumption`, `wear.interim`)
+- **Now (since V5, 2026-12-16):** a looked-up or picked car's wear and tyres come from its archetype
+  (kerb-mass band × powertrain, D-122, D-123, A-47, A-48), tagged "typical". What is left of this
+  assumption: (1) a petrol or diesel car with no official consumption in the register uses the
+  reference car's figure, kind placeholder, tagged "estimate pending"; the result panel says so
+  ("Fuel uses a stand-in figure …", D-134) with "Enter your figure". (2) If the archetype tables
+  cannot load, wear falls back to the reference car's placeholder, tagged. Ownership stays hidden
+  until the user enters insurance and depreciation (D-077).
 - **Match rule:** a reply with make VOLKSWAGEN, a model containing PASSAT, engine code BKC and body
-  code AC (estate) is the reference model, so it gets the reference car's complete component table
-  (W4) instead of the placeholder, and no tag. Its consumption is still official + 10 % (A-34).
+  code AC (estate) is the reference model, so it keeps the reference car's complete component table
+  (W4) and tyres, untagged (D-102). Its consumption is still official + 15 % (A-34).
 - **Support rule:** petrol (fuel code 1), diesel (2) and electric (5). `hybridKategori` codes seen
   on real lookups (2026-12-11 and 2026-12-15): `IKKE_LADBAR` (self-charging hybrid, priced as a
   fuel car), `LADBAR` (plug-in hybrid), `INGEN` (electric cars). Petrol/diesel with electric and
   any other category is "not supported yet"; other fuels too (D-070, D-120). Electric cars and
-  plug-in hybrids are priced only in the `?picker=1` preview until V6 (D-121).
-- **Impact:** wear (0.5 NOK/km parts + 0.3 h per 1,000 km at the placeholder) and tyres can be far off
-  for a large or new car.
-- **How to fix:** W5's archetype tables replace the placeholder; a sourced tyre price by size would
-  replace the tyre figures.
+  plug-in hybrids are priced for everyone since V6 (D-128).
+- **Impact:** only cars with no official figure: the fuel cost is the reference car's 5.7–6.5 L/100 km,
+  which can be far off for a large or small car.
+- **How to fix:** the user enters the car's own figure (the panel's "Enter your figure").
 
 ### A-36 An electric car's usable battery energy is the same in summer and winter
 - **Where:** `src/model/energy.js` → `electricKm()`; `batteryKwh` and `kwh100` in the car's

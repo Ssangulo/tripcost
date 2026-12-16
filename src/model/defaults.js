@@ -84,7 +84,7 @@ export const PARAMS = [
     def: (car) => wearNodes(car).partsPerKm },
   { key: 'wearLabourHoursPer1000Km', powertrains: ALL, group: 'wear', unit: 'h/1000 km', min: 0, max: 2, step: 0.01,
     advanced: true, def: (car) => wearNodes(car).labourHoursPer1000Km },
-  // Energy for electric driving (EV_PLAN V1). Group 'energy' is not rendered before V6.
+  // Energy for electric driving (EV_PLAN V1); shown as the "Electricity" group since V6 (D-130).
   { key: 'season', powertrains: ELEC, group: 'energy', type: 'choice', options: ['summer', 'winter'],
     codes: { summer: 's', winter: 'w' },
     def: (_car, _country, ctx) => ex(ctx.season, 'From the trip date: winter from 1 November to the first Sunday after Easter Monday (D-106).') },
