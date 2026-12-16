@@ -624,6 +624,42 @@ function onSelect(sel) {
 const kindOf = (c) => (c.powertrain === 'bev' ? t('car.pt.bev')
   : ['hev', 'phev'].includes(c.powertrain) ? t(`car.pt.${c.powertrain}.${c.fuel}`) : t(`fuel.${c.fuel}`));
 
+/**
+ * The energy input a missing official figure leaves at a stand-in or at 0 (D-115), while the user
+ * has not set it (D-134): { key, kind } or null. kind: 'electric' (a BEV's electricity is not
+ * counted), 'other' (the battery is left out), 'fuel' (fuel uses the reference car's figure).
+ */
+function pendingFigure() {
+  if (!(car.consumptionPending || car.electricPending)) return null;
+  const unset = (k) => PARAM[k] && changedKeys([PARAM[k]], nodes, state.values).length === 0;
+  if (car.electricPending) {
+    if (!(nodes.kwh100?.value > 0) && unset('kwh100')) return { key: 'kwh100', kind: powertrainOf(car) === 'bev' ? 'electric' : 'other' };
+    if (!(nodes.batteryKwh?.value > 0) && unset('batteryKwh')) return { key: 'batteryKwh', kind: 'other' };
+  }
+  if (car.consumptionPending && unset('consumptionL100')) return { key: 'consumptionL100', kind: 'fuel' };
+  return null;
+}
+
+/** "Enter your figure": opens "Use my own numbers" at the input and focuses it (D-134). */
+function editFigure(key) {
+  const box = $('.ownbox');
+  const el = ctl[key]?.el;
+  if (!box || !el) return;
+  box.open = true;
+  state.boxOpen = true;
+  const adv = el.closest('details.adv');
+  if (adv) adv.open = true;
+  el.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+  el.querySelector('.ctl-num')?.focus({ preventScroll: true });
+}
+
+const fixButton = (key) => {
+  const b = h('button', 'link-btn', t('car.fixFigure'));
+  b.type = 'button';
+  b.addEventListener('click', () => editFigure(key));
+  return b;
+};
+
 /** The line saying which car the figures are for. */
 function paintCar() {
   const basis = $('#car-basis');
@@ -636,7 +672,12 @@ function paintCar() {
     basis.append(line);
     // The source credit Vegvesen asked for (D-100), for a looked-up car only.
     if (state.plate) basis.append(h('p', 'plate-credit', t('plate.credit')));
-    if (car.consumptionPending || car.electricPending) basis.append(h('p', 'note', t('plate.noConsumption')));
+    if (car.consumptionPending || car.electricPending) {
+      const note = h('p', 'note', `${t('plate.noConsumption')} `);
+      const fig = pendingFigure();
+      if (fig) note.append(fixButton(fig.key));
+      basis.append(note);
+    }
   } else {
     const d = car.descriptor;
     line.append(t('car.ref.before'), h('strong', null, t('car.ref', { kind: t(`car.kind.${d.fuel}.${d.body}`), year: d.year })));
@@ -685,7 +726,7 @@ function plateField() {
   go.type = 'button';
   go.addEventListener('click', doLookup);
   row.append(field, go);
-  const msg = h('p', 'plate-msg');
+  const msg = h('p', 'msg plate-msg');
   msg.id = 'plate-msg';
   msg.setAttribute('role', 'status');
   wrap.append(label, row, msg);
@@ -700,6 +741,9 @@ function paintPlateMsg() {
   msg.textContent = k ? t(k === 'busy' ? 'plate.busy' : `plate.err.${k}`) : '';
   msg.hidden = !k;
   msg.classList.toggle('busy', k === 'busy');
+  // The route messages' vocabulary (DESIGN.md): unsupported car = warn (dashed), a failed lookup = error.
+  if (k && k !== 'busy') msg.dataset.tone = ['hybrid', 'fuel'].includes(k) ? 'warn' : 'error';
+  else delete msg.dataset.tone;
   $('.plate')?.setAttribute('aria-busy', String(k === 'busy'));
 }
 
@@ -819,6 +863,7 @@ function renderResultShell() {
     </div>
     <p class="hero" id="hero"></p>
     <p class="thesis" id="thesis"></p>
+    <p class="pending" id="pending" hidden></p>
     <div class="bar" id="bar" role="img"></div>
     <ul class="receipt" id="receipt"></ul>
     <dl class="figures" id="figures"></dl>
@@ -920,6 +965,14 @@ function update() {
     const [mid, end] = after.split('\u0001');
     th.append(before, h('strong', 'num', `${num(r.marginal / r.fuelOnly, 1)}×`), mid, h('span', 'pump num', money(r.fuelOnly)), end);
   }
+
+  // A missing official figure, said where the total is (D-134): what it does to the sum, and the
+  // way to fix it.
+  const pend = $('#pending');
+  const missingFig = pendingFigure();
+  pend.hidden = !missingFig;
+  pend.replaceChildren();
+  if (missingFig) pend.append(h('span', null, `${t(`result.pending.${missingFig.kind}`)} `), fixButton(missingFig.key));
 
   // Key figures as labelled values
   const fig = $('#figures');

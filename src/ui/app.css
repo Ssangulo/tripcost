@@ -75,7 +75,7 @@ button { font: inherit; color: inherit; }
 .group-rate { font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .group-rate b { color: var(--ink); font-weight: 600; }
 .group-desc { margin: 2px 0 var(--s-2); color: var(--muted); font-size: var(--fs-sm); max-width: 60ch; }
-.group-body { display: grid; }
+.group-body { display: grid; grid-template-columns: minmax(0, 1fr); } /* an explicit track: a long summary wraps, never widens the page */
 .group-body.two { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: var(--s-10); }
 
 /* ---------- Slider control ---------- */
@@ -150,8 +150,9 @@ button.badge:hover, button.badge[aria-expanded='true'] { color: var(--ink); back
 }
 .ctl-range:hover::-webkit-slider-thumb, .ctl-range:active::-webkit-slider-thumb { transform: scale(1.15); }
 .ctl-range:hover::-moz-range-thumb, .ctl-range:active::-moz-range-thumb { transform: scale(1.15); }
-.ctl-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--hover), var(--shadow-thumb); }
-.ctl-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--hover), var(--shadow-thumb); }
+/* Keyboard focus: an ink ring with a page-coloured gap, as every other focus mark */
+.ctl-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink), var(--shadow-thumb); }
+.ctl-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink), var(--shadow-thumb); }
 
 .ctl-hint { margin: 2px 0 0; font-size: var(--fs-xs); color: var(--muted); }
 .src-text {
@@ -195,7 +196,7 @@ button.badge:hover, button.badge[aria-expanded='true'] { color: var(--ink); back
 .calc-line b { color: var(--ink); font-weight: 600; }
 .group-body.two > .calc-line { grid-column: 1 / -1; }
 details.adv > summary {
-  cursor: pointer; font-size: var(--fs-sm); color: var(--faint); padding: var(--s-2) 0; width: max-content;
+  cursor: pointer; font-size: var(--fs-sm); color: var(--faint); padding: var(--s-2) 0; width: fit-content;
   list-style: none; display: flex; align-items: center; gap: 6px;
 }
 details.adv > summary::-webkit-details-marker { display: none; }
@@ -208,23 +209,33 @@ details.adv > summary:hover { color: var(--ink); }
 
 /* ---------- Car group (CAR_PLAN W2, DESIGN.md "Car group and own-numbers box") ---------- */
 .car-basis { padding: var(--s-3) 0 var(--s-1); }
+/* One measure for the plate row and the selector under it (DESIGN.md "Car group") */
+.group[data-group='car'] { --car-w: 34rem; }
+/* A text action inside a sentence ("Enter your figure"): underlined ink, no box */
+.link-btn {
+  border: 0; background: none; padding: 0; margin: 0; cursor: pointer; font: inherit; font-weight: 600;
+  color: inherit; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 3px;
+  text-decoration-thickness: 1px; white-space: nowrap;
+}
+.link-btn:hover { text-decoration-thickness: 2px; }
+.note .link-btn { color: var(--ink); }
 
 /* Make/model selector (D-128): folded under the plate field. The summary is a quiet ink line with
    the chevron of "Advanced", one step stronger, because it is a way in, not a detail. Open, the
    four steps sit in the plate row's width: Make, then Model | Year, then Version (long labels). */
 .car-sel > summary {
-  list-style: none; cursor: pointer; width: max-content; max-width: 100%;
-  display: flex; align-items: center; gap: 8px; min-height: 44px;
+  list-style: none; cursor: pointer; width: fit-content; max-width: 100%;
+  display: flex; align-items: flex-start; gap: 8px; min-height: 44px; padding: 10px 0; text-wrap: balance;
   font-size: var(--fs-md); font-weight: 500; color: var(--ink);
 }
 .car-sel > summary::-webkit-details-marker { display: none; }
 .car-sel > summary::before {
   content: ''; width: 6px; height: 6px; border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor;
-  transform: translateY(-1px) rotate(-45deg); transition: transform var(--dur) var(--ease); flex: none;
+  margin-top: 8px; transform: translateY(-1px) rotate(-45deg); transition: transform var(--dur) var(--ease); flex: none;
 }
 .car-sel[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
 .car-sel > summary:hover { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
-.car-sel-body { display: grid; gap: var(--s-3); max-width: 34rem; padding: var(--s-1) 0 var(--s-2) 14px; }
+.car-sel-body { display: grid; gap: var(--s-3); max-width: var(--car-w); padding: var(--s-1) 0 var(--s-2) 14px; }
 .sel-row { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; column-gap: var(--s-3); }
 .car-sel .ctl-label { display: block; margin-bottom: 6px; }
 .car-sel .combo-input { padding-right: 40px; text-overflow: ellipsis; }
@@ -238,7 +249,8 @@ details.adv > summary:hover { color: var(--ink); }
 .choice .seg { display: flex; width: max-content; max-width: 100%; }
 .choice .seg button { min-height: 36px; padding: 6px 14px; font-size: var(--fs-sm); letter-spacing: 0; }
 /* The prices under the car (D-095, D-129): plain number fields side by side */
-.car-prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); column-gap: var(--s-10); }
+/* Columns cap at 16rem, so a single price keeps its badge beside the number, not 600 px away */
+.car-prices { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 16rem)); column-gap: var(--s-10); }
 .car-line { margin: 0; color: var(--muted); font-size: var(--fs-md); text-wrap: pretty; }
 .car-line strong { color: var(--ink); font-weight: 600; }
 .car-basis .ctl-hint { margin-top: 2px; max-width: 60ch; }
@@ -246,7 +258,7 @@ details.adv > summary:hover { color: var(--ink); }
 /* Plate lookup (D-091, D-099): flag + plate in one 44px field (the route fields' look), button beside */
 .plate { padding: var(--s-3) 0 var(--s-1); }
 .plate .ctl-label { display: block; margin-bottom: 6px; }
-.plate-row { display: flex; gap: var(--s-2); align-items: stretch; max-width: 26rem; }
+.plate-row { display: flex; gap: var(--s-2); align-items: stretch; max-width: var(--car-w); }
 .plate-field { position: relative; flex: 1 1 auto; min-width: 0; }
 .plate-flag {
   position: absolute; left: 12px; top: 14px; width: 22px; height: 16px; pointer-events: none;
@@ -269,8 +281,9 @@ details.adv > summary:hover { color: var(--ink); }
   display: grid; place-items: center;
 }
 .plate-clear:hover { color: var(--ink); background: var(--sunken); }
-.plate-go { flex: 0 0 auto; min-height: 44px; padding: 0 18px; white-space: nowrap; }
-.plate-msg { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--ink); max-width: 60ch; text-wrap: pretty; }
+.plate-row .plate-go { flex: 0 0 auto; min-height: 44px; padding: 0 18px; white-space: nowrap; }
+.plate-msg { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--ink); max-width: var(--car-w); text-wrap: pretty; }
+.plate .msg[data-tone] { margin-top: var(--s-2); max-width: var(--car-w); }
 .plate-msg.busy { color: var(--muted); }
 /* Source credit for a looked-up car (D-100): the quietest line in the group */
 .plate-credit { margin: 2px 0 0; font-size: var(--fs-xs); color: var(--muted); }
@@ -305,6 +318,10 @@ details.adv > summary:hover { color: var(--ink); }
   font: 500 11.5px/1 var(--sans); padding: 4px 7px; border-radius: 5px; letter-spacing: 0.01em;
   background: var(--ink); color: var(--on-ink); white-space: nowrap;
 }
+/* Inside the box the groups sit one step down: they are its contents, not the page's sections */
+.ownbox .group { padding: var(--s-5) 0 var(--s-4); }
+.ownbox .group-title { font-size: var(--fs-lg); gap: 9px; }
+.ownbox .group-title .swatch { width: 9px; height: 9px; }
 .ownbox-tools { display: flex; align-items: center; gap: var(--s-4); padding: 0 0 var(--s-3); }
 .ownbox-intro { margin: 0; flex: 1; color: var(--muted); font-size: var(--fs-sm); max-width: 52ch; }
 .ownbox-tools .ownbox-reset { flex: none; padding: 8px 14px; font-size: var(--fs-sm); }
@@ -332,6 +349,12 @@ details.adv > summary:hover { color: var(--ink); }
 }
 .thesis { margin: var(--s-3) 0 0; font-size: var(--fs-lg); color: var(--panel-ink); text-wrap: pretty; }
 .thesis .pump { color: var(--panel-muted); }
+/* A missing official figure (D-134): the receipt's dashed tag at panel scale, ink text, no colour */
+.pending {
+  margin: var(--s-4) 0 0; padding: 10px 14px; border: 1px dashed rgb(255 255 255 / 0.32); border-radius: var(--r-md);
+  font-size: var(--fs-sm); line-height: 1.45; color: var(--panel-ink); text-wrap: pretty;
+}
+.pending .link-btn { color: var(--panel-ink); }
 
 /* Tall segmented bar (28px, 2px gaps, 4px corners, share printed inside) */
 .bar { display: flex; gap: 2px; height: 28px; margin: var(--s-6) 0 var(--s-1); position: relative; }
@@ -356,13 +379,14 @@ details.adv > summary:hover { color: var(--ink); }
   display: grid; grid-template-columns: 10px minmax(0, auto) minmax(8px, 1fr) auto auto;
   gap: var(--s-2); align-items: baseline; padding: 5px 0;
 }
-.receipt .swatch { align-self: center; }
-.receipt .name { color: var(--panel-ink); }
+/* The swatch sits on the name's first line; a tag that does not fit drops under the name (whole) */
+.receipt .swatch { align-self: start; margin-top: 5px; }
+.receipt .name { color: var(--panel-ink); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; row-gap: 2px; }
 .receipt .lead { border-bottom: 1px dotted rgb(255 255 255 / 0.22); transform: translateY(-4px); }
 .receipt .pk { color: var(--panel-faint); font-variant-numeric: tabular-nums; font-size: var(--fs-xs); }
 .receipt .amt { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; min-width: 7ch; }
 .receipt .tag {
-  margin-left: 6px; font-size: 11px; color: var(--panel-muted); border: 1px dashed rgb(255 255 255 / 0.3);
+  font-size: 11px; color: var(--panel-muted); border: 1px dashed rgb(255 255 255 / 0.3);
   padding: 1px 5px; border-radius: 4px; white-space: nowrap;
 }
 .receipt li.zero { opacity: 0.45; }
@@ -530,19 +554,22 @@ dialog.share[open] { animation: share-in 180ms var(--ease-out); }
 .combo-empty { padding: 10px; color: var(--muted); font-size: var(--fs-sm); }
 
 /* Messages: no colour (colour means data); tone by border and mark */
-.route-msg {
+.route-msg, .msg[data-tone] {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin: 0;
   padding: 10px 12px 10px 14px; border-radius: var(--r-md); font-size: var(--fs-sm); line-height: 1.4;
   color: var(--muted); background: var(--sunken); max-width: 62ch;
 }
-.route-msg[data-tone='warn'] { background: transparent; border: 1px dashed var(--line-strong); color: var(--ink); }
-.route-msg[data-tone='error'] { background: transparent; border: 1px solid var(--line-strong); color: var(--ink); }
-.route-msg[data-tone='warn']::before, .route-msg[data-tone='error']::before {
+.route-msg[data-tone='warn'], .msg[data-tone='warn'] { background: transparent; border: 1px dashed var(--line-strong); color: var(--ink); }
+.route-msg[data-tone='error'], .msg[data-tone='error'] { background: transparent; border: 1px solid var(--line-strong); color: var(--ink); }
+.route-msg[data-tone='warn']::before, .route-msg[data-tone='error']::before,
+.msg[data-tone='warn']::before, .msg[data-tone='error']::before {
   content: '!'; flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
   font: 600 12px/1 var(--sans); box-sizing: border-box;
 }
-.route-msg[data-tone='warn']::before { border: 1.5px solid var(--ink); }
-.route-msg[data-tone='error']::before { background: var(--ink); color: var(--on-ink); }
+.route-msg[data-tone='warn']::before, .msg[data-tone='warn']::before { border: 1.5px solid var(--ink); }
+.route-msg[data-tone='error']::before, .msg[data-tone='error']::before { background: var(--ink); color: var(--on-ink); }
+.msg[data-tone] { flex-wrap: nowrap; align-items: flex-start; }
+.msg[data-tone]::before { margin-top: 1px; }
 .route-msg .route-retry { flex: none; margin-left: auto; padding: 7px 12px; font-size: var(--fs-sm); }
 
 /* Departure + way back */
