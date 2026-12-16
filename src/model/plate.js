@@ -36,12 +36,11 @@ export function supportOf(trim) {
 }
 
 /**
- * Whether the page prices this car. Petrol, diesel and self-charging hybrids always; electric cars
- * and plug-in hybrids only in the preview (`?picker=1`) until the electric UI is live (EV_PLAN V6,
- * Daniel 2026-12-15).
+ * Whether the page prices this car: petrol, diesel, self-charging hybrids, plug-in hybrids and
+ * electric cars (the electric ones on the public page since EV_PLAN V6, D-128; D-121 before).
+ * Hybrids of an unread type and other fuels are not supported.
  */
-export const canPrice = (support, preview = false) => support === 'ice' || support === 'hev'
-  || (preview && (support === 'bev' || support === 'phev'));
+export const canPrice = (support) => ['ice', 'hev', 'phev', 'bev'].includes(support);
 
 /** The combustion fuel of a supported car; null for an electric car. */
 export const fuelOf = (trim) => {

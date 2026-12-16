@@ -51,10 +51,9 @@ test('support rule (D-070, D-103): the powertrain, or why a car cannot be priced
   assert.deepEqual([bevNedc, bevWltp, hev, phev].map(supportOf), ['bev', 'bev', 'hev', 'phev']);
 });
 
-test('the page prices fuel cars and self-charging hybrids; electric and plug-in only in the preview', () => {
-  for (const s of ['ice', 'hev']) assert.ok(canPrice(s) && canPrice(s, true), s);
-  for (const s of ['bev', 'phev']) assert.ok(!canPrice(s) && canPrice(s, true), s);
-  for (const s of ['hybrid', 'fuel']) assert.ok(!canPrice(s, true), s);
+test('the page prices every supported powertrain (D-128); unread hybrids and other fuels not', () => {
+  for (const s of ['ice', 'hev', 'phev', 'bev']) assert.ok(canPrice(s), s);
+  for (const s of ['hybrid', 'fuel']) assert.ok(!canPrice(s), s);
 });
 
 test('official figure: mixed driving, else WLTP combined, else NEDC', () => {

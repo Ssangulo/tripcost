@@ -34,7 +34,7 @@ test('years newest first; lookup by id', () => {
 });
 
 // Versions (EV_PLAN V3): labels and version → car with the V2 helpers (gap.js).
-import { makes, models, versions, versionLabel, carFromVersion } from '../src/model/car.js';
+import { makes, models, versions, versionLabel, carFromVersion, yearsIn, hasFigures, pickerVersions } from '../src/model/car.js';
 import { defaultNodes } from '../src/model/defaults.js';
 
 const gap = JSON.parse(readFileSync(new URL('../data/catalogue/gap.json', import.meta.url), 'utf8'));
@@ -114,4 +114,29 @@ test('a missing figure stays missing: the placeholder, tagged, never invented', 
   assert.equal(bev.electric.kwh100, null);
   assert.equal(bev.electric.batteryKwh, null);
   assert.equal(bev.electricPending, true);
+});
+
+// The selector (EV_PLAN V6, D-128).
+test('selector: years that exist, newest first; versions without figures last', () => {
+  const gappy = { ...makeData, models: { ...makeData.models, odd: { name: 'Odd', years: { 2019: [], 2017: [], 2021: [] } } } };
+  assert.deepEqual(yearsIn(gappy, 'odd'), [2021, 2019, 2017]);
+  assert.deepEqual(yearsIn(gappy, 'nope'), []);
+  assert.deepEqual(pickerVersions(makeData, 'estate', 2021).map((x) => x.n), [90, 40, 12, 5], 'the HEV (no figure) last');
+  const noWh = { ...makeData, models: { estate: { name: 'Estate', years: { 2021: makeData.models.estate.years[2021]
+    .map((r) => (r[1] === 'bev' ? r.map((x, i) => (COLS[i] === 'wh' ? null : x)) : r)) } } } };
+  assert.deepEqual(pickerVersions(noWh, 'estate', 2021).map((x) => x.pt), ['ice', 'phev', 'bev', 'hev']);
+});
+
+test('hasFigures matches carFromVersion\'s pending flags (real catalogue, three makes)', () => {
+  for (const f of ['tesla', 'toyota', 'volkswagen']) {
+    const d = JSON.parse(readFileSync(new URL(`../data/catalogue/makes/${f}.json`, import.meta.url), 'utf8'));
+    for (const [id, m] of Object.entries(d.models)) {
+      for (const y of Object.keys(m.years)) {
+        for (const x of versions(d, id, y)) {
+          const c = carFromVersion(x, { make: d.make, model: m.name, year: +y }, ref, gap);
+          assert.equal(hasFigures(x), !(c.consumptionPending || c.electricPending), `${f} ${id} ${y} ${x.v}`);
+        }
+      }
+    }
+  }
 });

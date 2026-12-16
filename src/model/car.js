@@ -63,6 +63,27 @@ export function versions(makeData, modelId, year) {
     .sort((a, b) => b.n - a.n || String(a.v).localeCompare(String(b.v)));
 }
 
+/** The years a model has cars in the catalogue, newest first (some models skip years). */
+export const yearsIn = (makeData, modelId) => Object.keys(makeData?.models?.[modelId]?.years ?? {})
+  .map(Number).sort((a, b) => b - a);
+
+/**
+ * Whether a version carries the official figures its powertrain needs (D-128): consumption for a
+ * petrol, diesel or self-charging hybrid; Wh/km and range for an electric car; weighted L/100 km,
+ * Wh/km and range for a plug-in hybrid. Same rule as carFromVersion's pending flags.
+ */
+export function hasFigures(v) {
+  if (v.pt === 'bev') return v.wh != null && v.range != null;
+  if (v.pt === 'phev') return v.wL100 != null && v.wh != null && v.range != null;
+  return v.L100 != null;
+}
+
+/** The selector's version list (D-128): most registered first, versions without figures last. */
+export function pickerVersions(makeData, modelId, year) {
+  const all = versions(makeData, modelId, year);
+  return [...all.filter(hasFigures), ...all.filter((v) => !hasFigures(v))];
+}
+
 /** English words for labels; the UI passes its own (en/nb/es) in V6. */
 export const LABEL_WORDS = {
   petrol: 'petrol', diesel: 'diesel', electric: 'electric', hybrid: 'hybrid', phev: 'plug-in hybrid',

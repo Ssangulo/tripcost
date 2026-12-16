@@ -44,3 +44,24 @@ export const changedKeys = (params, nodes, values) =>
     const d = nodes[p.key].value;
     return typeof v === 'number' && typeof d === 'number' ? Math.abs(v - d) > 1e-9 : v !== d;
   }).map((p) => p.key);
+
+/**
+ * A picked car in a link (D-081, D-128): `car` = catalogue model id, `yr` = year, `v` = version id.
+ * Old links carry only `car` + `yr` (and `picker=1`, now ignored): the version is still to choose.
+ * → { id, year, v } or null.
+ */
+export function pickFromQuery(q) {
+  const id = q.get('car');
+  if (!id) return null;
+  const year = Number(q.get('yr'));
+  return { id, year: Number.isInteger(year) && year > 0 ? year : null, v: q.get('v') || null };
+}
+
+/** Writes a picked car (as far as it is chosen) into `q`. */
+export function writePick(q, pick) {
+  if (!pick?.id) return q;
+  q.set('car', pick.id);
+  if (pick.year) q.set('yr', String(pick.year));
+  if (pick.year && pick.v) q.set('v', pick.v);
+  return q;
+}

@@ -141,3 +141,14 @@ export function defaultNodes(car, country, ctx = {}) {
 /** Flat model inputs from a car preset + country. */
 export const defaultsFrom = (car, country, ctx) =>
   Object.fromEntries(Object.entries(defaultNodes(car, country, ctx)).map(([k, n]) => [k, n.value]));
+
+/**
+ * Nodes with a season the user chose (D-105, D-106): the `season` node keeps the trip date's
+ * default (so a link writes `season` only when it differs from the date), while `kwh100` follows
+ * the chosen season. Cars without electric driving: the plain nodes.
+ */
+export function seasonNodes(car, country, season, ctx = {}) {
+  const base = defaultNodes(car, country, ctx);
+  if (!season || base.season.value == null || season === base.season.value) return base;
+  return { ...base, kwh100: defaultNodes(car, country, { ...ctx, season }).kwh100 };
+}

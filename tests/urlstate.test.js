@@ -2,10 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PARAMS, defaultNodes, paramsFor, powertrainOf, defaultsFrom } from '../src/model/defaults.js';
+import { PARAMS, defaultNodes, paramsFor, powertrainOf, defaultsFrom, seasonNodes } from '../src/model/defaults.js';
 import { POWERTRAINS } from '../src/model/energy.js';
 import { compute } from '../src/model/cost.js';
-import { valuesFromQuery, writeValues, changedKeys } from '../src/ui/urlstate.js';
+import { valuesFromQuery, writeValues, changedKeys, pickFromQuery, writePick } from '../src/ui/urlstate.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const car = read('data/cars/passat_b6_bkc.json');
@@ -124,4 +124,27 @@ test('choice inputs in links: short codes in and out; unknown codes keep the def
     assert.equal(writeValues(q(''), PARAMS, pn, b).toString(), '', bad);
   }
   assert.equal(valuesFromQuery(q('season=s'), PARAMS, defaultNodes(bevCar, country, { date: '2026-12-01' }), bevCar).season, 'summer');
+});
+
+test('picked car links: car + yr + v; old car + yr links (picker=1) open with the version to choose', () => {
+  assert.equal(pickFromQuery(q('lang=en')), null);
+  assert.deepEqual(pickFromQuery(q('picker=1&car=toyota-corolla&yr=2019')), { id: 'toyota-corolla', year: 2019, v: null });
+  assert.deepEqual(pickFromQuery(q('car=tesla-model-3&yr=2023&v=bev-saloon')), { id: 'tesla-model-3', year: 2023, v: 'bev-saloon' });
+  assert.deepEqual(pickFromQuery(q('car=x&yr=abc')), { id: 'x', year: null, v: null });
+  const back = (p) => writePick(new URLSearchParams(), p).toString();
+  assert.equal(back({ id: 'tesla-model-3', year: 2023, v: 'bev-saloon' }), 'car=tesla-model-3&yr=2023&v=bev-saloon');
+  assert.equal(back({ id: 'toyota-corolla', year: null, v: 'x' }), 'car=toyota-corolla', 'no version without a year');
+  assert.equal(back(null), '');
+});
+
+test('a chosen season moves the electricity use, not the season default (D-105, D-106)', () => {
+  const ctx = { date: '2026-12-01' };
+  const n = seasonNodes(bevCar, country, 'summer', ctx);
+  assert.equal(n.season.value, 'winter', 'the date default stays, so the link writes season=s');
+  assert.equal(n.kwh100.value, 18);
+  assert.equal(seasonNodes(bevCar, country, 'winter', ctx).kwh100.value, 23);
+  assert.equal(seasonNodes(bevCar, country, null, ctx).kwh100.value, 23);
+  assert.deepEqual(seasonNodes(car, country, 'summer'), defaultNodes(car, country), 'petrol/diesel: unchanged');
+  const vals = { ...defaultsFrom(bevCar, country, ctx), season: 'summer', kwh100: 18 };
+  assert.equal(writeValues(new URLSearchParams(), PARAMS, n, vals).toString(), 'season=s');
 });
