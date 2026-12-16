@@ -268,11 +268,12 @@
       "attribution": "RDW open data",
       "retrieved": "2026-12-14",
       "status": "used",
-      "usedFor": "make/model/year/version catalogue for every powertrain: official consumption (NEDC/WLTP L/100 km, Wh/km, PHEV weighted), electric range, power, engine size, kerb mass, length (EV_PLAN V3; D-112). Only aggregates per version enter the repo; no plate.",
+      "usedFor": "make/model/year/version catalogue for every powertrain: official consumption (NEDC/WLTP L/100 km, Wh/km, PHEV weighted), electric range, power, engine size, kerb mass, length (EV_PLAN V3; D-112). Only aggregates per version enter the repo; no plate; archetype tables (EV_PLAN V5)",
       "files": [
         "data/catalogue/index.json",
         "data/catalogue/makes/",
-        "docs/data-reports/catalogue.md"
+        "docs/data-reports/catalogue.md",
+        "data/archetypes/classes.json"
       ]
     },
     {
@@ -410,9 +411,11 @@
       "attribution": "Thansen",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "parts prices: oil filter, fuel filter, air filter, cabin filter, timing belt kit + water pump, ribbed belt + tensioner, glow plugs, engine oil (Passat B6 Variant 1.9 TDI 77 kW, vehicle type t18728); parts prices: brake pads and discs (Bosch mid, Vector budget), vehicle list for Passat B6 Variant 1.9 TDI 105 hk (TecDoc type 18728) with PR codes; parts prices: 12 V battery, wiper blades",
+      "usedFor": "parts prices: oil filter, fuel filter, air filter, cabin filter, timing belt kit + water pump, ribbed belt + tensioner, glow plugs, engine oil (Passat B6 Variant 1.9 TDI 77 kW, vehicle type t18728); parts prices: brake pads and discs (Bosch mid, Vector budget), vehicle list for Passat B6 Variant 1.9 TDI 105 hk (TecDoc type 18728) with PR codes; parts prices: 12 V battery, wiper blades; archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json",
+        "data/archetypes/powertrain.json"
       ]
     },
     {
@@ -453,9 +456,11 @@
       "attribution": "Haynes",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "intervals (BKC plan: oil, air, cabin filter, timing belt, coolant check only); wear life (glow plugs, accessory belt); labour times (repair guides)",
+      "usedFor": "intervals (BKC plan: oil, air, cabin filter, timing belt, coolant check only); wear life (glow plugs, accessory belt); labour times (repair guides); archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json",
+        "data/archetypes/powertrain.json"
       ]
     },
     {
@@ -528,9 +533,11 @@
       "attribution": "ClickMechanic",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "labour times by job for a 2006 Passat 1.9 (based on official VW repair times); labour time buckets for a 2006 Passat 1.9: front pads 0-1 h, rear pads 0-1 h, rear discs 1-2 h; labour time: Passat 1.9 2006 flywheel replacement 5-6 h; front shock absorbers (pair) 2-3 h; rear shock absorbers (pair) 1-2 h; labour time: Passat 1.9 (2007-2009) battery replacement 0-1 h",
+      "usedFor": "labour times by job for a 2006 Passat 1.9 (based on official VW repair times); labour time buckets for a 2006 Passat 1.9: front pads 0-1 h, rear pads 0-1 h, rear discs 1-2 h; labour time: Passat 1.9 2006 flywheel replacement 5-6 h; front shock absorbers (pair) 2-3 h; rear shock absorbers (pair) 1-2 h; labour time: Passat 1.9 (2007-2009) battery replacement 0-1 h; archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json",
+        "data/archetypes/powertrain.json"
       ]
     },
     {
@@ -616,9 +623,11 @@
       "attribution": "repareo",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "workshop labour times (clutch + flywheel, brake discs); corroboration of the 120,000 km timing-belt interval",
+      "usedFor": "workshop labour times (clutch + flywheel, brake discs); corroboration of the 120,000 km timing-belt interval; archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json",
+        "data/archetypes/powertrain.json"
       ]
     },
     {
@@ -646,9 +655,10 @@
       "attribution": "Brembo",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "brake sizes for Passat B6 Variant 1.9 TDI (312 x 25 front, 282 x 12 rear, PR codes); pad life (front 25,000-50,000 km, rear up to twice as long)",
+      "usedFor": "brake sizes for Passat B6 Variant 1.9 TDI (312 x 25 front, 282 x 12 rear, PR codes); pad life (front 25,000-50,000 km, rear up to twice as long); archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json"
       ]
     },
     {
@@ -661,9 +671,10 @@
       "attribution": "Bertel O. Steen",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "pad life 30,000-50,000 km; discs often twice the pad life or more",
+      "usedFor": "pad life 30,000-50,000 km; discs often twice the pad life or more; archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json"
       ]
     },
     {
@@ -736,9 +747,11 @@
       "attribution": "FairGarage",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "VW brake-fluid interval: every two years",
+      "usedFor": "VW brake-fluid interval: every two years; archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json",
+        "data/archetypes/powertrain.json"
       ]
     },
     {
@@ -751,9 +764,10 @@
       "attribution": "cararac",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "Passat 3C 1.9 TDI 77 kW: DOT 4, 1.15 L, 24 months",
+      "usedFor": "Passat 3C 1.9 TDI 77 kW: DOT 4, 1.15 L, 24 months; archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json"
       ]
     },
     {
@@ -766,9 +780,10 @@
       "attribution": "Bosch Car Service",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "brake-fluid change labour 30-90 minutes",
+      "usedFor": "brake-fluid change labour 30-90 minutes; archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json"
       ]
     },
     {
@@ -826,9 +841,10 @@
       "attribution": "Prisradar",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "parts prices (NOK incl. VAT): clutch kit + DMF, front and rear shock absorbers",
+      "usedFor": "parts prices (NOK incl. VAT): clutch kit + DMF, front and rear shock absorbers; archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json"
       ]
     },
     {
@@ -946,9 +962,10 @@
       "attribution": "KYB Europe",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "shock life: replace after 80,000 km as an axle pair; mounting and protection kits always replaced with the shocks",
+      "usedFor": "shock life: replace after 80,000 km as an axle pair; mounting and protection kits always replaced with the shocks; archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json"
       ]
     },
     {
@@ -1005,9 +1022,11 @@
       "licenceUrl": null,
       "attribution": "BilXtra",
       "retrieved": "2026-12-05",
-      "status": "not used",
-      "usedFor": "looked at: Exide EB740 74 Ah/680 A on sale 1,312.50 NOK (normal 2,680); set aside because it is a temporary sale and the page names no vehicle",
-      "files": []
+      "status": "used",
+      "usedFor": "looked at: Exide EB740 74 Ah/680 A on sale 1,312.50 NOK (normal 2,680); set aside because it is a temporary sale and the page names no vehicle; archetype tables (EV_PLAN V5)",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
     },
     {
       "id": "ntb-naf-2021-07",
@@ -1094,9 +1113,10 @@
       "attribution": "RAC",
       "retrieved": "2026-12-05",
       "status": "used",
-      "usedFor": "labour time: VW battery replacement 30-60 minutes",
+      "usedFor": "labour time: VW battery replacement 30-60 minutes; archetype tables (EV_PLAN V5)",
       "files": [
-        "data/cars/passat_b6_bkc.json"
+        "data/cars/passat_b6_bkc.json",
+        "data/archetypes/chassis.json"
       ]
     },
     {
@@ -1473,6 +1493,276 @@
       "usedFor": "4,260 km step moved to 29 Nov 2026 / 2027 (Reg. (EU) 2026/1764); empty-battery real use +6–16 % over official (A-34, A-43)",
       "files": [
         "data/catalogue/gap.json"
+      ]
+    },
+    {
+      "id": "auto-abc-eu",
+      "title": "Volvo XC60 2017 2.0 diesel service and maintenance",
+      "publisher": "auto-abc.eu",
+      "url": "https://www.auto-abc.eu/volvo-xc60/v17616-2018/service",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "auto-abc.eu",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "diesel-XL fuel-filter interval (30,000 km, low confidence); oil quantity 5.6 L as a high bound (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
+    },
+    {
+      "id": "autohaus-de",
+      "title": "Verschleiß im Vergleich: Ein Bauteil ist die Schwachstelle (21.08.2026)",
+      "publisher": "AUTOHAUS / SP-X",
+      "url": "https://www.autohaus.de/nachrichten/autohandel/verschleiss-im-vergleich-ein-bauteil-ist-die-schwachstelle-3821829",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "AUTOHAUS / SP-X",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "Recuperation share and disc rust (counter-effect) (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/classes.json"
+      ]
+    },
+    {
+      "id": "bosch-aftermarket-wipers",
+      "title": "Wiper blade care tips and tricks (2-pager)",
+      "publisher": "Bosch Automotive Aftermarket",
+      "url": "https://www.boschaftermarket.com/xrm/media/images/country_specific/za/parts_9/wba_tipps_tricks_wischblattpflege_2pager_en_87039.pdf",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Bosch Automotive Aftermarket",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "wiper blade replacement at least once a year (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/chassis.json"
+      ]
+    },
+    {
+      "id": "bvrla-mot-2026-news",
+      "title": "UK study shows high-mileage EVs are more reliable than combustion cars, with one big caveat",
+      "publisher": "Carscoops (on BVRLA / New AutoMotive MOT analysis)",
+      "url": "https://www.carscoops.com/2026/09/uk-study-shows-high-mileage-evs-are-more-reliable-than-combustion-cars-with-one-big-caveat/",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Carscoops (on BVRLA / New AutoMotive MOT analysis)",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "Brake corrosion in low-mileage EVs (counter-effect) (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/classes.json"
+      ]
+    },
+    {
+      "id": "drweb-de",
+      "title": "VW APP310 Getriebeöl: Ölwechsel beim ID.3?",
+      "publisher": "Dr. Web",
+      "url": "https://www.drweb.de/vw-app310-getriebeoel-oelwechsel-id3/",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Dr. Web",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "VW reduction-gear oil is a lifetime fill (not counted) (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
+    },
+    {
+      "id": "epyx",
+      "title": "Electric company car tyre price difference persisting (22 Oct 2025)",
+      "publisher": "Epyx",
+      "url": "https://www.epyx.co.uk/2025/10/22/electric-company-car-tyre-price-difference-persisting/",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Epyx",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "EV vs ICE first tyre replacement mileage (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
+    },
+    {
+      "id": "greenncap-brake",
+      "title": "Brake Abrasion Procedure v1.0.1 (Sept 2025), Table 1 from UN GTR No. 24",
+      "publisher": "Green NCAP",
+      "url": "https://www.greenncap.com/wp-content/uploads/GNT_Brake_Abrasion_Procedure_v1.0.1.pdf",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Green NCAP",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "Friction braking share coefficients by powertrain (regen factor) (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/classes.json"
+      ]
+    },
+    {
+      "id": "insideevs",
+      "title": "Do EVs Wear Tires Faster? Here's What The Studies Show; J.D. Power dependability report",
+      "publisher": "InsideEVs",
+      "url": "https://insideevs.com/features/815409/do-evs-wear-tires-quicker/",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "InsideEVs",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "Secondary report of Woo et al. 2022, UTAC/ACEA test, J.D. Power (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
+    },
+    {
+      "id": "jrc-komnos-2025",
+      "title": "Friction and Regenerative Braking Shares Under Various Laboratory and On-Road Driving Conditions of a Plug-In Hybrid Passenger Car (Energies 18(15):4104, 2025)",
+      "publisher": "Komnos, Tansini, Trentadue, Fontaras, Grigoratos, Giechaskiel (EU Joint Research Centre), MDPI",
+      "url": "https://www.mdpi.com/1996-1073/18/15/4104",
+      "licence": "facts, cited by hand (article CC BY)",
+      "licenceUrl": null,
+      "attribution": "Komnos, Tansini, Trentadue, Fontaras, Grigoratos, Giechaskiel (EU Joint Research Centre), MDPI",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "GTR 24 defaults PEV 0.17 / PHEV 0.34; measured PHEV friction share; 50-95 % brake-emission reduction (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/classes.json"
+      ]
+    },
+    {
+      "id": "manualslib-tesla",
+      "title": "Tesla Model 3 Owner's Manual, p. 148 (Service intervals)",
+      "publisher": "ManualsLib (copy of Tesla manual)",
+      "url": "https://www.manualslib.com/manual/1613141/Tesla-3.html?page=148",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "ManualsLib (copy of Tesla manual)",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "Battery coolant lifetime statement (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
+    },
+    {
+      "id": "michelin-ca",
+      "title": "How to reduce tire wear (EV guide)",
+      "publisher": "Michelin Canada",
+      "url": "https://www.michelin.ca/en/auto/learn/electric-mobility-guide/how-to-reduce-tire-wear",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Michelin Canada",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "EV tyre wear evidence (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
+    },
+    {
+      "id": "motor-com-de",
+      "title": "Bremsen wechseln: Kosten (Ratgeber)",
+      "publisher": "motor.com.de",
+      "url": "https://motor.com.de/ratgeber/bremsen-wechseln-kosten",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "motor.com.de",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "workshop times quoted from FairGarage / MyHammer / Repareo: pads per axle, discs+pads per axle, drum shoes, brake fluid (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/chassis.json"
+      ]
+    },
+    {
+      "id": "tesla-service",
+      "title": "Tesla Service: owner maintenance intervals (DIY) and Service Manual flat-rate times",
+      "publisher": "Tesla, Inc.",
+      "url": "https://service.tesla.com/docs/Public/diy/model3/no_no/GUID-A84FDD77-7A8C-42F6-9385-E3F9CEE245A4.html",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Tesla, Inc.",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "BEV caliper clean-and-lubricate and A/C desiccant intervals; FRT labour hours; tyre rotation (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
+    },
+    {
+      "id": "toyota-no",
+      "title": "Toyota Certified Plus kundeløftet (brochure)",
+      "publisher": "Toyota Norge",
+      "url": "https://www.toyota.no/content/dam/toyota/nmsc/norway/cross-model/bruktbil/brosjyrer/web_Toyota_Certified_Plus_Kundel%C3%B8ftet_brosjyre.pdf",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Toyota Norge",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "Annual Toyota Originalservice in Norway; 12 months/15,000 km hybrid battery warranty renewal (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
+    },
+    {
+      "id": "toyota-nz-service",
+      "title": "Service requirements: petrol hybrid vehicles (Version Sept 2023)",
+      "publisher": "Toyota New Zealand",
+      "url": "https://www.toyota.co.nz/globalassets/owners/servicing-your-toyota/toyota-petrol-hybrid-service-requirements.pdf",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Toyota New Zealand",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "Toyota hybrid service plan: inverter/engine coolant, battery cooling filter, spark-plug months, eCVT fluid (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
+    },
+    {
+      "id": "ttac",
+      "title": "Why EV Tires Cost More, and Wear Out Faster (16 Nov 2026)",
+      "publisher": "The Truth About Cars",
+      "url": "https://www.thetruthaboutcars.com/cars/news-blog/why-ev-tires-cost-more-and-wear-out-faster-45137104",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "The Truth About Cars",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "EV tyre wear evidence (Bridgestone engineer) (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
+    },
+    {
+      "id": "tuev-report-2027-news",
+      "title": "TÜV warnt vor teuren Reparaturen: Fahrer von E-Autos bremsen falsch (report on TÜV-Report 2027)",
+      "publisher": "inside-digital.de",
+      "url": "https://www.inside-digital.de/news/tuev-warnt-vor-teuren-reparaturen-fahrer-von-e-autos-bremsen-falsch/amp",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "inside-digital.de",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "Brake-disc defect rates of EVs (counter-effect) (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/classes.json"
+      ]
+    },
+    {
+      "id": "tyrepress",
+      "title": "Michelin - All our tyres are EV-suitable (21 Sep 2023)",
+      "publisher": "Tyrepress",
+      "url": "https://tyrepress.com/2023/09/michelin-all-our-tyres-are-ev-suitable",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "Tyrepress",
+      "retrieved": "2026-12-15",
+      "status": "used",
+      "usedFor": "EV tyre wear evidence (Michelin Nordic) (archetype tables (EV_PLAN V5))",
+      "files": [
+        "data/archetypes/powertrain.json"
       ]
     }
   ]

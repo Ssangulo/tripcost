@@ -1,4 +1,4 @@
-// Every estimate in data/ must point to an entry in docs/ASSUMPTIONS.md, and every cited id must exist.
+// Every estimate in data/ (cars, countries, archetypes) must point to an entry in docs/ASSUMPTIONS.md, and every cited id must exist.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -13,8 +13,8 @@ function* nodes(obj, path) {
   if (obj && typeof obj === 'object') for (const [k, v] of Object.entries(obj)) yield* nodes(v, `${path}.${k}`);
 }
 
-const countryFiles = readdirSync(new URL('data/countries/', root)).filter((f) => f.endsWith('.json')).map((f) => `data/countries/${f}`);
-for (const file of [...carFiles(), ...countryFiles]) {
+const jsonIn = (dir) => readdirSync(new URL(dir, root)).filter((f) => f.endsWith('.json')).map((f) => `${dir}${f}`);
+for (const file of [...carFiles(), ...jsonIn('data/countries/'), ...jsonIn('data/archetypes/')]) {
   const data = JSON.parse(readFileSync(new URL(file, root), 'utf8'));
   test(`${file}: assumption ids resolve`, () => {
     for (const [path, n] of nodes(data, file)) {

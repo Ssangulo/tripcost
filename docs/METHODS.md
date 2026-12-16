@@ -65,6 +65,25 @@ count with the longest interval, its high end the reverse.
 - **Not counted:** jobs left out on purpose are listed in `wear.notCounted` with the reason
   (lifetime fills, repairs, negligible items).
 
+### A car without its own table: its archetype (EV_PLAN V5, D-071, D-122 to D-127, `src/model/archetype.js`)
+
+A picked catalogue version or a looked-up plate gets the table of its archetype:
+```
+group = bev | phev | hev by powertrain, else petrol | diesel by fuel
+band  = S < 1,150 kg ≤ M < 1,450 ≤ L < 1,800 ≤ XL   (kerb mass; none → the group's median band, A-47)
+items = chassis.bands[band].items + powertrain.groups[group].bands[band].items   (sameAs followed)
+brake km interval (hev, phev, bev) = band interval × regen[group]       pads, drum shoes
+                                   = band interval × regenDiscs[group]  discs, where given (bev: 1.0)
+tyres = chassis.bands[band].tyres; life = groups[group].tyreLifeKm when given (bev 33,300 km)
+```
+The regeneration factor is halfway between 1 and 1/c, c = the UN GTR No. 24 default friction-braking
+share (HEV 0.52 → × 1.5, PHEV 0.34 → × 2.0, BEV 0.17 → × 3.4; D-124, A-50); a stretched interval's
+low pairs the low interval with the low factor, its high the high with the high. Each band is
+priced on one common car (named in the data files); its parts, hours and tyre prices are kind
+`typical` with bounds at least ±25 % (A-48), so a picked car's wear and tyre rows carry the
+"typical" tag. The table is summed exactly as above; a table with any value missing never reaches
+the result (D-080). The reference car, and a plate matching its model, keep their own table.
+
 ## Consumption (D-067)
 
 One figure per car. The reference car's is the owner's summer and winter figures weighted by the

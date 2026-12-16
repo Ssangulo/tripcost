@@ -1,13 +1,37 @@
 {
-  "_comment": "Archetype classes (EV_PLAN V5, D-122, D-124): four kerb-mass bands shared by every powertrain (SUVs by mass only), the representative cars the tables are priced on, each group's fallback band when the mass is unknown, and the regeneration factor on brake intervals. Masses are RDW massa_ledig_voertuig (catalogue `kg`) or Statens vegvesen egenvekt (plate `kerbMassKg`), compared directly [A-47]. Read by src/model/archetype.js.",
+  "_comment": "Archetype classes (EV_PLAN V5, D-122, D-124): four kerb-mass bands shared by every powertrain (SUVs by mass only), the representative cars the tables are priced on, each group's fallback band when the mass is unknown, and the regeneration factors on brake intervals: regen per group for pads and drum shoes, regenDiscs where discs differ (electric cars, D-124). Masses are RDW massa_ledig_voertuig (catalogue `kg`) or Statens vegvesen egenvekt (plate `kerbMassKg`), compared directly [A-47]. Read by src/model/archetype.js.",
   "bands": [
-    { "id": "S", "minKg": null, "maxKg": 1150, "chassisCar": "VW Polo VI (AW, 2017–)" },
-    { "id": "M", "minKg": 1150, "maxKg": 1450, "chassisCar": "VW Golf VII (5G, 2013–2020)" },
-    { "id": "L", "minKg": 1450, "maxKg": 1800, "chassisCar": "VW Tiguan II (AD1, 2016–)" },
-    { "id": "XL", "minKg": 1800, "maxKg": null, "chassisCar": "Volvo XC60 II (2017–)" }
+    {
+      "id": "S",
+      "minKg": null,
+      "maxKg": 1150,
+      "chassisCar": "VW Polo VI (AW, 2017–)"
+    },
+    {
+      "id": "M",
+      "minKg": 1150,
+      "maxKg": 1450,
+      "chassisCar": "VW Golf VII (5G, 2013–2020)"
+    },
+    {
+      "id": "L",
+      "minKg": 1450,
+      "maxKg": 1800,
+      "chassisCar": "VW Tiguan II (AD1, 2016–)"
+    },
+    {
+      "id": "XL",
+      "minKg": 1800,
+      "maxKg": null,
+      "chassisCar": "Volvo XC60 II (2017–)"
+    }
   ],
   "cutoffs": {
-    "value": [1150, 1450, 1800],
+    "value": [
+      1150,
+      1450,
+      1800
+    ],
     "unit": "kg",
     "source": {
       "kind": "assumption",
@@ -18,11 +42,36 @@
   },
   "shares": {
     "_comment": "Share of each group's registered cars per band (RDW catalogue, registration-weighted, all years; computed 2026-12-15).",
-    "petrol": { "S": 0.55, "M": 0.36, "L": 0.09, "XL": 0.01 },
-    "diesel": { "S": 0.18, "M": 0.37, "L": 0.32, "XL": 0.12 },
-    "hev": { "S": 0.21, "M": 0.57, "L": 0.19, "XL": 0.03 },
-    "phev": { "S": 0.0, "M": 0.0, "L": 0.46, "XL": 0.54 },
-    "bev": { "S": 0.02, "M": 0.11, "L": 0.34, "XL": 0.53 }
+    "petrol": {
+      "S": 0.55,
+      "M": 0.36,
+      "L": 0.09,
+      "XL": 0.01
+    },
+    "diesel": {
+      "S": 0.18,
+      "M": 0.37,
+      "L": 0.32,
+      "XL": 0.12
+    },
+    "hev": {
+      "S": 0.21,
+      "M": 0.57,
+      "L": 0.19,
+      "XL": 0.03
+    },
+    "phev": {
+      "S": 0.0,
+      "M": 0.0,
+      "L": 0.46,
+      "XL": 0.54
+    },
+    "bev": {
+      "S": 0.02,
+      "M": 0.11,
+      "L": 0.34,
+      "XL": 0.53
+    }
   },
   "fallbackBand": {
     "_comment": "[A-47] A car with no usable kerb mass (a pc link written before V5, a register row without mass) gets the band that holds its group's median car (medians: petrol 1,115, diesel 1,403, HEV 1,311, PHEV 1,817, BEV 1,831 kg).",
@@ -32,10 +81,71 @@
     "phev": "XL",
     "bev": "XL"
   },
-  "brakeItems": ["front-pads", "front-discs", "rear-pads", "rear-discs", "rear-shoes"],
+  "brakeItems": [
+    "front-pads",
+    "front-discs",
+    "rear-pads",
+    "rear-discs",
+    "rear-shoes"
+  ],
   "regen": {
-    "hev": { "value": null, "source": { "kind": "missing", "text": "[A-50] Regeneration factor being researched (EV_PLAN V5)." } },
-    "phev": { "value": null, "source": { "kind": "missing", "text": "[A-50] Regeneration factor being researched (EV_PLAN V5)." } },
-    "bev": { "value": null, "source": { "kind": "missing", "text": "[A-50] Regeneration factor being researched (EV_PLAN V5)." } }
+    "hev": {
+      "value": 1.5,
+      "low": 1.2,
+      "high": 1.9,
+      "unit": "x",
+      "source": {
+        "kind": "estimate",
+        "text": "[A-50] UN GTR No. 24 Table 1 (as reproduced in Green NCAP Brake Abrasion Procedure v1.0.1, Sept 2025): friction braking share coefficient c = 0.52 for NOVC-HEV Cat. 2 (non-plug-in hybrid with traction battery > 60 V, i.e. all Toyota full hybrids); 0.72 for Cat. 1 (20-60 V, 48 V mild hybrids); 0.9 for Cat. 0. 1/0.52 = 1.92 -> high 1.9; value = 1 + 0.92/2 = 1.46 -> 1.5; low = 1 + 0.92/4 = 1.23 -> 1.2. Rule used (proposal): pad/disc wear is taken as roughly proportional to the braking energy taken by the friction brakes, so the full theoretical life multiplier is 1/c, with c = the UN GTR No. 24 default friction-braking-share coefficient. GTR 24 defines these defaults as the least-performing strategies on the market (JRC, Komnos et al. 2025), so 1/c is not an upper limit for good cars, but wear is NOT strictly proportional to energy (low-speed hold/creep braking, pad ageing, corrosion, cold-battery and full-battery periods with little regen). Therefore: high = 1/c; value = halfway between no benefit (1.0) and 1/c; low = a quarter of the way. Confirmed by Daniel 2026-12-16 (D-124).",
+        "url": "https://www.greenncap.com/wp-content/uploads/GNT_Brake_Abrasion_Procedure_v1.0.1.pdf",
+        "date": "2026-12-15",
+        "ref": "greenncap-brake"
+      }
+    },
+    "phev": {
+      "value": 2.0,
+      "low": 1.5,
+      "high": 2.9,
+      "unit": "x",
+      "source": {
+        "kind": "estimate",
+        "text": "[A-50] UN GTR No. 24 default c = 0.34 for OVC-HEV (plug-in hybrid) (Green NCAP v1.0.1 Table 1; JRC/Komnos et al. 2025: '34% for a plug-in hybrid'). Measured on a real PHEV by the EU JRC: friction brakes took on average 7% (laboratory) and 5.3% (on-road, also the lifetime distance-weighted value) of braking; OICA data cited there give c = 5-18% for PHEVs. 1/0.34 = 2.94 -> high 2.9; value = 1 + 1.94/2 = 1.97 -> 2.0; low = 1 + 1.94/4 = 1.49 -> 1.5. Measured shares would justify far more, but are not used because wear is not proportional to energy. Rule used (proposal): pad/disc wear is taken as roughly proportional to the braking energy taken by the friction brakes, so the full theoretical life multiplier is 1/c, with c = the UN GTR No. 24 default friction-braking-share coefficient. GTR 24 defines these defaults as the least-performing strategies on the market (JRC, Komnos et al. 2025), so 1/c is not an upper limit for good cars, but wear is NOT strictly proportional to energy (low-speed hold/creep braking, pad ageing, corrosion, cold-battery and full-battery periods with little regen). Therefore: high = 1/c; value = halfway between no benefit (1.0) and 1/c; low = a quarter of the way. Confirmed by Daniel 2026-12-16 (D-124).",
+        "url": "https://www.mdpi.com/1996-1073/18/15/4104",
+        "date": "2026-12-15",
+        "ref": "jrc-komnos-2025"
+      }
+    },
+    "bev": {
+      "value": 3.4,
+      "low": 2.2,
+      "high": 5.9,
+      "unit": "x",
+      "source": {
+        "kind": "estimate",
+        "text": "[A-50] UN GTR No. 24 default c = 0.17 for a pure electric vehicle (JRC/Komnos et al. 2025: 'the friction braking share coefficient is 17% for a pure electric vehicle'). The same paper: 'Research on the topic estimates a reduction in emissions between 50% and 95% due to regenerative braking.' 1/0.17 = 5.88 -> high 5.9; value = 1 + 4.88/2 = 3.44 -> 3.4; low = 1 + 4.88/4 = 2.22 -> 2.2. This is the PAD factor; for discs see bevDiscs. Rule used (proposal): pad/disc wear is taken as roughly proportional to the braking energy taken by the friction brakes, so the full theoretical life multiplier is 1/c, with c = the UN GTR No. 24 default friction-braking-share coefficient. GTR 24 defines these defaults as the least-performing strategies on the market (JRC, Komnos et al. 2025), so 1/c is not an upper limit for good cars, but wear is NOT strictly proportional to energy (low-speed hold/creep braking, pad ageing, corrosion, cold-battery and full-battery periods with little regen). Therefore: high = 1/c; value = halfway between no benefit (1.0) and 1/c; low = a quarter of the way. Confirmed by Daniel 2026-12-16 (D-124).",
+        "url": "https://www.mdpi.com/1996-1073/18/15/4104",
+        "date": "2026-12-15",
+        "ref": "jrc-komnos-2025"
+      }
+    }
+  },
+  "discItems": [
+    "front-discs",
+    "rear-discs"
+  ],
+  "regenDiscs": {
+    "bev": {
+      "value": 1.0,
+      "high": 3.4,
+      "unit": "x",
+      "source": {
+        "kind": "estimate",
+        "text": "[A-50] Counter-effect: discs on cars that rarely use the friction brakes corrode. TÜV-Report 2027 (9.7 million German HU inspections, Jul 2025-Jun 2026, as reported by inside-digital.de): brake-disc defects are the fourth most common defect and 'E-Autos [scheinen] häufiger betroffen zu sein als Verbrenner'; MG4 10.3 % and Tesla Model Y 3.4 % of 2-3-year-old cars had disc defects vs 1.0 % average for the age class; TÜV-Verband attributes this to recuperation and advises EV drivers to brake firmly regularly. BVRLA/New AutoMotive analysis of 47.4 million UK MOT tests (Sept 2026, as reported by Carscoops): brakes were flagged in lower-mileage EVs, likely corrosion from infrequent use; high-mileage EVs had fewer brake defects. AUTOHAUS (Aug 2026): EVs take up to 90 % of deceleration by recuperation, so the cast-iron discs rust; 'Im Winter, mit Feuchtigkeit und Streusalz, entsteht tiefer Rostfraß.' None of these quantify a disc life, so the proposal is: in Norway (salted roads, winter) BEV discs are replaced on condition (corrosion) roughly as often as an ICE car's discs: value 1.0 (no extension), high = the BEV pad value 3.4. A factor below 1 is possible (MG4 data) but not quantifiable from the sources. Confirmed by Daniel 2026-12-16 (D-124).",
+        "url": "https://www.inside-digital.de/news/tuev-warnt-vor-teuren-reparaturen-fahrer-von-e-autos-bremsen-falsch/amp",
+        "date": "2026-12-15",
+        "ref": "tuev-report-2027-news"
+      },
+      "low": 1.0
+    }
   }
 }

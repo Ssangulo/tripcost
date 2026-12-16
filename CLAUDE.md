@@ -125,7 +125,9 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Design:** a full design pass over the whole page before the EV release (EV_PLAN V8). [D-111]
 - **Plate links:** one `pc` key holds the looked-up car (never the plate); the reference model (VW Passat, BKC, estate) keeps its wear table and tyres. [D-102]
 - **Archetype classes:** four kerb-mass bands (S < 1,150, M, L, XL ≥ 1,800 kg) shared by every powertrain; SUVs by mass only; chassis items and tyres priced per band, engine items per powertrain. [D-122]
-- **Tyres for other cars:** a picked or looked-up car takes its band's tyre set price; life stays 40,000 km. [D-123]
+- **Tyres for other cars:** a picked or looked-up car takes its band's tyre set price; life stays 40,000 km, an electric car's 33,300 km. [D-123] [D-125]
+- **Regenerative braking:** hybrid/EV pad intervals × halfway to 1/friction share (HEV 1.5, PHEV 2.0, BEV 3.4); EV discs × 1.0 (rust). [D-124]
+- **Clutch:** counted for every petrol and diesel archetype, manual or automatic. [D-126]
 - **Plate powertrains:** fuel codes + `hybridKategori` decide BEV/PHEV/HEV (other hybrids unsupported); figures read WLTP block → plain fields (NEDC unless the method says WLTP) → NEDC fields; a plug-in's register figures are weighted and backed out; built like a picked car; `pc` version 2, version 1 still opens. [D-120]
 
 ## Principles

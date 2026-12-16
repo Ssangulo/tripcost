@@ -1,4 +1,3035 @@
 {
-  "_comment": "Chassis items shared by every powertrain in a kerb-mass band (EV_PLAN V5, D-122, D-124), priced on the band's representative car (classes.json), and the band's tyres (D-123). Item shape: docs/CAR_PLAN.md 'Component-table item'. Being researched.",
-  "bands": {}
+  "_comment": "Chassis items shared by every powertrain in a kerb-mass band (EV_PLAN V5, D-122, D-124), priced on the band's representative car, and the band's tyres (D-123). Parts, workshop times and tyre prices are typical (A-48); generic brake, shock-absorber, battery and wiper intervals and all workshop times are one figure for every band. Disc items are a pair; their hours are the time on top of the pad job (as the reference car). Item shape: docs/CAR_PLAN.md 'Component-table item'. Merged from the V5 research 2026-12-15/16.",
+  "notCounted": [
+    {
+      "id": "brake-hardware",
+      "what": "Brake hardware: pad wear sensors, fitting kits, caliper guide kits, disc screws",
+      "reason": "Fitted with the pad and disc jobs on some cars only, a few hundred NOK per job (Tiguan front wear sensor 149-179 NOK, shoe fitting kits 129-159 NOK at thansen.no, 2026-12-15)."
+    },
+    {
+      "id": "rear-drums",
+      "what": "Rear brake drums (drum-braked cars in band S, e.g. VW Polo VI; VW ID.3/ID.4)",
+      "reason": "Usually outlast the shoes; replaced only when heavily worn or corroded (FairGarage). Vector 228 x 47 mm, NOK 699 each at thansen.no (2026-12-15)."
+    },
+    {
+      "id": "strut-top-mounts",
+      "what": "Strut top mounts, bump stops and dust boots",
+      "reason": "Often but not always renewed with the shock absorbers; not priced."
+    },
+    {
+      "id": "wheel-alignment",
+      "what": "Wheel alignment after a strut job",
+      "reason": "Not researched."
+    },
+    {
+      "id": "backup-battery",
+      "what": "Auxiliary 12 V back-up battery (some XL cars, e.g. Volvo XC60 II, 9 Ah, 799 NOK at thansen.no)",
+      "reason": "Not fitted on most cars; no interval."
+    },
+    {
+      "id": "adaptive-dampers",
+      "what": "Air suspension and adaptive dampers (VW DCC, Volvo Four-C)",
+      "reason": "Optional equipment; every band is priced with passive dampers."
+    }
+  ],
+  "bands": {
+    "S": {
+      "car": "VW Polo VI (AW, 2017–)",
+      "items": [
+        {
+          "id": "front-pads",
+          "what": "Front brake pads, axle set (ATE, 146 x 55 x 20 mm, 256 mm disc)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 38000,
+            "low": 25000,
+            "high": 50000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (38750, 38750, 37500, 37500), bounds the widest found. Sources: No VW interval (wear part). Brembo: front pads replaced every 25,000-50,000 km (page re-checked 2026-12-15, still says it); Bertel O. Steen (Norwegian VW-group workshop): pads last about 30,000-50,000 km under normal use (re-checked). Value = mean of the two midpoints (37,500 and 40,000); bounds = widest published figures. Same figures as the reference car; no evidence found that a lighter car's pads last longer. | No maker interval (wear part). Brembo: front pads are replaced every 25,000-50,000 km ('bør bremseklodser foran udskiftes for hver 25.000 til 50.000 km'). Value = midpoint; bounds = Brembo's range. (The reference car's figure also used Bertel O. Steen 30,000-50,000 km; not re-checked here.)",
+              "url": "https://www.bremboparts.com/europe/da/support/maintenance/hvordan-kan-jeg-vide-om-mine-bremseklodser-er-slidte-335458",
+              "date": "2026-12-15",
+              "ref": "bremboparts"
+            }
+          },
+          "parts": {
+            "value": 649,
+            "low": 399,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch front pad set (146 x 55 x 20 mm, ATE, 'for cars with rear drum brakes'), NOK 649 at thansen.no for VW Polo VI (AW1) 1.0 TSI 95 hk (Thansen type t128214). Low = Vector (Thansen own brand) NOK 399. No VW original price found, so no high bound.",
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/bremsedeler/t128214/g1600-2601/pn220501",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 811
+          },
+          "labourHours": {
+            "value": 0.8,
+            "low": 0.4,
+            "high": 1.5,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.75, 0.75, 1.25, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 (Mk7): front brake pads labour 0-1 h (midpoint 0.5). motor.com.de quotes FairGarage: 'Belagwechsel pro Achse: etwa 60 Minuten' (1.0 h, not model-specific). Value = mean of 0.5 and 1.0; bounds = 0.5 and 1.0. No Polo AW / Golf 2014+ pads-only figure found (ClickMechanic has none; Repareo gives only discs+pads). | ClickMechanic gives 1-2 h for front brake pads on the VW Tiguan (2007-2014 rows; no AD1 rows priced). Repareo says a mechanic needs 'etwa 1 ½ Stunden' to change discs AND pads on one axle of a Tiguan 2.0 TDI 4MOTION 110 kW Bj 2016, which caps pads-only at 1.5 h. Value = 1.25 h (midpoint of 1.0 and the 1.5 h cap); bounds 1.0-1.5 h. | ClickMechanic: 'Labour time: 0-1 hours' for front brake pads on the Volvo XC60 (2008-2013 rows; XC60 II not priced). Value = midpoint. Repareo gives 1.0 h for front discs AND pads on the XC60 (156), a ceiling for pads alone. Bounds 0.375-0.625 h (+/-25 %, one pads-only source).",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/front-brake-pads-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front brake pad set (axle)",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600902494",
+              "qty": 1,
+              "unitNok": 649,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/bremsedeler/t128214/g1600-2601/pn220501",
+              "tier": "mid"
+            },
+            {
+              "what": "Front brake pad set (axle)",
+              "brand": "Vector (thansen own brand)",
+              "partNo": "Thansen 999600907560",
+              "qty": 1,
+              "unitNok": 399,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/bremsedeler/t128214/g1600-2601/pn223399",
+              "tier": "budget"
+            },
+            {
+              "what": "Second data point: front pad set, Toyota Yaris IV 1.5 Hybrid (155 x 52 x 17 mm)",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600914085",
+              "qty": 1,
+              "unitNok": 799,
+              "url": "https://www.thansen.no/bil/toyota-yaris-1-5-hybrid-116hk/bremsedeler/t142006/g1600-2601/pn1392116",
+              "tier": "mid"
+            },
+            {
+              "what": "Second data point: front pad set, Toyota Yaris IV 1.5 Hybrid",
+              "brand": "Vector (thansen own brand)",
+              "partNo": "Thansen 999600914010",
+              "qty": 1,
+              "unitNok": 599,
+              "url": "https://www.thansen.no/bil/toyota-yaris-1-5-hybrid-116hk/bremsedeler/t142006/g1600-2601/pn1394832",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Labour value 0.75 h may be high for the Polo: Repareo's manufacturer-based time for front discs AND pads together on the Polo AW 1.0 TSI 70 kW is only 0.90 h. Pad life on the Yaris hybrid is probably longer (regenerative braking) - not quantified."
+        },
+        {
+          "id": "front-discs",
+          "what": "Front brake discs, pair (256 x 22 mm, ventilated)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 86000,
+            "low": 40000,
+            "high": 150000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (92500, 92500, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). Bertel O. Steen: discs should last 'gjerne dobbelt så lenge som klossene - eller mer' -> 2 x 30,000-50,000 = 60,000-100,000 km (midpoint 80,000). Repareo (VW Polo brake page): 'Bremsscheiben legen normalerweise 60.000 bis 150.000 km zurück' (midpoint 105,000). Value = mean of the two midpoints; bounds = 60,000 and 150,000. | No maker interval. ADAC: a modern brake system lasts 'ca. 40.000 und 120.000 Kilometer' (no front/rear split). Value = midpoint, bounds = ADAC range. ADAC also says 'Bei modernen Autos werden Beläge und Scheiben in der Regel zusammen ausgetauscht' (pads and discs usually replaced together) - so in practice front discs often go at the front-pad interval; the merge should decide.",
+              "url": "https://www.bos.no/bilverksted/skifte-bremseklosser",
+              "date": "2026-12-15",
+              "ref": "bos-no"
+            }
+          },
+          "parts": {
+            "value": 1558,
+            "low": 1078,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x Bosch front disc 256 x 22 mm ventilated, NOK 779 each at thansen.no (Polo VI 1.0 TSI 95 hk) = 1,558. Low = 2 x Vector NOK 539 = 1,078. Pads are in the front-pads item.",
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/bremsedeler/t128214/g1600-2601/pn1355295",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 1948
+          },
+          "labourHours": {
+            "value": 0.55,
+            "low": 0.0,
+            "high": 1.35,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.63, 0.73, 0.6, 0.25), bounds the widest found. Sources: Increment over the pad job (pads are always renewed with discs and their labour sits in front-pads). Front discs+pads per axle: Repareo (manufacturer times) Polo AW1 1.0 TSI 70 kW 'Gesamt: 0,90 Stunde(n)'; FairGarage via motor.com.de 'Scheiben und Beläge an einer Achse: normalerweise nicht länger als 90 Minuten' (1.5 h); Repareo general 'anderthalb bis zwei Stunden' (1.75 h). Mean = 1.38 h, minus the 0.75 h pad value = 0.63 h. Low = 0.90 - 0.75 = 0.15 h; high = 1.75 - 0.75 = 1.0 h. | Increment over the pad job. Front discs+pads per axle: Repareo (manufacturer times) Golf VII Variant 1.5 TSI 110 kW 1.10 h and 1.6 TDI 77 kW 1.30 h (mean 1.20); FairGarage via motor.com.de 1.5 h; Repareo general 1.75 h. Mean = 1.48 h minus the 0.75 h pad value = 0.73 h. Low = 1.10 - 0.75 = 0.35 h; high = 1.75 - 0.75 = 1.0 h. | Incremental time for discs on top of the pad job (pads are counted in front-pads). Discs+pads per axle: ClickMechanic Tiguan 1-2 h (1.5), Repareo Tiguan AD1 1.4 TSI table 'Gesamt: 2,60 Stunde(n)', Repareo text 1.5 h for the 2.0 TDI 4MOTION 2016; mean 1.87 h minus pads 1.25 h = 0.6 h. Bounds: 1.5-1.25 = 0.25 h and 2.6-1.25 = 1.35 h. | Increment over the pad job. Discs+pads front axle: ClickMechanic XC60 'Labour time: 0-1 hours' (0.5; 'These estimates include Front brake pads and Front brake disc'); Repareo XC60 (156) 'Gesamt: 1,00 Stunde(n)'. Mean 0.75 h minus pads 0.5 h = 0.25 h; bounds 0 and 0.5 h.",
+              "url": "https://www.repareo.de/bremsen-wechseln-vw-polo/",
+              "date": "2026-12-15",
+              "ref": "repareo-de"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front brake disc 256 x 22 mm",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600816710",
+              "qty": 2,
+              "unitNok": 779,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/bremsedeler/t128214/g1600-2601/pn1355295",
+              "tier": "mid"
+            },
+            {
+              "what": "Front brake disc 256 x 22 mm",
+              "brand": "Vector (thansen own brand)",
+              "partNo": "Thansen 999600814302",
+              "qty": 2,
+              "unitNok": 539,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/bremsedeler/t128214/g1600-2601/pn1220966",
+              "tier": "budget"
+            },
+            {
+              "what": "Second data point: front disc 282 x 22 mm, Toyota Yaris IV 1.5 Hybrid (no Bosch listed)",
+              "brand": "Delphi",
+              "partNo": "Thansen 999600816637",
+              "qty": 2,
+              "unitNok": 999,
+              "url": "https://www.thansen.no/bil/toyota-yaris-1-5-hybrid-116hk/bremsedeler/t142006/g1600-2601/pn1393684",
+              "tier": "mid"
+            },
+            {
+              "what": "Second data point: front disc 282 x 22 mm, Toyota Yaris IV 1.5 Hybrid",
+              "brand": "Vector (thansen own brand)",
+              "partNo": "Thansen 999600818134",
+              "qty": 2,
+              "unitNok": 699,
+              "url": "https://www.thansen.no/bil/toyota-yaris-1-5-hybrid-116hk/bremsedeler/t142006/g1600-2601/pn1503169",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Full discs+pads job time if the merge prefers it: 0.90 h (Repareo, Polo AW) to 1.75 h (generic). Thansen also lists caliper parts for a 276 mm and 312 mm disc on some Polo VI versions; 256 mm is what the pads for this car fit."
+        },
+        {
+          "id": "rear-shoes",
+          "what": "Rear drum brake shoes, axle set (228 mm drum)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 80000,
+            "low": 40000,
+            "high": 120000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "No VW interval. FairGarage (drum brakes): shoes can be worn 'nach 40.000 km' with sporty driving, or last until 'nach 120.000 km' with rare braking. Value = midpoint; bounds = the two figures.",
+              "url": "https://www.fairgarage.com/de-de/trommelbremse-wechseln",
+              "date": "2026-12-15",
+              "ref": "fairgarage"
+            }
+          },
+          "parts": {
+            "value": 799,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch brake shoe set 229 x 42 mm ('fits up to 11/2021'), NOK 799 at thansen.no for Polo VI 1.0 TSI 95 hk. Only one shoe set listed, so no low bound. Drums (Vector 228 x 47 mm, NOK 699 each) and fitting kits (NOK 129-159) not counted.",
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/bremsedeler/t128214/g1600-2700/pn1216793",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 599,
+            "high": 999
+          },
+          "labourHours": {
+            "value": 0.75,
+            "low": 0.5,
+            "high": 1.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: motor.com.de quotes FairGarage: 'nur Bremsbacken pro Achse: etwa 30 Minuten bis 1 Stunde'. Value = midpoint, bounds = range. FairGarage's own page gives 1.5-3 h per axle for a complete drum brake (drums too), not used.",
+              "url": "https://motor.com.de/ratgeber/bremsen-wechseln-kosten",
+              "date": "2026-12-15",
+              "ref": "motor-com-de"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear brake shoe set (axle)",
+              "brand": "Bosch",
+              "partNo": "Thansen 999601704294",
+              "qty": 1,
+              "unitNok": 799,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/bremsedeler/t128214/g1600-2700/pn1216793",
+              "tier": "mid"
+            },
+            {
+              "what": "Second data point: rear pad set, Toyota Yaris IV 1.5 Hybrid (rear DISCS, 274 x 10 mm)",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600913237",
+              "qty": 1,
+              "unitNok": 699,
+              "url": "https://www.thansen.no/bil/toyota-yaris-1-5-hybrid-116hk/bremsedeler/t142006/g1600-2602/pn1253371",
+              "tier": "mid"
+            },
+            {
+              "what": "Second data point: rear disc 274 x 10 mm, Toyota Yaris IV 1.5 Hybrid",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600817970",
+              "qty": 2,
+              "unitNok": 699,
+              "url": "https://www.thansen.no/bil/toyota-yaris-1-5-hybrid-116hk/bremsedeler/t142006/g1600-2602/pn1462646",
+              "tier": "mid"
+            }
+          ],
+          "notes": "The Polo VI 1.0 TSI 95 hk has REAR DRUM BRAKES: Thansen lists only 'Trommelbremser - Bak' for it (no rear disc category) and its front pads say 'for cars with rear drum brakes'. So rear-pads / rear-discs are replaced by rear-shoes for band S. Fitting kits are listed for both 200 mm and 228 mm drums, so some Polo AW have a 200 mm drum; the only shoe set listed is 229 x 42 mm. The second S data point (Toyota Yaris IV 1.5 Hybrid) has rear discs (pads NOK 699 Bosch / 499 Vector; discs 2 x NOK 699), so a band S mix may contain both; the merge must choose."
+        },
+        {
+          "id": "shock-absorbers-front",
+          "what": "Front shock absorbers (struts), pair",
+          "basis": "km",
+          "intervalKm": {
+            "value": 87000,
+            "low": 80000,
+            "high": 160900,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (93700, 93700, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM, 2022-08-04): 'replacement every 50,000 miles' (80,467 km). ZF (Sachs): 'Shock absorbers generally last anywhere from 50,000 to 100,000 miles' (80,467-160,934 km, midpoint 120,701). Value = mean of 80,000, 80,467 and 120,701, rounded to 100 km; low = 80,000 (KYB), high = 160,900 (ZF upper, rounded). | No maker interval. KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM): 'replacement every 50,000 miles' (= 80,467 km). Both makers give the same figure; no published upper bound from a maker found, so no low/high.",
+              "url": "https://kyb-europe.com/?p=134",
+              "date": "2026-12-15",
+              "ref": "kyb-europe-safety"
+            }
+          },
+          "parts": {
+            "value": 1324,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x KYB Excel-G 3348074 front gas strut (OE 2Q0413031BA among its OE numbers; Polo VI listed), best offer NOK 662 at skruvat.no via prisradar.no (Autodeler NOK 690.54, Autodoc NOK 690.99) = 1,324. Thansen lists no KYB/Sachs/Monroe front strut for this car, only ATC (NOK 899 each). Price taken as per piece (prisradar does not say; shocks are sold singly).",
+              "url": "https://prisradar.no/produkter/kyb-3348074-stotdemper",
+              "date": "2026-12-15",
+              "ref": "prisradar-no"
+            },
+            "low": 993,
+            "high": 1655
+          },
+          "labourHours": {
+            "value": 2.5,
+            "low": 1.9,
+            "high": 3.1,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (2.5, 2.5, 2.5, 2.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 / 2.0 / 1.2 (Mk7): front shock absorbers (pair) labour 2-3 h; value = midpoint. ClickMechanic has no priced rows for the Polo AW or Golf 2014+. Haynes lists 'Change Car Shock Absorbers 4h00-5h00' (all four, DIY guide) for the VW T-Roc (same MQB family), consistent with front 2-3 h + rear 1-2 h. Bounds = ClickMechanic range. | ClickMechanic: 'Labour time: 2-3 hours' for front shock absorbers (pair) on the VW Tiguan (2007-2013 rows). Value = midpoint; bounds = band. | ClickMechanic: 'Labour time: 2-3 hours' for front shock absorbers (pair) on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/front-shock-absorbers-pair-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front strut (shock absorber)",
+              "brand": "KYB Excel-G",
+              "partNo": "3348074",
+              "qty": 2,
+              "unitNok": 662,
+              "url": "https://prisradar.no/produkter/kyb-3348074-stotdemper",
+              "tier": "mid"
+            },
+            {
+              "what": "Front strut (shock absorber)",
+              "brand": "ATC",
+              "partNo": "Thansen 999600067284",
+              "qty": 2,
+              "unitNok": 899,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/fjaerer-stotdempere/t128214/g1500-2501/pn1311911",
+              "tier": "budget"
+            },
+            {
+              "what": "Second data point: front strut, Toyota Yaris IV 1.5 Hybrid (left/right parts)",
+              "brand": "KYB Excel-G",
+              "partNo": "Thansen 999685400348 / 999685400349",
+              "qty": 2,
+              "unitNok": 1799,
+              "url": "https://www.thansen.no/bil/toyota-yaris-1-5-hybrid-116hk/fjaerer-stotdempere/t142006/g1500-2501/pn1474497",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Retailer mismatch: the mid-brand price is from online shops via Prisradar (lowest-preference retailer) while the ATC price is Thansen's shelf price, so ATC (NOK 899) is dearer here and cannot serve as a low bound. Prisradar's page also showed 99/220 kr figures next to the shops, read as shipping; not certain. Top mounts and bump stops not counted. Yaris second point is much dearer (KYB NOK 1,799 each)."
+        },
+        {
+          "id": "shock-absorbers-rear",
+          "what": "Rear shock absorbers, pair",
+          "basis": "km",
+          "intervalKm": {
+            "value": 87000,
+            "low": 80000,
+            "high": 160900,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (93700, 93700, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM, 2022-08-04): 'replacement every 50,000 miles' (80,467 km). ZF (Sachs): 'Shock absorbers generally last anywhere from 50,000 to 100,000 miles' (80,467-160,934 km, midpoint 120,701). Value = mean of 80,000, 80,467 and 120,701, rounded to 100 km; low = 80,000 (KYB), high = 160,900 (ZF upper, rounded). | No maker interval. KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM): 'replacement every 50,000 miles' (= 80,467 km). Both makers give the same figure; no published upper bound from a maker found, so no low/high.",
+              "url": "https://kyb-europe.com/?p=134",
+              "date": "2026-12-15",
+              "ref": "kyb-europe-safety"
+            }
+          },
+          "parts": {
+            "value": 1598,
+            "low": 1198,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x KYB rear shock absorber (gas, twin-tube; VW OE 2Q0513049AL among others), NOK 799 each at thansen.no for Polo VI 1.0 TSI 95 hk = 1,598 (priced per piece: the listing is singular 'Støtdemper' for 'Bak Høyre, Venstre'). Low = 2 x ATC NOK 699 = 1,398.",
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/fjaerer-stotdempere/t128214/g1500-2502/pn1309959",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 1998
+          },
+          "labourHours": {
+            "value": 1.25,
+            "low": 0.0,
+            "high": 2.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (1.5, 1.5, 1.5, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2012-2013 (1.2/1.4/2.0): rear shock absorbers (pair) labour 1-2 h; value = midpoint, bounds = range. No Polo AW rows on ClickMechanic. | ClickMechanic: 'Labour time: 1-2 hours' for rear shock absorbers (pair) on the VW Tiguan (2007-2013 rows). Value = midpoint; bounds = band. | ClickMechanic: 'Labour time: 0-1 hours' for rear shock absorbers (pair) on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/rear-shock-absorbers-pair-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear shock absorber",
+              "brand": "KYB",
+              "partNo": "Thansen 999600083810",
+              "qty": 2,
+              "unitNok": 799,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/fjaerer-stotdempere/t128214/g1500-2502/pn1309959",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear shock absorber",
+              "brand": "ATC",
+              "partNo": "Thansen 999685400150",
+              "qty": 2,
+              "unitNok": 699,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/fjaerer-stotdempere/t128214/g1500-2502/pn1512434",
+              "tier": "budget"
+            },
+            {
+              "what": "Second data point: rear shock absorber, Toyota Yaris IV 1.5 Hybrid",
+              "brand": "KYB Excel-G",
+              "partNo": "Thansen 999685400165",
+              "qty": 2,
+              "unitNok": 899,
+              "url": "https://www.thansen.no/bil/toyota-yaris-1-5-hybrid-116hk/fjaerer-stotdempere/t142006/g1500-2502/pn1437422",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Thansen does not state per piece vs pair; per piece assumed (singular product, both sides listed)."
+        },
+        {
+          "id": "cabin-filter",
+          "what": "Cabin (pollen) filter",
+          "basis": "km",
+          "intervalKm": {
+            "value": 60000,
+            "unit": "km",
+            "source": {
+              "kind": "published",
+              "text": "Haynes maintenance plan, VW Golf Mk7 2013-2021: 'Renew the dust and pollen filter every 60,000 km/24 months'; Repareo Golf 7 inspection page lists the Innenraumfilter in the 60,000 km service. VW's 2022 US schedule says 40,000 miles (64,374 km) or 2 years.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-golf-mk7-2013-2021",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "intervalMonths": {
+            "value": 24,
+            "unit": "months",
+            "source": {
+              "kind": "published",
+              "text": "Haynes, VW Golf Mk7: dust and pollen filter every 60,000 km/24 months; VW 2022 US schedule: 'Every 40,000 miles or 2 years, whichever occurs first'. At typical Norwegian mileage the 24 months comes first.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-golf-mk7-2013-2021",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "parts": {
+            "value": 349,
+            "low": 249,
+            "high": 449,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch cabin filter (particle), NOK 349 at thansen.no for Polo VI 1.0 TSI 95 hk. Low = QP Filter particle NOK 249; high = Bosch activated-carbon version NOK 449 (fitted if the car has the carbon filter; not verified which is factory).",
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/filter/t128214/g3200-2240/pn1202502",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            }
+          },
+          "labourHours": {
+            "value": 0.4,
+            "low": 0.1,
+            "high": 0.6,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.5, 0.5, 0.25, 0.25), bounds the widest found. Sources: Haynes repair-guide time 'Change Car Cabin Filter 0h30' for the VW T-Roc (MQB family; no Polo/Golf Mk7 guide time found). One source only, so bounds = +/-25 %. This is a DIY guide time; a workshop is likely faster. | Haynes: a cabin/pollen filter change 'will take a few minutes to half an hour to complete'. Not model-specific. Value = midpoint 0.25 h; bounds 0.1-0.5 h (0.1 = 'a few minutes').",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-t-roc-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Cabin filter, particle",
+              "brand": "Bosch",
+              "partNo": "Thansen 999606003347",
+              "qty": 1,
+              "unitNok": 349,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/filter/t128214/g3200-2240/pn1202502",
+              "tier": "mid"
+            },
+            {
+              "what": "Cabin filter, particle",
+              "brand": "QP Filter",
+              "partNo": "Thansen 999606003592",
+              "qty": 1,
+              "unitNok": 249,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/filter/t128214/g3200-2240/pn1267730",
+              "tier": "budget"
+            },
+            {
+              "what": "Cabin filter, activated carbon",
+              "brand": "Bosch",
+              "partNo": "Thansen 999606003348",
+              "qty": 1,
+              "unitNok": 449,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/filter/t128214/g3200-2240/pn1202503",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Interval: no Polo AW plan found (Haynes has none); the Golf Mk7 plan and VW's US all-model schedule are used, as the Polo AW is the same VW group generation. With time items the 24 months normally comes first."
+        },
+        {
+          "id": "brake-fluid",
+          "what": "Brake fluid DOT 4 flush (1.15 L)",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 24,
+            "unit": "months",
+            "source": {
+              "kind": "published",
+              "text": "Haynes maintenance plan, VW Golf Mk7 2013-2021: 'Braking system: renew the brake fluid first change at 36 months; then every 24 months' (TSI petrol variants shown). VW's own 2022 US maintenance schedule (all gasoline models): 'Brake fluid: Change 3 years after registration and then every 2 years regardless of mileage'. FairGarage: VW prescribes two-year intervals. Value = the recurring 24 months; the first change at 36 months is recorded, not used.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-golf-mk7-2013-2021",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "parts": {
+            "value": 194,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: 1.15 L DOT-4 for the Polo VI (AW) 1.0 TSI 70 kW (cararac brake-fluid table) x Bosch DOT 4 1 L, NOK 169 at thansen.no (price re-checked 2026-12-15) = 194 NOK, counted per litre.",
+              "url": "https://www.thansen.no/bil/olje-og-kjemi/bremsevaeske-og-rens/bosch-bremsevaeske-dot-4-1-liter/n423/pn1337864",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 146,
+            "high": 242
+          },
+          "labourHours": {
+            "value": 0.95,
+            "low": 0.5,
+            "high": 1.5,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.875, 0.875, 1.0, 1.0), bounds the widest found. Sources: Bosch Car Service: 'a brake fluid replacement takes around 30 to 90 minutes' (midpoint 1.0 h). motor.com.de quotes MyHammer: 'Ein Bremsflüssigkeitswechsel kommt mit 30 bis 60 Minuten hinzu' (midpoint 0.75 h). Value = mean of the midpoints; bounds = 0.5 and 1.5 h. Not model-specific. | Bosch Car Service: 'In most cases, a brake fluid replacement takes around 30 to 90 minutes.' Not model-specific. Value = midpoint 1.0 h; bounds 0.5-1.5 h.",
+              "url": "https://www.boschcarservice.com/gb/en/services/brake-service/brake-fluid-change/",
+              "date": "2026-12-15",
+              "ref": "bosch-car-service"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Brake fluid DOT 4, 1 L",
+              "brand": "Bosch",
+              "partNo": "Thansen 990000809864",
+              "qty": 1.15,
+              "unitNok": 169,
+              "url": "https://www.thansen.no/bil/olje-og-kjemi/bremsevaeske-og-rens/bosch-bremsevaeske-dot-4-1-liter/n423/pn1337864",
+              "tier": "mid"
+            }
+          ],
+          "notes": "cararac also lists a 'Check 30000 km/ 24 months' line for this engine. The Bosch can's page does not state DOT 4 LV / VW 501 14; whether the Polo AW requires that grade was not checked. No Polo-specific schedule found; interval from Haynes Golf Mk7 + VW US 2022."
+        },
+        {
+          "id": "battery",
+          "what": "12 V starter battery, EFB (start-stop), 55 Ah",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 51,
+            "low": 36,
+            "high": 60,
+            "unit": "months",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (54, 54, 48, 48), bounds the widest found. Sources: No VW interval. RAC: car batteries 'generally last between 3 and 5 years' (midpoint 48 months). AAA: 'three to five years'; 'In cooler northern climates, a battery may last five years or longer' (60 months). Value = mean of 48 and 60; bounds = 36 and 60 months. | No maker interval. AAA: 'This wear time could take three to five years'; 'In cooler northern climates, a battery may last five years or longer'. RAC: 'they generally last between 3 and 5 years.' Value = midpoint of 3-5 years; bounds 36-60 months. Norway's cold climate argues for the upper half (AAA).",
+              "url": "https://www.rac.co.uk/drive/advice/car-maintenance/how-long-do-car-batteries-last",
+              "date": "2026-12-15",
+              "ref": "rac-co-uk"
+            }
+          },
+          "parts": {
+            "value": 1949,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Exide START-STOP EFB EL550 (55 Ah, 540 A, 207 x 175 x 190 mm, B13), NOK 1,949 at thansen.no for Polo VI 1.0 TSI 95 hk (marked 'Populær'). The only other battery listed, Bosch 12V 50Ah 550A (NOK 1,999), states no technology (EFB/AGM) or start-stop suitability, so it is recorded but not used. No low bound found (Biltema refused automated access).",
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/batterier/t128214/g2100-1000/pn345510",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 1462,
+            "high": 2436
+          },
+          "labourHours": {
+            "value": 0.55,
+            "low": 0.0,
+            "high": 1.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.625, 0.625, 0.5, 0.5), bounds the widest found. Sources: Haynes repair-guide time 'Change Car Battery 0h30-0h45' for the VW T-Roc (MQB family; no Polo/Golf Mk7 figure found). Value = midpoint; bounds = range. Not verified here: whether a VW start-stop car also needs the new battery coded to the energy manager (would add time). | ClickMechanic: 'Labour time: 0-1 hours' for battery replacement on the VW Tiguan (2007-2014 rows). Value = midpoint. RAC notes 'many modern cars need their electronics reset afterwards' (VW start-stop batteries are registered with a diagnostic tool). | ClickMechanic: 'Labour time: 0-1 hours' for battery replacement on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-t-roc-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Starter battery EFB 55 Ah 540 A",
+              "brand": "Exide",
+              "partNo": "EL550 (Thansen 999702000019)",
+              "qty": 1,
+              "unitNok": 1949,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/batterier/t128214/g2100-1000/pn345510",
+              "tier": "mid"
+            },
+            {
+              "what": "Starter battery 50 Ah 550 A (technology not stated)",
+              "brand": "Bosch",
+              "partNo": "Thansen 999702000533",
+              "qty": 1,
+              "unitNok": 1999,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/batterier/t128214/g2100-1000/pn1556599",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Not every Polo AW 1.0 TSI has start-stop; EFB chosen because Thansen's lead product for this car is the start-stop EFB. No deposit (pant) text on the page."
+        },
+        {
+          "id": "wiper-blades",
+          "what": "Wiper blades: front pair (650 + 450 mm) + rear blade (280 mm)",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 10,
+            "low": 6,
+            "high": 12,
+            "unit": "months",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (12, 12, 9, 9), bounds the widest found. Sources: Bosch wiper-blade tips sheet: 'Replace them at least once a year'; 'Best would be always to replace the wiper blades before and after each winter season' (about every 6 months). Value = 12 months; low = 6 months. | No maker interval (Haynes plans only 'check the windscreen wipers' each service). Bosch: 'It is recommend replacing wiper blades every 6-12 months, depending on usage and weather conditions.' Value = midpoint.",
+              "url": "https://www.boschaftermarket.com/xrm/media/images/country_specific/za/parts_9/wba_tipps_tricks_wischblattpflege_2pager_en_87039.pdf",
+              "date": "2026-12-15",
+              "ref": "bosch-aftermarket-wipers"
+            }
+          },
+          "parts": {
+            "value": 798,
+            "low": 548,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Polo VI (AW, 2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch Aerotwin A 863 S front set (650 + 450 mm) NOK 529 + Bosch Rear Aerotwin A 282 H (280 mm) NOK 269 at thansen.no = 798. Low = Wipez Pro front set NOK 349 (regular price; campaign price 244.30 on 2026-12-15) + Bosch AM 28 H rear NOK 199 = 548. Same blade sizes listed for the Polo AW and the Golf VII.",
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/vindusviskere/t128214/g2000-2012/pn344260",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 998
+          },
+          "labourHours": {
+            "value": 0,
+            "low": 0,
+            "high": 0,
+            "unit": "h",
+            "source": {
+              "kind": "assumption",
+              "text": "[A-31] Fitted by hand in minutes; no workshop labour counted.",
+              "date": "2026-12-05"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front wiper blade set 650/450 mm",
+              "brand": "Bosch Aerotwin",
+              "partNo": "A 863 S (Thansen 999700400198)",
+              "qty": 1,
+              "unitNok": 529,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/vindusviskere/t128214/g2000-2012/pn344260",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear wiper blade 280 mm",
+              "brand": "Bosch Rear Aerotwin",
+              "partNo": "A 282 H (Thansen 999700400051)",
+              "qty": 1,
+              "unitNok": 269,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/vindusviskere/t128214/g2000-2012/pn344119",
+              "tier": "mid"
+            },
+            {
+              "what": "Front wiper blade set 650/450 mm",
+              "brand": "Wipez Pro",
+              "partNo": "Thansen 999700401252",
+              "qty": 1,
+              "unitNok": 349,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/vindusviskere/t128214/g2000-2012/pn1495688",
+              "tier": "budget"
+            },
+            {
+              "what": "Rear wiper blade 280 mm",
+              "brand": "Bosch Rear Multi Adapters",
+              "partNo": "AM 28 H (Thansen 999700401200)",
+              "qty": 1,
+              "unitNok": 199,
+              "url": "https://www.thansen.no/bil/vw-polo-vi-1-0-tsi-95hk/vindusviskere/t128214/g2000-2012/pn1312270",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Polo VI: hatchback with rear wiper. Thansen lists the same blades for both representative cars."
+        }
+      ],
+      "tyres": {
+        "size": "185/65 R15",
+        "setPrice": {
+          "value": 3808,
+          "low": 2856,
+          "high": 5686,
+          "unit": "NOK",
+          "source": {
+            "kind": "typical",
+            "text": "[A-48] Typical for the band: a 185/65 R15 set's figure stands for every car in it (bounds at least ±25 %). Found: Set of four = 4 × mean(summer, Nordic non-studded winter), lowest shop price on prisradar.no (2026-12-16), mounting and shipping not included. Mid: Hankook Kinergy Eco 2 K435 88T NOK 874 + Hankook Winter i*cept iZ3 W636 92T NOK 1,030. Low (budget): Sailun Atrezzo Elite SH32 92T NOK 771 + Sailun Ice Blazer Arctic 2 92T NOK 1,031. High (premium): Continental UltraContact 88H NOK 1,442 + Nokian Hakkapeliitta R5 88R NOK 1,401. Tiers are ours (prisradar gives none). PremiumContact 7 not listed in 185/65 R15; UltraContact (Continental's current touring tyre in this size) used. ContiPremiumContact 5 88H from 1,366.58: https://prisradar.no/produkter/continental-contipremiumcontact-5-185-65r15-88h",
+            "url": "https://prisradar.no/produkter/hankook-icept-iz3-w636-185-65r15-92t",
+            "date": "2026-12-16",
+            "ref": "prisradar-no"
+          }
+        },
+        "setLifeKm": {
+          "value": 40000,
+          "low": 25000,
+          "high": 55000,
+          "unit": "km",
+          "source": {
+            "kind": "assumption",
+            "text": "[A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
+            "date": "2026-12-04"
+          }
+        }
+      }
+    },
+    "M": {
+      "car": "VW Golf VII (5G, 2013–2020)",
+      "items": [
+        {
+          "id": "front-pads",
+          "what": "Front brake pads, axle set (TRW, 160 x 65 x 20 mm, 288/312 mm disc)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 38000,
+            "low": 25000,
+            "high": 50000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (38750, 38750, 37500, 37500), bounds the widest found. Sources: No VW interval (wear part). Brembo: front pads replaced every 25,000-50,000 km (page re-checked 2026-12-15, still says it); Bertel O. Steen (Norwegian VW-group workshop): pads last about 30,000-50,000 km under normal use (re-checked). Value = mean of the two midpoints (37,500 and 40,000); bounds = widest published figures. Same figures as the reference car; no evidence found that a lighter car's pads last longer. | No maker interval (wear part). Brembo: front pads are replaced every 25,000-50,000 km ('bør bremseklodser foran udskiftes for hver 25.000 til 50.000 km'). Value = midpoint; bounds = Brembo's range. (The reference car's figure also used Bertel O. Steen 30,000-50,000 km; not re-checked here.)",
+              "url": "https://www.bremboparts.com/europe/da/support/maintenance/hvordan-kan-jeg-vide-om-mine-bremseklodser-er-slidte-335458",
+              "date": "2026-12-15",
+              "ref": "bremboparts"
+            }
+          },
+          "parts": {
+            "value": 899,
+            "low": 579,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch front pad set (160 x 65 x 20 mm, TRW, for 288 and 312 mm discs), NOK 899 at thansen.no for VW Golf VII (5G1) 1.5 TSI 130 hk (Thansen type t128344). Low = Vector NOK 579. No VW original price found.",
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2601/pn220488",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 1124
+          },
+          "labourHours": {
+            "value": 0.8,
+            "low": 0.4,
+            "high": 1.5,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.75, 0.75, 1.25, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 (Mk7): front brake pads labour 0-1 h (midpoint 0.5). motor.com.de quotes FairGarage: 'Belagwechsel pro Achse: etwa 60 Minuten' (1.0 h, not model-specific). Value = mean of 0.5 and 1.0; bounds = 0.5 and 1.0. No Polo AW / Golf 2014+ pads-only figure found (ClickMechanic has none; Repareo gives only discs+pads). | ClickMechanic gives 1-2 h for front brake pads on the VW Tiguan (2007-2014 rows; no AD1 rows priced). Repareo says a mechanic needs 'etwa 1 ½ Stunden' to change discs AND pads on one axle of a Tiguan 2.0 TDI 4MOTION 110 kW Bj 2016, which caps pads-only at 1.5 h. Value = 1.25 h (midpoint of 1.0 and the 1.5 h cap); bounds 1.0-1.5 h. | ClickMechanic: 'Labour time: 0-1 hours' for front brake pads on the Volvo XC60 (2008-2013 rows; XC60 II not priced). Value = midpoint. Repareo gives 1.0 h for front discs AND pads on the XC60 (156), a ceiling for pads alone. Bounds 0.375-0.625 h (+/-25 %, one pads-only source).",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/front-brake-pads-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front brake pad set (axle)",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600902481",
+              "qty": 1,
+              "unitNok": 899,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2601/pn220488",
+              "tier": "mid"
+            },
+            {
+              "what": "Front brake pad set (axle)",
+              "brand": "Vector (thansen own brand)",
+              "partNo": "Thansen 999600907748",
+              "qty": 1,
+              "unitNok": 579,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2601/pn223546",
+              "tier": "budget"
+            },
+            {
+              "what": "Second data point: front pad set 146 x 62 x 18 mm (276 mm disc version), Skoda Octavia III 1.6 TDI 110 hk",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600902470",
+              "qty": 1,
+              "unitNok": 849,
+              "url": "https://www.thansen.no/bil/skoda-octavia-iii-1-6-tdi-110hk/bremsedeler/t100629/g1600-2601/pn220477",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Octavia III 1.6 TDI 110 hk (second data point) lists the same Bosch 899 / Vector 579 set for 288/312 mm discs, plus a 276 mm-disc version (Bosch 849, Vector 499) and a 340 mm version (Bosch 979-989). Repareo gives 1.10 h (Golf VII Variant 1.5 TSI 110 kW) and 1.30 h (1.6 TDI 77 kW) for front discs AND pads together, so 0.75 h for pads alone is plausible."
+        },
+        {
+          "id": "front-discs",
+          "what": "Front brake discs, pair (288 x 25 mm, ventilated)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 86000,
+            "low": 40000,
+            "high": 150000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (92500, 92500, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). Bertel O. Steen: discs should last 'gjerne dobbelt så lenge som klossene - eller mer' -> 2 x 30,000-50,000 = 60,000-100,000 km (midpoint 80,000). Repareo (VW Polo brake page): 'Bremsscheiben legen normalerweise 60.000 bis 150.000 km zurück' (midpoint 105,000). Value = mean of the two midpoints; bounds = 60,000 and 150,000. | No maker interval. ADAC: a modern brake system lasts 'ca. 40.000 und 120.000 Kilometer' (no front/rear split). Value = midpoint, bounds = ADAC range. ADAC also says 'Bei modernen Autos werden Beläge und Scheiben in der Regel zusammen ausgetauscht' (pads and discs usually replaced together) - so in practice front discs often go at the front-pad interval; the merge should decide.",
+              "url": "https://www.bos.no/bilverksted/skifte-bremseklosser",
+              "date": "2026-12-15",
+              "ref": "bos-no"
+            }
+          },
+          "parts": {
+            "value": 1658,
+            "low": 1198,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x Bosch front disc 288 x 25 mm ventilated, NOK 829 each at thansen.no (Golf VII 1.5 TSI 130 hk) = 1,658 (another Bosch 288 disc was on outlet at NOK 759, was 1,049). Low = 2 x Vector NOK 599 = 1,198. Pads in front-pads.",
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2601/pn1216143",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 2072
+          },
+          "labourHours": {
+            "value": 0.55,
+            "low": 0.0,
+            "high": 1.35,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.63, 0.73, 0.6, 0.25), bounds the widest found. Sources: Increment over the pad job (pads are always renewed with discs and their labour sits in front-pads). Front discs+pads per axle: Repareo (manufacturer times) Polo AW1 1.0 TSI 70 kW 'Gesamt: 0,90 Stunde(n)'; FairGarage via motor.com.de 'Scheiben und Beläge an einer Achse: normalerweise nicht länger als 90 Minuten' (1.5 h); Repareo general 'anderthalb bis zwei Stunden' (1.75 h). Mean = 1.38 h, minus the 0.75 h pad value = 0.63 h. Low = 0.90 - 0.75 = 0.15 h; high = 1.75 - 0.75 = 1.0 h. | Increment over the pad job. Front discs+pads per axle: Repareo (manufacturer times) Golf VII Variant 1.5 TSI 110 kW 1.10 h and 1.6 TDI 77 kW 1.30 h (mean 1.20); FairGarage via motor.com.de 1.5 h; Repareo general 1.75 h. Mean = 1.48 h minus the 0.75 h pad value = 0.73 h. Low = 1.10 - 0.75 = 0.35 h; high = 1.75 - 0.75 = 1.0 h. | Incremental time for discs on top of the pad job (pads are counted in front-pads). Discs+pads per axle: ClickMechanic Tiguan 1-2 h (1.5), Repareo Tiguan AD1 1.4 TSI table 'Gesamt: 2,60 Stunde(n)', Repareo text 1.5 h for the 2.0 TDI 4MOTION 2016; mean 1.87 h minus pads 1.25 h = 0.6 h. Bounds: 1.5-1.25 = 0.25 h and 2.6-1.25 = 1.35 h. | Increment over the pad job. Discs+pads front axle: ClickMechanic XC60 'Labour time: 0-1 hours' (0.5; 'These estimates include Front brake pads and Front brake disc'); Repareo XC60 (156) 'Gesamt: 1,00 Stunde(n)'. Mean 0.75 h minus pads 0.5 h = 0.25 h; bounds 0 and 0.5 h.",
+              "url": "https://www.repareo.de/bremsen-wechseln-vw-polo/",
+              "date": "2026-12-15",
+              "ref": "repareo-de"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front brake disc 288 x 25 mm",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600814884",
+              "qty": 2,
+              "unitNok": 829,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2601/pn1216143",
+              "tier": "mid"
+            },
+            {
+              "what": "Front brake disc 288 x 25 mm",
+              "brand": "Vector (thansen own brand)",
+              "partNo": "Thansen 999600808156",
+              "qty": 2,
+              "unitNok": 599,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2601/pn216557",
+              "tier": "budget"
+            },
+            {
+              "what": "Second data point: front disc 276 x 24 mm, Skoda Octavia III 1.6 TDI 110 hk",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600802647",
+              "qty": 2,
+              "unitNok": 1099,
+              "url": "https://www.thansen.no/bil/skoda-octavia-iii-1-6-tdi-110hk/bremsedeler/t100629/g1600-2601/pn212843",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Octavia III 1.6 TDI lists the same 288 mm discs at the same prices. ClickMechanic's 'front brake discs replacement' for the Golf 2013 1.4 shows 0-1 h but does not say whether pads are included, so it is not used."
+        },
+        {
+          "id": "rear-pads",
+          "what": "Rear brake pads, axle set (ATE, 123 x 56 x 16 mm, 272 mm disc)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 75000,
+            "low": 50000,
+            "high": 100000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (75000, 75000, 75000), bounds the widest found. Sources: No VW interval. Brembo: 'de bagerste bremseklodser kan holde dobbelt så længe' as the fronts (25,000-50,000 km), i.e. 50,000-100,000 km. Value = midpoint; bounds = 50,000 and 100,000. Only one source gives a rear figure. | No maker interval. Brembo: front pads 25,000-50,000 km 'mens de bagerste bremseklodser kan holde dobbelt så længe' (rear pads can last twice as long) = 50,000-100,000 km. Value = midpoint.",
+              "url": "https://www.bremboparts.com/europe/da/support/maintenance/hvordan-kan-jeg-vide-om-mine-bremseklodser-er-slidte-335458",
+              "date": "2026-12-15",
+              "ref": "bremboparts"
+            }
+          },
+          "parts": {
+            "value": 699,
+            "low": 439,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch rear pad set (123 x 56 x 16 mm, ATE, 272/300 mm disc), NOK 699 at thansen.no for Golf VII 1.5 TSI 130 hk. Low = Vector NOK 439.",
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2602/pn220457",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 874
+          },
+          "labourHours": {
+            "value": 0.9,
+            "low": 0.0,
+            "high": 2.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.75, 1.5, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 (Mk7): rear brake pads labour 0-1 h (midpoint 0.5). motor.com.de quotes FairGarage: 'Belagwechsel pro Achse: etwa 60 Minuten' (1.0 h, not model-specific). Value = mean of 0.5 and 1.0; bounds = 0.5 and 1.0. No Polo AW / Golf 2014+ pads-only figure found (ClickMechanic has none; Repareo gives only discs+pads). | ClickMechanic: 'Labour time: 1-2 hours' for rear brake pads on the VW Tiguan (2007-2014 rows; AD1 not priced). Value = midpoint; bounds = band. The AD1 has an electric parking brake (caliper motor), which needs a diagnostic tool to retract. | ClickMechanic: 'Labour time: 0-1 hours' for rear brake pads on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/rear-brake-pads-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear brake pad set (axle)",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600902450",
+              "qty": 1,
+              "unitNok": 699,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2602/pn220457",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear brake pad set (axle)",
+              "brand": "Vector (thansen own brand)",
+              "partNo": "Thansen 999600907752",
+              "qty": 1,
+              "unitNok": 439,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2602/pn223550",
+              "tier": "budget"
+            },
+            {
+              "what": "Second data point: rear pad set 87 x 53 x 17 mm (253 mm disc, no electric parking brake), Skoda Octavia III 1.6 TDI",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600902495",
+              "qty": 1,
+              "unitNok": 499,
+              "url": "https://www.thansen.no/bil/skoda-octavia-iii-1-6-tdi-110hk/bremsedeler/t100629/g1600-2602/pn220502",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Golf VII rear pad job may need the electric parking brake put in service mode (not verified for this version; Octavia's cheaper set is 'no electric parking brake' only)."
+        },
+        {
+          "id": "rear-discs",
+          "what": "Rear brake discs, pair (272 x 10 mm, solid)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 88500,
+            "low": 40000,
+            "high": 150000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (105000, 80000, 80000), bounds the widest found. Sources: No VW interval. Repareo (VW Polo brake page, general statement): 'Bremsscheiben legen normalerweise 60.000 bis 150.000 km zurück'. Value = midpoint; bounds = range. Rear-specific figures not found; rear discs in Norway are often renewed for rust rather than wear (NAF notes rear discs rust because they are used less), so actual life may be shorter. | No maker interval. ADAC: a modern brake system lasts 'ca. 40.000 und 120.000 Kilometer' (no front/rear split). Value = midpoint, bounds = ADAC range. ADAC also says 'Bei modernen Autos werden Beläge und Scheiben in der Regel zusammen ausgetauscht' (pads and discs usually replaced together) - so in practice rear discs often go at the rear-pad interval; the merge should decide.",
+              "url": "https://www.repareo.de/bremsen-wechseln-vw-polo/",
+              "date": "2026-12-15",
+              "ref": "repareo-de"
+            }
+          },
+          "parts": {
+            "value": 1058,
+            "low": 794,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x Bosch rear disc 272 x 10 mm, NOK 529 each at thansen.no (Golf VII 1.5 TSI 130 hk) = 1,058. Low = 2 x Vector NOK 459 = 918.",
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2602/pn1392049",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 1322
+          },
+          "labourHours": {
+            "value": 0.5,
+            "low": 0.0,
+            "high": 1.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.5, 0.5, 0.45), bounds the widest found. Sources: Increment over the rear pad job. Rear discs+pads per axle: ClickMechanic Golf 2013 1.4 'rear brake discs replacement' 0-1 h (midpoint 0.5; pads inclusion not stated); FairGarage via motor.com.de 1.5 h per axle; Repareo general 1.75 h. Mean = 1.25 h minus the 0.75 h rear-pad value = 0.5 h. Low = 1.0 (ClickMechanic upper) - 0.75 = 0.25 h; high = 1.75 - 0.75 = 1.0 h. No model-specific rear figure found (Repareo has no Golf VII rear table). | Increment over the rear pad job. ClickMechanic gives 'Labour time: 1-2 hours' both for rear pads and for rear discs (which 'include Rear brake pads and Rear brake disc') on the Tiguan, so the increment lies within 0-1 h; value = 0.5 h. | Increment over the rear pad job. Discs+pads rear axle: ClickMechanic XC60 'Labour time: 0-1 hours' (0.5); Repareo XC60 article: 'Für die Hinterachse werden vom Gesamtaufwand 1,4 Stunden aufgewandt'. Mean 0.95 h minus pads 0.5 h = 0.45 h; bounds 0 and 0.9 h.",
+              "url": "https://motor.com.de/ratgeber/bremsen-wechseln-kosten",
+              "date": "2026-12-15",
+              "ref": "motor-com-de"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear brake disc 272 x 10 mm",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600816933",
+              "qty": 2,
+              "unitNok": 529,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2602/pn1392049",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear brake disc 272 x 10 mm",
+              "brand": "Vector (thansen own brand)",
+              "partNo": "Thansen 999600808212",
+              "qty": 2,
+              "unitNok": 459,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/bremsedeler/t128344/g1600-2602/pn216604",
+              "tier": "budget"
+            },
+            {
+              "what": "Second data point: rear disc 255 x 10 mm, Skoda Octavia III 1.6 TDI 110 hk",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600802663",
+              "qty": 2,
+              "unitNok": 589,
+              "url": "https://www.thansen.no/bil/skoda-octavia-iii-1-6-tdi-110hk/bremsedeler/t100629/g1600-2602/pn212859",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Second data point Octavia III 1.6 TDI: rear disc 255 x 10 mm Bosch NOK 589 / Vector 519 each."
+        },
+        {
+          "id": "shock-absorbers-front",
+          "what": "Front shock absorbers (struts), pair",
+          "basis": "km",
+          "intervalKm": {
+            "value": 87000,
+            "low": 80000,
+            "high": 160900,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (93700, 93700, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM, 2022-08-04): 'replacement every 50,000 miles' (80,467 km). ZF (Sachs): 'Shock absorbers generally last anywhere from 50,000 to 100,000 miles' (80,467-160,934 km, midpoint 120,701). Value = mean of 80,000, 80,467 and 120,701, rounded to 100 km; low = 80,000 (KYB), high = 160,900 (ZF upper, rounded). | No maker interval. KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM): 'replacement every 50,000 miles' (= 80,467 km). Both makers give the same figure; no published upper bound from a maker found, so no low/high.",
+              "url": "https://kyb-europe.com/?p=134",
+              "date": "2026-12-15",
+              "ref": "kyb-europe-safety"
+            }
+          },
+          "parts": {
+            "value": 1998,
+            "low": 1498,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x KYB Excel-G front strut, NOK 999 each at thansen.no for Golf VII 1.5 TSI 130 hk (listed for standard chassis, sport chassis, raised ride height, without electronic damper control) = 1,998. Low = 2 x ATC NOK 899 = 1,798. A second KYB Excel-G front strut with no chassis note costs NOK 1,299 each (fitment differs; not used).",
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/fjaerer-stotdempere/t128344/g1500-2501/pn1265487",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 2498
+          },
+          "labourHours": {
+            "value": 2.5,
+            "low": 1.9,
+            "high": 3.1,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (2.5, 2.5, 2.5, 2.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 / 2.0 / 1.2 (Mk7): front shock absorbers (pair) labour 2-3 h; value = midpoint. ClickMechanic has no priced rows for the Polo AW or Golf 2014+. Haynes lists 'Change Car Shock Absorbers 4h00-5h00' (all four, DIY guide) for the VW T-Roc (same MQB family), consistent with front 2-3 h + rear 1-2 h. Bounds = ClickMechanic range. | ClickMechanic: 'Labour time: 2-3 hours' for front shock absorbers (pair) on the VW Tiguan (2007-2013 rows). Value = midpoint; bounds = band. | ClickMechanic: 'Labour time: 2-3 hours' for front shock absorbers (pair) on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/front-shock-absorbers-pair-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front strut",
+              "brand": "KYB Excel-G",
+              "partNo": "Thansen 999600067269",
+              "qty": 2,
+              "unitNok": 999,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/fjaerer-stotdempere/t128344/g1500-2501/pn1265487",
+              "tier": "mid"
+            },
+            {
+              "what": "Front strut",
+              "brand": "ATC",
+              "partNo": "Thansen 999600067270",
+              "qty": 2,
+              "unitNok": 899,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/fjaerer-stotdempere/t128344/g1500-2501/pn1311905",
+              "tier": "budget"
+            },
+            {
+              "what": "Front strut (other fitment)",
+              "brand": "KYB Excel-G",
+              "partNo": "Thansen 999600055119",
+              "qty": 2,
+              "unitNok": 1299,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/fjaerer-stotdempere/t128344/g1500-2501/pn1228029",
+              "tier": "mid"
+            },
+            {
+              "what": "Second data point: KYB 3348039 front strut (Golf VII / Octavia III), best online offer",
+              "brand": "KYB",
+              "partNo": "3348039",
+              "qty": 2,
+              "unitNok": 807.86,
+              "url": "https://prisradar.no/produkter/kyb-3348039-stotdemper",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Per piece assumed (Thansen does not say). Top mounts not counted."
+        },
+        {
+          "id": "shock-absorbers-rear",
+          "what": "Rear shock absorbers, pair",
+          "basis": "km",
+          "intervalKm": {
+            "value": 87000,
+            "low": 80000,
+            "high": 160900,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (93700, 93700, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM, 2022-08-04): 'replacement every 50,000 miles' (80,467 km). ZF (Sachs): 'Shock absorbers generally last anywhere from 50,000 to 100,000 miles' (80,467-160,934 km, midpoint 120,701). Value = mean of 80,000, 80,467 and 120,701, rounded to 100 km; low = 80,000 (KYB), high = 160,900 (ZF upper, rounded). | No maker interval. KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM): 'replacement every 50,000 miles' (= 80,467 km). Both makers give the same figure; no published upper bound from a maker found, so no low/high.",
+              "url": "https://kyb-europe.com/?p=134",
+              "date": "2026-12-15",
+              "ref": "kyb-europe-safety"
+            }
+          },
+          "parts": {
+            "value": 2038,
+            "low": 1528,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x KYB Excel-G rear shock absorber, NOK 1,019 each at thansen.no for Golf VII 1.5 TSI 130 hk = 2,038. Low = 2 x ATC NOK 999 = 1,998.",
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/fjaerer-stotdempere/t128344/g1500-2502/pn1098673",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 2548
+          },
+          "labourHours": {
+            "value": 1.25,
+            "low": 0.0,
+            "high": 2.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (1.5, 1.5, 1.5, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2012-2013 (1.2/1.4/2.0): rear shock absorbers (pair) labour 1-2 h; value = midpoint, bounds = range. No Polo AW rows on ClickMechanic. | ClickMechanic: 'Labour time: 1-2 hours' for rear shock absorbers (pair) on the VW Tiguan (2007-2013 rows). Value = midpoint; bounds = band. | ClickMechanic: 'Labour time: 0-1 hours' for rear shock absorbers (pair) on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/rear-shock-absorbers-pair-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear shock absorber",
+              "brand": "KYB Excel-G",
+              "partNo": "Thansen 999606601096",
+              "qty": 2,
+              "unitNok": 1019,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/fjaerer-stotdempere/t128344/g1500-2502/pn1098673",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear shock absorber",
+              "brand": "ATC",
+              "partNo": "Thansen 999600063017",
+              "qty": 2,
+              "unitNok": 999,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/fjaerer-stotdempere/t128344/g1500-2502/pn1338354",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Thansen shows no rear-axle type (torsion beam vs multi-link) restriction; which rear axle the 1.5 TSI 130 hk has was not checked. Per piece assumed."
+        },
+        {
+          "id": "cabin-filter",
+          "what": "Cabin (pollen) filter",
+          "basis": "km",
+          "intervalKm": {
+            "value": 60000,
+            "unit": "km",
+            "source": {
+              "kind": "published",
+              "text": "Haynes maintenance plan, VW Golf Mk7 2013-2021: 'Renew the dust and pollen filter every 60,000 km/24 months'; Repareo Golf 7 inspection page lists the Innenraumfilter in the 60,000 km service. VW's 2022 US schedule says 40,000 miles (64,374 km) or 2 years.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-golf-mk7-2013-2021",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "intervalMonths": {
+            "value": 24,
+            "unit": "months",
+            "source": {
+              "kind": "published",
+              "text": "Haynes, VW Golf Mk7: dust and pollen filter every 60,000 km/24 months; VW 2022 US schedule: 'Every 40,000 miles or 2 years, whichever occurs first'. At typical Norwegian mileage the 24 months comes first.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-golf-mk7-2013-2021",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "parts": {
+            "value": 259,
+            "low": 179,
+            "high": 324,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch cabin filter (particle), NOK 259 at thansen.no for Golf VII 1.5 TSI 130 hk (listed 'from 07/2017'). Low = QP Filter particle NOK 179; high = Bosch activated-carbon NOK 299.",
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/filter/t128344/g3200-2240/pn260052",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            }
+          },
+          "labourHours": {
+            "value": 0.4,
+            "low": 0.1,
+            "high": 0.6,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.5, 0.5, 0.25, 0.25), bounds the widest found. Sources: Haynes repair-guide time 'Change Car Cabin Filter 0h30' for the VW T-Roc (MQB family; no Polo/Golf Mk7 guide time found). One source only, so bounds = +/-25 %. This is a DIY guide time; a workshop is likely faster. | Haynes: a cabin/pollen filter change 'will take a few minutes to half an hour to complete'. Not model-specific. Value = midpoint 0.25 h; bounds 0.1-0.5 h (0.1 = 'a few minutes').",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-t-roc-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Cabin filter, particle",
+              "brand": "Bosch",
+              "partNo": "Thansen 999606000472",
+              "qty": 1,
+              "unitNok": 259,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/filter/t128344/g3200-2240/pn260052",
+              "tier": "mid"
+            },
+            {
+              "what": "Cabin filter, particle",
+              "brand": "QP Filter",
+              "partNo": "Thansen 999606003480",
+              "qty": 1,
+              "unitNok": 179,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/filter/t128344/g3200-2240/pn1241565",
+              "tier": "budget"
+            },
+            {
+              "what": "Cabin filter, activated carbon",
+              "brand": "Bosch",
+              "partNo": "Thansen 999606000470",
+              "qty": 1,
+              "unitNok": 299,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/filter/t128344/g3200-2240/pn260050",
+              "tier": "mid"
+            }
+          ],
+          "notes": "All Thansen cabin filters for this type say year from 07/2017; earlier Golf VII may take a different filter (not checked)."
+        },
+        {
+          "id": "brake-fluid",
+          "what": "Brake fluid DOT 4 flush (1-1.15 L)",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 24,
+            "unit": "months",
+            "source": {
+              "kind": "published",
+              "text": "Haynes maintenance plan, VW Golf Mk7 2013-2021: 'Braking system: renew the brake fluid first change at 36 months; then every 24 months' (TSI petrol variants shown). VW's own 2022 US maintenance schedule (all gasoline models): 'Brake fluid: Change 3 years after registration and then every 2 years regardless of mileage'. FairGarage: VW prescribes two-year intervals. Value = the recurring 24 months; the first change at 36 months is recorded, not used.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-golf-mk7-2013-2021",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "parts": {
+            "value": 194,
+            "low": 146,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: cararac: Golf VII (5G1) 1.5 TSI 'DOT-4', '1-1,15 L', '24 months'; 1.15 L x Bosch DOT 4 1 L NOK 169 (thansen.no) = 194 NOK; low = 1.0 L = 169 NOK.",
+              "url": "https://cararac.com/brake_oil/volkswagen/golf.html",
+              "date": "2026-12-15",
+              "ref": "cararac"
+            },
+            "high": 242
+          },
+          "labourHours": {
+            "value": 0.95,
+            "low": 0.5,
+            "high": 1.5,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.875, 0.875, 1.0, 1.0), bounds the widest found. Sources: Bosch Car Service: 'a brake fluid replacement takes around 30 to 90 minutes' (midpoint 1.0 h). motor.com.de quotes MyHammer: 'Ein Bremsflüssigkeitswechsel kommt mit 30 bis 60 Minuten hinzu' (midpoint 0.75 h). Value = mean of the midpoints; bounds = 0.5 and 1.5 h. Not model-specific. | Bosch Car Service: 'In most cases, a brake fluid replacement takes around 30 to 90 minutes.' Not model-specific. Value = midpoint 1.0 h; bounds 0.5-1.5 h.",
+              "url": "https://www.boschcarservice.com/gb/en/services/brake-service/brake-fluid-change/",
+              "date": "2026-12-15",
+              "ref": "bosch-car-service"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Brake fluid DOT 4, 1 L",
+              "brand": "Bosch",
+              "partNo": "Thansen 990000809864",
+              "qty": 1.15,
+              "unitNok": 169,
+              "url": "https://www.thansen.no/bil/olje-og-kjemi/bremsevaeske-og-rens/bosch-bremsevaeske-dot-4-1-liter/n423/pn1337864",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Same DOT 4 LV / VW 501 14 caveat as band S (not checked)."
+        },
+        {
+          "id": "battery",
+          "what": "12 V starter battery, EFB (start-stop), 70 Ah",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 51,
+            "low": 36,
+            "high": 60,
+            "unit": "months",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (54, 54, 48, 48), bounds the widest found. Sources: No VW interval. RAC: car batteries 'generally last between 3 and 5 years' (midpoint 48 months). AAA: 'three to five years'; 'In cooler northern climates, a battery may last five years or longer' (60 months). Value = mean of 48 and 60; bounds = 36 and 60 months. | No maker interval. AAA: 'This wear time could take three to five years'; 'In cooler northern climates, a battery may last five years or longer'. RAC: 'they generally last between 3 and 5 years.' Value = midpoint of 3-5 years; bounds 36-60 months. Norway's cold climate argues for the upper half (AAA).",
+              "url": "https://www.rac.co.uk/drive/advice/car-maintenance/how-long-do-car-batteries-last",
+              "date": "2026-12-15",
+              "ref": "rac-co-uk"
+            }
+          },
+          "parts": {
+            "value": 2499,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: Exide START-STOP EFB EL700 (70 Ah, 760 A, B13), NOK 2,499 at thansen.no for Golf VII 1.5 TSI 130 hk (listed for build up to 12/2019, 'Populær'). Bosch 12V 70Ah 760A 'START-STOP' (technology not stated, 278 x 175 x 190 mm) NOK 2,799 recorded but not used as a bound.",
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/batterier/t128344/g2100-1000/pn345215",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 1874,
+            "high": 3124
+          },
+          "labourHours": {
+            "value": 0.55,
+            "low": 0.0,
+            "high": 1.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.625, 0.625, 0.5, 0.5), bounds the widest found. Sources: Haynes repair-guide time 'Change Car Battery 0h30-0h45' for the VW T-Roc (MQB family; no Polo/Golf Mk7 figure found). Value = midpoint; bounds = range. Not verified here: whether a VW start-stop car also needs the new battery coded to the energy manager (would add time). | ClickMechanic: 'Labour time: 0-1 hours' for battery replacement on the VW Tiguan (2007-2014 rows). Value = midpoint. RAC notes 'many modern cars need their electronics reset afterwards' (VW start-stop batteries are registered with a diagnostic tool). | ClickMechanic: 'Labour time: 0-1 hours' for battery replacement on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-t-roc-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Starter battery EFB 70 Ah 760 A",
+              "brand": "Exide",
+              "partNo": "EL700 (Thansen 999702000083)",
+              "qty": 1,
+              "unitNok": 2499,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/batterier/t128344/g2100-1000/pn345215",
+              "tier": "mid"
+            },
+            {
+              "what": "Starter battery 70 Ah 760 A start-stop (technology not stated)",
+              "brand": "Bosch",
+              "partNo": "Thansen 999702000408",
+              "qty": 1,
+              "unitNok": 2799,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/batterier/t128344/g2100-1000/pn1338099",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Exide listing limited to build up to 12/2019; Bosch has no year limit. Some Golf VII start-stop cars use AGM; which battery this version needs was not confirmed."
+        },
+        {
+          "id": "wiper-blades",
+          "what": "Wiper blades: front pair (650 + 450 mm) + rear blade (280 mm)",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 10,
+            "low": 6,
+            "high": 12,
+            "unit": "months",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (12, 12, 9, 9), bounds the widest found. Sources: Bosch wiper-blade tips sheet: 'Replace them at least once a year'; 'Best would be always to replace the wiper blades before and after each winter season' (about every 6 months). Value = 12 months; low = 6 months. | No maker interval (Haynes plans only 'check the windscreen wipers' each service). Bosch: 'It is recommend replacing wiper blades every 6-12 months, depending on usage and weather conditions.' Value = midpoint.",
+              "url": "https://www.boschaftermarket.com/xrm/media/images/country_specific/za/parts_9/wba_tipps_tricks_wischblattpflege_2pager_en_87039.pdf",
+              "date": "2026-12-15",
+              "ref": "bosch-aftermarket-wipers"
+            }
+          },
+          "parts": {
+            "value": 798,
+            "low": 548,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Golf VII (5G, 2013–2020)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch Aerotwin A 863 S front set (650 + 450 mm) NOK 529 + Bosch Rear Aerotwin A 282 H (280 mm) NOK 269 at thansen.no = 798. Low = Wipez Pro front set NOK 349 (regular price; campaign price 244.30 on 2026-12-15) + Bosch AM 28 H rear NOK 199 = 548. Same blade sizes listed for the Polo AW and the Golf VII.",
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/vindusviskere/t128344/g2000-2012/pn344260",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 998
+          },
+          "labourHours": {
+            "value": 0,
+            "low": 0,
+            "high": 0,
+            "unit": "h",
+            "source": {
+              "kind": "assumption",
+              "text": "[A-31] Fitted by hand in minutes; no workshop labour counted.",
+              "date": "2026-12-05"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front wiper blade set 650/450 mm",
+              "brand": "Bosch Aerotwin",
+              "partNo": "A 863 S (Thansen 999700400198)",
+              "qty": 1,
+              "unitNok": 529,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/vindusviskere/t128344/g2000-2012/pn344260",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear wiper blade 280 mm",
+              "brand": "Bosch Rear Aerotwin",
+              "partNo": "A 282 H (Thansen 999700400051)",
+              "qty": 1,
+              "unitNok": 269,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/vindusviskere/t128344/g2000-2012/pn344119",
+              "tier": "mid"
+            },
+            {
+              "what": "Front wiper blade set 650/450 mm",
+              "brand": "Wipez Pro",
+              "partNo": "Thansen 999700401252",
+              "qty": 1,
+              "unitNok": 349,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/vindusviskere/t128344/g2000-2012/pn1495688",
+              "tier": "budget"
+            },
+            {
+              "what": "Rear wiper blade 280 mm",
+              "brand": "Bosch Rear Multi Adapters",
+              "partNo": "AM 28 H (Thansen 999700401200)",
+              "qty": 1,
+              "unitNok": 199,
+              "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/vindusviskere/t128344/g2000-2012/pn1312270",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Golf VII: hatchback with rear wiper. Thansen lists the same blades for both representative cars."
+        }
+      ],
+      "tyres": {
+        "size": "205/55 R16",
+        "setPrice": {
+          "value": 4418,
+          "low": 3314,
+          "high": 6062,
+          "unit": "NOK",
+          "source": {
+            "kind": "typical",
+            "text": "[A-48] Typical for the band: a 205/55 R16 set's figure stands for every car in it (bounds at least ±25 %). Found: Set of four = 4 × mean(summer, Nordic non-studded winter), lowest shop price on prisradar.no (2026-12-16), mounting and shipping not included. Mid: Hankook Ventus Prime 4 K135 91V NOK 899 + Hankook Winter i*cept iZ3 W636 94H XL NOK 1,310. Low (budget): Sailun Atrezzo Elite2 91V NOK 797 + Sailun Ice Blazer Arctic 2 94T XL NOK 1,145. High (premium): Continental PremiumContact 7 91V NOK 1,308 + Nokian Hakkapeliitta R5 94R XL NOK 1,723. Tiers are ours (prisradar gives none).",
+            "url": "https://prisradar.no/produkter/hankook-winter-i-cept-iz3-w636-205-55r16-94h-xl-nordiske-vinterdekk",
+            "date": "2026-12-16",
+            "ref": "prisradar-no"
+          }
+        },
+        "setLifeKm": {
+          "value": 40000,
+          "low": 25000,
+          "high": 55000,
+          "unit": "km",
+          "source": {
+            "kind": "assumption",
+            "text": "[A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
+            "date": "2026-12-04"
+          }
+        }
+      }
+    },
+    "L": {
+      "car": "VW Tiguan II (AD1, 2016–)",
+      "items": [
+        {
+          "id": "front-pads",
+          "what": "Front brake pads, axle set (TRW caliper, 312 mm disc, PR 1ZA/1ZD/1ZK/1ZL)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 38000,
+            "low": 25000,
+            "high": 50000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (38750, 38750, 37500, 37500), bounds the widest found. Sources: No VW interval (wear part). Brembo: front pads replaced every 25,000-50,000 km (page re-checked 2026-12-15, still says it); Bertel O. Steen (Norwegian VW-group workshop): pads last about 30,000-50,000 km under normal use (re-checked). Value = mean of the two midpoints (37,500 and 40,000); bounds = widest published figures. Same figures as the reference car; no evidence found that a lighter car's pads last longer. | No maker interval (wear part). Brembo: front pads are replaced every 25,000-50,000 km ('bør bremseklodser foran udskiftes for hver 25.000 til 50.000 km'). Value = midpoint; bounds = Brembo's range. (The reference car's figure also used Bertel O. Steen 30,000-50,000 km; not re-checked here.)",
+              "url": "https://www.bremboparts.com/europe/da/support/maintenance/hvordan-kan-jeg-vide-om-mine-bremseklodser-er-slidte-335458",
+              "date": "2026-12-15",
+              "ref": "bremboparts"
+            }
+          },
+          "parts": {
+            "value": 899,
+            "low": 579,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch front pad set 160x65x20 mm (TRW, PR 1ZA/1ZD/1ZK/1ZL), NOK 899 at thansen.no, listed for VW Tiguan (AD1) 2.0 TDI 4motion 150 hk; the identical set is listed for Passat B8 Variant 2.0 TDI 4motion 150 hk. Low = Vector (Thansen own brand, COTEC) NOK 579. No VW original price citable, so no high bound. Second band data point: Tesla Model 3 (5YJ3) RWD 261 hk, Bosch front set NOK 999 (Vector 799).",
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2601/pn220488",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 1124
+          },
+          "labourHours": {
+            "value": 0.8,
+            "low": 0.4,
+            "high": 1.5,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.75, 0.75, 1.25, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 (Mk7): front brake pads labour 0-1 h (midpoint 0.5). motor.com.de quotes FairGarage: 'Belagwechsel pro Achse: etwa 60 Minuten' (1.0 h, not model-specific). Value = mean of 0.5 and 1.0; bounds = 0.5 and 1.0. No Polo AW / Golf 2014+ pads-only figure found (ClickMechanic has none; Repareo gives only discs+pads). | ClickMechanic gives 1-2 h for front brake pads on the VW Tiguan (2007-2014 rows; no AD1 rows priced). Repareo says a mechanic needs 'etwa 1 ½ Stunden' to change discs AND pads on one axle of a Tiguan 2.0 TDI 4MOTION 110 kW Bj 2016, which caps pads-only at 1.5 h. Value = 1.25 h (midpoint of 1.0 and the 1.5 h cap); bounds 1.0-1.5 h. | ClickMechanic: 'Labour time: 0-1 hours' for front brake pads on the Volvo XC60 (2008-2013 rows; XC60 II not priced). Value = midpoint. Repareo gives 1.0 h for front discs AND pads on the XC60 (156), a ceiling for pads alone. Bounds 0.375-0.625 h (+/-25 %, one pads-only source).",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/front-brake-pads-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front brake pad set (axle), Tiguan AD1",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600902481",
+              "qty": 1,
+              "unitNok": 899,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2601/pn220488",
+              "tier": "mid"
+            },
+            {
+              "what": "Front brake pad set (axle), Tiguan AD1",
+              "brand": "Vector (Thansen own brand, COTEC)",
+              "partNo": "Thansen 999600907748",
+              "qty": 1,
+              "unitNok": 579,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2601/pn223546",
+              "tier": "budget"
+            },
+            {
+              "what": "Front brake pad set (axle), 2nd point Tesla Model 3",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600914080",
+              "qty": 1,
+              "unitNok": 999,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/bremsedeler/t129453/g1600-2601/pn1392111",
+              "tier": "mid"
+            },
+            {
+              "what": "Front brake pad set (axle), 2nd point Tesla Model 3",
+              "brand": "Vector",
+              "partNo": "Thansen 999600913426",
+              "qty": 1,
+              "unitNok": 799,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/bremsedeler/t129453/g1600-2601/pn1264297",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Representative: VW Tiguan II (AD1) 2.0 TDI 4motion 150 hk, Thansen vehicle t118648 (= TecDoc KType 118648). Bigger 314x30 / 340 mm brake packages exist on stronger engines. Thansen also sells a front wear sensor (Quick Brake/Ie+ NOK 149-179) not counted. Tesla Model 3 pads wear slower thanks to regenerative braking (ADAC notes EVs brake mostly without the friction brake); no published km figure for EV pad life was found."
+        },
+        {
+          "id": "front-discs",
+          "what": "Front brake discs, pair (312 x 25 mm ventilated)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 86000,
+            "low": 40000,
+            "high": 150000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (92500, 92500, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). Bertel O. Steen: discs should last 'gjerne dobbelt så lenge som klossene - eller mer' -> 2 x 30,000-50,000 = 60,000-100,000 km (midpoint 80,000). Repareo (VW Polo brake page): 'Bremsscheiben legen normalerweise 60.000 bis 150.000 km zurück' (midpoint 105,000). Value = mean of the two midpoints; bounds = 60,000 and 150,000. | No maker interval. ADAC: a modern brake system lasts 'ca. 40.000 und 120.000 Kilometer' (no front/rear split). Value = midpoint, bounds = ADAC range. ADAC also says 'Bei modernen Autos werden Beläge und Scheiben in der Regel zusammen ausgetauscht' (pads and discs usually replaced together) - so in practice front discs often go at the front-pad interval; the merge should decide.",
+              "url": "https://www.bos.no/bilverksted/skifte-bremseklosser",
+              "date": "2026-12-15",
+              "ref": "bos-no"
+            }
+          },
+          "parts": {
+            "value": 1678,
+            "low": 1258,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x Bosch front disc 312x25 mm ventilated (PR 1ZA/1ZD/1ZK/1ZL), NOK 839 each at thansen.no for Tiguan AD1 2.0 TDI 4motion 150 hk (same disc listed for Passat B8 2.0 TDI) = 1,678. Low = 2 x Vector 739 = 1,478. Thansen's page does not say 'per piece'; counted per piece (2 per axle) - see notes. Second data point Tesla Model 3: 320x25 mm, Delphi 1,299 / Vector 1,199 each.",
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2601/pn212868",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 2098
+          },
+          "labourHours": {
+            "value": 0.55,
+            "low": 0.0,
+            "high": 1.35,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.63, 0.73, 0.6, 0.25), bounds the widest found. Sources: Increment over the pad job (pads are always renewed with discs and their labour sits in front-pads). Front discs+pads per axle: Repareo (manufacturer times) Polo AW1 1.0 TSI 70 kW 'Gesamt: 0,90 Stunde(n)'; FairGarage via motor.com.de 'Scheiben und Beläge an einer Achse: normalerweise nicht länger als 90 Minuten' (1.5 h); Repareo general 'anderthalb bis zwei Stunden' (1.75 h). Mean = 1.38 h, minus the 0.75 h pad value = 0.63 h. Low = 0.90 - 0.75 = 0.15 h; high = 1.75 - 0.75 = 1.0 h. | Increment over the pad job. Front discs+pads per axle: Repareo (manufacturer times) Golf VII Variant 1.5 TSI 110 kW 1.10 h and 1.6 TDI 77 kW 1.30 h (mean 1.20); FairGarage via motor.com.de 1.5 h; Repareo general 1.75 h. Mean = 1.48 h minus the 0.75 h pad value = 0.73 h. Low = 1.10 - 0.75 = 0.35 h; high = 1.75 - 0.75 = 1.0 h. | Incremental time for discs on top of the pad job (pads are counted in front-pads). Discs+pads per axle: ClickMechanic Tiguan 1-2 h (1.5), Repareo Tiguan AD1 1.4 TSI table 'Gesamt: 2,60 Stunde(n)', Repareo text 1.5 h for the 2.0 TDI 4MOTION 2016; mean 1.87 h minus pads 1.25 h = 0.6 h. Bounds: 1.5-1.25 = 0.25 h and 2.6-1.25 = 1.35 h. | Increment over the pad job. Discs+pads front axle: ClickMechanic XC60 'Labour time: 0-1 hours' (0.5; 'These estimates include Front brake pads and Front brake disc'); Repareo XC60 (156) 'Gesamt: 1,00 Stunde(n)'. Mean 0.75 h minus pads 0.5 h = 0.25 h; bounds 0 and 0.5 h.",
+              "url": "https://www.repareo.de/bremsen-wechseln-vw-polo/",
+              "date": "2026-12-15",
+              "ref": "repareo-de"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front brake disc 312x25 vented, Tiguan AD1",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600802672 (OE 5Q0 615 301 F)",
+              "qty": 2,
+              "unitNok": 839,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2601/pn212868",
+              "tier": "mid"
+            },
+            {
+              "what": "Front brake disc 312x25 vented, Tiguan AD1",
+              "brand": "Vector (Thansen own brand)",
+              "partNo": "Thansen 999600808181",
+              "qty": 2,
+              "unitNok": 739,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2601/pn216581",
+              "tier": "budget"
+            },
+            {
+              "what": "Front brake disc 320x25, 2nd point Tesla Model 3 (no sport pack)",
+              "brand": "Delphi",
+              "partNo": "Thansen 999600816661",
+              "qty": 2,
+              "unitNok": 1299,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/bremsedeler/t129453/g1600-2601/pn1343435",
+              "tier": "mid"
+            },
+            {
+              "what": "Front brake disc 320x25, 2nd point Tesla Model 3",
+              "brand": "Vector",
+              "partNo": "Thansen 999600815448",
+              "qty": 2,
+              "unitNok": 1199,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/bremsedeler/t129453/g1600-2601/pn1327986",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Quantity doubt: Thansen does not state whether a disc price is per piece or per pair (Brembo's catalogue packs some discs 2 per box). A FINN seller quoting a Thansen-linked disc at '1400 kr stk' suggests per piece; counted as qty 2. If the merge finds Thansen prices per pair, halve parts. Labour is the increment over the pad job; set labourHours to the full disc+pad time (about 1.9 h) if the model does not stack the two items."
+        },
+        {
+          "id": "rear-pads",
+          "what": "Rear brake pads, axle set (ATE caliper with electric parking brake, 300 mm disc)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 75000,
+            "low": 50000,
+            "high": 100000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (75000, 75000, 75000), bounds the widest found. Sources: No VW interval. Brembo: 'de bagerste bremseklodser kan holde dobbelt så længe' as the fronts (25,000-50,000 km), i.e. 50,000-100,000 km. Value = midpoint; bounds = 50,000 and 100,000. Only one source gives a rear figure. | No maker interval. Brembo: front pads 25,000-50,000 km 'mens de bagerste bremseklodser kan holde dobbelt så længe' (rear pads can last twice as long) = 50,000-100,000 km. Value = midpoint.",
+              "url": "https://www.bremboparts.com/europe/da/support/maintenance/hvordan-kan-jeg-vide-om-mine-bremseklodser-er-slidte-335458",
+              "date": "2026-12-15",
+              "ref": "bremboparts"
+            }
+          },
+          "parts": {
+            "value": 699,
+            "low": 439,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch rear pad set 123x56x16 mm (ATE), NOK 699 at thansen.no for Tiguan AD1 2.0 TDI 4motion 150 hk (identical for Passat B8 2.0 TDI). Low = Vector NOK 439. Second data point Tesla Model 3: Bosch 999 / Vector 699.",
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2602/pn220457",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 874
+          },
+          "labourHours": {
+            "value": 0.9,
+            "low": 0.0,
+            "high": 2.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.75, 1.5, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 (Mk7): rear brake pads labour 0-1 h (midpoint 0.5). motor.com.de quotes FairGarage: 'Belagwechsel pro Achse: etwa 60 Minuten' (1.0 h, not model-specific). Value = mean of 0.5 and 1.0; bounds = 0.5 and 1.0. No Polo AW / Golf 2014+ pads-only figure found (ClickMechanic has none; Repareo gives only discs+pads). | ClickMechanic: 'Labour time: 1-2 hours' for rear brake pads on the VW Tiguan (2007-2014 rows; AD1 not priced). Value = midpoint; bounds = band. The AD1 has an electric parking brake (caliper motor), which needs a diagnostic tool to retract. | ClickMechanic: 'Labour time: 0-1 hours' for rear brake pads on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/rear-brake-pads-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear brake pad set (axle), Tiguan AD1",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600902450",
+              "qty": 1,
+              "unitNok": 699,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2602/pn220457",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear brake pad set (axle), Tiguan AD1",
+              "brand": "Vector (Thansen own brand)",
+              "partNo": "Thansen 999600907752",
+              "qty": 1,
+              "unitNok": 439,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2602/pn223550",
+              "tier": "budget"
+            },
+            {
+              "what": "Rear brake pad set (axle), 2nd point Tesla Model 3",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600914081",
+              "qty": 1,
+              "unitNok": 999,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/bremsedeler/t129453/g1600-2602/pn1392112",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear brake pad set (axle), 2nd point Tesla Model 3",
+              "brand": "Vector",
+              "partNo": "Thansen 999600913427",
+              "qty": 1,
+              "unitNok": 699,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/bremsedeler/t129453/g1600-2602/pn1264296",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Rear discs, not drums, on both band-L cars."
+        },
+        {
+          "id": "rear-discs",
+          "what": "Rear brake discs, pair (300 x 12 mm solid)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 88500,
+            "low": 40000,
+            "high": 150000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (105000, 80000, 80000), bounds the widest found. Sources: No VW interval. Repareo (VW Polo brake page, general statement): 'Bremsscheiben legen normalerweise 60.000 bis 150.000 km zurück'. Value = midpoint; bounds = range. Rear-specific figures not found; rear discs in Norway are often renewed for rust rather than wear (NAF notes rear discs rust because they are used less), so actual life may be shorter. | No maker interval. ADAC: a modern brake system lasts 'ca. 40.000 und 120.000 Kilometer' (no front/rear split). Value = midpoint, bounds = ADAC range. ADAC also says 'Bei modernen Autos werden Beläge und Scheiben in der Regel zusammen ausgetauscht' (pads and discs usually replaced together) - so in practice rear discs often go at the rear-pad interval; the merge should decide.",
+              "url": "https://www.repareo.de/bremsen-wechseln-vw-polo/",
+              "date": "2026-12-15",
+              "ref": "repareo-de"
+            }
+          },
+          "parts": {
+            "value": 1658,
+            "low": 1244,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x Bosch rear disc 300x12 mm solid, NOK 829 each at thansen.no for Tiguan AD1 2.0 TDI 4motion 150 hk = 1,658. Low = 2 x Vector 729 = 1,458. Counted per piece (see front-discs note). Second data point Tesla Model 3: 335x20 mm, Bosch 1,299 / Vector 889 each.",
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2602/pn212836",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 2072
+          },
+          "labourHours": {
+            "value": 0.5,
+            "low": 0.0,
+            "high": 1.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.5, 0.5, 0.45), bounds the widest found. Sources: Increment over the rear pad job. Rear discs+pads per axle: ClickMechanic Golf 2013 1.4 'rear brake discs replacement' 0-1 h (midpoint 0.5; pads inclusion not stated); FairGarage via motor.com.de 1.5 h per axle; Repareo general 1.75 h. Mean = 1.25 h minus the 0.75 h rear-pad value = 0.5 h. Low = 1.0 (ClickMechanic upper) - 0.75 = 0.25 h; high = 1.75 - 0.75 = 1.0 h. No model-specific rear figure found (Repareo has no Golf VII rear table). | Increment over the rear pad job. ClickMechanic gives 'Labour time: 1-2 hours' both for rear pads and for rear discs (which 'include Rear brake pads and Rear brake disc') on the Tiguan, so the increment lies within 0-1 h; value = 0.5 h. | Increment over the rear pad job. Discs+pads rear axle: ClickMechanic XC60 'Labour time: 0-1 hours' (0.5); Repareo XC60 article: 'Für die Hinterachse werden vom Gesamtaufwand 1,4 Stunden aufgewandt'. Mean 0.95 h minus pads 0.5 h = 0.45 h; bounds 0 and 0.9 h.",
+              "url": "https://motor.com.de/ratgeber/bremsen-wechseln-kosten",
+              "date": "2026-12-15",
+              "ref": "motor-com-de"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear brake disc 300x12 solid, Tiguan AD1",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600802640",
+              "qty": 2,
+              "unitNok": 829,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2602/pn212836",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear brake disc 300x12 solid, Tiguan AD1",
+              "brand": "Vector (Thansen own brand)",
+              "partNo": "Thansen 999600808596",
+              "qty": 2,
+              "unitNok": 729,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/bremsedeler/t118648/g1600-2602/pn216810",
+              "tier": "budget"
+            },
+            {
+              "what": "Rear brake disc 335x20, 2nd point Tesla Model 3",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600817905",
+              "qty": 2,
+              "unitNok": 1299,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/bremsedeler/t129453/g1600-2602/pn1461801",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear brake disc 335x20, 2nd point Tesla Model 3",
+              "brand": "Vector",
+              "partNo": "Thansen 999600815447",
+              "qty": 2,
+              "unitNok": 889,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/bremsedeler/t129453/g1600-2602/pn1302004",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Brembo lists also a 310x22 vented rear disc for stronger Tiguan AD1 engines. Same per-piece doubt as front-discs."
+        },
+        {
+          "id": "shock-absorbers-front",
+          "what": "Front shock absorbers (struts), pair, steel springs, no DCC",
+          "basis": "km",
+          "intervalKm": {
+            "value": 87000,
+            "low": 80000,
+            "high": 160900,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (93700, 93700, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM, 2022-08-04): 'replacement every 50,000 miles' (80,467 km). ZF (Sachs): 'Shock absorbers generally last anywhere from 50,000 to 100,000 miles' (80,467-160,934 km, midpoint 120,701). Value = mean of 80,000, 80,467 and 120,701, rounded to 100 km; low = 80,000 (KYB), high = 160,900 (ZF upper, rounded). | No maker interval. KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM): 'replacement every 50,000 miles' (= 80,467 km). Both makers give the same figure; no published upper bound from a maker found, so no low/high.",
+              "url": "https://kyb-europe.com/?p=134",
+              "date": "2026-12-15",
+              "ref": "kyb-europe-safety"
+            }
+          },
+          "parts": {
+            "value": 2398,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x KYB Excel-G front strut (gas, twin-tube; OE 5QF413031 family), NOK 1,199 each at thansen.no for Tiguan AD1 2.0 TDI 4motion 150 hk = 2,398. The other two listed (Vaico 3,399, Monroe 6,299) are for cars with electronic damping (DCC), so not used. No budget alternative listed for the standard chassis. Second data point Tesla Model 3: only Triscan front unit, NOK 3,099 each.",
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/fjaerer-stotdempere/t118648/g1500-2501/pn1312293",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 1798,
+            "high": 2998
+          },
+          "labourHours": {
+            "value": 2.5,
+            "low": 1.9,
+            "high": 3.1,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (2.5, 2.5, 2.5, 2.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 / 2.0 / 1.2 (Mk7): front shock absorbers (pair) labour 2-3 h; value = midpoint. ClickMechanic has no priced rows for the Polo AW or Golf 2014+. Haynes lists 'Change Car Shock Absorbers 4h00-5h00' (all four, DIY guide) for the VW T-Roc (same MQB family), consistent with front 2-3 h + rear 1-2 h. Bounds = ClickMechanic range. | ClickMechanic: 'Labour time: 2-3 hours' for front shock absorbers (pair) on the VW Tiguan (2007-2013 rows). Value = midpoint; bounds = band. | ClickMechanic: 'Labour time: 2-3 hours' for front shock absorbers (pair) on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/front-shock-absorbers-pair-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front strut, Tiguan AD1 (no DCC)",
+              "brand": "KYB Excel-G",
+              "partNo": "Thansen 999600084164",
+              "qty": 2,
+              "unitNok": 1199,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/fjaerer-stotdempere/t118648/g1500-2501/pn1312293",
+              "tier": "mid"
+            },
+            {
+              "what": "Front strut, 2nd point Tesla Model 3 (left)",
+              "brand": "Triscan",
+              "partNo": "Thansen 999685400006",
+              "qty": 2,
+              "unitNok": 3099,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/fjaerer-stotdempere/t129453/g1500-2501/pn1390516",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Priced the steel-spring standard chassis; DCC adaptive dampers cost 3,399-6,299 each. Top mounts (strut bearings) not included."
+        },
+        {
+          "id": "shock-absorbers-rear",
+          "what": "Rear shock absorbers, pair",
+          "basis": "km",
+          "intervalKm": {
+            "value": 87000,
+            "low": 80000,
+            "high": 160900,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (93700, 93700, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM, 2022-08-04): 'replacement every 50,000 miles' (80,467 km). ZF (Sachs): 'Shock absorbers generally last anywhere from 50,000 to 100,000 miles' (80,467-160,934 km, midpoint 120,701). Value = mean of 80,000, 80,467 and 120,701, rounded to 100 km; low = 80,000 (KYB), high = 160,900 (ZF upper, rounded). | No maker interval. KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM): 'replacement every 50,000 miles' (= 80,467 km). Both makers give the same figure; no published upper bound from a maker found, so no low/high.",
+              "url": "https://kyb-europe.com/?p=134",
+              "date": "2026-12-15",
+              "ref": "kyb-europe-safety"
+            }
+          },
+          "parts": {
+            "value": 2038,
+            "low": 1528,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x KYB Excel-G rear shock, NOK 1,019 each at thansen.no for Tiguan AD1 2.0 TDI 4motion 150 hk = 2,038. Low = 2 x ATC NOK 999 = 1,998. Second data point Tesla Model 3: KYB Excel-G rear 1,499 each (ATC 699).",
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/fjaerer-stotdempere/t118648/g1500-2502/pn1098673",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 2548
+          },
+          "labourHours": {
+            "value": 1.25,
+            "low": 0.0,
+            "high": 2.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (1.5, 1.5, 1.5, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2012-2013 (1.2/1.4/2.0): rear shock absorbers (pair) labour 1-2 h; value = midpoint, bounds = range. No Polo AW rows on ClickMechanic. | ClickMechanic: 'Labour time: 1-2 hours' for rear shock absorbers (pair) on the VW Tiguan (2007-2013 rows). Value = midpoint; bounds = band. | ClickMechanic: 'Labour time: 0-1 hours' for rear shock absorbers (pair) on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/rear-shock-absorbers-pair-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear shock, Tiguan AD1",
+              "brand": "KYB Excel-G",
+              "partNo": "Thansen 999606601096",
+              "qty": 2,
+              "unitNok": 1019,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/fjaerer-stotdempere/t118648/g1500-2502/pn1098673",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear shock, Tiguan AD1",
+              "brand": "ATC",
+              "partNo": "Thansen 999600063017",
+              "qty": 2,
+              "unitNok": 999,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/fjaerer-stotdempere/t118648/g1500-2502/pn1338354",
+              "tier": "budget"
+            },
+            {
+              "what": "Rear shock, 2nd point Tesla Model 3",
+              "brand": "KYB Excel-G",
+              "partNo": "Thansen 999685400360",
+              "qty": 2,
+              "unitNok": 1499,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/fjaerer-stotdempere/t129453/g1500-2502/pn1477518",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear shock, 2nd point Tesla Model 3",
+              "brand": "ATC",
+              "partNo": "Thansen 999685400417",
+              "qty": 2,
+              "unitNok": 699,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/fjaerer-stotdempere/t129453/g1500-2502/pn1512464",
+              "tier": "budget"
+            }
+          ],
+          "notes": "ATC is a low-price brand on Thansen but barely cheaper than KYB here."
+        },
+        {
+          "id": "cabin-filter",
+          "what": "Cabin (pollen) filter, activated carbon",
+          "basis": "km",
+          "intervalKm": {
+            "value": 60000,
+            "unit": "km",
+            "source": {
+              "kind": "published",
+              "text": "Haynes maintenance plan, VW Tiguan MkII (2016-2024), 2.0 TDI DFGA: 'Renew the dust and pollen filter every 60,000 km/24 months.'",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-tiguan-mkii-2016-2024",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "intervalMonths": {
+            "value": 24,
+            "unit": "months",
+            "source": {
+              "kind": "published",
+              "text": "Same Haynes line: '60,000 km/24 months', whichever first.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-tiguan-mkii-2016-2024",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "parts": {
+            "value": 299,
+            "low": 179,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch cabin filter with activated carbon, NOK 299 at thansen.no for Tiguan AD1 2.0 TDI 4motion 150 hk. Low = QP Filter particle filter NOK 179 (QP carbon 249). Second data point Tesla Model 3: Bosch FILTER+pro NOK 249 per piece (pack of 1); the QP set of 2 costs 199, which suggests the Model 3 takes two filters.",
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/filter/t118648/g3200-2240/pn260050",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 374
+          },
+          "labourHours": {
+            "value": 0.4,
+            "low": 0.1,
+            "high": 0.6,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.5, 0.5, 0.25, 0.25), bounds the widest found. Sources: Haynes repair-guide time 'Change Car Cabin Filter 0h30' for the VW T-Roc (MQB family; no Polo/Golf Mk7 guide time found). One source only, so bounds = +/-25 %. This is a DIY guide time; a workshop is likely faster. | Haynes: a cabin/pollen filter change 'will take a few minutes to half an hour to complete'. Not model-specific. Value = midpoint 0.25 h; bounds 0.1-0.5 h (0.1 = 'a few minutes').",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-t-roc-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Cabin filter, activated carbon, Tiguan AD1",
+              "brand": "Bosch",
+              "partNo": "Thansen 999606000470",
+              "qty": 1,
+              "unitNok": 299,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/filter/t118648/g3200-2240/pn260050",
+              "tier": "mid"
+            },
+            {
+              "what": "Cabin filter, particle, Tiguan AD1",
+              "brand": "QP Filter",
+              "partNo": "Thansen 999606003480",
+              "qty": 1,
+              "unitNok": 179,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/filter/t118648/g3200-2240/pn1241565",
+              "tier": "budget"
+            },
+            {
+              "what": "Cabin filter FILTER+pro, 2nd point Tesla Model 3",
+              "brand": "Bosch",
+              "partNo": "Thansen 999606004155",
+              "qty": 1,
+              "unitNok": 249,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/filter/t129453/g3200-2240/pn1301391",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Basis km with intervalMonths: Haynes gives 60,000 km or 24 months, whichever first; at Norwegian mileage (~12,000 km/yr) the 24-month limit binds, so the merge may prefer to treat it as time-based."
+        },
+        {
+          "id": "brake-fluid",
+          "what": "Brake fluid flush, DOT 4 low-viscosity (VW 501 14 / Class 6), about 1 L",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 24,
+            "unit": "months",
+            "source": {
+              "kind": "published",
+              "text": "Haynes maintenance plan, VW Tiguan MkII 2.0 TDI DFGA: before 2021 'first change at 36 months; then every 24 months'; from 2021 'renew the brake fluid every 24 months'. FairGarage also says VW prescribes 2-year intervals.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-tiguan-mkii-2016-2024",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "parts": {
+            "value": 299,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch ENV6 brake fluid 1 L, NOK 299 at thansen.no (ENV6 = Bosch's low-viscosity DOT 4 Class 6 grade; the Thansen page does not state the class). Quantity 1 L is an assumption: no fill/flush volume for the Tiguan AD1 was found (the reference car's flush is 1.15 L). Plain Bosch DOT 4 1 L costs 169 but may not meet VW 501 14, so it is not used as a low bound.",
+              "url": "https://thansen.no/bil/olje-og-kjemi/bremsevaeske-og-rens/bremsevaeske-env6-1-liter-bosch/n423/pn1370576",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 224,
+            "high": 374
+          },
+          "labourHours": {
+            "value": 0.95,
+            "low": 0.5,
+            "high": 1.5,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.875, 0.875, 1.0, 1.0), bounds the widest found. Sources: Bosch Car Service: 'a brake fluid replacement takes around 30 to 90 minutes' (midpoint 1.0 h). motor.com.de quotes MyHammer: 'Ein Bremsflüssigkeitswechsel kommt mit 30 bis 60 Minuten hinzu' (midpoint 0.75 h). Value = mean of the midpoints; bounds = 0.5 and 1.5 h. Not model-specific. | Bosch Car Service: 'In most cases, a brake fluid replacement takes around 30 to 90 minutes.' Not model-specific. Value = midpoint 1.0 h; bounds 0.5-1.5 h.",
+              "url": "https://www.boschcarservice.com/gb/en/services/brake-service/brake-fluid-change/",
+              "date": "2026-12-15",
+              "ref": "bosch-car-service"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Brake fluid ENV6 (DOT 4 Class 6), 1 L",
+              "brand": "Bosch",
+              "partNo": "Thansen pn1370576",
+              "qty": 1,
+              "unitNok": 299,
+              "url": "https://thansen.no/bil/olje-og-kjemi/bremsevaeske-og-rens/bremsevaeske-env6-1-liter-bosch/n423/pn1370576",
+              "tier": "mid"
+            },
+            {
+              "what": "Brake fluid DOT 4, 1 L (standard; spec doubt)",
+              "brand": "Bosch",
+              "partNo": "Thansen 990000809864",
+              "qty": 1,
+              "unitNok": 169,
+              "url": "https://thansen.no/bil/olje-og-kjemi/bremsevaeske-og-rens/bosch-bremsevaeske-dot-4-1-liter/n423/pn1337864",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Fluid spec: the Haynes Tiguan plan does not name it; the US VW sheet names 'VW 501 14' (Class 6). Flush volume unverified."
+        },
+        {
+          "id": "battery",
+          "what": "12 V starter battery, start-stop EFB 70 Ah 760 A",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 51,
+            "low": 36,
+            "high": 60,
+            "unit": "months",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (54, 54, 48, 48), bounds the widest found. Sources: No VW interval. RAC: car batteries 'generally last between 3 and 5 years' (midpoint 48 months). AAA: 'three to five years'; 'In cooler northern climates, a battery may last five years or longer' (60 months). Value = mean of 48 and 60; bounds = 36 and 60 months. | No maker interval. AAA: 'This wear time could take three to five years'; 'In cooler northern climates, a battery may last five years or longer'. RAC: 'they generally last between 3 and 5 years.' Value = midpoint of 3-5 years; bounds 36-60 months. Norway's cold climate argues for the upper half (AAA).",
+              "url": "https://www.rac.co.uk/drive/advice/car-maintenance/how-long-do-car-batteries-last",
+              "date": "2026-12-15",
+              "ref": "rac-co-uk"
+            }
+          },
+          "parts": {
+            "value": 2799,
+            "low": 2099,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch 12 V 70 Ah 760 A (EN) 'START-STOP', NOK 2,799 at thansen.no for Tiguan AD1 2.0 TDI 4motion 150 hk. Low = Exide EFB 70 Ah 760 A (EL700) NOK 2,499 (Exide is a mid-range brand too; no budget battery listed). Second data point Tesla Model 3: Exide AGM 45 Ah 380 A, NOK 2,699.",
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/batterier/t118648/g2100-1000/pn1338099",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 3499
+          },
+          "labourHours": {
+            "value": 0.55,
+            "low": 0.0,
+            "high": 1.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.625, 0.625, 0.5, 0.5), bounds the widest found. Sources: Haynes repair-guide time 'Change Car Battery 0h30-0h45' for the VW T-Roc (MQB family; no Polo/Golf Mk7 figure found). Value = midpoint; bounds = range. Not verified here: whether a VW start-stop car also needs the new battery coded to the energy manager (would add time). | ClickMechanic: 'Labour time: 0-1 hours' for battery replacement on the VW Tiguan (2007-2014 rows). Value = midpoint. RAC notes 'many modern cars need their electronics reset afterwards' (VW start-stop batteries are registered with a diagnostic tool). | ClickMechanic: 'Labour time: 0-1 hours' for battery replacement on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-t-roc-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "12 V battery 70 Ah 760 A start-stop, Tiguan AD1",
+              "brand": "Bosch",
+              "partNo": "Thansen 999702000408 (EAN 4047026293180)",
+              "qty": 1,
+              "unitNok": 2799,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/batterier/t118648/g2100-1000/pn1338099",
+              "tier": "mid"
+            },
+            {
+              "what": "12 V battery EFB 70 Ah 760 A, Tiguan AD1",
+              "brand": "Exide",
+              "partNo": "Thansen 999702000083 (EL700)",
+              "qty": 1,
+              "unitNok": 2499,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/batterier/t118648/g2100-1000/pn345215",
+              "tier": "mid"
+            },
+            {
+              "what": "12 V battery AGM 45 Ah, 2nd point Tesla Model 3",
+              "brand": "Exide",
+              "partNo": "Thansen 999702000485",
+              "qty": 1,
+              "unitNok": 2699,
+              "url": "https://www.thansen.no/bil/tesla-model-3-ev-261hk/batterier/t129453/g2100-1000/pn1451845",
+              "tier": "mid"
+            }
+          ],
+          "notes": "The Bosch page says 'START-STOP' but does not name EFB/AGM; the Exide listing for the same slot is EFB, so the car takes an EFB. Thansen's Exide EFB is listed 'to model year 07/12-2019'. Newer Tesla Model 3 (from about 2021) use a 12/16 V lithium-ion low-voltage battery not priced here."
+        },
+        {
+          "id": "wiper-blades",
+          "what": "Wiper blades: front pair (650 + 530 mm) + rear blade",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 10,
+            "low": 6,
+            "high": 12,
+            "unit": "months",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (12, 12, 9, 9), bounds the widest found. Sources: Bosch wiper-blade tips sheet: 'Replace them at least once a year'; 'Best would be always to replace the wiper blades before and after each winter season' (about every 6 months). Value = 12 months; low = 6 months. | No maker interval (Haynes plans only 'check the windscreen wipers' each service). Bosch: 'It is recommend replacing wiper blades every 6-12 months, depending on usage and weather conditions.' Value = midpoint.",
+              "url": "https://www.boschaftermarket.com/xrm/media/images/country_specific/za/parts_9/wba_tipps_tricks_wischblattpflege_2pager_en_87039.pdf",
+              "date": "2026-12-15",
+              "ref": "bosch-aftermarket-wipers"
+            }
+          },
+          "parts": {
+            "value": 868,
+            "low": 537,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: VW Tiguan II (AD1, 2016–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch Aerotwin A 638 S front set (650 + 530 mm) NOK 669 + Bosch Rear Aerotwin A 383 H (380 mm) NOK 199 at thansen.no for Tiguan AD1 2.0 TDI 4motion 150 hk = 868. Low = 2 x Wipez Flex Aerotwin Retrofit (550 and 650 mm) NOK 169 each + Bosch rear 199 = 537 (Wipez lengths differ from the Bosch set; fitment doubt).",
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/vindusviskere/t118648/g2000-2012/pn344271",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 1085
+          },
+          "labourHours": {
+            "value": 0,
+            "low": 0,
+            "high": 0,
+            "unit": "h",
+            "source": {
+              "kind": "assumption",
+              "text": "[A-31] Fitted by hand in minutes; no workshop labour counted.",
+              "date": "2026-12-05"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front wiper set 650+530 mm, Tiguan AD1",
+              "brand": "Bosch Aerotwin",
+              "partNo": "A 638 S (Thansen 999700400209)",
+              "qty": 1,
+              "unitNok": 669,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/vindusviskere/t118648/g2000-2012/pn344271",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear wiper 380 mm, Tiguan AD1",
+              "brand": "Bosch Rear Aerotwin",
+              "partNo": "A 383 H (Thansen 999700400348)",
+              "qty": 1,
+              "unitNok": 199,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/vindusviskere/t118648/g2000-2012/pn344381",
+              "tier": "mid"
+            },
+            {
+              "what": "Front wiper 550 mm, Tiguan AD1",
+              "brand": "Wipez Flex",
+              "partNo": "AR 550 U (Thansen 990000004804)",
+              "qty": 1,
+              "unitNok": 169,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/vindusviskere/t118648/g2000-2012/pn206888",
+              "tier": "budget"
+            },
+            {
+              "what": "Front wiper 650 mm, Tiguan AD1",
+              "brand": "Wipez Flex",
+              "partNo": "AR 650 U (Thansen 990000004807)",
+              "qty": 1,
+              "unitNok": 169,
+              "url": "https://www.thansen.no/bil/vw-tiguan-2-0-tdi-4motion-150hk/vindusviskere/t118648/g2000-2012/pn206891",
+              "tier": "budget"
+            }
+          ],
+          "notes": "The Tesla Model 3 (saloon) has no rear wiper."
+        }
+      ],
+      "tyres": {
+        "size": "215/65 R17",
+        "setPrice": {
+          "value": 6693,
+          "low": 5020,
+          "high": 8366,
+          "unit": "NOK",
+          "source": {
+            "kind": "typical",
+            "text": "[A-48] Typical for the band: a 215/65 R17 set's figure stands for every car in it (bounds at least ±25 %). Found: Set of four = 4 × mean(summer, Nordic non-studded winter), lowest shop price on prisradar.no (2026-12-16), mounting and shipping not included. Mid: Hankook Ventus Prime 4 K135A 99H NOK 1,294 + Hankook Winter i*cept iZ3 X W636A 103T XL NOK 2,052.42. Low (budget): Sailun Atrezzo Elite 99V NOK 1,266 + Sailun Ice Blazer Arctic 2 103T XL NOK 1,445. High (premium): Continental PremiumContact 7 99V NOK 1,557.99 + Nokian Hakkapeliitta R5 SUV 103R XL NOK 2,350. Tiers are ours (prisradar gives none).",
+            "url": "https://prisradar.no/produkter/hankook-winter-i-cept-iz3-x-w636a-215-65r17-103t-xl",
+            "date": "2026-12-16",
+            "ref": "prisradar-no"
+          }
+        },
+        "setLifeKm": {
+          "value": 40000,
+          "low": 25000,
+          "high": 55000,
+          "unit": "km",
+          "source": {
+            "kind": "assumption",
+            "text": "[A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
+            "date": "2026-12-04"
+          }
+        }
+      }
+    },
+    "XL": {
+      "car": "Volvo XC60 II (2017–)",
+      "items": [
+        {
+          "id": "front-pads",
+          "what": "Front brake pads, axle set (18-inch brake system, 345/366 mm disc)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 38000,
+            "low": 25000,
+            "high": 50000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (38750, 38750, 37500, 37500), bounds the widest found. Sources: No VW interval (wear part). Brembo: front pads replaced every 25,000-50,000 km (page re-checked 2026-12-15, still says it); Bertel O. Steen (Norwegian VW-group workshop): pads last about 30,000-50,000 km under normal use (re-checked). Value = mean of the two midpoints (37,500 and 40,000); bounds = widest published figures. Same figures as the reference car; no evidence found that a lighter car's pads last longer. | No maker interval (wear part). Brembo: front pads are replaced every 25,000-50,000 km ('bør bremseklodser foran udskiftes for hver 25.000 til 50.000 km'). Value = midpoint; bounds = Brembo's range. (The reference car's figure also used Bertel O. Steen 30,000-50,000 km; not re-checked here.)",
+              "url": "https://www.bremboparts.com/europe/da/support/maintenance/hvordan-kan-jeg-vide-om-mine-bremseklodser-er-slidte-335458",
+              "date": "2026-12-15",
+              "ref": "bremboparts"
+            }
+          },
+          "parts": {
+            "value": 849,
+            "low": 637,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch front pad set 181x75x18 mm 'for discs 366 and 345 mm; 18-inch brake system', NOK 849 at thansen.no for Volvo XC60 II (246) D4 AWD 190 hk. Low = Vector NOK 799. Second data point VW ID.4 (E21) Pro: Bosch 1,499 / Vector 799.",
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2601/pn1267420",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 1061
+          },
+          "labourHours": {
+            "value": 0.8,
+            "low": 0.4,
+            "high": 1.5,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.75, 0.75, 1.25, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 (Mk7): front brake pads labour 0-1 h (midpoint 0.5). motor.com.de quotes FairGarage: 'Belagwechsel pro Achse: etwa 60 Minuten' (1.0 h, not model-specific). Value = mean of 0.5 and 1.0; bounds = 0.5 and 1.0. No Polo AW / Golf 2014+ pads-only figure found (ClickMechanic has none; Repareo gives only discs+pads). | ClickMechanic gives 1-2 h for front brake pads on the VW Tiguan (2007-2014 rows; no AD1 rows priced). Repareo says a mechanic needs 'etwa 1 ½ Stunden' to change discs AND pads on one axle of a Tiguan 2.0 TDI 4MOTION 110 kW Bj 2016, which caps pads-only at 1.5 h. Value = 1.25 h (midpoint of 1.0 and the 1.5 h cap); bounds 1.0-1.5 h. | ClickMechanic: 'Labour time: 0-1 hours' for front brake pads on the Volvo XC60 (2008-2013 rows; XC60 II not priced). Value = midpoint. Repareo gives 1.0 h for front discs AND pads on the XC60 (156), a ceiling for pads alone. Bounds 0.375-0.625 h (+/-25 %, one pads-only source).",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/front-brake-pads-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front pad set 181x75 (18-inch system), XC60 II",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600913436",
+              "qty": 1,
+              "unitNok": 849,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2601/pn1267420",
+              "tier": "mid"
+            },
+            {
+              "what": "Front pad set 181x75 (18-inch system), XC60 II",
+              "brand": "Vector (Thansen own brand)",
+              "partNo": "Thansen 999600913867",
+              "qty": 1,
+              "unitNok": 799,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2601/pn1376010",
+              "tier": "budget"
+            },
+            {
+              "what": "Front pad set (16/17-inch system, 322 mm), XC60 II",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600913296",
+              "qty": 1,
+              "unitNok": 1799,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2601/pn1254157",
+              "tier": "mid"
+            },
+            {
+              "what": "Front pad set 185x79, 2nd point VW ID.4 Pro",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600914402",
+              "qty": 1,
+              "unitNok": 1499,
+              "url": "https://www.thansen.no/bil/vw-id.4-pro-174hk/bremsedeler/t148115/g1600-2601/pn1415460",
+              "tier": "mid"
+            },
+            {
+              "what": "Front pad set 185x79, 2nd point VW ID.4 Pro",
+              "brand": "Vector",
+              "partNo": "Thansen 999600914201",
+              "qty": 1,
+              "unitNok": 799,
+              "url": "https://www.thansen.no/bil/vw-id.4-pro-174hk/bremsedeler/t148115/g1600-2601/pn1459852",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Representative: Volvo XC60 II (246) D4 AWD 190 hk, Thansen t126478 (Brembo catalogue lists 17/18/19-inch brake sizes). The B4 mild-hybrid (t144949) is assumed to share the brake parts (its shock and battery pages matched D4; brakes not checked). Chose the 18-inch system (345 mm front, 320 mm vented rear) because 235/60 R18 is the common OE wheel; the 17-inch system uses 322 mm discs and a pricier Bosch pad set (1,799; Vector 1,169). Which brake package is standard on Norwegian D4/B4 cars is not confirmed."
+        },
+        {
+          "id": "front-discs",
+          "what": "Front brake discs, pair (345 x 30 mm ventilated, 18-inch system)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 86000,
+            "low": 40000,
+            "high": 150000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (92500, 92500, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). Bertel O. Steen: discs should last 'gjerne dobbelt så lenge som klossene - eller mer' -> 2 x 30,000-50,000 = 60,000-100,000 km (midpoint 80,000). Repareo (VW Polo brake page): 'Bremsscheiben legen normalerweise 60.000 bis 150.000 km zurück' (midpoint 105,000). Value = mean of the two midpoints; bounds = 60,000 and 150,000. | No maker interval. ADAC: a modern brake system lasts 'ca. 40.000 und 120.000 Kilometer' (no front/rear split). Value = midpoint, bounds = ADAC range. ADAC also says 'Bei modernen Autos werden Beläge und Scheiben in der Regel zusammen ausgetauscht' (pads and discs usually replaced together) - so in practice front discs often go at the front-pad interval; the merge should decide.",
+              "url": "https://www.bos.no/bilverksted/skifte-bremseklosser",
+              "date": "2026-12-15",
+              "ref": "bos-no"
+            }
+          },
+          "parts": {
+            "value": 2798,
+            "low": 1858,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x Bosch front disc 345x30 mm, NOK 1,399 each at thansen.no for XC60 II D4 AWD = 2,798. Low = 2 x Vector 929 = 1,858. (322x28 for the 17-inch system: Bosch 1,449; 366x30 for 19-inch: Bosch 2,399.) Counted per piece (see band L note). ID.4 front discs not listed at Thansen.",
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2601/pn1461802",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 3498
+          },
+          "labourHours": {
+            "value": 0.55,
+            "low": 0.0,
+            "high": 1.35,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.63, 0.73, 0.6, 0.25), bounds the widest found. Sources: Increment over the pad job (pads are always renewed with discs and their labour sits in front-pads). Front discs+pads per axle: Repareo (manufacturer times) Polo AW1 1.0 TSI 70 kW 'Gesamt: 0,90 Stunde(n)'; FairGarage via motor.com.de 'Scheiben und Beläge an einer Achse: normalerweise nicht länger als 90 Minuten' (1.5 h); Repareo general 'anderthalb bis zwei Stunden' (1.75 h). Mean = 1.38 h, minus the 0.75 h pad value = 0.63 h. Low = 0.90 - 0.75 = 0.15 h; high = 1.75 - 0.75 = 1.0 h. | Increment over the pad job. Front discs+pads per axle: Repareo (manufacturer times) Golf VII Variant 1.5 TSI 110 kW 1.10 h and 1.6 TDI 77 kW 1.30 h (mean 1.20); FairGarage via motor.com.de 1.5 h; Repareo general 1.75 h. Mean = 1.48 h minus the 0.75 h pad value = 0.73 h. Low = 1.10 - 0.75 = 0.35 h; high = 1.75 - 0.75 = 1.0 h. | Incremental time for discs on top of the pad job (pads are counted in front-pads). Discs+pads per axle: ClickMechanic Tiguan 1-2 h (1.5), Repareo Tiguan AD1 1.4 TSI table 'Gesamt: 2,60 Stunde(n)', Repareo text 1.5 h for the 2.0 TDI 4MOTION 2016; mean 1.87 h minus pads 1.25 h = 0.6 h. Bounds: 1.5-1.25 = 0.25 h and 2.6-1.25 = 1.35 h. | Increment over the pad job. Discs+pads front axle: ClickMechanic XC60 'Labour time: 0-1 hours' (0.5; 'These estimates include Front brake pads and Front brake disc'); Repareo XC60 (156) 'Gesamt: 1,00 Stunde(n)'. Mean 0.75 h minus pads 0.5 h = 0.25 h; bounds 0 and 0.5 h.",
+              "url": "https://www.repareo.de/bremsen-wechseln-vw-polo/",
+              "date": "2026-12-15",
+              "ref": "repareo-de"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front disc 345x30 vented, XC60 II",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600817906",
+              "qty": 2,
+              "unitNok": 1399,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2601/pn1461802",
+              "tier": "mid"
+            },
+            {
+              "what": "Front disc 345x30 vented, XC60 II",
+              "brand": "Vector (Thansen own brand)",
+              "partNo": "Thansen 999600814959",
+              "qty": 2,
+              "unitNok": 929,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2601/pn1255981",
+              "tier": "budget"
+            },
+            {
+              "what": "Front disc 345x30 vented, XC60 II",
+              "brand": "Delphi",
+              "partNo": "Thansen 999600817198",
+              "qty": 2,
+              "unitNok": 1899,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2601/pn1418817",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Same per-piece quantity doubt as band L. Labour is the increment; full disc+pad job is about 0.75 h."
+        },
+        {
+          "id": "rear-pads",
+          "what": "Rear brake pads, axle set (320 mm vented rear disc)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 75000,
+            "low": 50000,
+            "high": 100000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (75000, 75000, 75000), bounds the widest found. Sources: No VW interval. Brembo: 'de bagerste bremseklodser kan holde dobbelt så længe' as the fronts (25,000-50,000 km), i.e. 50,000-100,000 km. Value = midpoint; bounds = 50,000 and 100,000. Only one source gives a rear figure. | No maker interval. Brembo: front pads 25,000-50,000 km 'mens de bagerste bremseklodser kan holde dobbelt så længe' (rear pads can last twice as long) = 50,000-100,000 km. Value = midpoint.",
+              "url": "https://www.bremboparts.com/europe/da/support/maintenance/hvordan-kan-jeg-vide-om-mine-bremseklodser-er-slidte-335458",
+              "date": "2026-12-15",
+              "ref": "bremboparts"
+            }
+          },
+          "parts": {
+            "value": 699,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch rear pad set 123x56x16 mm 'for disc 320 mm', NOK 699 at thansen.no for XC60 II D4 AWD. No budget set listed for the 320 mm disc (Vector 469 is for the 302 mm disc, build to 03/16), so no low bound. Second data point VW ID.4 Pro has REAR DRUMS: shoe set Vector 1,049 / Delphi 1,399.",
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2602/pn1216343",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 524,
+            "high": 874
+          },
+          "labourHours": {
+            "value": 0.9,
+            "low": 0.0,
+            "high": 2.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.75, 1.5, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 (Mk7): rear brake pads labour 0-1 h (midpoint 0.5). motor.com.de quotes FairGarage: 'Belagwechsel pro Achse: etwa 60 Minuten' (1.0 h, not model-specific). Value = mean of 0.5 and 1.0; bounds = 0.5 and 1.0. No Polo AW / Golf 2014+ pads-only figure found (ClickMechanic has none; Repareo gives only discs+pads). | ClickMechanic: 'Labour time: 1-2 hours' for rear brake pads on the VW Tiguan (2007-2014 rows; AD1 not priced). Value = midpoint; bounds = band. The AD1 has an electric parking brake (caliper motor), which needs a diagnostic tool to retract. | ClickMechanic: 'Labour time: 0-1 hours' for rear brake pads on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/rear-brake-pads-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear pad set 123x56 (320 mm disc), XC60 II",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600912746",
+              "qty": 1,
+              "unitNok": 699,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2602/pn1216343",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear brake shoe set (drum), 2nd point VW ID.4 Pro",
+              "brand": "Vector",
+              "partNo": "Thansen 999601704547",
+              "qty": 1,
+              "unitNok": 1049,
+              "url": "https://www.thansen.no/bil/vw-id.4-pro-174hk/bremsedeler/t148115/g1600-2700/pn1515103",
+              "tier": "budget"
+            },
+            {
+              "what": "Rear brake shoe set (drum), 2nd point VW ID.4 Pro",
+              "brand": "Delphi",
+              "partNo": "Thansen 999601704382",
+              "qty": 1,
+              "unitNok": 1399,
+              "url": "https://www.thansen.no/bil/vw-id.4-pro-174hk/bremsedeler/t148115/g1600-2700/pn1365428",
+              "tier": "mid"
+            }
+          ],
+          "notes": "The representative (XC60) has rear discs, so no rear-shoes item. The second data point (VW ID.4) has rear drum brakes: shoe set Vector 1,049 / Delphi 1,399, drum Triscan 1,599 / Delphi 1,999 each (Thansen, ID.4 Pro 174 hk). ADAC: drums sit 'an der weniger belasteten Achse hinten' on some EVs. No published drum-shoe life figure was looked up."
+        },
+        {
+          "id": "rear-discs",
+          "what": "Rear brake discs, pair (320 x 20 mm ventilated)",
+          "basis": "km",
+          "intervalKm": {
+            "value": 88500,
+            "low": 40000,
+            "high": 150000,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (105000, 80000, 80000), bounds the widest found. Sources: No VW interval. Repareo (VW Polo brake page, general statement): 'Bremsscheiben legen normalerweise 60.000 bis 150.000 km zurück'. Value = midpoint; bounds = range. Rear-specific figures not found; rear discs in Norway are often renewed for rust rather than wear (NAF notes rear discs rust because they are used less), so actual life may be shorter. | No maker interval. ADAC: a modern brake system lasts 'ca. 40.000 und 120.000 Kilometer' (no front/rear split). Value = midpoint, bounds = ADAC range. ADAC also says 'Bei modernen Autos werden Beläge und Scheiben in der Regel zusammen ausgetauscht' (pads and discs usually replaced together) - so in practice rear discs often go at the rear-pad interval; the merge should decide.",
+              "url": "https://www.repareo.de/bremsen-wechseln-vw-polo/",
+              "date": "2026-12-15",
+              "ref": "repareo-de"
+            }
+          },
+          "parts": {
+            "value": 2798,
+            "low": 2098,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x Bosch rear disc 320x20 mm ventilated ('17-inch brake system' on Thansen; Brembo pairs it with the 17-inch rear package), NOK 1,399 each at thansen.no for XC60 II D4 AWD = 2,798. Low = 2 x Vector 1,049 = 2,098. The 16-inch system uses a 302x12 solid disc (Bosch 1,149, Vector 859).",
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2602/pn1301179",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 3498
+          },
+          "labourHours": {
+            "value": 0.5,
+            "low": 0.0,
+            "high": 1.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.5, 0.5, 0.45), bounds the widest found. Sources: Increment over the rear pad job. Rear discs+pads per axle: ClickMechanic Golf 2013 1.4 'rear brake discs replacement' 0-1 h (midpoint 0.5; pads inclusion not stated); FairGarage via motor.com.de 1.5 h per axle; Repareo general 1.75 h. Mean = 1.25 h minus the 0.75 h rear-pad value = 0.5 h. Low = 1.0 (ClickMechanic upper) - 0.75 = 0.25 h; high = 1.75 - 0.75 = 1.0 h. No model-specific rear figure found (Repareo has no Golf VII rear table). | Increment over the rear pad job. ClickMechanic gives 'Labour time: 1-2 hours' both for rear pads and for rear discs (which 'include Rear brake pads and Rear brake disc') on the Tiguan, so the increment lies within 0-1 h; value = 0.5 h. | Increment over the rear pad job. Discs+pads rear axle: ClickMechanic XC60 'Labour time: 0-1 hours' (0.5); Repareo XC60 article: 'Für die Hinterachse werden vom Gesamtaufwand 1,4 Stunden aufgewandt'. Mean 0.95 h minus pads 0.5 h = 0.45 h; bounds 0 and 0.9 h.",
+              "url": "https://motor.com.de/ratgeber/bremsen-wechseln-kosten",
+              "date": "2026-12-15",
+              "ref": "motor-com-de"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear disc 320x20 vented, XC60 II",
+              "brand": "Bosch",
+              "partNo": "Thansen 999600816309",
+              "qty": 2,
+              "unitNok": 1399,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2602/pn1301179",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear disc 320x20 vented, XC60 II",
+              "brand": "Vector (Thansen own brand)",
+              "partNo": "Thansen 999600816609",
+              "qty": 2,
+              "unitNok": 1049,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/bremsedeler/t126478/g1600-2602/pn1354229",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Thansen labels the 320 mm rear disc '17-inch brake system' and gives no rear disc for the 18-inch package, so 320 mm is assumed to go with the 345 mm front. Per-piece doubt as above."
+        },
+        {
+          "id": "shock-absorbers-front",
+          "what": "Front shock absorbers (struts), pair, standard steel-spring chassis",
+          "basis": "km",
+          "intervalKm": {
+            "value": 87000,
+            "low": 80000,
+            "high": 160900,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (93700, 93700, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM, 2022-08-04): 'replacement every 50,000 miles' (80,467 km). ZF (Sachs): 'Shock absorbers generally last anywhere from 50,000 to 100,000 miles' (80,467-160,934 km, midpoint 120,701). Value = mean of 80,000, 80,467 and 120,701, rounded to 100 km; low = 80,000 (KYB), high = 160,900 (ZF upper, rounded). | No maker interval. KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM): 'replacement every 50,000 miles' (= 80,467 km). Both makers give the same figure; no published upper bound from a maker found, so no low/high.",
+              "url": "https://kyb-europe.com/?p=134",
+              "date": "2026-12-15",
+              "ref": "kyb-europe-safety"
+            }
+          },
+          "parts": {
+            "value": 4198,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x SACHS front shock absorber (gas), NOK 2,099 each at thansen.no for XC60 II D4 AWD (same item listed for the B4 mild-hybrid) = 4,198. Only one front damper is listed, so no budget bound. Second data point VW ID.4 Pro: SACHS front 1,799 each (3,598 a pair).",
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/fjaerer-stotdempere/t126478/g1500-2501/pn1480181",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 3148,
+            "high": 5248
+          },
+          "labourHours": {
+            "value": 2.5,
+            "low": 1.9,
+            "high": 3.1,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (2.5, 2.5, 2.5, 2.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2013 1.4 / 2.0 / 1.2 (Mk7): front shock absorbers (pair) labour 2-3 h; value = midpoint. ClickMechanic has no priced rows for the Polo AW or Golf 2014+. Haynes lists 'Change Car Shock Absorbers 4h00-5h00' (all four, DIY guide) for the VW T-Roc (same MQB family), consistent with front 2-3 h + rear 1-2 h. Bounds = ClickMechanic range. | ClickMechanic: 'Labour time: 2-3 hours' for front shock absorbers (pair) on the VW Tiguan (2007-2013 rows). Value = midpoint; bounds = band. | ClickMechanic: 'Labour time: 2-3 hours' for front shock absorbers (pair) on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/front-shock-absorbers-pair-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front shock, XC60 II",
+              "brand": "SACHS",
+              "partNo": "Thansen 999685400438",
+              "qty": 2,
+              "unitNok": 2099,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/fjaerer-stotdempere/t126478/g1500-2501/pn1480181",
+              "tier": "mid"
+            },
+            {
+              "what": "Front shock, 2nd point VW ID.4 Pro",
+              "brand": "SACHS",
+              "partNo": "Thansen 999685400529",
+              "qty": 2,
+              "unitNok": 1799,
+              "url": "https://www.thansen.no/bil/vw-id.4-pro-174hk/fjaerer-stotdempere/t148115/g1500-2501/pn1513384",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Air suspension (optional on XC60 II; Thansen lists air springs at 4,699) and Four-C active dampers not priced."
+        },
+        {
+          "id": "shock-absorbers-rear",
+          "what": "Rear shock absorbers, pair",
+          "basis": "km",
+          "intervalKm": {
+            "value": 87000,
+            "low": 80000,
+            "high": 160900,
+            "unit": "km",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (93700, 93700, 80000, 80000), bounds the widest found. Sources: No VW interval (wear part). KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM, 2022-08-04): 'replacement every 50,000 miles' (80,467 km). ZF (Sachs): 'Shock absorbers generally last anywhere from 50,000 to 100,000 miles' (80,467-160,934 km, midpoint 120,701). Value = mean of 80,000, 80,467 and 120,701, rounded to 100 km; low = 80,000 (KYB), high = 160,900 (ZF upper, rounded). | No maker interval. KYB Europe: 'KYB recommends that shock absorbers are replaced after 80,000km / 50,000 miles, always as an axle pair.' Monroe (PMM): 'replacement every 50,000 miles' (= 80,467 km). Both makers give the same figure; no published upper bound from a maker found, so no low/high.",
+              "url": "https://kyb-europe.com/?p=134",
+              "date": "2026-12-15",
+              "ref": "kyb-europe-safety"
+            }
+          },
+          "parts": {
+            "value": 2397,
+            "low": 1423,
+            "high": 3959,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: 2 x Bilstein B4 19-298771 rear shock for the Volvo XC60 II (OE 31429765/32246759), lowest shop price NOK 1,198.69 each on prisradar.no (4 shops, shipping not included) = 2,397. Low: 2 x Monroe G2551 711.72 = 1,423; high: 2 x Bilstein 24-287487 1,979.50 = 3,959. Thansen lists no XC60 II rear damper.",
+              "url": "https://prisradar.no/produkter/stotdemper-bilstein-19-298771",
+              "date": "2026-12-16",
+              "ref": "prisradar-no"
+            }
+          },
+          "labourHours": {
+            "value": 1.25,
+            "low": 0.0,
+            "high": 2.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (1.5, 1.5, 1.5, 0.5), bounds the widest found. Sources: ClickMechanic price table, VW Golf 2012-2013 (1.2/1.4/2.0): rear shock absorbers (pair) labour 1-2 h; value = midpoint, bounds = range. No Polo AW rows on ClickMechanic. | ClickMechanic: 'Labour time: 1-2 hours' for rear shock absorbers (pair) on the VW Tiguan (2007-2013 rows). Value = midpoint; bounds = band. | ClickMechanic: 'Labour time: 0-1 hours' for rear shock absorbers (pair) on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://www.clickmechanic.com/price-estimates/table/volkswagen/golf/rear-shock-absorbers-pair-replacement",
+              "date": "2026-12-15",
+              "ref": "clickmechanic"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Rear shock absorber, XC60 II",
+              "brand": "Bilstein B4",
+              "partNo": "19-298771",
+              "qty": 2,
+              "unitNok": 1198.69,
+              "url": "https://prisradar.no/produkter/stotdemper-bilstein-19-298771",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear shock absorber, XC60 II",
+              "brand": "Monroe",
+              "partNo": "G2551",
+              "qty": 2,
+              "unitNok": 711.72,
+              "url": "https://prisradar.no/produkter/stotdemper-monroe-g2551",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Re-priced 2026-12-16 on a Volvo-specific damper (was a VW ID.4 proxy). Fit to the D4 not checked by VIN."
+        },
+        {
+          "id": "cabin-filter",
+          "what": "Cabin (pollen) filter, activated carbon",
+          "basis": "km",
+          "intervalKm": {
+            "value": 30000,
+            "unit": "km",
+            "source": {
+              "kind": "published",
+              "text": "Haynes maintenance plan, Volvo XC60 (2018-2025): 'Renew the dust and pollen filter every 30,000 km' (most engines); for diesel D4 and D5 and petrol T6: 'every 30,000 km/12 months'.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volvo-xc60-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "intervalMonths": {
+            "value": 12,
+            "unit": "months",
+            "source": {
+              "kind": "published",
+              "text": "Same Haynes plan: D4/D5/T6 '30,000 km/12 months'. Other engines listed with km only.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volvo-xc60-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "parts": {
+            "value": 529,
+            "low": 397,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch cabin filter with activated carbon, NOK 529 at thansen.no for XC60 II D4 AWD. Low = QP Filter particle filter NOK 399 (QP carbon 449).",
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/filter/t126478/g3200-2240/pn261222",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "high": 661
+          },
+          "labourHours": {
+            "value": 0.4,
+            "low": 0.1,
+            "high": 0.6,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.5, 0.5, 0.25, 0.25), bounds the widest found. Sources: Haynes repair-guide time 'Change Car Cabin Filter 0h30' for the VW T-Roc (MQB family; no Polo/Golf Mk7 guide time found). One source only, so bounds = +/-25 %. This is a DIY guide time; a workshop is likely faster. | Haynes: a cabin/pollen filter change 'will take a few minutes to half an hour to complete'. Not model-specific. Value = midpoint 0.25 h; bounds 0.1-0.5 h (0.1 = 'a few minutes').",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-t-roc-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Cabin filter, activated carbon, XC60 II",
+              "brand": "Bosch",
+              "partNo": "Thansen 999606001861",
+              "qty": 1,
+              "unitNok": 529,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/filter/t126478/g3200-2240/pn261222",
+              "tier": "mid"
+            },
+            {
+              "what": "Cabin filter, particle, XC60 II",
+              "brand": "QP Filter",
+              "partNo": "Thansen 999606003957",
+              "qty": 1,
+              "unitNok": 399,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/filter/t126478/g3200-2240/pn1298838",
+              "tier": "budget"
+            }
+          ],
+          "notes": "Hella: on the XC60 II (2018-) the filter sits behind the passenger footwell trim (no time given). At ~12,000 km/yr the 12-month limit binds."
+        },
+        {
+          "id": "brake-fluid",
+          "what": "Brake fluid flush, DOT 4 low-viscosity, about 1 L",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 24,
+            "unit": "months",
+            "source": {
+              "kind": "published",
+              "text": "Haynes maintenance plan, Volvo XC60 (2018-2025): petrol B4/B5/B6 MHEV, T4-T6 and diesel D4 (D4204T14): 'renew the brake fluid every 24 months; every 12 months in mountainous or high humidity regions'. (D5 D4204T23: 30,000 km/12 months; some diesel B4/B5 MHEV and D4 D4204T7 tables list no renewal line.)",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volvo-xc60-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "parts": {
+            "value": 299,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch ENV6 brake fluid 1 L, NOK 299 at thansen.no. Quantity 1 L is an assumption (no XC60 II flush volume found).",
+              "url": "https://thansen.no/bil/olje-og-kjemi/bremsevaeske-og-rens/bremsevaeske-env6-1-liter-bosch/n423/pn1370576",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 224,
+            "high": 374
+          },
+          "labourHours": {
+            "value": 0.95,
+            "low": 0.5,
+            "high": 1.5,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.875, 0.875, 1.0, 1.0), bounds the widest found. Sources: Bosch Car Service: 'a brake fluid replacement takes around 30 to 90 minutes' (midpoint 1.0 h). motor.com.de quotes MyHammer: 'Ein Bremsflüssigkeitswechsel kommt mit 30 bis 60 Minuten hinzu' (midpoint 0.75 h). Value = mean of the midpoints; bounds = 0.5 and 1.5 h. Not model-specific. | Bosch Car Service: 'In most cases, a brake fluid replacement takes around 30 to 90 minutes.' Not model-specific. Value = midpoint 1.0 h; bounds 0.5-1.5 h.",
+              "url": "https://www.boschcarservice.com/gb/en/services/brake-service/brake-fluid-change/",
+              "date": "2026-12-15",
+              "ref": "bosch-car-service"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Brake fluid ENV6 (DOT 4 Class 6), 1 L",
+              "brand": "Bosch",
+              "partNo": "Thansen pn1370576",
+              "qty": 1,
+              "unitNok": 299,
+              "url": "https://thansen.no/bil/olje-og-kjemi/bremsevaeske-og-rens/bremsevaeske-env6-1-liter-bosch/n423/pn1370576",
+              "tier": "mid"
+            }
+          ],
+          "notes": "Volvo's exact fluid spec not checked. Haynes' 12-month option for 'mountainous or high humidity regions' could apply to parts of Norway; value keeps 24 months."
+        },
+        {
+          "id": "battery",
+          "what": "12 V main battery, AGM 82 Ah 800 A",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 51,
+            "low": 36,
+            "high": 60,
+            "unit": "months",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (54, 54, 48, 48), bounds the widest found. Sources: No VW interval. RAC: car batteries 'generally last between 3 and 5 years' (midpoint 48 months). AAA: 'three to five years'; 'In cooler northern climates, a battery may last five years or longer' (60 months). Value = mean of 48 and 60; bounds = 36 and 60 months. | No maker interval. AAA: 'This wear time could take three to five years'; 'In cooler northern climates, a battery may last five years or longer'. RAC: 'they generally last between 3 and 5 years.' Value = midpoint of 3-5 years; bounds 36-60 months. Norway's cold climate argues for the upper half (AAA).",
+              "url": "https://www.rac.co.uk/drive/advice/car-maintenance/how-long-do-car-batteries-last",
+              "date": "2026-12-15",
+              "ref": "rac-co-uk"
+            }
+          },
+          "parts": {
+            "value": 3599,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Exide AGM 82 Ah 800 A (EN), 315x175x190 mm, NOK 3,599 at thansen.no for XC60 II D4 AWD (same item for the B4 mild-hybrid). Only one main battery listed, so no low bound.",
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/batterier/t126478/g2100-1000/pn1340596",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 2699,
+            "high": 4499
+          },
+          "labourHours": {
+            "value": 0.55,
+            "low": 0.0,
+            "high": 1.0,
+            "unit": "h",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: [A-48] Same workshop time for every band: mean of the band studies' figures (0.625, 0.625, 0.5, 0.5), bounds the widest found. Sources: Haynes repair-guide time 'Change Car Battery 0h30-0h45' for the VW T-Roc (MQB family; no Polo/Golf Mk7 figure found). Value = midpoint; bounds = range. Not verified here: whether a VW start-stop car also needs the new battery coded to the energy manager (would add time). | ClickMechanic: 'Labour time: 0-1 hours' for battery replacement on the VW Tiguan (2007-2014 rows). Value = midpoint. RAC notes 'many modern cars need their electronics reset afterwards' (VW start-stop batteries are registered with a diagnostic tool). | ClickMechanic: 'Labour time: 0-1 hours' for battery replacement on the Volvo XC60 (2008-2013 rows). Value = midpoint; bounds = band.",
+              "url": "https://uk.haynes.com/pages/maintenance-plans-car-volkswagen-t-roc-2018-2025",
+              "date": "2026-12-15",
+              "ref": "haynes-uk"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "12 V main battery AGM 82 Ah, XC60 II",
+              "brand": "Exide",
+              "partNo": "Thansen 999702000420",
+              "qty": 1,
+              "unitNok": 3599,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/batterier/t126478/g2100-1000/pn1340596",
+              "tier": "mid"
+            },
+            {
+              "what": "12 V back-up battery 9 Ah (EK091), XC60 II - not counted",
+              "brand": "Exide",
+              "partNo": "Thansen 999701100008",
+              "qty": 1,
+              "unitNok": 799,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/batterier/t126478/g2100-1000/pn344820",
+              "tier": "mid"
+            }
+          ],
+          "notes": "The XC60 II also lists a 9 Ah back-up battery (Exide EK091, 799); not counted (no life figure). The B4 mild hybrid's 48 V battery is out of scope."
+        },
+        {
+          "id": "wiper-blades",
+          "what": "Wiper blades: front pair (650 + 475 mm) + rear blade",
+          "basis": "time",
+          "intervalMonths": {
+            "value": 10,
+            "low": 6,
+            "high": 12,
+            "unit": "months",
+            "source": {
+              "kind": "estimate",
+              "text": "[A-48] Same interval for every band: mean of the band studies' figures (12, 12, 9, 9), bounds the widest found. Sources: Bosch wiper-blade tips sheet: 'Replace them at least once a year'; 'Best would be always to replace the wiper blades before and after each winter season' (about every 6 months). Value = 12 months; low = 6 months. | No maker interval (Haynes plans only 'check the windscreen wipers' each service). Bosch: 'It is recommend replacing wiper blades every 6-12 months, depending on usage and weather conditions.' Value = midpoint.",
+              "url": "https://www.boschaftermarket.com/xrm/media/images/country_specific/za/parts_9/wba_tipps_tricks_wischblattpflege_2pager_en_87039.pdf",
+              "date": "2026-12-15",
+              "ref": "bosch-aftermarket-wipers"
+            }
+          },
+          "parts": {
+            "value": 898,
+            "unit": "NOK",
+            "source": {
+              "kind": "typical",
+              "text": "[A-48] Typical for the band: Volvo XC60 II (2017–)'s figure stands for every car in it (bounds at least ±25 %). Found: Bosch front wiper set (650 + 475 mm) NOK 699 + Bosch Rear Aerotwin AM 33 H (330 mm) NOK 199 at thansen.no for XC60 II D4 AWD = 898. No cheaper front set listed (Valeo VA302 set 1,019), so no low bound.",
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/vindusviskere/t126478/g2000-2012/pn1358923",
+              "date": "2026-12-15",
+              "ref": "thansen-no"
+            },
+            "low": 674,
+            "high": 1122
+          },
+          "labourHours": {
+            "value": 0,
+            "low": 0,
+            "high": 0,
+            "unit": "h",
+            "source": {
+              "kind": "assumption",
+              "text": "[A-31] Fitted by hand in minutes; no workshop labour counted.",
+              "date": "2026-12-05"
+            }
+          },
+          "partsDetail": [
+            {
+              "what": "Front wiper set 650+475 mm, XC60 II",
+              "brand": "Bosch",
+              "partNo": "Thansen 999700401215",
+              "qty": 1,
+              "unitNok": 699,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/vindusviskere/t126478/g2000-2012/pn1358923",
+              "tier": "mid"
+            },
+            {
+              "what": "Rear wiper 330 mm, XC60 II",
+              "brand": "Bosch Rear Aerotwin",
+              "partNo": "AM 33 H (Thansen 999700401198)",
+              "qty": 1,
+              "unitNok": 199,
+              "url": "https://www.thansen.no/bil/volvo-xc60-ii-d4-awd-190hk/vindusviskere/t126478/g2000-2012/pn1303391",
+              "tier": "mid"
+            }
+          ],
+          "notes": ""
+        }
+      ],
+      "tyres": {
+        "size": "235/60 R18",
+        "setPrice": {
+          "value": 7377,
+          "low": 5533,
+          "high": 9221,
+          "unit": "NOK",
+          "source": {
+            "kind": "typical",
+            "text": "[A-48] Typical for the band: a 235/60 R18 set's figure stands for every car in it (bounds at least ±25 %). Found: Set of four = 4 × mean(summer, Nordic non-studded winter), lowest shop price on prisradar.no (2026-12-16), mounting and shipping not included. Mid: Hankook Ventus Prime 3X K125A 107V NOK 1,755.7 + Hankook Winter i*cept iZ3 X W636A 107T XL NOK 1,933. Low (budget): Sailun Atrezzo ZSR2 SUV (not stated in title) NOK 1,471 + Sailun Ice Blazer Arctic 2 107T NOK 1,555. High (premium): Continental PremiumContact 7 107V XL NOK 1,903 + Nokian Hakkapeliitta R5 SUV 107R XL NOK 2,491. Tiers are ours (prisradar gives none). Ventus Prime 4 not listed in 235/60 R18; Prime 3X (SUV Prime 3) used. 5 shops",
+            "url": "https://prisradar.no/produkter/hankook-winter-i-cept-iz3-x-w636a-235-60r18-107t-xl",
+            "date": "2026-12-16",
+            "ref": "prisradar-no"
+          }
+        },
+        "setLifeKm": {
+          "value": 40000,
+          "low": 25000,
+          "high": 55000,
+          "unit": "km",
+          "source": {
+            "kind": "assumption",
+            "text": "[A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
+            "date": "2026-12-04"
+          }
+        }
+      }
+    }
+  }
 }

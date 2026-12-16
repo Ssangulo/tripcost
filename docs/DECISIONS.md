@@ -1433,5 +1433,54 @@ Format of an entry:
   retailer price for a set of four in the band's common size, summer and non-studded winter
   averaged. Life stays 40,000 km for every set (A-01, D-022). The reference car, and a plate that
   matches the reference model, keep Daniel's 6,000 NOK (D-102).
+- Amended: D-125 (2026-12-16): an electric car's set lasts 33,300 km.
 - Why: a 15" small-car set and a 19" heavy-EV set differ by a factor of two or more; the
   reference price would understate the big cars and overstate the small ones.
+
+### D-124 Regenerative braking: pads × half-way to 1/friction share; electric cars' discs × 1.0 (EV_PLAN V5)
+- Date: 2026-12-16
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16: chose "Half-way" (V5 question, regen brakes).
+- Decision: a hybrid's or electric car's brake-pad and drum-shoe km intervals are the combustion
+  band's × a factor halfway between 1 and 1/c, c = the UN GTR No. 24 default friction-braking share
+  (HEV 0.52, PHEV 0.34, BEV 0.17): HEV × 1.5 (1.2–1.9), PHEV × 2.0 (1.5–2.9), BEV × 3.4 (2.2–5.9);
+  low a quarter of the way, high the full 1/c. Discs follow the same factor, except an electric
+  car's: × 1.0 (high 3.4), because rarely used discs rust on salted roads (TÜV-Report 2027 disc
+  defects, UK MOT analysis). Kind estimate [A-50]; in `data/archetypes/classes.json`.
+- Why: brake wear follows the energy the friction brakes take, but not strictly (creep braking,
+  cold or full battery, ageing), so half the theoretical gain; no maker publishes a pad life.
+
+### D-125 Electric cars' tyre sets last 33,300 km (amends D-123)
+- Date: 2026-12-16
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16: chose "BEV 33,300 km" (V5 question, EV tyres; flagged as amending D-123).
+- Decision: a picked or looked-up electric car's tyre set lasts 40,000 km [A-01] ÷ 1.2 = 33,300 km
+  (bounds 30,400–40,000), kind estimate [A-49]; the price stays its band's. Other powertrains keep 40,000 km.
+- Why: Michelin, Bridgestone, fleet data (Epyx) and Woo et al. (2022) agree on about 20–30 % faster
+  wear; tyre life is not scaled by mass anywhere, so the battery's weight is not counted twice.
+
+### D-126 Clutch and dual-mass flywheel counted for every petrol and diesel archetype
+- Date: 2026-12-16
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16: chose "Always count" (V5 question, clutch).
+- Decision: every petrol and diesel band counts the clutch kit + flywheel item (as the reference
+  car, D-084), whether the car is manual or automatic; automatic gearbox oil stays not counted.
+- Why: the catalogue has no gearbox field; one rule for picked and looked-up cars. It overstates an
+  automatic car's wear (most L/XL cars in Norway); a gearbox rule from the plate reply is in BACKLOG.
+
+### D-127 How the archetype tables were merged (EV_PLAN V5)
+- Date: 2026-12-16
+- Status: proposed
+- Decision: (1) parts, workshop times and tyre prices of an archetype are kind `typical`: the
+  representative car's figure stands for its band, bounds at least ±25 % [A-48]; intervals keep their
+  own kind (maker figures where the representative car has them). (2) Generic intervals (brakes,
+  shock absorbers, battery, wipers) and all chassis workshop times are one figure for every band:
+  mean of the band studies, widest bounds. (3) Items whose 12-month limit comes first at Norwegian
+  mileage (a plug-in's oil service, an electric car's caliper service) still count per km, as D-082.
+  (4) Not counted: electric cars' 2-yearly inspection (no group counts inspection labour), A/C
+  desiccant (no price), AdBlue (SCR diesels only; no year rule yet), petrol timing belts (no maker
+  period), automatic gearbox oils, brake hardware, top mounts, alignment.
+- Why: the studies used different generic sources per band (e.g. front-pad time 0.5 h for an XC60
+  and 1.25 h for a Tiguan), which is noise, not a band difference; one rule per item keeps heavier
+  bands from looking cheaper by accident.
+

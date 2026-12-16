@@ -56,6 +56,11 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-43 a plug-in hybrid's empty-battery figure is backed out of its weighted figure | open (D-118) |
 | A-44 a plug-in hybrid's battery-only kWh/100 km is backed out of its weighted figure | open (V3) |
 | A-45 a catalogue version's figures are the medians of its registered cars, from the Dutch register | open (D-119) |
+| A-46 a plate reply's plain electric figures are NEDC unless its method says WLTP | open (D-120) |
+| A-47 kerb-mass bands and the fallback band for a car without a mass | open (D-122) |
+| A-48 a representative car's figures stand for its band (typical, at least ±25 %) | open (D-127, proposed) |
+| A-49 an electric car's tyre set lasts 33,300 km | open (D-125) |
+| A-50 regenerative braking stretches brake intervals halfway to 1/friction share | open (D-124) |
 
 ---
 
@@ -662,3 +667,55 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Impact:** an electric car's energy cost ±15 % for a car read on the wrong basis.
 - **How to fix:** enter your own kWh/100 km under "Use my own numbers"; a lookup of a 2018–2020 car
   with `ANNEN` would show which basis it carries.
+
+### A-47 Cars are classed into four kerb-mass bands; a car without a mass gets its group's median band
+- **Where:** `data/archetypes/classes.json` → `cutoffs`, `fallbackBand`; `src/model/archetype.js` → `bandOf()` (D-122)
+- **Why assumed:** wear and tyre cost grow with mass, and mass is known for every picked catalogue
+  version (RDW `massa_ledig_voertuig`, median of its cars) and every looked-up plate (Vegvesen
+  `egenvekt`). Cut-offs 1,150 / 1,450 / 1,800 kg are round figures near the fleet's quantiles
+  (registration-weighted, cars from 2010: terciles 1,105 and 1,404 kg, 90th percentile 1,860 kg).
+  The two registers' masses are compared directly; whether both include a driver was not checked
+  (a 75 kg difference would move only cars within 75 kg of a cut-off).
+  A `pc` link written before V5 carries no mass: its car gets the band holding its group's median car.
+- **Limits:** a car just over a cut-off jumps to the next band (about 10–25 % dearer chassis parts).
+- **Impact:** wear and tyre cost per km of a car near a cut-off, roughly ±10 %.
+- **How to fix:** move the cut-offs in `classes.json` (tests check they stay ordered); a per-car table
+  replaces the band for that car.
+
+### A-48 A representative car's figures stand for every car in its band
+- **Where:** `data/archetypes/chassis.json`, `data/archetypes/powertrain.json` (every `parts`, `labourHours`, `tyres.setPrice`) (D-127)
+- **Why assumed:** each band is priced on one common car (chassis: VW Polo VI, Golf VII, Tiguan II,
+  Volvo XC60 II; engines: a common petrol, diesel, hybrid, plug-in and electric car per band, named in
+  the files). Its dated mid-range retailer prices and published workshop times are labelled `typical`,
+  with bounds at least ±25 % around the value (or the budget/premium prices found, if wider). Generic
+  intervals (brakes, shock absorbers, battery, wipers) and chassis workshop times are one figure for
+  every band: the mean of the band studies, the widest bounds.
+- **Limits:** premium makes (original parts only, larger brakes) sit above the high bound; small
+  budget cars may sit below the low bound. The clutch item assumes a manual gearbox (D-126).
+- **Impact:** wear per km of a given car may differ from its archetype by 25 % or more; the typical tag says so.
+- **How to fix:** a car's own component table (as the reference car's, W4) replaces its archetype;
+  or enter the car's own wear figures under "Use my own numbers".
+
+### A-49 An electric car's tyre set lasts 33,300 km
+- **Where:** `data/archetypes/powertrain.json` → `groups.bev.tyreLifeKm` (D-125)
+- **Why assumed:** sources agree on about 20 % faster tread wear for electric cars (Michelin Canada;
+  Michelin Nordic: 12,000 km less on a 50,000 km tyre; Bridgestone 20–30 %; Epyx fleet data 22 %;
+  Woo et al. 2022, 27 % against petrol), so 40,000 km [A-01] ÷ 1.2. Low 30,400 km (Michelin Nordic's
+  ratio), high 40,000 km (UTAC/ACEA: the gap is mostly the car's weight).
+- **Limits:** built on the 40,000 km base, which is itself an assumption [A-01]; no Nordic measurement.
+- **Impact:** an electric car's tyre cost per km × 1.2 against a combustion car on the same tyres.
+- **How to fix:** enter your own tyre life under "Use my own numbers"; a measured Nordic figure
+  would replace the ratio in `powertrain.json`.
+
+### A-50 Regenerative braking stretches brake intervals halfway to 1/friction share
+- **Where:** `data/archetypes/classes.json` → `regen`, `regenDiscs`, `discItems`; `src/model/archetype.js` → `stretch()` (D-124)
+- **Why assumed:** no maker publishes a hybrid's or electric car's pad life. The UN GTR No. 24 default
+  friction-braking shares c (HEV 0.52, PHEV 0.34, BEV 0.17; Green NCAP procedure, JRC/Komnos et al.
+  2025) give a theoretical life gain of 1/c; wear is not strictly proportional to braking energy
+  (creep braking, cold or full battery, ageing), so the value is halfway: HEV × 1.5, PHEV × 2.0,
+  BEV × 3.4, low a quarter of the way, high 1/c. An electric car's discs rust from disuse on salted
+  roads (TÜV-Report 2027 disc defects on MG4 and Model Y; UK MOT data), so they keep × 1.0 (high 3.4).
+- **Limits:** one factor per powertrain; a 48 V mild hybrid counts as its fuel (no factor).
+- **Impact:** a hybrid's brake cost per km ÷ 1.5, an electric car's pads ÷ 3.4.
+- **How to fix:** change the factors in `classes.json`; a measured pad life for a hybrid or electric car would replace the rule.
+
