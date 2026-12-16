@@ -61,6 +61,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-48 a representative car's figures stand for its band (typical, at least ±25 %) | open (D-127) |
 | A-49 an electric car's tyre set lasts 33,300 km | open (D-125) |
 | A-50 regenerative braking stretches brake intervals halfway to 1/friction share | open (D-124) |
+| A-51 a round trip's way back uses the way out's season | accepted limitation (D-131) |
 
 ---
 
@@ -252,9 +253,11 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   §11: "Brikkerabatt: Det gis 20 prosent rabatt for kjøretøy i takstgruppe 1."
   https://www.autopass.no/siteassets/filer-og-vedlegg/04.-takstretningslinjene/takstretninglinjer-for-bompengeprosjekt-pa-offentlig-veg---februar-2025.pdf
 - **Simplified:** projects that deviate from the guideline are only right if they have a city table.
-  EVs and hydrogen cars pay NVDB's EV price where it exists (5 stations); elsewhere the ordinary
-  price is used as an upper bound and the passing is flagged, although the guideline's
-  zero-emission discount (after the tag discount) usually applies. NVDB's one small-car price is the
+  EVs and hydrogen cars pay NVDB's EV price where it exists (5 stations); elsewhere, with a tag,
+  the ordinary price × 0.8 × 0.7, the guideline's least zero-emission discount (§11: "Det gis
+  30-100 prosent rabatt i takstgruppe 1, hvor rabatten gis etter fratrekk av brikkerabatt"; D-132),
+  and without a tag the ordinary price (§11: every discount needs a tag). Both are upper bounds and
+  the passing is flagged: a project may give more than 30 %. NVDB's one small-car price is the
   diesel price where a project differentiates by fuel (e.g. Oslo 42 vs petrol 38), so petrol cars
   can be overcharged at fuel-differentiated stations without a city table.
 - **How to fix:** add a city table for any project that differentiates by fuel or deviates from the
@@ -719,3 +722,13 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Impact:** a hybrid's brake cost per km ÷ 1.5, an electric car's pads ÷ 3.4.
 - **How to fix:** change the factors in `classes.json`; a measured pad life for a hybrid or electric car would replace the rule.
 
+
+### A-51 A round trip's way back uses the way out's season
+- **Where:** `src/ui/app.js` → `dateChanged`, `nodesFor` (D-131); `src/model/energy.js` → `seasonOf`.
+- **Why assumed:** one Summer/Winter switch and one kWh/100 km figure per trip (Daniel's choice,
+  D-131). The way out's departure date sets the season; the way back follows it.
+- **Impact:** only trips whose way back falls on the other side of 1 November or the end of Easter
+  week (Easter Sunday + 7). Such a way back is priced 1.35 ÷ 1.05 = 29 % too high or 22 % too low
+  in electricity use (A-42's factors) for the electric km of that leg.
+- **How to fix:** give the model a kWh/100 km per leg (`legKm` already splits the battery per
+  leg) and take the way back's season from its own departure.

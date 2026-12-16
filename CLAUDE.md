@@ -131,6 +131,8 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Regenerative braking:** hybrid/EV pad intervals × halfway to 1/friction share (HEV 1.5, PHEV 2.0, BEV 3.4); EV discs × 1.0 (rust). [D-124]
 - **Clutch:** counted for every petrol and diesel archetype, manual or automatic. [D-126]
 - **Archetype figures:** parts, hours and tyre prices `typical` (±25 % at least); one generic interval and chassis time for all bands; 12-month-limited items per km (as D-082); inspection, A/C desiccant, AdBlue not counted. [D-127]
+- **Season per trip:** with a route, the way out's departure sets the electric season for both legs; a chosen season stays; with destination charging each leg spends its own battery. [D-131]
+- **EV tolls without an EV price:** with a tag, NVDB price × 0.8 × 0.7 (the guideline's least discount), labelled estimate; without a tag, the full price. [D-132]
 - **Plate powertrains:** fuel codes + `hybridKategori` decide BEV/PHEV/HEV (other hybrids unsupported); figures read WLTP block → plain fields (NEDC unless the method says WLTP) → NEDC fields; a plug-in's register figures are weighted and backed out; built like a picked car; `pc` version 2, version 1 still opens. [D-120]
 
 ## Principles

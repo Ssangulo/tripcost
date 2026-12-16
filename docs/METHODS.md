@@ -117,7 +117,8 @@ breakdown (litres, kWh at home, kWh at fast chargers) is kept for the receipt. A
 ```
 season        = winter from 1 November to Easter Sunday + 7 (the first Sunday after Easter Monday),
                 both days included, Europe/Oslo date of the trip's departure (else today); else
-                summer (D-106; the studded-tyre season of A-28, 46.2 % of 2016/17–2025/26)
+                summer (D-106; the studded-tyre season of A-28, 46.2 % of 2016/17–2025/26).
+                With a route: the way out's departure, for both legs (D-131, A-51)
 kwh100        = the car's real-world kWh/100 km for that season, from the mains      (D-105)
 battery km(s) = batteryKwh × s ÷ kwh100 × 100        batteryKwh = mains energy of one usable charge (A-36)
 
@@ -127,7 +128,9 @@ petrol, diesel, HEV
 BEV (D-107)
   budget      = battery km(departure level − reserve)
   home km     = min(km, budget)                               one way, or round trip on one battery
-              = 2 × min(km ÷ 2, budget)                       round trip, "I can charge at the destination"
+              = Σ min(leg km, budget)                         round trip, "I can charge at the destination":
+                                                              legs = the route's way out and way back
+                                                              (D-131), else two halves of km
   energy cost = home km × kwh100 ÷ 100 × home price + (km − home km) × kwh100 ÷ 100 × fast price
 PHEV (D-110)
   charge      = 1 (daily) | research share (sometimes, editable) | 0 (rarely)
@@ -277,8 +280,9 @@ A missing gantry never removes a toll.
    window (Mon–Fri, end exclusive) and no exception applies (public holidays, July in Oslo, …),
    with the AutoPASS-agreement column when the driver has a tag.
 2. Otherwise NVDB: base price, or the rush price inside the station's own windows (Mon–Fri except
-   public holidays); EVs pay the NVDB EV price where it exists (else the base price, flagged); a tag
-   gives 20 % off (D-040, A-17). These prices are labelled *estimate*.
+   public holidays); EVs pay the NVDB EV price where it exists, else the base price, flagged; a tag
+   gives 20 % off (D-040, A-17), and an EV with a tag without an NVDB EV price pays at most 70 % of
+   that (the guideline's least zero-emission discount, D-132). Plug-in hybrids pay the petrol price. These prices are labelled *estimate*.
 3. No price anywhere → *unknown*: left out of the total and shown as unknown, never as 0.
 
 **Hour rule.** Passings in the same hour-rule group within the group's duration (usually 60 min,

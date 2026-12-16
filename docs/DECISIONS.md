@@ -1528,3 +1528,35 @@ Format of an entry:
 - Why: the plain choices of the goal (season, plug-in habit, destination charging) belong where the
   car is; the rest is careful use, like consumption today.
 
+
+### D-131 One season per trip, from the way out; each leg on its own battery (EV_PLAN V7)
+- Date: 2026-12-16
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16, in the V7 planning session, asked how the way back's season should
+  work: chose "One season per trip (Recommended)".
+- Decision: (1) With a route, the way out's departure date sets the season default of electric
+  driving (D-106) for the whole trip, way back included; without a route, today. A season the user
+  chose (or a link's `season` key) stays whatever the date. A route link's `dep` is read before its
+  `season` key, so the key keeps the meaning it was written with. (2) With "I can charge at the
+  destination", each leg of a route's round trip spends its own battery: home km = Σ min(leg,
+  budget) over the way out and the way back (D-107); a typed distance falls back to equal halves.
+- Why: one switch and one kWh/100 km figure stay simple; only trips that cross 1 November or the
+  end of Easter week are affected (A-51). Equal halves let a short leg lend unused charge to a long
+  one, which no car can do.
+
+### D-132 Electric cars with a tag: at most 70 % at NVDB-only toll stations (amends A-17)
+- Date: 2026-12-16
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16, in the V7 session, shown the guideline's §11 and the Trondheim–Oslo
+  effect (about 44 kr less each way for a BEV with a tag): chose "Apply the 30 % (Recommended)".
+- Decision: at toll stations priced from NVDB (no city table) that have no NVDB EV price, an
+  electric or hydrogen car with an AutoPASS tag pays the ordinary price × 0.8 (tag) × 0.7; without
+  a tag, the ordinary price. Still labelled estimate and flagged `ev-price-unknown` (an upper bound).
+  Plug-in hybrids pay the petrol price ("Bensin/ladbar hybrid" in the city tables).
+- Source: Statens vegvesen, Takstretningslinjer for bompengeprosjekt på offentlig veg (February
+  2025): §11 "Nullutslippskjøretøy: Det gis 30-100 prosent rabatt i takstgruppe 1, hvor rabatten
+  gis etter fratrekk av brikkerabatt" and "Alle rabatter betinger gyldig brukeravtale og brikke med
+  en AutoPASS-utsteder"; §7 "Nullutslippskjøretøy skal ikke betale mer enn 70 prosent av
+  takstklasse bensin for takstgruppe 1".
+- Why: the full price overstated an electric car's tolls on every long trip outside the city rings;
+  the guideline's least discount keeps the price an honest upper bound.
