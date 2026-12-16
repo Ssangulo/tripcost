@@ -34,7 +34,7 @@ test('years newest first; lookup by id', () => {
 });
 
 // Versions (EV_PLAN V3): labels and version → car with the V2 helpers (gap.js).
-import { makes, models, versions, versionLabel, carFromVersion, yearsIn, hasFigures, pickerVersions, modelKey } from '../src/model/car.js';
+import { makes, models, versions, versionLabel, versionLabels, carFromVersion, yearsIn, hasFigures, pickerVersions, modelKey } from '../src/model/car.js';
 import { defaultNodes } from '../src/model/defaults.js';
 
 const gap = JSON.parse(readFileSync(new URL('../data/catalogue/gap.json', import.meta.url), 'utf8'));
@@ -69,6 +69,15 @@ test('version labels', () => {
   assert.equal(versionLabel(v('phev-petrol-110kW-1400-estate')), 'plug-in hybrid 1.4 petrol 110 kW, 50 km electric, estate');
   assert.equal(versionLabel(v('bev-158kW-saloon-491km')), 'electric 158 kW, 491 km, saloon');
   assert.equal(versionLabel(v('hev-petrol-73kW-1800-hatchback')), 'hybrid 1.8 petrol 73 kW (99 hp), hatchback');
+});
+
+test('version list labels: the body only where two versions would read the same (D-133)', () => {
+  const list = versions(makeData, 'estate', 2021);
+  assert.deepEqual(versionLabels(list), ['electric 158 kW, 491 km', '1.9 diesel 77 kW (105 hp)',
+    'plug-in hybrid 1.4 petrol 110 kW, 50 km electric', 'hybrid 1.8 petrol 73 kW (99 hp)']);
+  const twin = { ...v('ice-diesel-77kW-1900-estate'), v: 'ice-diesel-77kW-1900-hatchback', body: 'hatchback' };
+  assert.deepEqual(versionLabels([v('ice-diesel-77kW-1900-estate'), twin]),
+    ['1.9 diesel 77 kW (105 hp), estate', '1.9 diesel 77 kW (105 hp), hatchback']);
 });
 
 test('fuel car: official + 15 %, length, wear placeholder tagged', () => {

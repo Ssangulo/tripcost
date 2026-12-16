@@ -117,6 +117,18 @@ export function versionLabel(v, w = LABEL_WORDS) {
   return [main, body].filter(Boolean).join(', ');
 }
 
+/**
+ * Labels for a whole version list (D-133): the body word only where two versions would otherwise
+ * read the same. RDW's "stationwagen" covers most five-door hatchbacks, so "estate" on every row
+ * would mislabel them; a body twin (same engine, two bodies) still shows which is which.
+ */
+export function versionLabels(list, w = LABEL_WORDS) {
+  const bare = list.map((v) => versionLabel(v, { ...w, body: {} }));
+  const seen = new Map();
+  for (const b of bare) seen.set(b, (seen.get(b) ?? 0) + 1);
+  return list.map((v, i) => (seen.get(bare[i]) > 1 ? versionLabel(v, w) : bare[i]));
+}
+
 const round1 = (x) => Math.round(x * 10) / 10;
 const RDW = 'rdw-open-data';
 const basisName = (b) => String(b ?? '').toUpperCase();

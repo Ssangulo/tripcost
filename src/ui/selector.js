@@ -6,7 +6,7 @@
 // key and typed letter, so moving focus there would break keyboard use (Tab moves on).
 
 import { createCombo } from './combo.js';
-import { fold, makes, models, searchIndex, modelKey, yearsIn, pickerVersions, hasFigures, versionLabel } from '../model/car.js';
+import { fold, makes, models, searchIndex, modelKey, yearsIn, pickerVersions, hasFigures, versionLabels } from '../model/car.js';
 
 const h = (tag, cls, text) => {
   const el = document.createElement(tag);
@@ -102,10 +102,13 @@ export function createSelector(o) {
     if (at('model')) fill(model.sel, s.make ? (s.models ?? []).map((e) => ({ value: e.id, label: e.model })) : [], s.entry?.id ?? null);
     const years = s.entry && s.data ? yearsIn(s.data, modelKey(s.entry)) : [];
     if (at('year')) fill(year.sel, years.map((y) => ({ value: String(y), label: String(y) })), s.year ? String(s.year) : null);
-    if (at('ver')) fill(ver.sel, s.list.map((v) => ({
-      value: v.v,
-      label: hasFigures(v) ? versionLabel(v, o.words) : `${versionLabel(v, o.words)} (${o.texts.noFigure})`,
-    })), s.version?.v ?? null);
+    if (at('ver')) {
+      const labels = versionLabels(s.list, o.words);
+      fill(ver.sel, s.list.map((v, i) => ({
+        value: v.v,
+        label: hasFigures(v) ? labels[i] : `${labels[i]} (${o.texts.noFigure})`,
+      })), s.version?.v ?? null);
+    }
   }
 
   const report = () => o.onChange({ entry: s.entry, year: s.year, version: s.version });
