@@ -43,22 +43,35 @@ export function electricKm({ batteryKwh, kwh100, share }) {
 }
 
 /**
+ * The legs of a trip, in km. One-way: [km]. Round trip: the route's [out, back] (`legKm`, V7) when
+ * they add up to `km` (±0.05 km), else two equal halves (a typed distance, or no route).
+ */
+export function legsOf(km, roundTrip, legKm) {
+  if (!roundTrip) return [km];
+  if (Array.isArray(legKm) && legKm.length === 2 && legKm.every((x) => typeof x === 'number' && x >= 0)
+    && Math.abs(legKm[0] + legKm[1] - km) <= 0.05) return [...legKm];
+  return [km / 2, km / 2];
+}
+
+/**
  * Km driven on the battery charged before leaving. Round trip without charging at the
- * destination: one battery for both legs; with it (`destCharge`), each leg starts again (D-107).
+ * destination: one battery for both legs; with it (`destCharge`), each leg starts again on its
+ * own battery (D-107, D-131).
  */
 function batteryKm(km, legs, budgetKm, destCharge) {
-  if (destCharge && legs > 1) return legs * Math.min(km / legs, budgetKm);
+  if (destCharge && legs.length > 1) return legs.reduce((s, leg) => s + Math.min(leg, budgetKm), 0);
   return Math.min(km, budgetKm);
 }
 
 /**
- * Energy and its cost for `km` driven (already doubled for a round trip).
+ * Energy and its cost for `km` driven (already doubled for a round trip). `p.legKm` (optional):
+ * a route's [out, back] km, so each leg of a round trip spends its own battery (legsOf).
  * Returns { fuelL, fuelCost, electricKm, homeKwh, homeCost, fastKwh, fastCost, cost }.
  * ICE/HEV: fuel only, `cost` computed exactly as fuelPerKm × km (the reference result to the øre).
  */
 export function tripEnergy(p, km) {
   const pt = p.powertrain ?? 'ice';
-  const legs = p.roundTrip ? 2 : 1;
+  const legs = legsOf(km, p.roundTrip, p.legKm);
   const fuelPerKm = (num(p.consumptionL100) / 100) * num(p.fuelPrice);
   const out = { fuelL: 0, fuelCost: 0, electricKm: 0, homeKwh: 0, homeCost: 0, fastKwh: 0, fastCost: 0, cost: 0 };
   if (pt === 'bev') {

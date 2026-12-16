@@ -2,7 +2,7 @@
 // HEV = petrol/diesel path. Every expected value is worked by hand in the comment beside it.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { seasonOf, departureCharge, electricKm, tripEnergy } from '../src/model/energy.js';
+import { seasonOf, departureCharge, electricKm, tripEnergy, legsOf } from '../src/model/energy.js';
 import { compute } from '../src/model/cost.js';
 import { addDays, easterSunday } from '../src/model/route/calendar.js';
 
@@ -117,6 +117,33 @@ test('BEV round trip: one battery for both legs unless it can charge at the dest
   close(l.energy.fastKwh, 24); // 2 × 60 km × 0.2
 });
 
+test('legs (V7, D-131): a route\'s out/back km when they add up, else equal halves', () => {
+  assert.deepEqual(legsOf(300, false, [100, 200]), [300]); // one-way: one leg
+  assert.deepEqual(legsOf(500, true, [200, 300]), [200, 300]);
+  assert.deepEqual(legsOf(500, true, [200, 300.04]), [200, 300.04]); // rounding of the route km
+  assert.deepEqual(legsOf(500, true, [100, 100]), [250, 250]); // typed distance: stale legs ignored
+  assert.deepEqual(legsOf(500, true, null), [250, 250]);
+  assert.deepEqual(legsOf(500, true, [600, -100]), [250, 250]);
+});
+
+test('BEV round trip by route: each leg spends its own battery with destination charging', () => {
+  // budget 240 km; out 200 km, back 300 km (distanceKm = 250, as fillValues sets it)
+  const d = compute({ ...bev, distanceKm: 250, roundTrip: true, destCharge: true, legKm: [200, 300] });
+  // home 200 + 240 = 440 km = 88 kWh → 132; fast 60 km = 12 kWh → 84
+  close(d.energy.homeKwh, 88);
+  close(d.energy.fastKwh, 12);
+  close(d.trip.fuel, 216);
+  // equal halves would put 2 × 240 km at home: 96 kWh, 4 kWh fast
+  const h = compute({ ...bev, distanceKm: 250, roundTrip: true, destCharge: true });
+  close(h.energy.homeKwh, 96);
+  close(h.energy.fastKwh, 4);
+  // without destination charging the legs change nothing: one battery for 500 km
+  const one = compute({ ...bev, distanceKm: 250, roundTrip: true, legKm: [200, 300] });
+  const oneHalves = compute({ ...bev, distanceKm: 250, roundTrip: true });
+  close(one.energy.homeKwh, 48);
+  close(one.trip.fuel, oneHalves.trip.fuel);
+});
+
 test('BEV winter: higher consumption, shorter range, more fast charging', () => {
   const s = compute({ ...bev, distanceKm: 500 });
   const w = compute({ ...bev, distanceKm: 500, kwh100: 25 });
@@ -175,6 +202,15 @@ test('PHEV round trip: same battery, or a fresh one at the destination', () => {
   // 2 × 60 km electric = 24 kWh → 36; 80 km × 0.07 = 5.6 L → 140
   close(d.energy.electricKm, 120);
   close(d.trip.fuel, 176);
+});
+
+test('PHEV round trip by route: a short leg cannot lend its unused battery to the long one', () => {
+  // daily: 60 km a battery; out 40 km, back 160 km: electric 40 + 60 = 100 km = 20 kWh → 30;
+  // fuel 100 km × 0.07 = 7 L → 175
+  const d = compute({ ...phev, plugIn: 'daily', distanceKm: 100, roundTrip: true, destCharge: true, legKm: [40, 160] });
+  close(d.energy.electricKm, 100);
+  close(d.energy.fuelL, 7);
+  close(d.trip.fuel, 205);
 });
 
 /* ---------------- HEV and petrol/diesel ---------------- */
