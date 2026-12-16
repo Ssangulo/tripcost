@@ -779,6 +779,7 @@ Format of an entry:
 - Decision: the picker is built and tested, but reachable only with `?picker=1` until the
   archetype tables (CAR_PLAN W5) exist. No picked car ever shows wear as 0 or a guess.
 - Note: amended by D-099 (2026-12-11): the plate lookup goes live before W5, its wear tagged.
+- Note: the flag ended with V6 (D-128, 2026-12-16): the archetype tables exist (V5).
 - Why: a picked car with sourced consumption but no wear would understate the trip cost.
 
 ### D-077 A picked car shows no ownership figure until the user enters it
@@ -1366,9 +1367,12 @@ Format of an entry:
 
 ### D-119 How the RDW catalogue groups cars into versions (EV_PLAN V3)
 - Date: 2026-12-14
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16, chose "Confirm as is" (V6 question, with the 10 km range split the
+  build uses; the first text said 25 km).
 - Decision: (1) A version = make + model family + first-registration year + powertrain + fuel +
-  kW + engine size to 100 cc + body; electric cars add range to 25 km. (2) Its figures are the
+  kW + engine size to 100 cc + body; electric cars are split further by battery: a new version
+  where the sorted ranges jump by more than 10 km (`splitByRange`). (2) Its figures are the
   medians of its cars' official figures, WLTP when at least half have one (A-45). (3) Left out:
   versions under 3 cars, models under 20, makes under 50, first registration before 1995, bodies
   that are not cars (campers, hearses, ambulances), fuels other than petrol/diesel/electric (LPG,
@@ -1409,6 +1413,7 @@ Format of an entry:
   diesel and self-charging hybrids are priced on the public page as before.
 - Why: the season switch, plug-in choice and electricity rows come with V6; showing a cost now
   would hide inputs that change it.
+- Note: ended with V6 (D-128, 2026-12-16): electric and plug-in plates are priced for everyone.
 
 ### D-122 Archetype classes: four kerb-mass bands shared by every powertrain; SUVs by mass only (EV_PLAN V5)
 - Date: 2026-12-15
@@ -1484,4 +1489,42 @@ Format of an entry:
 - Why: the studies used different generic sources per band (e.g. front-pad time 0.5 h for an XC60
   and 1.25 h for a Tiguan), which is noise, not a band difference; one rule per item keeps heavier
   bands from looking cheaper by accident.
+
+### D-128 The make/model selector is public (EV_PLAN V6)
+- Date: 2026-12-16
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16, chose "Fold-out under plate" and "List last, marked" (V6 questions);
+  the selector going public is the V6 goal he set (D-109), D-076's condition (archetype tables) met in V5.
+- Decision: (1) The selector is live for everyone; `?picker=1` is still read and changes nothing.
+  (2) It sits under the plate field as a fold-out, "No Norwegian plate? Choose make and model", open
+  when a picked car is shown: Make (autocomplete; a "make model" query also offers models) → Model →
+  Year (only years with cars) → Version. (3) Versions without an official figure are listed last,
+  marked "no official figure"; picking one shows the note and the "estimate pending" tag. (4) URL
+  keys `car` (model id), `yr`, `v` (version id); an old `car` + `yr` link opens with the version
+  still to choose; a year with one version picks it. (5) Electric and plug-in plates are priced on
+  the public page (ends D-121).
+- Why: the archetype tables give every picked car sourced or typical figures, so nothing needs
+  the flag; a plate stays the fastest way in Norway, so the selector folds away under it.
+
+### D-129 Electricity prices sit under the car, like the fuel price (EV_PLAN V6, extends D-095)
+- Date: 2026-12-16
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16, chose "Visible, like fuel" (V6 question).
+- Decision: an electric car shows the home electricity price and the fast-charging price under the
+  car; a plug-in hybrid the fuel price and the home electricity price. Consumption, battery and
+  charge levels stay in "Use my own numbers".
+- Why: prices change often and differ by household and charger; they move the result most.
+
+### D-130 Where the other electric controls sit (EV_PLAN V6)
+- Date: 2026-12-16
+- Status: proposed
+- Decision: (1) Under the car, for electric cars and plug-in hybrids: the Summer/Winter switch
+  (D-105); for a plug-in hybrid "How often do you plug in?" (D-110); "I can charge at the
+  destination" (D-107) only while "Return trip" is on, because it changes only the way back.
+  (2) In "Use my own numbers", a group "Electricity" in the fuel colour (it feeds the same slice):
+  electricity use; a plug-in's "sometimes" charge; under Advanced the battery, charge when leaving
+  and reserve on arrival. (3) The receipt's energy row reads "Fuel", "Electricity" or "Fuel &
+  electricity", with sub-rows (fuel, electricity at home, fast charging) showing litres or kWh.
+- Why: the plain choices of the goal (season, plug-in habit, destination charging) belong where the
+  car is; the rest is careful use, like consumption today.
 

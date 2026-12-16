@@ -390,8 +390,8 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 - Move this file to `docs/_archive/`, update the root `CLAUDE.md` router and BACKLOG.
 
 ## Needs Daniel
-- **Any time before V6:** confirm or change D-119 (how the catalogue groups cars into versions:
-  minimums 3/20/50 cars, from 1995, range split at 10 km for electric cars).
+- **Any time:** confirm or change D-130 (where the electric controls sit: season, plug-in
+  habit, destination charging with a return trip, the "Electricity" group, the receipt's energy rows).
 - **Any time:** V5 "Left open" lists three small data doubts (petrol S/L flywheel, XC60 fuel
   filter, disc price per piece).
 - **In V8:** approve the redesign screenshots.
