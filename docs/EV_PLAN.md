@@ -5,8 +5,9 @@ Absorbs CAR_PLAN W3 (catalogue) and W5 (archetype tables); CAR_PLAN W6 (repairs)
 
 Status (2026-12-16): V0 (research, plan, decisions), V1 (powertrain model), V2 (energy data), V3
 (catalogue from RDW, one session: V3a + V3b), V4 (plate lookup for every powertrain; proxy with
-the EV fields deployed 2026-12-15) and V5 (archetype wear and tyre tables, D-122–D-127) done.
-Next: V6 (selector and electric UI).
+the EV fields deployed 2026-12-15), V5 (archetype wear and tyre tables, D-122–D-127) and V6
+(public selector and electric UI, D-128–D-130) done.
+Next: V7 (route integration).
 
 ## Goal
 Any car gets the same honest trip cost as the reference car today, whatever its powertrain:
@@ -130,8 +131,8 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 | V3 | Catalogue from RDW: build script, `data/catalogue/`, `car.js`, coverage report, fixture tests (V3a download/join, V3b names/versions, both in one session) | V0 (parallel to V1/V2 possible) | done 2026-12-14 |
 | V4 | Plate lookup for BEV/PHEV/HEV: proxy fields + deploy (Daniel), `plate.js`, pc v2, real lookups | V1, V2; Daniel's deploy | done 2026-12-15 |
 | V5 | Archetype wear and tyre tables: petrol, diesel, HEV, PHEV, BEV × size classes (from V3 mass quantiles); replaces the placeholder for looked-up and picked cars | V3 | done 2026-12-16 |
-| V6 | UI: cascading selector (public, D-076 condition met), powertrain-aware Car group and "Use my own numbers", season switch, plug-in choice, destination charging, receipt and thesis line, share card | V1–V5 | next |
-| V7 | Route integration: powertrain → tolls and ferries, season from departure date, charging split per leg, long-trip checks | V6 | |
+| V6 | UI: cascading selector (public, D-076 condition met), powertrain-aware Car group and "Use my own numbers", season switch, plug-in choice, destination charging, receipt and thesis line, share card | V1–V5 | done 2026-12-16 |
+| V7 | Route integration: powertrain → tolls and ferries, season from departure date, charging split per leg, long-trip checks | V6 | next |
 | V8 | Full design pass over the whole page (frontend-design), keeping D-024 | V7 | |
 | V9 | Release: METHODS, ASSUMPTIONS, README, SOURCES, DESIGN, og image, full QA matrix, performance, archive this plan | V8 | |
 
@@ -370,6 +371,38 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   "I can charge at the destination" (BEV), the energy inputs in "Use my own numbers".
 - **Result:** receipt rows, thesis line, share card texts. All en/nb/es.
 - **Done when:** browser matrix passes; picker live without `?picker=1` (the key stays harmless).
+- **Result (2026-12-16, done):**
+  - **Decisions:** D-119 confirmed (10 km range split, text fixed); D-128 selector public (fold-out
+    under the plate, no-figure versions last and marked, `car`/`yr`/`v`, electric and plug-in plates
+    for everyone, ends D-121) and D-129 electricity prices under the car, both confirmed by Daniel;
+    D-130 (where the other electric controls sit, the receipt's energy rows) proposed.
+  - **Model:** `car.js` `modelKey`, `yearsIn` (249 models skip years), `hasFigures` (agrees with
+    `carFromVersion`'s pending flags on all 54,377 versions), `pickerVersions`; `defaults.js`
+    `seasonNodes` (a chosen season moves kWh/100 km, the season default stays the date's, so links
+    write `season` only when it differs); `urlstate.js` `pickFromQuery`/`writePick`; `canPrice` for
+    every powertrain. Tests for each.
+  - **UI:** `src/ui/selector.js` (Make combobox, a "make model" query offers models; Model, Year,
+    Version selects; a year with one version picks it); the Car group is never re-attached, and a
+    select refills only the steps after it, so focus and type-ahead survive (found in the keyboard
+    check: typing "2016" landed on 2026 before). Car group: season and plug-in choices, the prices
+    (fuel / home / fast), destination charging with a return trip. Box: "Electricity" group, charge
+    levels in %. Receipt energy row per powertrain with L/kWh sub-rows; thesis, share text and card
+    per powertrain ("to charge", "for fuel and charging"); en/nb/es.
+  - **Hand checks** (Norwegian defaults, 2026-12-16, winter): Tesla Model 3 2023 491 km, 500 km one
+    way: 97 kWh, battery 70.7 kWh × 85 % = 60.1 kWh home (kr 74) + 36.9 kWh fast (kr 230) = kr 304;
+    return in summer with destination charging: 2 × 60.1 home + 30.8 fast; charge when leaving 80 %
+    → 46.0 kWh home. RAV4 plug-in (catalogue and plate link) kr 950, "daily" kr 908; C-HR plate link
+    kr 326 (as in V4); Golf 2019 1.5 petrol kr 963 fuel.
+  - **Browser check** (localhost, headless Chromium): en/nb/es × light/dark × 375/1280 for the
+    reference car, a BEV and a PHEV: no console errors, no horizontal overflow, no raw keys;
+    keyboard-only selector run; old `?picker=1&car=…&yr=…` link opens with the version to choose;
+    `v` link reloads; unknown model → note; × back to the reference car; share card (nb, BEV).
+  - **Left open:** (1) RDW's body "stationwagen" covers most five-door hatchbacks (Golf 2019:
+    12,827 cars "estate", 12 "hatchback"), so version labels say "estate" for many hatchbacks; a
+    label rule or a body merge is for V8/V9 (labels only: archetypes go by mass). (2) A version with
+    no official figure prices its energy at 0 until the user types a figure (tagged "estimate
+    pending", D-115); V8 could make that state louder. (3) The season default comes from today; V7
+    takes it from the route's departure.
 
 ### V7 Route integration
 - **Read first:** `src/route/CLAUDE.md`, `src/ui/route.js` (`priceOptsFor`, getCar), `src/model/route/index.js`.
@@ -466,7 +499,9 @@ light/dark, phone/desktop), node --test green, EV_PLAN updated and the ready-to-
 ```
 Tripcost, phase V7 of docs/EV_PLAN.md (route integration for electric and hybrid cars). Read
 CLAUDE.md, then EV_PLAN's "Session protocol" and "V7" section and only V7's "Read first" list.
-Use Plan Mode. Check real long trips by hand against the receipt. Finish with node --test green,
+Use Plan Mode. The season default comes from today since V6: take it from the route's departure
+(D-106) without overriding a season the user chose. Check real long trips by hand against the
+receipt (a picked BEV and PHEV from the selector, and a plate link). Finish with node --test green,
 a browser check with the map, EV_PLAN updated and the ready-to-paste V8 prompt.
 ```
 

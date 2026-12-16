@@ -25,7 +25,10 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
   only examples (distance, tolls) carry no badge, notch or source.
 - **Structure only where it means something.** No step numbers (the groups are not a sequence), no
   dot-joined meta strings: the panel uses labelled figures (Distance, Per person).
-- **Receipt.** Components are listed like a receipt with dotted leaders; rows at zero fade.
+- **Receipt.** Components are listed like a receipt with dotted leaders; rows at zero fade. The
+  energy row names what it holds ("Fuel", "Electricity", "Fuel & electricity"); for an electric car
+  or a plug-in its sub-rows (fuel, electricity at home, fast charging) carry the litres or kWh in
+  the per-km column, so the receipt shows the split the charging model made (D-130).
 - **No method/sources text in the interface.** Formulas live in `docs/METHODS.md`, defaults and
   sources in the generated `docs/SOURCES.md`, assumptions in `docs/ASSUMPTIONS.md` (D-025).
 
@@ -88,14 +91,25 @@ stay apart under CVD). Marker text: ink on surface 16.4 / 13.6, muted 5.9 / 7.6.
 Page chrome, like the route block: the pump panel stays the one bold element.
 - **Order:** Trip → Your car → Tolls, ferries & parking → "Use my own numbers". The car comes
   before the figures it sets; the trip's extras stay next to the trip.
-- **Your car.** Behind `?picker=1` (D-076): make/model combobox (the route fields' look: 44 px,
-  page surface, ink focus; no pin mark) beside a narrow year select, disabled until a model is
-  picked. Under it one sentence says whose figures these are, the car in ink 600: "Figures for a
-  reference car: **diesel estate, 2006**" (built from i18n + `car.descriptor`, never `car.name`,
-  D-068), or "Your car: **Škoda Octavia, 2015**". A dashed note (the estimate vocabulary) says when
-  a picked car's own figures are not in yet. The DIY switch lives here: it is about the owner, not
-  a number.
-- **Fuel price** (D-095) sits under that sentence, above the DIY switch: the slider control
+- **Your car.** Plate field first; under it the make/model selector (D-128), folded away behind a
+  quiet ink summary line, "No Norwegian plate? Choose make and model", with the "Advanced" chevron
+  one step stronger (a way in, not a detail); open whenever a picked car is shown. Open: Make
+  (combobox, the route fields' look: 44 px, page surface, ink focus; no pin mark), then Model | Year
+  (narrow), then Version full width (its labels are long), indented 14 px to hang from the summary,
+  in the plate row's width. Steps are disabled (sunken) until the step before is chosen; no step
+  numbers. Only a pick in the Make list moves focus on: a native select fires `change` on every
+  arrow key, so Tab moves on there. The Car group is never re-attached on a re-render (a moved
+  select loses focus and type-ahead). Under it one sentence says whose figures these are, the car
+  in ink 600: "Figures for a reference car: **diesel estate, 2006**" (built from i18n +
+  `car.descriptor`, never `car.name`, D-068), or "Your car: **Tesla Model 3, 2023, electric**". A
+  dashed note (the estimate vocabulary) says when a car's own figure is missing. The DIY switch
+  lives here: it is about the owner, not a number.
+- **Electric choices** (D-130): Season (Summer | Winter) and, for a plug-in, "How often do you plug
+  in?" (Daily | Sometimes | Rarely) are the header's segmented control at 36 px, label above, hint
+  below, two-up on desktop. "I can charge at the destination" is a switch shown only with a return
+  trip.
+- **Prices** (D-095, D-129): the fuel price, the home electricity price and the fast-charging
+  price (whichever the powertrain uses) sit under the car, side by side: the slider control
   without its track, so a plain number with its badge. The underline is always drawn (other
   values show it only on hover), because without a track nothing else says "edit me". The label
   names the fuel ("Diesel price").
@@ -105,6 +119,8 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   slice". Open, the legend hides (the groups' own headers carry the rates). The "{n} changed"
   chip uses the ink "Changed" badge look; "Reset all" sits beside a one-line intro and is disabled
   at zero. A link carrying own numbers opens the box (D-081).
+  For an electric car or a plug-in the box holds an "Electricity" group in the fuel colour (it feeds
+  the same slice); charge levels read as whole per cent.
 - **Ownership for a picked car** (D-077): the panel's amount is left out and the line asks for
   insurance and depreciation instead; no number until both are entered.
 - **Plate field** (D-091, D-099): first in the Car group, live for everyone. One 44 px field in the
@@ -151,3 +167,7 @@ once the panel scrolls away.
 - R3 (2026-12-05): route planner styled (map palette, markers, radio cards, tick box). Tried a
   graph-paper grid for the empty map: read as a chart, replaced by a faint dot grid. Hover-lift on
   cards left out (motion only answers an action).
+- V6 (2026-12-16): make/model selector and electric controls. A two-way plate/model switch was
+  considered and dropped: in Norway the plate is the fast path, so the selector folds under it.
+  Moving focus to the next select on `change` broke keyboard use (arrow keys and type-ahead fire
+  `change`), so only the combobox pick moves focus.
