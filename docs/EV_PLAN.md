@@ -484,8 +484,6 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 - Move this file to `docs/_archive/`, update the root `CLAUDE.md` router and BACKLOG.
 
 ## Needs Daniel
-- **Any time:** confirm or change D-130 (where the electric controls sit: season, plug-in
-  habit, destination charging with a return trip, the "Electricity" group, the receipt's energy rows).
 - **Any time:** V5 "Left open" lists three small data doubts (petrol S/L flywheel, XC60 fuel
   filter, disc price per piece).
 

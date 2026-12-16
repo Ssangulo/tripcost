@@ -126,6 +126,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Plate links:** one `pc` key holds the looked-up car (never the plate); the reference model (VW Passat, BKC, estate) keeps its wear table and tyres. [D-102]
 - **Selector (public, V6):** a fold-out under the plate field, Make → Model → Year → Version; versions without an official figure listed last, marked; URL `car`, `yr`, `v`; RDW versions grouped by D-119. [D-128] [D-119]
 - **Electricity prices** (home, fast charging) sit under the car like the fuel price. [D-129]
+- **Electric controls:** under the car the Summer/Winter switch, a plug-in's "How often do you plug in?" and, with a return trip, "I can charge at the destination"; an "Electricity" group in "Use my own numbers"; the receipt's energy row reads Fuel / Electricity / Fuel & electricity with L or kWh sub-rows. [D-130]
 - **Archetype classes:** four kerb-mass bands (S < 1,150, M, L, XL ≥ 1,800 kg) shared by every powertrain; SUVs by mass only; chassis items and tyres priced per band, engine items per powertrain. [D-122]
 - **Tyres for other cars:** a picked or looked-up car takes its band's tyre set price; life stays 40,000 km, an electric car's 33,300 km. [D-123] [D-125]
 - **Regenerative braking:** hybrid/EV pad intervals × halfway to 1/friction share (HEV 1.5, PHEV 2.0, BEV 3.4); EV discs × 1.0 (rust). [D-124]

@@ -1517,7 +1517,8 @@ Format of an entry:
 
 ### D-130 Where the other electric controls sit (EV_PLAN V6)
 - Date: 2026-12-16
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16, in the V9 session, chose "Confirm as is" (no UI change).
 - Decision: (1) Under the car, for electric cars and plug-in hybrids: the Summer/Winter switch
   (D-105); for a plug-in hybrid "How often do you plug in?" (D-110); "I can charge at the
   destination" (D-107) only while "Return trip" is on, because it changes only the way back.
