@@ -1560,3 +1560,31 @@ Format of an entry:
   takstklasse bensin for takstgruppe 1".
 - Why: the full price overstated an electric car's tolls on every long trip outside the city rings;
   the guideline's least discount keeps the price an honest upper bound.
+
+### D-133 Version labels name the body only where it tells two versions apart (EV_PLAN V8)
+- Date: 2026-12-16
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16, in the V8 session, shown the before/after screenshots and asked
+  to confirm it: "Aproved, Comit and push".
+- Decision: the selector's version list (`versionLabels` in `src/model/car.js`) drops the body word
+  ("estate", "hatchback" …) from a label unless two versions in the same list would otherwise read
+  the same; then both keep it. `versionLabel` (one version) is unchanged.
+- Why: RDW's body "stationwagen" covers most five-door hatchbacks (Golf 2019: 12,827 "estate",
+  12 "hatchback"; V6 "Left open" 1), so "estate" on every row mislabelled them. The body never
+  changes a figure (archetypes go by mass, D-122); it is only needed to tell twins apart.
+
+### D-134 A missing official figure is said in the result panel, with a way to fix it (EV_PLAN V8)
+- Date: 2026-12-16
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16, in the V8 session, shown the before/after screenshots and asked
+  to confirm it: "Aproved, Comit and push".
+- Decision: when a picked or looked-up car has no official energy figure (D-115) and the user has
+  not entered one, the result panel says what that does to the total, under the thesis line:
+  "Electricity is not counted" (a BEV without kWh/100 km), "The battery is left out" (no battery or
+  a plug-in's electric figure), or "Fuel uses a stand-in figure" (the reference car's L/100 km,
+  A-35). The sentence ends with "Enter your figure", which opens "Use my own numbers" at that input
+  and focuses it; the Car group's dashed note carries the same action. The note goes away once the
+  user sets the figure. Drawn as the receipt's dashed tag at panel scale, no colour.
+- Why: the headline is the number people read. A Golf 2010 electric showed kr 232 with electricity
+  at 0 and only a small "estimate pending" tag in the receipt (V6 "Left open" 2). D-115 still
+  holds (nothing is invented); the panel now says so where the total is.

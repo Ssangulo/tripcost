@@ -6,8 +6,9 @@ Absorbs CAR_PLAN W3 (catalogue) and W5 (archetype tables); CAR_PLAN W6 (repairs)
 Status (2026-12-16): V0 (research, plan, decisions), V1 (powertrain model), V2 (energy data), V3
 (catalogue from RDW, one session: V3a + V3b), V4 (plate lookup for every powertrain; proxy with
 the EV fields deployed 2026-12-15), V5 (archetype wear and tyre tables, D-122–D-127), V6
-(public selector and electric UI, D-128–D-130) and V7 (route integration, D-131–D-132) done.
-Next: V8 (full design pass).
+(public selector and electric UI, D-128–D-130), V7 (route integration, D-131–D-132) and V8 (full
+design pass, D-133–D-134) done.
+Next: V9 (release).
 
 ## Goal
 Any car gets the same honest trip cost as the reference car today, whatever its powertrain:
@@ -449,6 +450,32 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   plate + selector, the "Use my own numbers" box, receipt, phone view, empty and error states,
   motion, focus states. Keep the pump-display direction (D-024) unless Daniel agrees to change it.
 - Show Daniel before/after screenshots; he approves before the commit lands.
+- **Result (2026-12-16, done):**
+  - **Audit** (Chromium under Xvfb with the map; before shots of the reference car, a BEV route
+    link, a PHEV with the box open, the selector in es at 320 px, a plate error, versions with no
+    official figure). D-024 kept; a refinement pass, no new look.
+  - **Decisions (confirmed by Daniel at the screenshot approval):** D-133 version labels name the body only where two versions would
+    otherwise read the same (`versionLabels`; closes V6 "Left open" 1); D-134 a missing official
+    figure is said in the result panel ("Electricity is not counted …", "The battery is left out …",
+    "Fuel uses a stand-in figure …") with "Enter your figure", which opens the box at the input
+    and focuses it (closes V6 "Left open" 2; D-115 unchanged).
+  - **UI:** `.group-body` gets an explicit `minmax(0, 1fr)` track (fixes a 17 px sideways scroll at
+    320 px in Spanish); plate row and selector share `--car-w` 34rem; prices cap at 16rem (badge
+    beside its number); plate errors in the route messages' look (error / warn), `.msg` shared;
+    "Look up" no longer grows; inner box groups one step down (18 px); receipt tags beside the name,
+    under it only when the line is full, swatch on the first line; slider focus = ink ring with a
+    page gap (was ~1.1:1); selector summary wraps with its chevron on the first line. Copy:
+    `plate.err.fuel` was stale ("only petrol and diesel") → hydrogen, gas or E85 not supported yet.
+    en/nb/es for every new string.
+  - **Checks:** `node --test` green (new label test). Browser matrix: reference, BEV Trondheim–Oslo
+    route link, PHEV with the box open, BEV with no figure × en/nb/es × light/dark × 375/1280 (48
+    pages): no console errors, `scrollWidth == clientWidth`, no raw keys, map drawn; es at 320 px no
+    overflow (before: 17 px). Keyboard: "Enter your figure" lands focus in `#in-kwh100` /
+    `#in-consumptionL100`, the box opens, the note goes once a figure is typed (BEV 17 kWh/100 km:
+    the battery note follows, as the battery is still missing); slider ring visible light and dark.
+  - **Left open:** (1) the selected route's item list can be long (Trondheim–Oslo: 14 rows) and
+    pushes the Car group down on desktop; collapsing it needs the list outside the radio card
+    (a later route task, not a release blocker). (2) `og.png` unchanged (the look did not change).
 
 ### V9 Release
 - METHODS, ASSUMPTIONS, README (incl. RDW credit), SOURCES regenerated, DESIGN updated, `og.png`
@@ -461,7 +488,6 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   habit, destination charging with a return trip, the "Electricity" group, the receipt's energy rows).
 - **Any time:** V5 "Left open" lists three small data doubts (petrol S/L flywheel, XC60 fuel
   filter, disc price per piece).
-- **In V8:** approve the redesign screenshots.
 
 ## Out of scope (logged, not planned)
 - Prices per country for cars abroad (D-104: Norwegian prices for every car).
@@ -551,6 +577,8 @@ committing. Finish with node --test green, EV_PLAN updated and the ready-to-past
 **V9**
 ```
 Tripcost, phase V9 of docs/EV_PLAN.md (release). Read CLAUDE.md, then EV_PLAN's "Session
-protocol" and "V9" section. Use Plan Mode. Run the full QA matrix, update every doc, archive the
-plan, and tell me what to push and check on the live page.
+protocol", "V9" section and the "Left open" notes of V7 and V8. Use Plan Mode. Ask me first to
+confirm or change the proposed D-130. Run the full QA matrix (browser checks as
+src/ui/CLAUDE.md says, phones with isMobile, es at 320 px), update every doc, archive the plan,
+and tell me what to push and check on the live page.
 ```

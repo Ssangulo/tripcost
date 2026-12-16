@@ -19,6 +19,9 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
   conda-forge --override-channels xorg-xvfb-server xkbcomp xkeyboard-config`, run
   `xenv/bin/Xvfb :97 -screen 0 1400x1000x24 -nolisten tcp`, launch Chromium headed with
   `DISPLAY=:97` and `--use-angle=swiftshader --enable-unsafe-swiftshader` (V7, 2026-12-16).
-- Check en/nb/es, light/dark and a phone width.
+- Check en/nb/es, light/dark and a phone width. Phone shots: `isMobile: true, hasTouch: true` (headed
+  Chromium otherwise draws a 15 px scrollbar that hides overflow); overflow = `scrollWidth >
+  clientWidth`, also at 320 px in Spanish (the longest strings). The map loads only when scrolled
+  into view (IntersectionObserver), so scroll to `.map-wrap` before a phone shot of it.
 
 Do NOT load: `vendor/maplibre/`, `og.png`.

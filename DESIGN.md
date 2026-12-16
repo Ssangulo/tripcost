@@ -25,7 +25,9 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
   only examples (distance, tolls) carry no badge, notch or source.
 - **Structure only where it means something.** No step numbers (the groups are not a sequence), no
   dot-joined meta strings: the panel uses labelled figures (Distance, Per person).
-- **Receipt.** Components are listed like a receipt with dotted leaders; rows at zero fade. The
+- **Receipt.** Components are listed like a receipt with dotted leaders; rows at zero fade. A tag
+  (typical, estimate pending) sits beside its name and drops under it only when the line is full;
+  the swatch stays on the name's first line. The
   energy row names what it holds ("Fuel", "Electricity", "Fuel & electricity"); for an electric car
   or a plug-in its sub-rows (fuel, electricity at home, fast charging) carry the litres or kWh in
   the per-km column, so the receipt shows the split the charging model made (D-130).
@@ -95,8 +97,9 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   quiet ink summary line, "No Norwegian plate? Choose make and model", with the "Advanced" chevron
   one step stronger (a way in, not a detail); open whenever a picked car is shown. Open: Make
   (combobox, the route fields' look: 44 px, page surface, ink focus; no pin mark), then Model | Year
-  (narrow), then Version full width (its labels are long), indented 14 px to hang from the summary,
-  in the plate row's width. Steps are disabled (sunken) until the step before is chosen; no step
+  (narrow), then Version full width (its labels are long), indented 14 px to hang from the summary.
+  The plate row and the selector share one measure (`--car-w`, 34rem), so their right edges line
+  up. Version labels name the body only where two versions would otherwise read the same (D-133). Steps are disabled (sunken) until the step before is chosen; no step
   numbers. Only a pick in the Make list moves focus on: a native select fires `change` on every
   arrow key, so Tab moves on there. The Car group is never re-attached on a re-render (a moved
   select loses focus and type-ahead). Under it one sentence says whose figures these are, the car
@@ -112,7 +115,7 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   price (whichever the powertrain uses) sit under the car, side by side: the slider control
   without its track, so a plain number with its badge. The underline is always drawn (other
   values show it only on hover), because without a track nothing else says "edit me". The label
-  names the fuel ("Diesel price").
+  names the fuel ("Diesel price"). Columns cap at 16rem, so a lone price keeps its badge beside it.
 - **"Use my own numbers"** is a `<details>` with the group-title type and a chevron. Closed, its
   summary carries the result bar's legend in miniature: the fuel, tyres and wear swatches with
   their rate per km, so the box says what it holds and the colours keep meaning "feeds that
@@ -127,10 +130,18 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   route fields' look with a small drawn Norwegian flag inside on the left (the one non-data colour
   on the page, because Daniel asked for it), the plate in Barlow Semi Condensed 600, uppercase,
   slightly tracked (a plate's feel without a plate frame, see the W2 log), × back to the reference
-  car, and a quiet "Look up" button beside. One status line under it (busy muted, messages ink).
+  car, and a quiet "Look up" button beside. One status line under it: busy is muted text; a failed
+  lookup is an error message and an unsupported car a warn message, in the route messages' look.
   A hit fills the car sentence, "Your car: **Volkswagen Passat 1.9, 2006, diesel**", and a 12.5 px
   muted credit line under it, "Vehicle data: Statens vegvesen" (D-100). Stand-in figures carry the
   receipt's dashed tag "estimate pending" on their row (wear, or fuel without an official figure).
+- **A missing official figure** (D-134): the Car group's dashed note and the result panel both end
+  with "Enter your figure", a text button (underlined ink, 600) that opens "Use my own numbers" at
+  the input and focuses it. In the panel the note sits under the thesis, drawn as the receipt's
+  dashed tag at panel scale (1 px dashed white 32 %, 10 px radius, ink text): it says what the gap
+  does to the total ("Electricity is not counted …"), because the total is what people read.
+- **Inside "Use my own numbers"** the groups sit one step down (18 px titles, 9 px swatch, tighter
+  padding): they are the box's contents, not the page's sections.
 - **Badges:** `estimate` and `typical` are dashed like assumption; `published` is solid like
   official; `owner` now reads "Owner's figure" (the reference car's owner, not the visitor).
 
@@ -171,3 +182,11 @@ once the panel scrolls away.
   considered and dropped: in Norway the plate is the fast path, so the selector folds under it.
   Moving focus to the next select on `change` broke keyboard use (arrow keys and type-ahead fire
   `change`), so only the combobox pick moves focus.
+- V8 (2026-12-16): full design pass; D-024 kept. Fixed: a car without an official figure showed a
+  low total with no word in the panel (D-134); a 17 px sideways scroll at 320 px in Spanish (a
+  `max-content` summary in an implicit grid track: `.group-body` now has a `minmax(0, 1fr)` track);
+  plate row and selector widths; the lone price's far-away badge; plate errors as plain text; flat
+  groups inside the box; the phone receipt breaking "Wear & maintenance" mid-name; a slider focus
+  ring at ~1.1:1 (now an ink ring with a page gap). Considered and left: collapsing a long
+  selected-route list (the card is a radio, so a toggle inside it would be nested interactive, and
+  the list is the receipt); a bolder panel (the pump display still carries the page).
