@@ -340,7 +340,7 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   - **Tables (`data/archetypes/`):** chassis on Polo VI / Golf VII / Tiguan II / XC60 II; engines on a
     common car per group and band (named in the files); parts, hours and tyre prices `typical`,
     bounds ≥ ±25 % (A-48); generic intervals and chassis hours one figure for all bands (D-127,
-    proposed); clutch + flywheel for every fuel car (D-126). Tyres re-priced on one method
+    confirmed 2026-12-16); clutch + flywheel for every fuel car (D-126). Tyres re-priced on one method
     (prisradar lowest shop price, 2026-12-16): S 3,808, M 4,418, L 6,693, XL 7,377 NOK a set.
   - **Re-check (spot-check, Daniel's choice):** 22 random prices of 106 all unchanged on 2026-12-16;
     outliers fixed: Golf 1.5 TSI clutch + release bearing (14,597), XC60 II rear dampers on a Volvo
@@ -351,7 +351,7 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
     RAV4 plug-in → phev-XL 0.41, B 250 e → bev-L 0.26, wear and tyre rows tagged "typical", en/nb/es,
     no console errors. A picked catalogue model still shows "not in yet": the UI has no version step,
     so it never calls `carFromVersion`; V6 wires it (pass the loaded archetype tables, as plates do).
-  - **Left open (Needs Daniel):** D-127; petrol S/L flywheel (no manual DMF confirmed for the Polo
+  - **Left open:** petrol S/L flywheel (no manual DMF confirmed for the Polo
     1.0 TSI 95 hk or the Tiguan 1.4 TSI: kit only, so petrol-M, which has one, costs more than
     petrol-L); XC60 D4 fuel filter at 30,000 km rests on one weak page (Haynes lists none); Thansen
     disc prices read as per disc (its data says "package quantity 2"; the reference car reads them
@@ -392,9 +392,8 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 ## Needs Daniel
 - **Any time before V6:** confirm or change D-119 (how the catalogue groups cars into versions:
   minimums 3/20/50 cars, from 1995, range split at 10 km for electric cars).
-- **Any time:** confirm or change D-127 (how the archetype tables were merged: typical ±25 %,
-  one generic interval and workshop time for all bands, what is not counted). V5 "Left open" lists
-  three small data doubts (petrol S/L flywheel, XC60 fuel filter, disc price per piece).
+- **Any time:** V5 "Left open" lists three small data doubts (petrol S/L flywheel, XC60 fuel
+  filter, disc price per piece).
 - **In V8:** approve the redesign screenshots.
 
 ## Out of scope (logged, not planned)

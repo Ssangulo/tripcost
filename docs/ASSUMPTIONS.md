@@ -58,7 +58,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-45 a catalogue version's figures are the medians of its registered cars, from the Dutch register | open (D-119) |
 | A-46 a plate reply's plain electric figures are NEDC unless its method says WLTP | open (D-120) |
 | A-47 kerb-mass bands and the fallback band for a car without a mass | open (D-122) |
-| A-48 a representative car's figures stand for its band (typical, at least ±25 %) | open (D-127, proposed) |
+| A-48 a representative car's figures stand for its band (typical, at least ±25 %) | open (D-127) |
 | A-49 an electric car's tyre set lasts 33,300 km | open (D-125) |
 | A-50 regenerative braking stretches brake intervals halfway to 1/friction share | open (D-124) |
 

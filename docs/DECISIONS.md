@@ -1470,7 +1470,8 @@ Format of an entry:
 
 ### D-127 How the archetype tables were merged (EV_PLAN V5)
 - Date: 2026-12-16
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-16: "D-127 confirmed".
 - Decision: (1) parts, workshop times and tyre prices of an archetype are kind `typical`: the
   representative car's figure stands for its band, bounds at least ±25 % [A-48]; intervals keep their
   own kind (maker figures where the representative car has them). (2) Generic intervals (brakes,
