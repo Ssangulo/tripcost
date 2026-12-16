@@ -383,7 +383,7 @@
                   "tier": "mid"
                 }
               ],
-              "notes": "Flywheel not counted: whether the Polo VI 1.0 TSI 95 hk (5-speed manual) has a dual-mass flywheel was not confirmed (Thansen lists a Vaico flywheel 7,199 with no gearbox stated and a LuK DMF for the DSG; re-check 2026-12-16). With a DMF the item would be about 9,800 NOK."
+              "notes": "Flywheel not counted. Re-check 2026-12-16 (V9): the Vaico flywheel Thansen lists (7,199) carries OE numbers 04C 105 269 E/J, which parts sellers describe as the single-mass flywheel of manual 1.0 TSI cars (DKRF, DKLA); the dual-mass 04C 105 266 E/F is tied mostly to the DSG. So the manual Polo VI 1.0 TSI 95 hk most likely has a single-mass flywheel, which is not replaced with every clutch; no page that states it could be read (Autodoc, ProxyParts, Sachs refuse automated access). High bound = kit + the Vaico flywheel (about 9,800 NOK)."
             }
           ]
         },
@@ -1081,7 +1081,7 @@
             },
             {
               "id": "clutch-dmf",
-              "what": "Clutch kit with central release bearing, manual 6-speed (flywheel: see notes)",
+              "what": "Clutch kit with central release bearing + dual-mass flywheel, manual 6-speed",
               "basis": "km",
               "intervalKm": {
                 "value": 125000,
@@ -1097,17 +1097,17 @@
                 }
               },
               "parts": {
-                "value": 4549,
-                "low": 3412,
+                "value": 11848,
+                "low": 8886,
                 "unit": "NOK",
                 "source": {
                   "kind": "typical",
-                  "text": "[A-48] Typical for the band: VW Tiguan II (AD1) 1.4 TSI 150 hk (EA211 CZDA/CZEA)'s figure stands for every car in it (bounds at least ±25 %). Found: LuK RepSet Pro (thansen 999600062373: 240 mm, with central release, manual 6-speed), NOK 4,549 at thansen.no for Tiguan (AD1) 1.4 TSI 150 hk. Low = AttrioMatic kit with central release, NOK 3,899. Thansen lists no manual-gearbox flywheel for this car (only DSG DMFs at 6,999 and 9,499), so no DMF is included.",
+                  "text": "[A-48] Typical for the band: VW Tiguan II (AD1) 1.4 TSI 150 hk (EA211 CZDA/CZEA)'s figure stands for every car in it (bounds at least ±25 %). Found: LuK RepSet Pro (thansen 999600062373: 240 mm, with central release, manual 6-speed), NOK 4,549 at thansen.no for Tiguan (AD1) 1.4 TSI 150 hk, + a dual-mass flywheel at NOK 7,299 (the M band's manual-gearbox Sachs DMF, thansen.no Golf VII 1.5 TSI: Thansen lists only DSG flywheels for this Tiguan, 6,999 and 9,499) = 11,848. DMF fitment (re-check 2026-12-16): LuK DMF 415 0702 10, 'manual transmission', is listed for the same 1.4 TSI 150 hk CZDA engine in the Tiguan 1 (5N) and the Sharan (7N) and for the Tiguan 2 (AD1) 1.4 TSI 125 hk (CZCA, CZDB) at zweimassenschwungrad.com; no Norwegian price for it was found (the UK shop's £198 is not used). Daniel chose this stand-in price in the V9 session. Low/high = ±25 %.",
                   "url": "https://www.thansen.no/bil/vw-tiguan-1-4-tsi-150hk/clutch/t119768/g1300-3310/pn1245418",
-                  "date": "2026-12-15",
+                  "date": "2026-12-16",
                   "ref": "thansen-no"
                 },
-                "high": 5686
+                "high": 14810
               },
               "labourHours": {
                 "value": 5.95,
@@ -1140,9 +1140,18 @@
                   "unitNok": 3899,
                   "url": "https://www.thansen.no/bil/vw-tiguan-1-4-tsi-150hk/clutch/t119768/g1300-3310/pn1328937",
                   "tier": "budget"
+                },
+                {
+                  "what": "Dual-mass flywheel, manual gearbox (stand-in price: the M band's Golf VII 1.5 TSI part)",
+                  "brand": "Sachs",
+                  "partNo": "thansen 999612000179",
+                  "qty": 1,
+                  "unitNok": 7299,
+                  "url": "https://www.thansen.no/bil/vw-golf-vii-1-5-tsi-130hk/clutch/t128344/g1300-3321/pn1435280",
+                  "tier": "mid"
                 }
               ],
-              "notes": "Flywheel not counted: Thansen lists only DSG dual-mass flywheels for the Tiguan II 1.4 TSI (6,999 and 9,499); none found for the manual gearbox (re-check 2026-12-16)."
+              "notes": "DMF counted since V9 (2026-12-16, Daniel's choice): the CZDA engine with a manual gearbox takes LuK DMF 415 0702 10 in the Tiguan 1 and Sharan, and the Tiguan 2 at 125 hk lists it too; the price is a stand-in (M band's manual DMF) because no Norwegian price for the Tiguan 2 manual DMF was found. Fitment: https://www.zweimassenschwungrad.com/en/5882/4061/zf-sachs-performance-race-sport-kupplung-sportkupplung-clutch-parts-act-exedy-f1/luk-sachs-dual-mass-flywheel-dmf/flywheel-dual-mass-flywheel-vw-sharan-7n-1-4-tsi-vw-tiguan-5n-1-4-tsi-luk-dmf-415070210-415-0702-10-detail"
             }
           ]
         },
@@ -2935,7 +2944,7 @@
                 "unit": "km",
                 "source": {
                   "kind": "estimate",
-                  "text": "Low confidence. Haynes' D4204T14/D4204T7 tables have no fuel-filter renewal row; auto-abc.eu (XC60 2017 2.0 diesel D4): 'fuel filter change interval is 30,000 km' (the same page contradicts Haynes on oil and air filter); no Volvo document could be opened (re-check 2026-12-16). Kept rather than dropped, since a diesel's fuel filter is renewed; high = the 90,000 km VW EA288 interval of the other diesel bands.",
+                  "text": "Low confidence. Haynes' D4204T14/D4204T7 tables have no fuel-filter renewal row; auto-abc.eu (XC60 2017 2.0 diesel D4): 'fuel filter change interval is 30,000 km' (the same page contradicts Haynes on oil and air filter); no Volvo document could be opened (re-check 2026-12-16). Kept rather than dropped, since a diesel's fuel filter is renewed; high = the 90,000 km VW EA288 interval of the other diesel bands. Re-checked in V9 (2026-12-16): auto-abc.eu's 2017 and 2018 2.0 diesel pages both say 30,000 km (one publisher, not independent); Haynes still has no fuel-filter row for D4204T14/T7; Autodoc's pages refuse automated access. Still one weak source.",
                   "url": "https://www.auto-abc.eu/volvo-xc60/v17616-2018/service",
                   "date": "2026-12-16",
                   "ref": "auto-abc-eu"

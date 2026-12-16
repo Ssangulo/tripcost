@@ -1662,7 +1662,7 @@
               "tier": "budget"
             }
           ],
-          "notes": "Quantity doubt: Thansen does not state whether a disc price is per piece or per pair (Brembo's catalogue packs some discs 2 per box). A FINN seller quoting a Thansen-linked disc at '1400 kr stk' suggests per piece; counted as qty 2. If the merge finds Thansen prices per pair, halve parts. Labour is the increment over the pad job; set labourHours to the full disc+pad time (about 1.9 h) if the model does not stack the two items."
+          "notes": "Quantity doubt: Thansen does not state whether a disc price is per piece or per pair (Brembo's catalogue packs some discs 2 per box). A FINN seller quoting a Thansen-linked disc at '1400 kr stk' suggests per piece; counted as qty 2. If the merge finds Thansen prices per pair, halve parts. Labour is the increment over the pad job; set labourHours to the full disc+pad time (about 1.9 h) if the model does not stack the two items. Re-check 2026-12-16 (V9): Thansen's disc pages (Passat/Tiguan 312 x 25, Polo 256 x 22, XC60 345 x 30) name one 'Bremseskive', item type 'Bremseskive', with no quantity field; the price is read per disc, as the reference car's table does."
         },
         {
           "id": "rear-pads",
@@ -1828,7 +1828,7 @@
               "tier": "budget"
             }
           ],
-          "notes": "Brembo lists also a 310x22 vented rear disc for stronger Tiguan AD1 engines. Same per-piece doubt as front-discs."
+          "notes": "Brembo lists also a 310x22 vented rear disc for stronger Tiguan AD1 engines. Same per-piece doubt as front-discs. Re-check 2026-12-16 (V9): Thansen's disc pages (Passat/Tiguan 312 x 25, Polo 256 x 22, XC60 345 x 30) name one 'Bremseskive', item type 'Bremseskive', with no quantity field; the price is read per disc, as the reference car's table does."
         },
         {
           "id": "shock-absorbers-front",
@@ -2475,7 +2475,7 @@
               "tier": "mid"
             }
           ],
-          "notes": "Same per-piece quantity doubt as band L. Labour is the increment; full disc+pad job is about 0.75 h."
+          "notes": "Same per-piece quantity doubt as band L. Labour is the increment; full disc+pad job is about 0.75 h. Re-check 2026-12-16 (V9): Thansen's disc pages (Passat/Tiguan 312 x 25, Polo 256 x 22, XC60 345 x 30) name one 'Bremseskive', item type 'Bremseskive', with no quantity field; the price is read per disc, as the reference car's table does."
         },
         {
           "id": "rear-pads",
@@ -2614,7 +2614,7 @@
               "tier": "budget"
             }
           ],
-          "notes": "Thansen labels the 320 mm rear disc '17-inch brake system' and gives no rear disc for the 18-inch package, so 320 mm is assumed to go with the 345 mm front. Per-piece doubt as above."
+          "notes": "Thansen labels the 320 mm rear disc '17-inch brake system' and gives no rear disc for the 18-inch package, so 320 mm is assumed to go with the 345 mm front. Per-piece doubt as above. Re-check 2026-12-16 (V9): Thansen's disc pages (Passat/Tiguan 312 x 25, Polo 256 x 22, XC60 345 x 30) name one 'Bremseskive', item type 'Bremseskive', with no quantity field; the price is read per disc, as the reference car's table does."
         },
         {
           "id": "shock-absorbers-front",

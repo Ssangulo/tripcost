@@ -1764,6 +1764,21 @@
       "files": [
         "data/archetypes/powertrain.json"
       ]
+    },
+    {
+      "id": "zweimassenschwungrad-com",
+      "title": "LuK DMF 415 0702 10 (VW Sharan, Tiguan 1.4 TSI, manual): fitment list",
+      "publisher": "zweimassenschwungrad.com",
+      "url": "https://www.zweimassenschwungrad.com/en/5882/4061/zf-sachs-performance-race-sport-kupplung-sportkupplung-clutch-parts-act-exedy-f1/luk-sachs-dual-mass-flywheel-dmf/flywheel-dual-mass-flywheel-vw-sharan-7n-1-4-tsi-vw-tiguan-5n-1-4-tsi-luk-dmf-415070210-415-0702-10-detail",
+      "licence": "facts, cited by hand",
+      "licenceUrl": null,
+      "attribution": "zweimassenschwungrad.com",
+      "retrieved": "2026-12-16",
+      "status": "used",
+      "usedFor": "petrol-L dual-mass flywheel fitment: the 1.4 TSI CZDA engine with a manual gearbox takes a DMF (archetype tables, V9 re-check)",
+      "files": [
+        "data/archetypes/powertrain.json"
+      ]
     }
   ]
 }
