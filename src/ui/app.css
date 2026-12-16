@@ -196,7 +196,7 @@ button.badge:hover, button.badge[aria-expanded='true'] { color: var(--ink); back
 .calc-line b { color: var(--ink); font-weight: 600; }
 .group-body.two > .calc-line { grid-column: 1 / -1; }
 details.adv > summary {
-  cursor: pointer; font-size: var(--fs-sm); color: var(--faint); padding: var(--s-2) 0; width: fit-content;
+  cursor: pointer; font-size: var(--fs-sm); color: var(--muted); /* --faint read 3.5:1 at 13.5 px (V9) */ padding: var(--s-2) 0; width: fit-content;
   list-style: none; display: flex; align-items: center; gap: 6px;
 }
 details.adv > summary::-webkit-details-marker { display: none; }
@@ -360,11 +360,10 @@ details.adv > summary:hover { color: var(--ink); }
 .bar { display: flex; gap: 2px; height: 28px; margin: var(--s-6) 0 var(--s-1); position: relative; }
 .bar .seg-part {
   height: 100%; border-radius: 4px; background: var(--c); min-width: 3px;
-  display: flex; align-items: center; padding: 0 7px; font: 600 12px/1 var(--sans); color: #fff;
+  display: flex; align-items: center; padding: 0 7px; font: 600 12px/1 var(--sans); color: #111113; /* ink on every slice: 5.5–6.8:1 (white was 3.0–3.4, V9) */
   font-variant-numeric: tabular-nums; overflow: hidden; white-space: nowrap; cursor: default;
   transition: flex-grow 240ms var(--ease), opacity var(--dur) var(--ease);
 }
-.bar .seg-part[data-comp='extras'] { color: #111113; }
 .bar .seg-part.dim { opacity: .35; }
 .tip {
   position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%); z-index: 5; pointer-events: none;
@@ -389,7 +388,10 @@ details.adv > summary:hover { color: var(--ink); }
   font-size: 11px; color: var(--panel-muted); border: 1px dashed rgb(255 255 255 / 0.3);
   padding: 1px 5px; border-radius: 4px; white-space: nowrap;
 }
-.receipt li.zero { opacity: 0.45; }
+/* A row at zero fades by colour, not opacity: every text stays at least 4.5:1 (opacity read 4.1:1, V9) */
+.receipt li.zero .swatch, .receipt li.zero .lead { opacity: 0.45; }
+.receipt li.zero .name, .receipt li.zero .amt, .receipt li.zero .pk, .receipt li.zero .tag { color: var(--panel-faint); }
+.receipt li.zero .tag { border-color: rgb(255 255 255 / 0.18); }
 .receipt li.total { border-top: 1px solid var(--panel-line); margin-top: var(--s-1); padding-top: var(--s-2); }
 .receipt li.total .name, .receipt li.total .amt { font-weight: 600; }
 
@@ -819,4 +821,5 @@ html:has(.map-wrap.full) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .map-wrap[data-state='loading'] .map-placeholder, .rc-refining { animation: none; }
+  .bar .seg-part, .mini { transition: none; }
 }

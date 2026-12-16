@@ -47,7 +47,7 @@
   --panel-line:   rgb(255 255 255 / 0.10);
   --panel-ink:    #f1f2f4;
   --panel-muted:  #a9adb4;
-  --panel-faint:  #7d828b;
+  --panel-faint:  #8a8f98; /* 5.0:1 on the panel (was #7d828b, 4.2:1; V9) */
   /* Data colours inside the panel: the dark-surface steps (validated on #1c2024 and #212327) */
   --p-fuel:   #338ced;
   --p-tyres:  #e76624;

@@ -864,7 +864,7 @@ function renderResultShell() {
     <p class="hero" id="hero"></p>
     <p class="thesis" id="thesis"></p>
     <p class="pending" id="pending" hidden></p>
-    <div class="bar" id="bar" role="img"></div>
+    <div class="bar" id="bar" role="group"></div>
     <ul class="receipt" id="receipt"></ul>
     <dl class="figures" id="figures"></dl>
     <div class="own">
@@ -1051,6 +1051,7 @@ function renderBar(r) {
     seg.style.setProperty('--c', `var(--p-${c})`);
     seg.style.flex = `${share} 1 0`;
     seg.tabIndex = 0;
+    seg.setAttribute('role', 'img'); // a labelled graphic: aria-label needs a role (axe, V9)
     seg.setAttribute('aria-label', `${compLabel(c)}: ${money(val)}, ${num(share * 100)} %`);
     if (share * width > 40) seg.textContent = `${num(share * 100)}%`;
     const show = () => {
