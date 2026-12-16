@@ -93,6 +93,9 @@ the job with B-01 (exchange rates). **Daily** prices: no open, official, license
 (station-level apps are closed); needs research before deciding. Keep the source-kind rules (D-079).
 
 ## B-10 Electric cars, hybrids and the make/model selector (D-103 to D-121)
-Full plan, research, phases V0–V9 and a ready-to-paste prompt per phase: `docs/EV_PLAN.md`. Status 2026-12-15: V0–V4 done (catalogue from RDW built; plate lookup for every powertrain), V5 next.
+Full plan, research, phases V0–V9 and a ready-to-paste prompt per phase: `docs/EV_PLAN.md`. Status 2026-12-16: V0–V5 done (catalogue from RDW built; plate lookup for every powertrain; archetype wear and tyre tables), V6 next.
 Absorbs CAR_PLAN W3 (catalogue, now from RDW open data, D-112) and W5 (archetype tables, now per
 powertrain). Proxy WLTP/hybrid update deployed 2026-12-14; the EV fields 2026-12-15 (V4).
+- Later (from V5): AdBlue for SCR diesels (about 22–33 NOK per 1,000 km) needs a year rule, since only
+  diesels from about 2015 use it; the plate reply's gearbox type (`girkassetype`, already in
+  `proxy/trim.js`) could leave the clutch out for automatics (D-126 counts it for all).

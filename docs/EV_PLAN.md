@@ -3,10 +3,10 @@
 Planned 2026-12-14. Decisions: D-103 to D-115 in `docs/DECISIONS.md`. Pending work: `docs/BACKLOG.md` B-10.
 Absorbs CAR_PLAN W3 (catalogue) and W5 (archetype tables); CAR_PLAN W6 (repairs) and W7 stay there.
 
-Status (2026-12-15): V0 (research, plan, decisions), V1 (powertrain model), V2 (energy data), V3
-(catalogue from RDW, one session: V3a + V3b) and V4 (plate lookup for every powertrain; proxy with
-the EV fields deployed 2026-12-15) done.
-Next: V5 (archetype wear and tyre tables).
+Status (2026-12-16): V0 (research, plan, decisions), V1 (powertrain model), V2 (energy data), V3
+(catalogue from RDW, one session: V3a + V3b), V4 (plate lookup for every powertrain; proxy with
+the EV fields deployed 2026-12-15) and V5 (archetype wear and tyre tables, D-122–D-127) done.
+Next: V6 (selector and electric UI).
 
 ## Goal
 Any car gets the same honest trip cost as the reference car today, whatever its powertrain:
@@ -129,8 +129,8 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 | V2 | Energy data, Norway: home and fast-charging prices, EV summer/winter factors, charging losses, PHEV UF and research share, HEV check; sources + assumptions | V1 | done 2026-12-14 |
 | V3 | Catalogue from RDW: build script, `data/catalogue/`, `car.js`, coverage report, fixture tests (V3a download/join, V3b names/versions, both in one session) | V0 (parallel to V1/V2 possible) | done 2026-12-14 |
 | V4 | Plate lookup for BEV/PHEV/HEV: proxy fields + deploy (Daniel), `plate.js`, pc v2, real lookups | V1, V2; Daniel's deploy | done 2026-12-15 |
-| V5 | Archetype wear and tyre tables: petrol, diesel, HEV, PHEV, BEV × size classes (from V3 mass quantiles); replaces the placeholder for looked-up and picked cars | V3 | next |
-| V6 | UI: cascading selector (public, D-076 condition met), powertrain-aware Car group and "Use my own numbers", season switch, plug-in choice, destination charging, receipt and thesis line, share card | V1–V5 | |
+| V5 | Archetype wear and tyre tables: petrol, diesel, HEV, PHEV, BEV × size classes (from V3 mass quantiles); replaces the placeholder for looked-up and picked cars | V3 | done 2026-12-16 |
+| V6 | UI: cascading selector (public, D-076 condition met), powertrain-aware Car group and "Use my own numbers", season switch, plug-in choice, destination charging, receipt and thesis line, share card | V1–V5 | next |
 | V7 | Route integration: powertrain → tolls and ferries, season from departure date, charging split per leg, long-trip checks | V6 | |
 | V8 | Full design pass over the whole page (frontend-design), keeping D-024 | V7 | |
 | V9 | Release: METHODS, ASSUMPTIONS, README, SOURCES, DESIGN, og image, full QA matrix, performance, archive this plan | V8 | |
@@ -328,6 +328,34 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 - **Tyres:** price per size class (dated retailer citations) + life.
 - **Done when:** every table complete (D-080), looked-up and picked cars get their archetype (wear
   tag gone), tests for the mapping rule.
+- **Result (2026-12-16, done; two sessions, the first closed while its research agents finished:
+  their outputs were rebuilt from the agent transcripts):**
+  - **Classes (D-122, A-47):** four kerb-mass bands S < 1,150, M < 1,450, L < 1,800 kg, XL, shared by
+    every powertrain; SUVs by mass (Daniel); no mass (pc v1/v2) → the group's median band.
+  - **Mapping (`src/model/archetype.js`):** table = band chassis items + group engine items (`sameAs`
+    followed); hybrid/EV brake intervals × regen (D-124: HEV 1.5, PHEV 2.0, BEV 3.4; EV discs × 1.0,
+    `regenDiscs`); band tyres (D-123), EV life 33,300 km (D-125, `tyreLifeKm`); `carFromVersion` and
+    `carFromPlate` take the tables; `pc` v3 carries the kerb mass. A plate matching the reference
+    model keeps its own table and tyres.
+  - **Tables (`data/archetypes/`):** chassis on Polo VI / Golf VII / Tiguan II / XC60 II; engines on a
+    common car per group and band (named in the files); parts, hours and tyre prices `typical`,
+    bounds ≥ ±25 % (A-48); generic intervals and chassis hours one figure for all bands (D-127,
+    proposed); clutch + flywheel for every fuel car (D-126). Tyres re-priced on one method
+    (prisradar lowest shop price, 2026-12-16): S 3,808, M 4,418, L 6,693, XL 7,377 NOK a set.
+  - **Re-check (spot-check, Daniel's choice):** 22 random prices of 106 all unchanged on 2026-12-16;
+    outliers fixed: Golf 1.5 TSI clutch + release bearing (14,597), XC60 II rear dampers on a Volvo
+    part (Bilstein B4 pair 2,397, was a VW ID.4 proxy).
+  - **Wear + tyres per km** (1,300 NOK/h): petrol 0.55–0.81, diesel 0.71–0.95, HEV 0.47–0.68,
+    PHEV 0.43–0.60, BEV 0.33–0.57 NOK/km; reference car 0.72.
+  - **Browser check** (localhost, headless Chromium): looked-up Yaris hybrid → hev-S 0.37 NOK/km wear,
+    RAV4 plug-in → phev-XL 0.41, B 250 e → bev-L 0.26, wear and tyre rows tagged "typical", en/nb/es,
+    no console errors. A picked catalogue model still shows "not in yet": the UI has no version step,
+    so it never calls `carFromVersion`; V6 wires it (pass the loaded archetype tables, as plates do).
+  - **Left open (Needs Daniel):** D-127; petrol S/L flywheel (no manual DMF confirmed for the Polo
+    1.0 TSI 95 hk or the Tiguan 1.4 TSI: kit only, so petrol-M, which has one, costs more than
+    petrol-L); XC60 D4 fuel filter at 30,000 km rests on one weak page (Haynes lists none); Thansen
+    disc prices read as per disc (its data says "package quantity 2"; the reference car reads them
+    the same way).
 
 ### V6 Selector and electric UI
 - **Read first:** `DESIGN.md`, `src/ui/CLAUDE.md`, `src/ui/app.js` (Car group: `renderCar`,
@@ -336,6 +364,8 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 - **Selector (D-109):** below the plate field, "No Norwegian plate? Choose make and model":
   Make (autocomplete) → Model → Year → Version; each step enables the next; keyboard and screen
   reader complete; a clear × back to the reference car. URL keys `car`, `yr` + `v` (version).
+  The chosen version is built with `carFromVersion(v, meta, ref, gap, arch)`, `arch` = the archetype
+  tables `app.js` already loads for plates (V5), so a picked car gets its typical wear and tyres.
 - **Electric controls:** season switch (BEV/PHEV), "How often do you plug in?" (PHEV),
   "I can charge at the destination" (BEV), the energy inputs in "Use my own numbers".
 - **Result:** receipt rows, thesis line, share card texts. All en/nb/es.
@@ -362,7 +392,9 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 ## Needs Daniel
 - **Any time before V6:** confirm or change D-119 (how the catalogue groups cars into versions:
   minimums 3/20/50 cars, from 1995, range split at 10 km for electric cars).
-- **In V5:** SUV by mass only, or another rule (CAR_PLAN "Needs Daniel").
+- **Any time:** confirm or change D-127 (how the archetype tables were merged: typical ±25 %,
+  one generic interval and workshop time for all bands, what is not counted). V5 "Left open" lists
+  three small data doubts (petrol S/L flywheel, XC60 fuel filter, disc price per piece).
 - **In V8:** approve the redesign screenshots.
 
 ## Out of scope (logged, not planned)

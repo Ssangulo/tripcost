@@ -7,7 +7,7 @@ Status (2026-12-11): W0–W2 and W4 done. W3 blocked by the EEA outage (retry ch
 condition"). Plate field live (D-099–D-102). Proxy update (WLTP blocks, hybrid fields) deployed
 2026-12-14 and checked with two real plates (a non-plug-in hybrid, a diesel). Still unconfirmed: a
 WLTP-only car and the plug-in `hybridKategori` code (EV_PLAN V4).
-Next: W6–W7 (W3 done as EV_PLAN V3 from RDW, 2026-12-14; W5 is EV_PLAN V5); "Needs Daniel" lists what waits on Daniel.
+Next: W6–W7 (W3 done as EV_PLAN V3 from RDW, 2026-12-14; W5 done as EV_PLAN V5, 2026-12-16); "Needs Daniel" lists what waits on Daniel.
 
 **2026-12-14: W3 and W5 move to `docs/EV_PLAN.md`** (V3 catalogue from RDW open data, D-112; V5
 archetype tables for every powertrain). W6 (repairs) and W7 stay here. EEA still 503 on 2026-12-14.
@@ -100,7 +100,7 @@ The summary node's kind is the weakest of its inputs (D-079); its low/high come 
 | W2 | UI: Car group, reference line, `combo.js`, "Use my own numbers" box, en/nb/es, DESIGN.md | done 2026-12-05 (picker searches `data/catalogue/index.json`; until W3 builds it the picker says the list is not available yet) |
 | W3 | Catalogue: EEA check (stop condition), build script, `data/catalogue/`, `car.js`, tests; picker behind `?picker=1` | **blocked 2026-12-05**: the stop condition hit (see below); own session |
 | W4 | Reference-car wear study: 17 items + 6 not counted, VW-based intervals, Thansen/Prisradar parts prices, published labour times at 1,300 NOK/h (D-082 to D-090) | **done 2026-12-05**, see below |
-| W5 | Archetype tables (fuel × size class from catalogue mass quantiles), tyre price + life per size class, mapping rule. **Picker goes public** | own session, agents per archetype if Plan Mode finds them useful (D-093) |
+| W5 | Archetype tables (fuel × size class from catalogue mass quantiles), tyre price + life per size class, mapping rule. **Picker goes public** | **done 2026-12-16 as EV_PLAN V5** (D-122–D-127); the picker goes public in EV_PLAN V6 |
 | W6 | Repairs allowance by age/km (ownership), odometer default (SSB km by age) | own session, after permission replies |
 | W7 | Release: METHODS, ASSUMPTIONS, README, browser checks (en/nb/es, light/dark, phone) | own session |
 
@@ -215,8 +215,8 @@ report if any of these holds:
 - Email DTU (TERESA) and Statens vegvesen (V712) asking permission to reuse their per-km vehicle
   cost tables (W6).
 - Decide in W6: convert Argonne's USD figures, or wait for TERESA/V712.
-- Decide in W5:
-  - Should SUVs be detected by mass only, or by Wikidata body type?
+- Decided in W5 (EV_PLAN V5): SUVs by mass only (D-122, Daniel 2026-12-15).
+- Still open from W5:
   - Should EU-wide registrations be added to cover used imports?
 
 ## Decisions on Claude's proposals
