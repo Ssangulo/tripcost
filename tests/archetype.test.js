@@ -87,6 +87,35 @@ test('regeneration stretches brake intervals of hybrids and electric cars only, 
   assert.equal(t.chassis.bands.M.items[0].intervalKm.value, 40000);
 });
 
+test('discs take their own factor where one is given (electric cars: ×1.0, D-124); pads keep the group factor', () => {
+  const t = tables();
+  t.chassis.bands.M.items.push(km('front-discs', 80000, 1600, 0.5));
+  t.classes = { ...t.classes, discItems: ['front-discs', 'rear-discs'], regenDiscs: { bev: { value: 1, low: 1, high: 3.4, unit: 'x', source: src('estimate') } } };
+  const bev = archetypeFor({ powertrain: 'bev', fuel: null, kg: 1200 }, t);
+  const hev = archetypeFor({ powertrain: 'hev', fuel: 'petrol', kg: 1200 }, t);
+  const iv = (a, id) => a.items.find((i) => i.id === id).intervalKm;
+  assert.equal(iv(bev, 'front-pads').value, 60000);
+  assert.deepEqual([iv(bev, 'front-discs').value, iv(bev, 'front-discs').high], [80000, Math.round(80000 * 1.2 * 3.4)]);
+  assert.equal(iv(hev, 'front-discs').value, 120000); // no disc override for hybrids: the group factor
+});
+
+test("a group's own tyre life replaces the band's (electric cars, D-125); the price stays the band's", () => {
+  const t = tables();
+  t.powertrain.groups.bev.tyreLifeKm = { value: 33300, low: 30400, high: 40000, unit: 'km', source: src('estimate') };
+  const bev = archetypeFor({ powertrain: 'bev', fuel: null, kg: 1600 }, t);
+  const ice = archetypeFor({ powertrain: 'ice', fuel: 'petrol', kg: 1600 }, t);
+  assert.equal(bev.tyres.setLifeKm.value, 33300);
+  assert.equal(bev.tyres.setPrice.value, ice.tyres.setPrice.value);
+  assert.equal(ice.tyres.setLifeKm.value, 40000);
+  assert.equal(t.chassis.bands.L.tyres.setLifeKm.value, 40000); // the table itself is not changed
+});
+
+test('chassis items left out of the count join the group list', () => {
+  const t = tables();
+  t.chassis.notCounted = [{ id: 'top-mounts', what: 'Strut top mounts', reason: 'test' }];
+  assert.deepEqual(archetypeFor({ powertrain: 'ice', fuel: 'diesel', kg: 1300 }, t).notCounted.map((n) => n.id), ['top-mounts', 'x']);
+});
+
 test('a missing regen factor leaves a hybrid table incomplete, so the placeholder stays (D-080)', () => {
   const t = tables({ value: null, source: { kind: 'missing', text: 'x' } });
   assert.equal(archetypeFor({ powertrain: 'hev', fuel: 'petrol', kg: 1200 }, t).status, 'partial');

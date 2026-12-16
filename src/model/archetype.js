@@ -5,7 +5,9 @@
 // XL, shared by every powertrain, D-122). The table is the band's chassis items
 // (data/archetypes/chassis.json) plus the group's engine items for that band
 // (data/archetypes/powertrain.json); brake intervals of hybrids and electric cars are stretched by
-// the regeneration factor in data/archetypes/classes.json. Tyres come from the band (D-123).
+// the regeneration factor in data/archetypes/classes.json (D-124): `regen[group]` for pads and drum
+// shoes, `regenDiscs[group]` (when given) for the items in `discItems`. Tyres come from the band
+// (D-123); a group's own `tyreLifeKm` replaces the band's life (electric cars, D-125).
 // `tables` = { classes, chassis, powertrain } as loaded from those three files.
 
 import { summariseItems, weakestKind, BOUNDED_KINDS } from './wear.js';
@@ -40,6 +42,7 @@ export function engineBand(powertrain, group, band) {
 
 /** intervalKm × the regeneration factor: value with value, low with low, high with high; weakest kind. */
 function stretch(iv, f, group) {
+  if (f.value === 1 && f.low === undefined && f.high === undefined) return iv;
   const kind = weakestKind([iv.source.kind, f.source.kind]);
   const out = {
     value: Math.round(iv.value * f.value),
@@ -68,10 +71,11 @@ export function archetypeFor({ powertrain, fuel, kg }, tables) {
   const ch = chassis.bands[band];
   const eng = engineBand(pt, group, band);
   const items = [...clone(ch?.items ?? []), ...clone(eng?.items ?? [])];
-  const f = classes.regen?.[group];
-  if (f) {
+  const pads = classes.regen?.[group];
+  if (pads) {
     for (const it of items) {
       if (!classes.brakeItems.includes(it.id) || !(it.intervalKm?.value > 0)) continue;
+      const f = (classes.discItems?.includes(it.id) && classes.regenDiscs?.[group]) || pads;
       if (f.value == null) it.intervalKm = { value: null, source: { kind: 'missing', text: 'Regeneration factor not researched yet [A-50].' } };
       else it.intervalKm = stretch(it.intervalKm, f, group);
     }
@@ -87,8 +91,8 @@ export function archetypeFor({ powertrain, fuel, kg }, tables) {
     chassisCar: ch?.car ?? null,
     engineCar: eng?.car ?? null,
     items,
-    notCounted: pt.groups?.[group]?.notCounted ?? [],
-    tyres: ch?.tyres ?? null,
+    notCounted: [...(chassis.notCounted ?? []), ...(pt.groups?.[group]?.notCounted ?? [])],
+    tyres: ch?.tyres ? { ...ch.tyres, setLifeKm: pt.groups?.[group]?.tyreLifeKm ?? ch.tyres.setLifeKm } : null,
     status: summariseItems(items).status,
   };
 }
