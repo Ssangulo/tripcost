@@ -7,8 +7,9 @@ Status (2026-12-16): V0 (research, plan, decisions), V1 (powertrain model), V2 (
 (catalogue from RDW, one session: V3a + V3b), V4 (plate lookup for every powertrain; proxy with
 the EV fields deployed 2026-12-15), V5 (archetype wear and tyre tables, D-122–D-127), V6
 (public selector and electric UI, D-128–D-130), V7 (route integration, D-131–D-132) and V8 (full
-design pass, D-133–D-134) done.
-Next: V9 (release).
+design pass, D-133–D-134) and V9 (release: D-130 confirmed, V5 doubts re-checked, QA matrix,
+accessibility pass, docs) done. Plan finished and archived 2026-12-16 (`docs/_archive/ev-V0-V9.md`).
+Next: none here; follow-ups in `docs/BACKLOG.md` B-10.
 
 ## Goal
 Any car gets the same honest trip cost as the reference car today, whatever its powertrain:
@@ -482,10 +483,51 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
   if the look changed, full QA matrix (each powertrain × plate/selector/reference × en/nb/es ×
   light/dark × phone/desktop), performance (catalogue load), accessibility pass.
 - Move this file to `docs/_archive/`, update the root `CLAUDE.md` router and BACKLOG.
+- **Result (2026-12-16, done):**
+  - **Decisions:** D-130 confirmed by Daniel as is (electric controls, the "Electricity" group, the
+    receipt's energy rows). Daniel's choices in the session: petrol L counts a dual-mass flywheel at
+    the M band's price; the result bar's share labels in ink.
+  - **V5 doubts re-checked:** petrol L (and petrol XL, `sameAs` L): LuK DMF 415 0702 10 "manual
+    transmission" is listed for the 1.4 TSI CZDA in the Tiguan 1 and Sharan and for the Tiguan 2 at
+    125 hk, so the clutch item counts a DMF at the M band's manual-gearbox Sachs price (7,299): 4,549
+    → 11,848 NOK (≈ +0.06 NOK/km); no Norwegian price for the LuK part. Petrol S: Thansen's Vaico
+    flywheel carries OE 04C 105 269 E/J, the single-mass flywheel of manual 1.0 TSI cars per parts
+    sellers, so no DMF is counted (Autodoc, ProxyParts and Sachs refuse automated reading; a direct
+    fetch was not allowed). XC60 D4 fuel filter: still auto-abc.eu only (30,000 km, low confidence).
+    Thansen discs: each page is one "Bremseskive" with no quantity field; per disc stays (the
+    reference car's Bosch discs were checked single in W4). No reference-car figure moved.
+  - **Docs:** README (every powertrain, car data credits for Statens vegvesen and RDW, layout rows),
+    METHODS (a plate car's wear and tyres from its archetype, `pc` version 3), ASSUMPTIONS (A-35
+    narrowed to the no-figure stand-in, A-34 row +15 %), DESIGN (bar labels, zero rows, motion, V9
+    log), `src/ui/CLAUDE.md` (axe recipe), meta description names every powertrain; `og.png` and
+    og:description unchanged (the look did not change). BACKLOG B-10 holds every "Left open".
+  - **QA matrix** (localhost, Chromium under Xvfb, phones `isMobile`): reference car, picked petrol
+    (Golf 2019), diesel (Golf 2016), HEV (Yaris 2021), PHEV (RAV4 2023), BEV (Model 3 2023), a BEV
+    with no official figure (e-tron 2020) and plate links (C-HR BEV WLTP, B 250 e BEV NEDC, Yaris HEV,
+    RAV4 PHEV) × en/nb/es × light/dark × 1280/375, plus es at 320 px: 143 pages, no console errors,
+    no overflow, no raw keys, energy row and sub-rows per powertrain, D-134 note on the no-figure car;
+    totals equal across languages, themes and widths. Re-run after the CSS fixes (33 pages): clean.
+    Routes with the map (live FOSSGIS): BEV Trondheim–Oslo return with destination charging, 15 Jan,
+    tag: 120.2 kWh home (kr 148) + 71.3 kWh fast (kr 445), total kr 1,406 (V7: 71.1 kWh, a 1.4 km
+    longer route today); PHEV Oslo–Bergen return, 5 Feb: 69.3 L + 8.0 kWh = kr 1,790 (V7 kr 1,793);
+    each in en/nb/es, light/dark, 1280/375/320: clean, map drawn. Old links: `picker=1` (versions to
+    choose), `pc` version 1 and 2 (rewritten as 3), `season=winter` (6.5 L/100 km), unknown model
+    (reference car).
+  - **Performance:** first load, desktop, 53 requests, 2.9 MB raw of which MapLibre 1.65 MB (loaded
+    for the map strip); phone at Fast 3G: total shown at 6.5 s from an uncompressed local server
+    (Pages gzips: the archetype tables are 500 kB raw, 67 kB gzip). The catalogue index (108 kB, 17 kB
+    gzip) and one make file (Tesla 43 kB, 5 kB gzip) load only when the selector opens: make list in
+    0.3 s (0.9 s at Fast 3G), a version picked in 1.0 s (2.0 s).
+  - **Accessibility:** axe-core 4.14 (WCAG 2.1 AA) on 5 pages light/dark, every `<details>` open:
+    fixed the bar's white labels (3.0–3.4:1), zero rows by opacity (4.1:1), the panel's faint step
+    (4.2:1), the "Advanced" summary (3.5:1), a slice's `aria-label` without a role (now `img` in a
+    `group`); now no violations. Keyboard-only: plate → selector → "Enter your figure" (focus lands
+    in `#in-kwh100`) → box; reduced motion stops the bar and mini bar.
+  - **Left open (in BACKLOG B-10):** the archetype tables load for the reference car too (lazy
+    loading would save ~67 kB gzip at first load); the items from V5, V7 and V8 above.
 
 ## Needs Daniel
-- **Any time:** V5 "Left open" lists three small data doubts (petrol S/L flywheel, XC60 fuel
-  filter, disc price per piece).
+- Nothing open (2026-12-16): D-130 confirmed and the V5 doubts settled in V9.
 
 ## Out of scope (logged, not planned)
 - Prices per country for cars abroad (D-104: Norwegian prices for every car).
