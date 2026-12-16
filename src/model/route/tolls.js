@@ -82,6 +82,16 @@ const LINK_WINDOW_M = 100;
  */
 export const NVDB_TAG_DISCOUNT = 0.2;
 
+/**
+ * Zero-emission cars at NVDB-only stations without an EV price (D-132, A-17): with a tag they pay at
+ * most 70 % of the price after the tag discount. Source: the same Takstretningslinjer (February 2025),
+ * section 11: "Nullutslippskjøretøy: Det gis 30-100 prosent rabatt i takstgruppe 1, hvor rabatten gis
+ * etter fratrekk av brikkerabatt"; section 7: "Nullutslippskjøretøy skal ikke betale mer enn 70 prosent
+ * av takstklasse bensin for takstgruppe 1". Every discount needs a tag (section 11), so without one the
+ * ordinary price stays. Still an upper bound (the project may give more), flagged ev-price-unknown.
+ */
+export const NVDB_ZERO_EMISSION_MAX_SHARE = 0.7;
+
 export const FUELS = ['petrol', 'diesel', 'ev', 'hydrogen', 'phev'];
 const ZERO_EMISSION = new Set(['ev', 'hydrogen']);
 const DAY_NAMES = { mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6, sun: 7 };
@@ -405,7 +415,10 @@ function nvdbPrice(record, parts, fuel, tag) {
   if (ZERO_EMISSION.has(fuel)) {
     const ev = rush ? r.smallEv : record.prices.smallEv;
     if (ev != null) price = ev;
-    else flags.push('ev-price-unknown'); // the fossil price is kept as an upper bound
+    else {
+      flags.push('ev-price-unknown'); // an upper bound: the guideline's least discount (D-132)
+      if (tag) price *= NVDB_ZERO_EMISSION_MAX_SHARE;
+    }
   }
   if (tag) price *= 1 - NVDB_TAG_DISCOUNT;
   return { price: round2(price), rush, flags };

@@ -292,6 +292,12 @@ test('tolls: EV/hydrogen use smallEv where present, else the small price flagged
   assert.equal(ev.flags.evPriceUnknown, 1);
   assert.equal(priceTolls([pass(withEv, osloWinter('2026-12-02', '07:00'))], [], { fuel: 'ev', tag: true }).passings[0].price, 12);
   assert.equal(priceTolls([pass(withEv, t)], [], { fuel: 'hydrogen', tag: false }).passings[0].price, 10);
+  // No EV price, with a tag: at most 70 % after the 20 % tag discount (D-132): 20 × 0.8 × 0.7 = 11.2.
+  const evTag = priceTolls([pass(noEv, t)], [], { fuel: 'ev', tag: true }).passings[0];
+  assert.equal(evTag.price, 11.2);
+  assert.deepEqual(evTag.flags, ['ev-price-unknown']);
+  assert.equal(priceTolls([pass(noEv, t)], [], { fuel: 'hydrogen', tag: true }).passings[0].price, 11.2);
+  assert.equal(priceTolls([pass(noEv, t)], [], { fuel: 'phev', tag: true }).passings[0].price, 16, 'a plug-in pays petrol');
   assert.equal(priceTolls([pass(withEv, t)], [], { fuel: 'phev', tag: false }).passings[0].price, 20);
   assert.throws(() => priceTolls([], [], { fuel: 'lpg' }), /unknown fuel/);
 });
