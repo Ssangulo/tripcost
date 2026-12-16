@@ -5,9 +5,9 @@ Absorbs CAR_PLAN W3 (catalogue) and W5 (archetype tables); CAR_PLAN W6 (repairs)
 
 Status (2026-12-16): V0 (research, plan, decisions), V1 (powertrain model), V2 (energy data), V3
 (catalogue from RDW, one session: V3a + V3b), V4 (plate lookup for every powertrain; proxy with
-the EV fields deployed 2026-12-15), V5 (archetype wear and tyre tables, D-122–D-127) and V6
-(public selector and electric UI, D-128–D-130) done.
-Next: V7 (route integration).
+the EV fields deployed 2026-12-15), V5 (archetype wear and tyre tables, D-122–D-127), V6
+(public selector and electric UI, D-128–D-130) and V7 (route integration, D-131–D-132) done.
+Next: V8 (full design pass).
 
 ## Goal
 Any car gets the same honest trip cost as the reference car today, whatever its powertrain:
@@ -132,8 +132,8 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 | V4 | Plate lookup for BEV/PHEV/HEV: proxy fields + deploy (Daniel), `plate.js`, pc v2, real lookups | V1, V2; Daniel's deploy | done 2026-12-15 |
 | V5 | Archetype wear and tyre tables: petrol, diesel, HEV, PHEV, BEV × size classes (from V3 mass quantiles); replaces the placeholder for looked-up and picked cars | V3 | done 2026-12-16 |
 | V6 | UI: cascading selector (public, D-076 condition met), powertrain-aware Car group and "Use my own numbers", season switch, plug-in choice, destination charging, receipt and thesis line, share card | V1–V5 | done 2026-12-16 |
-| V7 | Route integration: powertrain → tolls and ferries, season from departure date, charging split per leg, long-trip checks | V6 | next |
-| V8 | Full design pass over the whole page (frontend-design), keeping D-024 | V7 | |
+| V7 | Route integration: powertrain → tolls and ferries, season from departure date, charging split per leg, long-trip checks | V6 | done 2026-12-16 |
+| V8 | Full design pass over the whole page (frontend-design), keeping D-024 | V7 | next |
 | V9 | Release: METHODS, ASSUMPTIONS, README, SOURCES, DESIGN, og image, full QA matrix, performance, archive this plan | V8 | |
 
 ### V1 Powertrain model
@@ -409,6 +409,40 @@ Car shape (extends the reference car's, so `defaultNodes()`, `compute()` and the
 - Powertrain → `fuel` for tolls (`ev`, `phev`) and ferries (zero-emission prices); season from the
   departure date; the charging split per leg (out and back); check a real long trip (Trondheim–Oslo,
   Oslo–Bergen, a trip abroad) by hand against the receipt.
+- **Result (2026-12-16, done):**
+  - **Decisions** (both confirmed by Daniel in the session): D-131 one season per trip from the way
+    out's departure (A-51), each leg of a route's round trip on its own battery with destination
+    charging; D-132 an electric car with a tag pays at most 0.8 × 0.7 of the NVDB price where NVDB
+    has no EV price (Takstretningslinjer Feb 2025 §11 "Det gis 30-100 prosent rabatt … etter
+    fratrekk av brikkerabatt"; every discount needs a tag), A-17 amended.
+  - **Model:** `energy.js` `legsOf` (a route's [out, back] km when they add up to the trip, else
+    halves; a typed distance drops them); `tolls.js` `NVDB_ZERO_EMISSION_MAX_SHARE`. Tolls and
+    ferries already had `ev`/`phev` from `priceOptsFor` (V4); now tested on Trondheim–Oslo: BEV <
+    petrol < diesel, PHEV (petrol or diesel) = petrol ("Bensin/ladbar hybrid"), HEV = its fuel.
+  - **UI:** `route.js` `fill()` carries the way out's `departure`; `app.js` `dateChanged` moves an
+    unchosen season (and kWh/100 km unless typed) with it, `state.seasonChosen` (the switch or a
+    link's `season` key) keeps a chosen one, a route link's `dep` is read before `season`;
+    `modelValues` and `cardModel` pass `legKm`, so the selected card still equals the big total.
+  - **Hand checks** (live routes, Norwegian defaults): Model 3 2023 491 km, Trondheim–Oslo return
+    with destination charging, 15 Jan: 19.4 kWh/100 km × 985.9 km = 191.3 kWh; 2 × 70.7 × 0.85 =
+    120.2 kWh home (kr 148) + 71.1 kWh fast (kr 444) = kr 591; 15 Jun: 15.1, 28.7 kWh fast, kr 327.
+    Winter chosen on a June date stays through January and July dates (`season=w` written while it
+    differs); a `season=s` link with a January `dep` opens on Summer. RAV4 plug-in 2023, Oslo–Bergen
+    return, 5 Feb, tag: 14.6 × 55 % = 8.0 kWh (30.5 km) + 890.6 km × 7.8 L = 69.5 L, kr 1,793;
+    tolls at the petrol tag price (Bygdøylokket 40 × 0.8 = 32, Sandviken rush 66 × 0.8 = 52.8).
+    C-HR plate link, Trondheim–Hamburg 1,422 km, 18 Dec, tag: 66.9 kWh home + 234.6 kWh fast
+    (kr 1,464), tolls kr 198 + "Tolls outside Norway" and Rødby–Puttgarden "price unknown".
+    `route-receipt.mjs trondheim-oslo --fuel=ev --tag`: kr 241.04 → 197.12 with D-132 (E6 Søberg
+    36.00 → 25.20).
+  - **Browser check** (localhost, Chromium under Xvfb with the WebGL map, live FOSSGIS routing):
+    BEV route link en/nb/es × light/dark × 375/1280, PHEV and plate link spot checks: map drawn,
+    no console errors, no horizontal overflow, no raw keys.
+  - **Left open:** (1) A-51: a way back across 1 November or the end of Easter week keeps the way
+    out's season. (2) EV tolls at NVDB-only stations stay an upper bound (a project may give more
+    than 30 %); without a tag an EV pays the full NVDB price, as the guideline says. (3) Fast
+    charging abroad is priced at Norwegian prices (D-104) and foreign ferries stay "price unknown".
+    (4) A chosen season equal to the date's default is not written to the link (only a difference
+    is), so a reopened link follows the date again.
 
 ### V8 Full design pass (D-111)
 - Use the `frontend-design` skill. Review the whole page: layout and rhythm, the Car group with
@@ -508,8 +542,9 @@ a browser check with the map, EV_PLAN updated and the ready-to-paste V8 prompt.
 **V8**
 ```
 Tripcost, phase V8 of docs/EV_PLAN.md (full design pass). Read CLAUDE.md, DESIGN.md,
-src/ui/CLAUDE.md, then EV_PLAN's "Session protocol" and "V8" section. Use Plan Mode and the
-frontend-design skill. Show me before/after screenshots and wait for my approval before
+src/ui/CLAUDE.md, then EV_PLAN's "Session protocol", "V8" section and the "Left open" notes of V6
+and V7. Use Plan Mode and the frontend-design skill. Screenshots need the map: Chromium under
+Xvfb as src/ui/CLAUDE.md says. Show me before/after screenshots and wait for my approval before
 committing. Finish with node --test green, EV_PLAN updated and the ready-to-paste V9 prompt.
 ```
 

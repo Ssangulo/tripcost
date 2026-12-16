@@ -14,7 +14,11 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
 - Plain pages: playwright-core (not in the repo) driving `~/.cache/ms-playwright/chromium-1134`
   with `--no-sandbox --disable-gpu --disable-dev-shm-usage`, `waitUntil: 'domcontentloaded'`.
 - With a real map: headless Chromium needs Xvfb (WebGL via SwiftShader); the R3 "done" section of
-  `docs/_archive/route-R0-R3.md` lists what was checked.
+  `docs/_archive/route-R0-R3.md` lists what was checked. Xvfb is not installed in any env (the copy
+  in `~/miniforge3/pkgs` has a placeholder xkbcomp path): `conda create -y -p <scratchpad>/xenv -c
+  conda-forge --override-channels xorg-xvfb-server xkbcomp xkeyboard-config`, run
+  `xenv/bin/Xvfb :97 -screen 0 1400x1000x24 -nolisten tcp`, launch Chromium headed with
+  `DISPLAY=:97` and `--use-angle=swiftshader --enable-unsafe-swiftshader` (V7, 2026-12-16).
 - Check en/nb/es, light/dark and a phone width.
 
 Do NOT load: `vendor/maplibre/`, `og.png`.
