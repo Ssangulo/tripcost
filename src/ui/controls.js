@@ -56,8 +56,13 @@ export function slider(param, node, value, onChange, opts = {}) {
   const id = `in-${param.key}`;
   // Money inputs are stored in the base currency and shown in the display currency (D-026).
   const isMoney = /money/.test(param.unit || '');
-  const show = (v) => (isMoney ? toDisplay(v) : v);
+  // Shares (charge levels, 0–1) read as whole per cent.
+  const isShare = param.unit === 'share';
+  const show = (v) => (isMoney ? toDisplay(v) : isShare ? v * 100 : v);
+  const back = (v) => (isMoney ? fromDisplay(v) : isShare ? v / 100 : v);
+  const unitText = isShare ? '%' : unit(param.unit);
   const digits = (() => {
+    if (isShare) return 0;
     if (!isMoney || !converted()) return decimalsOf(param.step);
     const s = toDisplay(param.step); // one step, in display units
     return s >= 0.5 ? 0 : Math.min(3, Math.ceil(-Math.log10(s)));
@@ -79,7 +84,7 @@ export function slider(param, node, value, onChange, opts = {}) {
     autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'done',
   });
   const u = h('span', { class: 'ctl-unit' });
-  u.textContent = unit(param.unit);
+  u.textContent = unitText;
   val.append(input, u);
 
   const track = h('div', { class: 'ctl-track' });
@@ -115,7 +120,7 @@ export function slider(param, node, value, onChange, opts = {}) {
     const x = toT(param, cur);
     el.style.setProperty('--t', x);
     range.value = Math.round(x * P);
-    range.setAttribute('aria-valuetext', `${num(show(cur), digits)} ${unit(param.unit)}`);
+    range.setAttribute('aria-valuetext', `${num(show(cur), digits)} ${unitText}`);
     // Grouped digits when reading (13,500), plain while typing (13500).
     if (!fromInput) input.value = document.activeElement === input ? plain(show(cur), digits) : num(show(cur), digits);
     fit();
@@ -128,7 +133,7 @@ export function slider(param, node, value, onChange, opts = {}) {
     badge.textContent = t(`kind.${badge.dataset.kind}`);
     badge.title = src.textContent ? t('ctl.source') : '';
     reset.hidden = !changed || !sourced;
-    reset.title = t('ctl.reset', { v: `${num(show(def.value), digits)} ${unit(param.unit)}` });
+    reset.title = t('ctl.reset', { v: `${num(show(def.value), digits)} ${unitText}` });
     reset.setAttribute('aria-label', reset.title);
   };
   const paintDefault = () => {
@@ -157,7 +162,7 @@ export function slider(param, node, value, onChange, opts = {}) {
   input.addEventListener('input', () => {
     const v = parse(input.value);
     fit();
-    if (Number.isFinite(v) && v >= 0) commit(isMoney ? fromDisplay(v) : v, true);
+    if (Number.isFinite(v) && v >= 0) commit(back(v), true);
   });
   input.addEventListener('blur', () => paint());
   input.addEventListener('keydown', (e) => {
@@ -264,6 +269,7 @@ export function segmented(options, value, onChange, ariaLabel) {
     el.append(b);
     return b;
   });
+  const set = (v) => btns.forEach((b, i) => b.setAttribute('aria-checked', String(options[i].value === v)));
   // Arrow keys move the selection (radio group pattern).
   el.addEventListener('keydown', (e) => {
     const i = btns.findIndex((b) => b === document.activeElement);
@@ -275,5 +281,22 @@ export function segmented(options, value, onChange, ariaLabel) {
     n.focus();
     n.click();
   });
-  return { el };
+  return { el, set };
+}
+
+/**
+ * A labelled single choice for a 'choice' param (season, plug-in habit; EV_PLAN V6): the label,
+ * the segmented control (option labels `param.<key>.<option>`), the hint.
+ * Returns { el, set(value), setHint(text|null) }.
+ */
+export function choice(param, value, onChange) {
+  const el = h('div', { class: 'choice', 'data-key': param.key });
+  const label = h('span', { class: 'ctl-label', id: `lbl-${param.key}` });
+  label.textContent = t(`param.${param.key}`);
+  const seg = segmented(param.options.map((o) => ({ value: o, label: t(`param.${param.key}.${o}`) })), value,
+    (v) => onChange(param.key, v), null);
+  seg.el.setAttribute('aria-labelledby', label.id);
+  const hint = hintEl(param.key);
+  el.append(label, seg.el, hint.el);
+  return { el, set: seg.set, setHint: hint.set };
 }

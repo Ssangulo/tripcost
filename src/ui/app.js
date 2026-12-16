@@ -1,23 +1,28 @@
 import { compute } from '../model/cost.js';
-import { PARAMS, PARAM, defaultNodes, wearNodes, serviceInputs, powertrainOf } from '../model/defaults.js';
+import { PARAMS, PARAM, defaultNodes, seasonNodes, wearNodes, serviceInputs, powertrainOf } from '../model/defaults.js';
 import { t, loadStrings, setLocale, money, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
-import { slider, toggle, stepper } from './controls.js';
-import { valuesFromQuery, writeValues, changedKeys } from './urlstate.js';
-import { createCombo } from './combo.js';
-import { searchIndex, findEntry, yearsOf } from '../model/car.js';
+import { slider, toggle, stepper, choice } from './controls.js';
+import { valuesFromQuery, writeValues, changedKeys, pickFromQuery, writePick } from './urlstate.js';
+import { createSelector } from './selector.js';
+import { findEntry, modelKey, yearsIn, pickerVersions, carFromVersion } from '../model/car.js';
 import { createRoute } from './route.js';
 import { ROUTE_KEYS } from './routeview.js';
 import { supportOf, canPrice, carFromPlate, decodePc } from '../model/plate.js';
 import { lookupPlate } from './plate.js';
 
 const CAR_URL = 'data/cars/passat_b6_bkc.json'; // the reference car: never named in the UI (D-068)
-const CATALOGUE_URL = 'data/catalogue/index.json'; // built in CAR_PLAN W3
+const CATALOGUE_URL = 'data/catalogue/index.json'; // built from RDW open data (EV_PLAN V3)
+const MAKE_URL = (file) => `data/catalogue/makes/${file}`; // one file per make, loaded when chosen
 const GAP_URL = 'data/catalogue/gap.json'; // a looked-up car's real-world gap (D-101)
 // Archetype wear and tyre tables for cars without their own table (EV_PLAN V5, D-122 to D-124).
 const ARCH_URLS = ['classes', 'chassis', 'powertrain'].map((f) => `data/archetypes/${f}.json`);
-const BOX_GROUPS = ['fuel', 'tyres', 'wear', 'ownership']; // inside "Use my own numbers" (D-066)
-const MAIN_KEYS = ['fuelPrice']; // always visible under the car, though their group is in the box (D-095)
+const BOX_GROUPS = ['fuel', 'energy', 'tyres', 'wear', 'ownership']; // inside "Use my own numbers" (D-066)
+// Always visible under the car, though their group is in the box: the prices (D-095, D-129) and the
+// plain electric choices (D-130).
+const PRICE_KEYS = ['fuelPrice', 'elHome', 'elFast'];
+const CHOICE_KEYS = ['season', 'plugIn'];
+const MAIN_KEYS = [...PRICE_KEYS, ...CHOICE_KEYS, 'destCharge'];
 const LANGS = ['en', 'nb', 'es'];
 const COMPONENTS = ['fuel', 'tyres', 'wear', 'extras']; // fixed order = fixed colour slots
 
@@ -31,15 +36,16 @@ const h = (tag, cls, text) => {
 
 const state = {
   lang: 'en', values: {}, theme: 'auto', currency: 'NOK', own: new Set(),
-  picker: false, // the car picker is reachable with ?picker=1 until archetype tables exist (D-076)
-  car: null, // the user's picked car: { id, make, model, fuels, yearFrom, yearTo, year } (D-068)
+  // The selector's pick as far as it is chosen (D-128): { id, year, v } (index id, year, version id).
+  // `car` below is the picked version's car once a version is chosen; the reference car before that.
+  pick: null,
   carNote: null, // 'notFound' | 'loadError' for a shared car link that could not be resolved
   plate: null, // the car looked up by plate (src/model/plate.js), or null: the reference car (D-099)
   plateInput: '', // what the user typed; memory only, never stored or linked (D-091)
   plateNote: null, // 'busy' or a plate.err.* key
   boxOpen: false,
 };
-// refCar: the reference car. car: the car the figures are for (refCar or state.plate).
+// refCar: the reference car. car: the car the figures are for (refCar, state.plate or a picked version).
 let refCar, car, country, nodes, gap, arch;
 const ctl = {}; // key -> control API
 
@@ -75,15 +81,19 @@ function pickCurrency() {
   return country.currency;
 }
 
+/** A shared looked-up car (D-102): rebuilt from the link, no lookup and no plate. `picker=1` is ignored (D-128). */
 function readUrl() {
   const q = new URLSearchParams(location.search);
-  // A shared looked-up car (D-102): rebuilt from the link, no lookup and no plate.
-  // Electric cars and plug-in hybrids only in the preview (?picker=1) until V6 (EV_PLAN V4).
-  state.picker = q.get('picker') === '1';
   const pc = decodePc(q.get('pc'));
-  state.plate = pc && canPrice(supportOf(pc), state.picker) ? carFromPlate(pc, refCar, gap, arch) : null;
+  state.plate = pc && canPrice(supportOf(pc)) ? carFromPlate(pc, refCar, gap, arch) : null;
   car = state.plate ?? refCar;
-  nodes = defaultNodes(car, country);
+}
+
+/** The link's values, once the car is known; the chosen season sets the electricity use (D-105). */
+function readValues() {
+  const q = new URLSearchParams(location.search);
+  const season = valuesFromQuery(q, PARAMS, defaultNodes(car, country), car).season;
+  nodes = seasonNodes(car, country, season);
   state.values = valuesFromQuery(q, PARAMS, nodes, car);
   // A link that carries own numbers opens the box, so the reader sees what was changed (D-081).
   state.boxOpen = changedKeys(boxParams(), nodes, state.values).length > 0;
@@ -95,9 +105,8 @@ function stateQuery() {
   const q = new URLSearchParams();
   q.set('lang', state.lang);
   if (state.currency !== country.currency) q.set('cur', state.currency);
-  if (state.picker) q.set('picker', '1');
-  if (state.car) { q.set('car', state.car.id); q.set('yr', String(state.car.year)); }
   if (state.plate) q.set('pc', state.plate.pc);
+  else writePick(q, state.pick);
   writeValues(q, PARAMS, nodes, state.values);
   if (route?.active()) {
     route.writeQuery(q);
@@ -105,14 +114,11 @@ function stateQuery() {
   }
   return q;
 }
-/**
- * Model inputs: the user's values plus the time-only service of the car's table (D-088). Not a
- * slider or URL key. A picked car has no table of its own yet, so it adds nothing (D-077).
- */
+/** Model inputs: the user's values plus the time-only service of the car's table (D-088). Not a slider or URL key. */
 const modelValues = () => ({
   ...state.values,
   powertrain: powertrainOf(car), // the energy path (EV_PLAN V1); 'ice' for the reference car
-  ...(state.car ? { servicePartsPerYear: 0, serviceHoursPerYear: 0 } : serviceInputs(car)),
+  ...serviceInputs(car),
 });
 const shareUrl = () => `${location.origin}${location.pathname}?${stateQuery()}`;
 
@@ -132,6 +138,7 @@ async function init() {
   state.currency = pickCurrency();
   readUrl();
   await readCarLink();
+  readValues();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
   route = createRoute({ car, getCar: () => car, getValues: modelValues, onFill, onChange: writeUrl });
   const q = new URLSearchParams(location.search);
@@ -181,24 +188,44 @@ const loadCatalogue = () => (catalogue ??= fetch(CATALOGUE_URL).then((r) => {
   if (!r.ok) throw new Error(`catalogue ${r.status}`);
   return r.json();
 }));
+const makeFiles = new Map();
+/** One make's models, years and versions, fetched once when the make is chosen. */
+const loadMake = (file) => {
+  if (!makeFiles.has(file)) {
+    makeFiles.set(file, fetch(MAKE_URL(file)).then((r) => {
+      if (!r.ok) throw new Error(`make ${r.status}`);
+      return r.json();
+    }));
+    makeFiles.get(file).catch(() => makeFiles.delete(file)); // a failed load can be tried again
+  }
+  return makeFiles.get(file);
+};
 
-/** A shared link's `car`/`yr`: resolved against the catalogue, else the reference car with a note. */
+/** A picked version → the car the figures are for (D-113, D-116, D-118; archetype wear, V5). */
+const versionCar = (entry, year, version) =>
+  carFromVersion(version, { make: entry.make, model: entry.model, year, id: version.v }, refCar, gap, arch);
+
+/**
+ * A shared link's `car`/`yr`/`v` (D-128): resolved against the catalogue. A missing model gives the
+ * reference car with a note; a missing year or version leaves that step to choose. A plate link wins.
+ */
 async function readCarLink() {
-  const q = new URLSearchParams(location.search);
-  const id = q.get('car');
-  if (!state.picker || !id) return;
+  const p = pickFromQuery(new URLSearchParams(location.search));
+  if (!p || state.plate) return;
   try {
-    const e = findEntry(await loadCatalogue(), id);
-    if (!e) { state.carNote = 'notFound'; return; }
-    const yr = Number(q.get('yr'));
-    state.car = { ...e, year: yr >= e.yearFrom && yr <= e.yearTo ? yr : e.yearTo };
+    const entry = findEntry(await loadCatalogue(), p.id);
+    if (!entry) { state.carNote = 'notFound'; return; }
+    const data = await loadMake(entry.makeFile);
+    const year = yearsIn(data, modelKey(entry)).includes(p.year) ? p.year : null;
+    const list = year ? pickerVersions(data, modelKey(entry), year) : [];
+    const version = list.length === 1 ? list[0] : list.find((v) => v.v === p.v) ?? null;
+    state.pick = { id: entry.id, year, v: version?.v ?? null };
+    selInitial = { entry, year, v: version?.v ?? null };
+    if (version) car = versionCar(entry, year, version);
   } catch {
     state.carNote = 'loadError';
   }
 }
-
-const carSource = { async search(q) { return searchIndex(await loadCatalogue(), q); } };
-const carName = (c) => `${c.make} ${c.model}`;
 
 /** The inputs that live in "Use my own numbers" (the fuel price sits outside it, D-095). */
 const boxParams = () => PARAMS.filter((p) => BOX_GROUPS.includes(p.group) && !MAIN_KEYS.includes(p.key));
@@ -264,6 +291,7 @@ const GROUPS = {
   car: { id: 'car', comp: null },
   extras: { id: 'extras', comp: 'extras' },
   fuel: { id: 'fuel', comp: 'fuel' },
+  energy: { id: 'energy', comp: 'fuel' }, // electricity feeds the same slice as fuel (D-130)
   tyres: { id: 'tyres', comp: 'tyres' },
   wear: { id: 'wear', comp: 'wear' },
   ownership: { id: 'ownership', comp: null }, // not part of the trip bar (D-008)
@@ -277,7 +305,11 @@ function onChange(key, value, { reset = false } = {}) {
     if (reset || Math.abs(value - routeNodes[key].value) < 1e-9) state.own.delete(key);
     else state.own.add(key);
   }
-  if (key === 'roundTrip') route?.setRoundTrip(value);
+  if (key === 'roundTrip') {
+    route?.setRoundTrip(value);
+    if (ctl.destCharge) ctl.destCharge.el.hidden = !value; // it changes only the way back (D-130)
+  }
+  if (key === 'season') seasonChanged(value);
   update();
   writeUrl();
 }
@@ -315,17 +347,30 @@ function paintRouteHints() {
   ctl.roundTrip?.setHint?.(routeFill ? t('route.hint.roundTrip') : null);
 }
 
+/**
+ * The season in force moves the electricity use (D-105): its default follows the season, and so
+ * does its value unless the user typed their own. No re-render, so focus stays on the switch.
+ */
+function seasonChanged(season) {
+  const was = nodes.kwh100.value;
+  nodes = seasonNodes(car, country, season);
+  if (sameValue(state.values.kwh100, was)) state.values.kwh100 = nodes.kwh100.value;
+  ctl.kwh100?.setNode(nodes.kwh100);
+  ctl.kwh100?.set(state.values.kwh100);
+}
+
+const sameValue = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 1e-9 : a === b);
+
 function makeControl(key, opts) {
   const p = PARAM[key];
   const v = state.values[key];
   if (p.type === 'bool') return (ctl[key] = toggle(p, v, onChange));
+  if (p.type === 'choice') return (ctl[key] = choice(p, v, onChange));
   if (p.type === 'stepper') return (ctl[key] = stepper(p, v, onChange));
   return (ctl[key] = slider(p, routeNodes[key] ?? nodes[key], v, onChange, opts));
 }
 
 const groupRate = {};
-
-let carCombo = null;
 
 /** One control group: heading (swatch, title, live rate), description, body. */
 function groupSection(g) {
@@ -374,6 +419,13 @@ function groupSection(g) {
     if (multi) body.classList.add('two');
     if (g.id === 'trip' && route) body.append(route.el); // persistent: survives every re-render (D-052)
     for (const k of keys) body.append(makeControl(k).el);
+    const adv = PARAMS.filter((p) => p.group === g.id && p.advanced && p.powertrains.includes(pt));
+    if (adv.length) {
+      const box = document.createElement('details');
+      box.className = 'adv';
+      box.append(h('summary', null, t('advanced')), ...adv.map((p) => makeControl(p.key).el));
+      body.append(box);
+    }
     if (g.id === 'ownership') {
       const line = h('p', 'calc-line');
       line.id = 'service-line';
@@ -404,10 +456,10 @@ function ownBox() {
   reset.id = 'own-reset';
   reset.addEventListener('click', resetBox);
   tools.append(h('p', 'ownbox-intro', t('own.intro')), reset);
-  // A group with no input for this powertrain (fuel for an electric car) is left out; the energy
-  // inputs come with V6.
+  // A group with no input in the box for this powertrain (fuel for an electric car, electricity
+  // for a petrol car) is left out.
   const pt = powertrainOf(car);
-  const ids = BOX_GROUPS.filter((id) => PARAMS.some((p) => p.group === id && p.powertrains.includes(pt)));
+  const ids = BOX_GROUPS.filter((id) => PARAMS.some((p) => p.group === id && !MAIN_KEYS.includes(p.key) && p.powertrains.includes(pt)));
   box.append(sum, tools, ...ids.map((id) => groupSection(GROUPS[id])));
   return box;
 }
@@ -424,91 +476,137 @@ function resetBox() {
 }
 
 /**
- * Car group: the picker (behind ?picker=1, D-076), which car the figures are for, the fuel price
- * (always visible, D-095; its default is the reference car's fuel), the DIY switch.
+ * Car group: the plate field, the make/model selector folded under it (D-128), which car the
+ * figures are for, the plain electric choices (D-130), the prices (always visible, D-095, D-129),
+ * destination charging (with a return trip), the DIY switch.
  */
+let carSec = null; // the Car group stays attached across re-renders (the selector keeps focus and type-ahead)
+let carLang = null;
+let plateSlot = null;
+let carRest = null;
+
+/** The Car group: built once per language; later renders refill only the plate slot and the rest. */
+function carSection() {
+  if (carSec && carLang === state.lang) { fillCar(); return carSec; }
+  carLang = state.lang;
+  carSec = groupSection(GROUPS.car);
+  return carSec;
+}
+
 function renderCar(body) {
-  carCombo?.destroy();
-  carCombo = null;
-  body.append(plateField());
-  if (state.picker) {
-    const row = h('div', 'car-pick');
-    carCombo = createCombo({
-      id: 'car-q',
-      label: t('car.search.label'),
-      placeholder: t('car.search.placeholder'),
-      source: carSource,
-      option: (e) => ({ label: carName(e), sub: `${e.fuels.map((f) => t(`fuel.${f}`)).join(' / ')}, ${e.yearFrom}–${e.yearTo}` }),
-      onPick: (e) => { if (state.plate) setPlate(null); state.car = { ...e, year: e.yearTo }; carChanged(); $('#car-yr')?.focus(); },
-      onClear: () => { state.car = null; carChanged(); },
-      onFocus: () => { loadCatalogue().catch(() => {}); },
-      texts: {
-        noResults: t('car.noResults'), error: () => t('car.loadError'),
-        count: (n) => t('car.count', { n }), clear: t('car.clear'),
-      },
-    });
-    if (state.car) carCombo.setChosen(state.car);
-    const yf = h('div', 'car-year');
-    const yl = h('label', 'ctl-label', t('car.year'));
-    yl.htmlFor = 'car-yr';
-    const ys = h('select', 'select');
-    ys.id = 'car-yr';
-    ys.addEventListener('change', () => { state.car.year = Number(ys.value); carChanged(); });
-    yf.append(yl, ys);
-    row.append(carCombo.el, yf);
-    body.append(row);
-  }
+  plateSlot = h('div');
+  carRest = h('div', 'car-rest');
+  body.append(plateSlot, selectorBox(), carRest);
+  fillCar();
+}
+
+function fillCar() {
+  plateSlot.replaceChildren(plateField());
+  carRest.replaceChildren();
+  const body = carRest;
+  const pt = powertrainOf(car);
   const basis = h('div', 'car-basis');
   basis.id = 'car-basis';
   body.append(basis);
-  if (PARAM.fuelPrice.powertrains.includes(powertrainOf(car))) {
-    body.append(makeControl('fuelPrice', { field: true, label: t(`fuelPrice.${car.fuel}`) }).el);
+  const has = (k) => PARAM[k].powertrains.includes(pt);
+  const choices = CHOICE_KEYS.filter(has);
+  if (choices.length) {
+    const row = h('div', 'car-choices');
+    for (const k of choices) row.append(makeControl(k).el);
+    body.append(row);
+  }
+  const prices = PRICE_KEYS.filter(has);
+  if (prices.length) {
+    const row = h('div', 'car-prices');
+    for (const k of prices) row.append(makeControl(k, { field: true, label: k === 'fuelPrice' ? t(`fuelPrice.${car.fuel}`) : undefined }).el);
+    body.append(row);
+  }
+  if (has('destCharge')) {
+    body.append(makeControl('destCharge').el);
+    ctl.destCharge.el.hidden = !state.values.roundTrip;
   }
   body.append(makeControl('diy').el);
 }
 
-/** The year list and the line saying which car the figures are for. */
+/* The selector and its fold-out live across re-renders (like the route block), so a pick keeps
+   focus and its loaded lists; they are rebuilt only when the language changes. */
+let selBox = null;
+let selector = null;
+let selLang = null;
+let selInitial = null; // a shared link's pick, for the first build
+
+/** Words for version labels in the current language (car.js versionLabel). */
+const versionWords = () => ({
+  petrol: t('ver.petrol'), diesel: t('ver.diesel'), electric: t('ver.electric'), hybrid: t('ver.hybrid'),
+  phev: t('ver.phev'), hp: t('ver.hp'), kmElectric: t('ver.kmElectric'),
+  body: Object.fromEntries(['estate', 'hatchback', 'saloon', 'mpv', 'coupe', 'convertible', 'suv', 'pickup', 'van']
+    .map((b) => [b, t(`ver.body.${b}`)]).concat([['other', '']])),
+});
+
+function selectorBox() {
+  if (selBox && selLang === state.lang) return selBox;
+  const open = selBox ? selBox.open : !!state.pick;
+  selector?.destroy();
+  selBox = document.createElement('details');
+  selBox.className = 'car-sel';
+  selBox.open = open;
+  selBox.append(h('summary', null, t('car.sel.open')));
+  selector = createSelector({
+    texts: {
+      make: t('car.make'), makePlaceholder: t('car.make.placeholder'), model: t('car.model'), year: t('car.year'),
+      version: t('car.version'), choose: t('car.choose'), noFigure: t('car.ver.noFigure'),
+      noResults: t('car.noResults'), loadError: t('car.loadError'), count: (n) => t('car.count', { n }), clear: t('car.clear'),
+    },
+    words: versionWords(),
+    loadIndex: loadCatalogue,
+    loadMake,
+    initial: selInitial,
+    onChange: onSelect,
+  });
+  selBox.append(selector.el);
+  selLang = state.lang;
+  return selBox;
+}
+
+/** The selector moved: a chosen version gives its car; anything less, the reference car (D-128). */
+function onSelect(sel) {
+  state.carNote = null;
+  state.plateInput = '';
+  state.plateNote = null;
+  plateAbort?.abort();
+  state.plate = null;
+  state.pick = sel?.entry ? { id: sel.entry.id, year: sel.year, v: sel.version?.v ?? null } : null;
+  selInitial = sel?.entry ? { entry: sel.entry, year: sel.year, v: sel.version?.v ?? null } : null;
+  const next = sel?.version ? versionCar(sel.entry, sel.year, sel.version) : null;
+  // Still the reference car (a step before the version): repaint the line only. A re-render would
+  // detach the focused select and reset its type-ahead.
+  if (!next && car === refCar) { paintCar(); paintPlateMsg(); writeUrl(); return; }
+  setCar(next);
+}
+
+/** "electric", "petrol hybrid", "plug-in hybrid, diesel", "diesel" … for the car line. */
+const kindOf = (c) => (c.powertrain === 'bev' ? t('car.pt.bev')
+  : ['hev', 'phev'].includes(c.powertrain) ? t(`car.pt.${c.powertrain}.${c.fuel}`) : t(`fuel.${c.fuel}`));
+
+/** The line saying which car the figures are for. */
 function paintCar() {
-  const ys = $('#car-yr');
-  if (ys) {
-    ys.innerHTML = '';
-    ys.disabled = !state.car;
-    if (!state.car) ys.append(h('option', null, '–')); // nothing to choose until a model is picked
-    for (const y of state.car ? yearsOf(state.car) : []) {
-      const o = h('option', null, String(y));
-      o.value = String(y);
-      o.selected = y === state.car.year;
-      ys.append(o);
-    }
-  }
   const basis = $('#car-basis');
   if (!basis) return;
   basis.innerHTML = '';
   const line = h('p', 'car-line');
-  if (state.plate) {
-    const pc = state.plate;
-    const kind = pc.powertrain === 'bev' ? t('car.pt.bev')
-      : ['hev', 'phev'].includes(pc.powertrain) ? t(`car.pt.${pc.powertrain}.${pc.fuel}`) : t(`fuel.${pc.fuel}`);
-    const name = [pc.label, pc.year, kind].filter(Boolean).join(', ');
+  if (car !== refCar) {
+    const name = [car.label, car.year, kindOf(car)].filter(Boolean).join(', ');
     line.append(t('car.yours.before'), h('strong', null, name));
-    basis.append(line, h('p', 'plate-credit', t('plate.credit'))); // the source credit Vegvesen asked for (D-100)
-    if (pc.consumptionPending || pc.electricPending) basis.append(h('p', 'note', t('plate.noConsumption')));
-  } else if (state.car) {
-    line.append(t('car.yours.before'), h('strong', null, `${carName(state.car)}, ${state.car.year}`));
-    basis.append(line, h('p', 'note', t('car.pending')));
+    basis.append(line);
+    // The source credit Vegvesen asked for (D-100), for a looked-up car only.
+    if (state.plate) basis.append(h('p', 'plate-credit', t('plate.credit')));
+    if (car.consumptionPending || car.electricPending) basis.append(h('p', 'note', t('plate.noConsumption')));
   } else {
     const d = car.descriptor;
     line.append(t('car.ref.before'), h('strong', null, t('car.ref', { kind: t(`car.kind.${d.fuel}.${d.body}`), year: d.year })));
-    basis.append(line, h('p', 'ctl-hint', t(state.picker ? 'car.ref.pick' : 'car.ref.hint')));
+    basis.append(line, h('p', 'ctl-hint', t(state.pick ? 'car.ver.pick' : 'car.ref.hint')));
   }
   if (state.carNote) basis.append(h('p', 'note', t(`car.${state.carNote}`)));
-}
-
-function carChanged() {
-  state.carNote = null;
-  paintCar();
-  update();
-  writeUrl();
 }
 
 /* ---------------- plate lookup (D-091, D-099) ---------------- */
@@ -586,30 +684,40 @@ async function doLookup() {
   if (ctrl !== plateAbort) return;
   if (res.error) { state.plateNote = res.error; paintPlateMsg(); return; }
   const support = supportOf(res.trim);
-  // A car the page cannot price yet (D-070; electric and plug-in outside the preview, EV_PLAN V4):
-  // say so, and the figures go back to the reference car.
-  const ok = canPrice(support, state.picker);
+  // A car the page cannot price (an unread hybrid type, other fuels; D-070): say so, and the
+  // figures go back to the reference car.
+  const ok = canPrice(support);
   state.plateNote = ok ? null : support;
   setPlate(ok ? carFromPlate(res.trim, refCar, gap, arch) : null);
   $('#plate-in')?.focus({ preventScroll: true });
 }
 
+/** A looked-up car (or null: back to the reference car). It replaces a picked one. */
+function setPlate(next) {
+  state.plate = next;
+  if (next) {
+    state.pick = null;
+    selInitial = null;
+    selector?.reset();
+  }
+  setCar(next);
+}
+
 /**
  * Switch the car the figures are for. Every input still at its old default moves to the new car's
- * default; inputs the user changed keep their value (as with a route, D-054).
+ * default; inputs the user changed keep their value (as with a route, D-054). A season the user
+ * chose stays; otherwise it follows the date (D-106).
  */
-function setPlate(next) {
-  if (next) state.car = null; // a looked-up car replaces a picked one
-  state.plate = next;
+function setCar(next) {
   const old = nodes;
   car = next ?? refCar;
-  nodes = defaultNodes(car, country);
+  const chosen = sameValue(state.values.season, old.season.value) ? null : state.values.season;
+  nodes = seasonNodes(car, country, chosen);
+  const pt = powertrainOf(car);
   for (const p of PARAMS) {
     if (routeNodes[p.key]) continue;
-    const was = old[p.key].value;
-    const v = state.values[p.key];
-    const same = typeof v === 'number' && typeof was === 'number' ? Math.abs(v - was) < 1e-9 : v === was;
-    if (same) state.values[p.key] = nodes[p.key].value;
+    // An input this powertrain does not use goes back to its empty node, so no link carries it.
+    if (sameValue(state.values[p.key], old[p.key].value) || !p.powertrains.includes(pt)) state.values[p.key] = nodes[p.key].value;
   }
   renderControls();
   update();
@@ -619,8 +727,17 @@ function setPlate(next) {
 
 function renderControls() {
   const root = $('#controls');
-  root.innerHTML = '';
-  root.append(groupSection(GROUPS.trip), groupSection(GROUPS.car), groupSection(GROUPS.extras), ownBox());
+  const focused = document.activeElement; // a persistent field (route) keeps focus
+  // The Car group is never detached (a moved element loses focus and a select its type-ahead):
+  // the other groups are rebuilt around it.
+  const carEl = carSection();
+  for (const el of [...root.children]) if (el !== carEl) el.remove();
+  if (carEl.parentNode !== root) root.append(carEl);
+  carEl.before(groupSection(GROUPS.trip));
+  carEl.after(groupSection(GROUPS.extras), ownBox());
+  if (focused && focused !== document.body && focused.isConnected && document.activeElement !== focused) {
+    focused.focus({ preventScroll: true });
+  }
   paintCar();
   paintWearRate();
   paintRouteHints();
@@ -696,17 +813,17 @@ function share() {
   const r = last;
   const km = `${num(r.km)} km`;
   const x = `${num(r.marginal / (r.fuelOnly || 1), 1)}×`;
-  let text = t('share.text', { km, total: money(r.marginal), x, fuel: money(r.fuelOnly) });
+  let text = t(`share.text${ptSuffix()}`, { km, total: money(r.marginal), x, fuel: money(r.fuelOnly) });
   if (r.people > 1) text += t('share.perPerson', { n: r.people, pp: money(r.perPerson.marginal) });
   const dir = t(state.values.roundTrip ? 'result.return' : 'result.oneWay');
   const meta = [`${km} ${dir}`];
-  if (state.car) meta.unshift(`${carName(state.car)} ${state.car.year}`); // the user's own pick (D-068)
-  if (state.plate) meta.unshift([state.plate.label, state.plate.year].filter(Boolean).join(' ')); // their looked-up car, never the plate
+  // The user's own car, picked or looked up (never the plate, D-091; never the reference car, D-068).
+  if (car !== refCar) meta.unshift([car.label, car.year].filter(Boolean).join(' '));
   const via = route?.title();
   if (via) meta.unshift(via.length > 48 ? `${via.slice(0, 47)}…` : via);
   if (r.people > 1) meta.push(t('card.each', { pp: money(r.perPerson.marginal), n: r.people }));
   const panelColour = { fuel: '#338ced', tyres: '#e76624', wear: '#00a888', extras: '#d28e05' };
-  const thesis = t('result.thesis', { x: '\u0000', fuel: money(r.fuelOnly) }).split('\u0000');
+  const thesis = t(`result.thesis${ptSuffix()}`, { x: '\u0000', fuel: money(r.fuelOnly) }).split('\u0000');
   openShare({
     title: `${t('app.name')}: ${money(r.marginal)}`,
     text,
@@ -719,7 +836,7 @@ function share() {
       total: money(r.marginal),
       thesis: { strong: `${thesis[0]}${x}`.trim(), rest: thesis[1].trim() },
       parts: COMPONENTS.map((c) => ({
-        label: t(`comp.${c}`), amount: money(r.trip[c]), share: r.marginal ? r.trip[c] / r.marginal : 0,
+        label: compLabel(c), amount: money(r.trip[c]), share: r.marginal ? r.trip[c] / r.marginal : 0,
         color: panelColour[c], dark: c === 'extras',
       })),
       meta: meta.join(', '),
@@ -731,6 +848,11 @@ function share() {
   });
 }
 
+/** Key suffix for texts that name the energy: '' (fuel: the pump), '.bev' (charging), '.phev' (both). */
+const ptSuffix = () => ({ bev: '.bev', phev: '.phev' })[powertrainOf(car)] ?? '';
+/** A component's name; the energy slot says what it holds (D-130). */
+const compLabel = (c) => t(c === 'fuel' ? `comp.fuel${ptSuffix()}` : `comp.${c}`);
+
 function update() {
   const v = state.values;
   const mv = modelValues();
@@ -740,7 +862,11 @@ function update() {
 
   // Group headers: live per-km rate of each component
   const setRate = (id, html) => { if (groupRate[id]) groupRate[id].innerHTML = html; };
-  setRate('fuel', `<b class="num">${pk(r.perKm.fuel)}</b>/km`);
+  // Fuel and electricity each show their own share of the energy slot (a plug-in has both).
+  const elec = ['bev', 'phev'].includes(powertrainOf(car));
+  const perKm = (x) => (r.km > 0 ? x / r.km : 0);
+  setRate('fuel', `<b class="num">${pk(elec ? perKm(r.energy.fuelCost) : r.perKm.fuel)}</b>/km`);
+  setRate('energy', `<b class="num">${pk(perKm(r.energy.homeCost + r.energy.fastCost))}</b>/km`);
   setRate('tyres', `<b class="num">${pk(r.perKm.tyres)}</b>/km`);
   setRate('wear', `<b class="num">${pk(r.perKm.wear)}</b>/km`);
   setRate('extras', `<b class="num">${money(r.trip.extras)}</b>`);
@@ -754,7 +880,7 @@ function update() {
   th.hidden = !(r.fuelOnly > 0);
   if (r.fuelOnly > 0) {
     th.innerHTML = '';
-    const [before, after] = t('result.thesis', { x: '\u0000', fuel: '\u0001' }).split('\u0000');
+    const [before, after] = t(`result.thesis${ptSuffix()}`, { x: '\u0000', fuel: '\u0001' }).split('\u0000');
     const [mid, end] = after.split('\u0001');
     th.append(before, h('strong', 'num', `${num(r.marginal / r.fuelOnly, 1)}×`), mid, h('span', 'pump num', money(r.fuelOnly)), end);
   }
@@ -777,7 +903,7 @@ function update() {
 
   // Ownership: beside, never mixed in (D-008). A picked car has no sourced insurance or
   // depreciation, so the figure waits until the user enters both (D-077).
-  const ownKnown = !(state.car || state.plate) || changedKeys([PARAM.insurancePerYear, PARAM.depreciationPerYear], nodes, v).length === 2;
+  const ownKnown = car === refCar || changedKeys([PARAM.insurancePerYear, PARAM.depreciationPerYear], nodes, v).length === 2;
   $('#own-amt').hidden = !ownKnown;
   $('#own-amt').textContent = ownKnown ? money(r.total) : '';
   $('#own-note').textContent = ownKnown
@@ -802,7 +928,7 @@ function update() {
       sw.style.setProperty('--c', `var(--c-${c})`);
       const val = h('span', 'lg-v');
       val.append(h('b', 'num', pk(r.perKm[c])), '/km');
-      item.append(sw, h('span', 'sr-only', `${t(`comp.${c}`)} `), val);
+      item.append(sw, h('span', 'sr-only', `${compLabel(c)} `), val);
       legend.append(item);
     }
   }
@@ -823,7 +949,7 @@ function renderBar(r) {
   const bar = $('#bar');
   const total = r.marginal || 1;
   bar.innerHTML = '';
-  bar.setAttribute('aria-label', `${t('result.breakdown')}: ${COMPONENTS.map((c) => `${t(`comp.${c}`)} ${money(r.trip[c])}`).join(', ')}`);
+  bar.setAttribute('aria-label', `${t('result.breakdown')}: ${COMPONENTS.map((c) => `${compLabel(c)} ${money(r.trip[c])}`).join(', ')}`);
   const tip = h('div', 'tip');
   tip.hidden = true;
   const width = bar.clientWidth || 380;
@@ -836,10 +962,10 @@ function renderBar(r) {
     seg.style.setProperty('--c', `var(--p-${c})`);
     seg.style.flex = `${share} 1 0`;
     seg.tabIndex = 0;
-    seg.setAttribute('aria-label', `${t(`comp.${c}`)}: ${money(val)}, ${num(share * 100)} %`);
+    seg.setAttribute('aria-label', `${compLabel(c)}: ${money(val)}, ${num(share * 100)} %`);
     if (share * width > 40) seg.textContent = `${num(share * 100)}%`;
     const show = () => {
-      tip.innerHTML = `<b>${t(`comp.${c}`)}</b>&ensp;${money(val)}&ensp;${num(share * 100)}%`;
+      tip.innerHTML = `<b>${compLabel(c)}</b>&ensp;${money(val)}&ensp;${num(share * 100)}%`;
       tip.hidden = false;
       tip.style.left = `${seg.offsetLeft + seg.offsetWidth / 2}px`;
       bar.querySelectorAll('.seg-part').forEach((s) => s.classList.toggle('dim', s !== seg));
@@ -854,25 +980,42 @@ function renderBar(r) {
   bar.append(tip);
 }
 
+function energyRows(r) {
+  const e = r.energy;
+  const pt = powertrainOf(car);
+  if (!['bev', 'phev'].includes(pt)) return [];
+  const rows = pt === 'phev'
+    ? [['rcpt.fuel', `${num(e.fuelL, 1)} L`, e.fuelCost], ['rcpt.home', `${num(e.homeKwh, 1)} kWh`, e.homeCost]]
+    : [['rcpt.home', `${num(e.homeKwh, 1)} kWh`, e.homeCost], ['rcpt.fast', `${num(e.fastKwh, 1)} kWh`, e.fastCost]];
+  return rows.map(([key, qty, amt]) => {
+    const li = h('li', amt > 0 ? 'sub' : 'sub zero');
+    li.append(h('span'), h('span', 'name', t(key)), h('span', 'lead'), h('span', 'pk', qty), h('span', 'amt', money(amt)));
+    return li;
+  });
+}
+
 function renderReceipt(r) {
   const ul = $('#receipt');
   ul.innerHTML = '';
   const placeholder = wearNodes(car).status !== 'complete';
   // A looked-up car's stand-in figures (D-099): "estimate pending", never shown as its own.
-  const pending = { wear: !!car.wearPending, fuel: !!car.consumptionPending };
+  const pending = { wear: !!car.wearPending, fuel: !!(car.consumptionPending || car.electricPending) };
   // An archetype's figures (D-071): typical for a car of this powertrain and weight, not this car's own.
   const typical = { wear: !!car.archetype && !car.wearPending, tyres: !!car.archetype?.tyresFromBand };
   for (const c of COMPONENTS) {
     const li = h('li', r.trip[c] > 0 ? null : 'zero');
     const sw = h('span', 'swatch');
     sw.style.setProperty('--c', `var(--p-${c})`);
-    const name = h('span', 'name', t(`comp.${c}`));
+    const name = h('span', 'name', compLabel(c));
     if (pending[c]) name.append(h('span', 'tag', t('tag.pending')));
     else if (typical[c]) name.append(h('span', 'tag', t('tag.typical')));
     else if (c === 'wear' && placeholder) name.append(h('span', 'tag', t('kind.placeholder')));
     const pk = h('span', 'pk', c === 'extras' ? '' : `${moneyPerKm(r.perKm[c])}/km`);
     li.append(sw, name, h('span', 'lead'), pk, h('span', 'amt', money(r.trip[c])));
     ul.append(li);
+    // What the energy is made of for an electric car or a plug-in (D-130): litres or kWh in the
+    // per-km column; rows at zero fade (no fast charging needed, an empty plug-in battery).
+    if (c === 'fuel') for (const row of energyRows(r)) ul.append(row);
     // What the extras are made of (D-062); zero rows left out.
     if (c === 'extras' && r.trip.extras > 0) {
       for (const k of ['tolls', 'ferries', 'parking']) {

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { searchIndex, yearsOf, findEntry, fold } from '../src/model/car.js';
+import { searchIndex, yearsOf, findEntry, fold, indexEntries } from '../src/model/car.js';
 
 const index = JSON.parse(readFileSync(new URL('fixtures/catalogue-index.json', import.meta.url), 'utf8'));
 const ids = (q, o) => searchIndex(index, q, o).map((e) => e.id);
@@ -34,7 +34,7 @@ test('years newest first; lookup by id', () => {
 });
 
 // Versions (EV_PLAN V3): labels and version → car with the V2 helpers (gap.js).
-import { makes, models, versions, versionLabel, carFromVersion, yearsIn, hasFigures, pickerVersions } from '../src/model/car.js';
+import { makes, models, versions, versionLabel, carFromVersion, yearsIn, hasFigures, pickerVersions, modelKey } from '../src/model/car.js';
 import { defaultNodes } from '../src/model/defaults.js';
 
 const gap = JSON.parse(readFileSync(new URL('../data/catalogue/gap.json', import.meta.url), 'utf8'));
@@ -139,4 +139,14 @@ test('hasFigures matches carFromVersion\'s pending flags (real catalogue, three 
       }
     }
   }
+});
+
+test('modelKey: every index entry names a model of its make file', () => {
+  const idx = JSON.parse(readFileSync(new URL('../data/catalogue/index.json', import.meta.url), 'utf8'));
+  const files = new Map();
+  for (const e of indexEntries(idx)) {
+    if (!files.has(e.makeFile)) files.set(e.makeFile, JSON.parse(readFileSync(new URL(`../data/catalogue/makes/${e.makeFile}`, import.meta.url), 'utf8')));
+    assert.equal(files.get(e.makeFile).models[modelKey(e)]?.name, e.model, e.id);
+  }
+  assert.equal(modelKey({ id: 'alfa-romeo-giulia', makeFile: 'alfa-romeo.json' }), 'giulia');
 });

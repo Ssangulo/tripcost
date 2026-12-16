@@ -63,6 +63,9 @@ export function versions(makeData, modelId, year) {
     .sort((a, b) => b.n - a.n || String(a.v).localeCompare(String(b.v)));
 }
 
+/** An index entry's key in its make file: the id without the make file's stem ("tesla-model-3" → "model-3"). */
+export const modelKey = (entry) => entry.id.slice(entry.makeFile.replace(/\.json$/, '').length + 1);
+
 /** The years a model has cars in the catalogue, newest first (some models skip years). */
 export const yearsIn = (makeData, modelId) => Object.keys(makeData?.models?.[modelId]?.years ?? {})
   .map(Number).sort((a, b) => b - a);

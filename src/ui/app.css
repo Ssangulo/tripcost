@@ -207,14 +207,38 @@ details.adv[open] > summary::before { transform: rotate(45deg); }
 details.adv > summary:hover { color: var(--ink); }
 
 /* ---------- Car group (CAR_PLAN W2, DESIGN.md "Car group and own-numbers box") ---------- */
-.car-pick {
-  display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; column-gap: var(--s-3);
-  align-items: end; padding: var(--s-3) 0 var(--s-1);
-}
-.car-pick .ctl-label { display: block; margin-bottom: 6px; }
-.car-pick .combo-input { padding-right: 40px; text-overflow: ellipsis; }
-.car-pick .select:disabled { color: var(--faint); background: var(--sunken); cursor: default; }
 .car-basis { padding: var(--s-3) 0 var(--s-1); }
+
+/* Make/model selector (D-128): folded under the plate field. The summary is a quiet ink line with
+   the chevron of "Advanced", one step stronger, because it is a way in, not a detail. Open, the
+   four steps sit in the plate row's width: Make, then Model | Year, then Version (long labels). */
+.car-sel > summary {
+  list-style: none; cursor: pointer; width: max-content; max-width: 100%;
+  display: flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: var(--fs-md); font-weight: 500; color: var(--ink);
+}
+.car-sel > summary::-webkit-details-marker { display: none; }
+.car-sel > summary::before {
+  content: ''; width: 6px; height: 6px; border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor;
+  transform: translateY(-1px) rotate(-45deg); transition: transform var(--dur) var(--ease); flex: none;
+}
+.car-sel[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
+.car-sel > summary:hover { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.car-sel-body { display: grid; gap: var(--s-3); max-width: 34rem; padding: var(--s-1) 0 var(--s-2) 14px; }
+.sel-row { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; column-gap: var(--s-3); }
+.car-sel .ctl-label { display: block; margin-bottom: 6px; }
+.car-sel .combo-input { padding-right: 40px; text-overflow: ellipsis; }
+.car-sel .select { text-overflow: ellipsis; }
+.car-sel .select:disabled { color: var(--faint); background: var(--sunken); cursor: default; }
+
+/* Plain electric choices (season, plug-in habit; D-130): label over a segmented control, two-up */
+.car-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: var(--s-6); }
+.choice { padding: var(--s-3) 0 var(--s-1); }
+.choice .ctl-label { display: block; margin-bottom: 6px; }
+.choice .seg { display: flex; width: max-content; max-width: 100%; }
+.choice .seg button { min-height: 36px; padding: 6px 14px; font-size: var(--fs-sm); letter-spacing: 0; }
+/* The prices under the car (D-095, D-129): plain number fields side by side */
+.car-prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); column-gap: var(--s-10); }
 .car-line { margin: 0; color: var(--muted); font-size: var(--fs-md); text-wrap: pretty; }
 .car-line strong { color: var(--ink); font-weight: 600; }
 .car-basis .ctl-hint { margin-top: 2px; max-width: 60ch; }
@@ -245,7 +269,7 @@ details.adv > summary:hover { color: var(--ink); }
   display: grid; place-items: center;
 }
 .plate-clear:hover { color: var(--ink); background: var(--sunken); }
-.plate-go { flex: 0 0 auto; min-height: 44px; padding: 0 18px; }
+.plate-go { flex: 0 0 auto; min-height: 44px; padding: 0 18px; white-space: nowrap; }
 .plate-msg { margin: 6px 0 0; font-size: var(--fs-sm); color: var(--ink); max-width: 60ch; text-wrap: pretty; }
 .plate-msg.busy { color: var(--muted); }
 /* Source credit for a looked-up car (D-100): the quietest line in the group */
@@ -289,9 +313,10 @@ details.adv > summary:hover { color: var(--ink); }
   .ownbox > summary { grid-template-columns: minmax(0, 1fr) auto; }
   .ownbox-legend { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
   .ownbox[open] .ownbox-legend { display: none; }
-  .car-pick { grid-template-columns: minmax(0, 1fr) 6.5rem; }
+  .sel-row { grid-template-columns: minmax(0, 1fr) 6.5rem; }
+  .car-sel-body { padding-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .ownbox-title::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ownbox-title::before, .car-sel > summary::before { transition: none; } }
 
 /* ---------- Result panel: the pump display ---------- */
 .result {
@@ -449,19 +474,19 @@ dialog.share[open] { animation: share-in 180ms var(--ease-out); }
 .route .ctl-label { display: block; margin-bottom: 6px; }
 
 /* Shared field look: comboboxes, datetime, select. 44px tall, page surface, ink focus. */
-.route .combo-input, .route .route-time, .route .select, .car-pick .combo-input, .car-pick .select {
+.route .combo-input, .route .route-time, .route .select, .car-sel .combo-input, .car-sel .select {
   width: 100%; height: 44px; margin: 0; padding: 0 12px;
   font: 400 var(--fs-md)/1.2 var(--sans); color: var(--ink);
   background: light-dark(#ffffff, #18191b); border: 1px solid var(--line); border-radius: 9px;
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .route .combo-input:hover, .route .route-time:hover, .route .select:hover,
-.car-pick .combo-input:hover, .car-pick .select:hover:not(:disabled) { border-color: var(--line-strong); }
+.car-sel .combo-input:hover, .car-sel .select:hover:not(:disabled) { border-color: var(--line-strong); }
 .route .combo-input:focus, .route .route-time:focus, .route .select:focus,
-.car-pick .combo-input:focus, .car-pick .select:focus {
+.car-sel .combo-input:focus, .car-sel .select:focus {
   outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink);
 }
-.route .combo-input::placeholder, .car-pick .combo-input::placeholder { color: var(--faint); opacity: 1; }
+.route .combo-input::placeholder, .car-sel .combo-input::placeholder { color: var(--faint); opacity: 1; }
 
 /* From / To: side by side with the swap between; stacked on phones (below) */
 .route-places {
@@ -532,7 +557,7 @@ dialog.share[open] { animation: share-in 180ms var(--ease-out); }
 
 .route-opts { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-2) var(--s-6); }
 .route-agree { flex: 1 1 220px; max-width: 300px; }
-.route .select, .car-pick .select {
+.route .select, .car-sel .select {
   appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 34px;
   background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
   background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
