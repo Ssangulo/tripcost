@@ -7,7 +7,7 @@ import { valuesFromQuery, writeValues, changedKeys, pickFromQuery, writePick } f
 import { createSelector } from './selector.js';
 import { findEntry, modelKey, yearsIn, pickerVersions, carFromVersion } from '../model/car.js';
 import { createRoute } from './route.js';
-import { ROUTE_KEYS } from './routeview.js';
+import { ROUTE_KEYS, readRouteQuery, osloWallToDate, legKmOf } from './routeview.js';
 import { supportOf, canPrice, carFromPlate, decodePc } from '../model/plate.js';
 import { lookupPlate } from './plate.js';
 
@@ -44,6 +44,7 @@ const state = {
   plateInput: '', // what the user typed; memory only, never stored or linked (D-091)
   plateNote: null, // 'busy' or a plate.err.* key
   boxOpen: false,
+  seasonChosen: false, // the user (or a link's `season` key) chose the season; else it follows the date (D-106)
 };
 // refCar: the reference car. car: the car the figures are for (refCar, state.plate or a picked version).
 let refCar, car, country, nodes, gap, arch;
@@ -57,6 +58,12 @@ let route;
 let routeNodes = {};
 let routeFill = null;
 let preRoute = null;
+// The way out's departure while a route is set: it decides the season of electric driving for the
+// whole trip (D-106, D-131). null = today.
+let tripDate = null;
+const seasonCtx = () => ({ date: tripDate ?? undefined });
+/** The car's nodes: the season the user chose, else the trip date's (D-105, D-106). */
+const nodesFor = (c) => seasonNodes(c, country, state.seasonChosen ? state.values.season : null, seasonCtx());
 
 /* ---------------- boot ---------------- */
 
@@ -92,8 +99,13 @@ function readUrl() {
 /** The link's values, once the car is known; the chosen season sets the electricity use (D-105). */
 function readValues() {
   const q = new URLSearchParams(location.search);
-  const season = valuesFromQuery(q, PARAMS, defaultNodes(car, country), car).season;
-  nodes = seasonNodes(car, country, season);
+  // A route link's departure is the season's date before the route is planned, so its `season` key
+  // is read against the default it was written against.
+  const dep = readRouteQuery(q)?.dep;
+  tripDate = dep ? osloWallToDate(dep) : null;
+  const season = valuesFromQuery(q, PARAMS, defaultNodes(car, country, seasonCtx()), car).season;
+  state.seasonChosen = q.has('season') && season != null;
+  nodes = seasonNodes(car, country, state.seasonChosen ? season : null, seasonCtx());
   state.values = valuesFromQuery(q, PARAMS, nodes, car);
   // A link that carries own numbers opens the box, so the reader sees what was changed (D-081).
   state.boxOpen = changedKeys(boxParams(), nodes, state.values).length > 0;
@@ -118,6 +130,8 @@ function stateQuery() {
 const modelValues = () => ({
   ...state.values,
   powertrain: powertrainOf(car), // the energy path (EV_PLAN V1); 'ice' for the reference car
+  // A route's way out and way back, so each leg spends its own battery (D-131); a typed distance drops them.
+  legKm: state.own.has('distanceKm') ? null : legKmOf(routeFill?.legs),
   ...serviceInputs(car),
 });
 const shareUrl = () => `${location.origin}${location.pathname}?${stateQuery()}`;
@@ -309,13 +323,17 @@ function onChange(key, value, { reset = false } = {}) {
     route?.setRoundTrip(value);
     if (ctl.destCharge) ctl.destCharge.el.hidden = !value; // it changes only the way back (D-130)
   }
-  if (key === 'season') seasonChanged(value);
+  if (key === 'season') {
+    state.seasonChosen = true;
+    seasonChanged(value);
+  }
   update();
   writeUrl();
 }
 
 /** The route's values (or null: route cleared). Fields the user typed over are left alone. */
 function onFill(fill) {
+  dateChanged(fill?.departure ?? null);
   if (fill) {
     if (!preRoute) preRoute = Object.fromEntries(ROUTE_KEYS.map((k) => [k, state.values[k]]));
     for (const k of ROUTE_KEYS) {
@@ -353,8 +371,26 @@ function paintRouteHints() {
  */
 function seasonChanged(season) {
   const was = nodes.kwh100.value;
-  nodes = seasonNodes(car, country, season);
+  nodes = seasonNodes(car, country, season, seasonCtx());
   if (sameValue(state.values.kwh100, was)) state.values.kwh100 = nodes.kwh100.value;
+  ctl.kwh100?.setNode(nodes.kwh100);
+  ctl.kwh100?.set(state.values.kwh100);
+}
+
+/**
+ * The trip date moved (a route's departure; null: no route, today). A season the user did not
+ * choose follows it (D-106), and so does the electricity use unless typed. One season per trip,
+ * from the way out (D-131). The caller updates the result.
+ */
+function dateChanged(date) {
+  const next = date instanceof Date && !Number.isNaN(date.getTime()) ? date : null;
+  if ((next?.getTime() ?? null) === (tripDate?.getTime() ?? null)) return;
+  tripDate = next;
+  const old = nodes;
+  nodes = nodesFor(car);
+  if (!state.seasonChosen && sameValue(state.values.season, old.season.value)) state.values.season = nodes.season.value;
+  if (sameValue(state.values.kwh100, old.kwh100.value)) state.values.kwh100 = nodes.kwh100.value;
+  ctl.season?.set(state.values.season);
   ctl.kwh100?.setNode(nodes.kwh100);
   ctl.kwh100?.set(state.values.kwh100);
 }
@@ -711,14 +747,14 @@ function setPlate(next) {
 function setCar(next) {
   const old = nodes;
   car = next ?? refCar;
-  const chosen = sameValue(state.values.season, old.season.value) ? null : state.values.season;
-  nodes = seasonNodes(car, country, chosen);
+  nodes = nodesFor(car);
   const pt = powertrainOf(car);
   for (const p of PARAMS) {
     if (routeNodes[p.key]) continue;
     // An input this powertrain does not use goes back to its empty node, so no link carries it.
     if (sameValue(state.values[p.key], old[p.key].value) || !p.powertrains.includes(pt)) state.values[p.key] = nodes[p.key].value;
   }
+  if (state.values.season == null) state.seasonChosen = false; // no electric driving: nothing chosen
   renderControls();
   update();
   route?.carChanged?.(); // fuel and length (ferry class) follow the car (CAR_PLAN contracts)

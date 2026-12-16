@@ -298,6 +298,9 @@ export function sumTags(alt) {
 
 // ---------------------------------------------------------------- cards
 
+/** A fill's legs as the model's `legKm` ([out, back]); null without a way back (energy.js legsOf). */
+export const legKmOf = (legs) => (legs && legs.backKm != null ? [legs.outKm, legs.backKm] : null);
+
 /**
  * One route card. total = compute() of the app's values with this alternative and the selected one
  * of the other direction filled in, exactly as the app fills them (so the selected card equals the
@@ -309,7 +312,7 @@ export function cardModel(alt, { otherAlt = null, values, roundTrip, via = [], s
   const plan = { out: [isOut ? alt : otherAlt], back: isOut ? (otherAlt ? [otherAlt] : []) : [alt] };
   const fill = plan.out[0] ? fillValues(plan, { out: 0, back: 0 }, roundTrip) : null;
   const total = fill
-    ? compute({ ...values, roundTrip, distanceKm: fill.distanceKm, tolls: fill.tolls, ferries: fill.ferries }).marginal
+    ? compute({ ...values, roundTrip, distanceKm: fill.distanceKm, tolls: fill.tolls, ferries: fill.ferries, legKm: legKmOf(fill.legs) }).marginal
     : null;
   return {
     idx: alt.tripIdx,

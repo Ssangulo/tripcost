@@ -312,6 +312,43 @@ test('cardModel: the selected card total equals compute() of the values the app 
   assert.notEqual(cardModel(TRD_OSL.out[2], { otherAlt: TRD_OSL.back[2], values, roundTrip: true }).total, big);
 });
 
+test('cardModel: a BEV round trip charges each leg on its own battery (V7, D-131)', () => {
+  // Out 486.9 km, back 531.8 km; a 500 km battery budget: 125 kWh × (0.9 − 0.1) ÷ 20 kWh/100 km.
+  const sel = { out: 1, back: 2 };
+  const bev = { powertrain: 'bev', kwh100: 20, batteryKwh: 125, chargeStart: 0.9, chargeReserve: 0.1, elHome: 1.5, elFast: 7, destCharge: true };
+  const values = { ...appValues(), ...bev, roundTrip: true };
+  const fill = fillValues(TRD_OSL, sel, true);
+  assert.deepEqual(fill.legs, { outKm: 486.9, backKm: 531.8 });
+  const app = { ...values, ...Object.fromEntries(ROUTE_KEYS.map((k) => [k, fill[k]])), legKm: [486.9, 531.8] };
+  const big = compute(app);
+  // home: 486.9 + 500 km; fast: 31.8 km (halves would give 2 × 500 home, 18.7 km fast)
+  assert.ok(Math.abs(big.energy.homeKwh - 986.9 * 0.2) < 1e-6);
+  assert.ok(Math.abs(big.energy.fastKwh - 31.8 * 0.2) < 1e-6);
+  const halves = compute({ ...app, legKm: null });
+  assert.ok(Math.abs(big.marginal - halves.marginal - 13.1 * 0.2 * (7 - 1.5)) < 1e-6);
+  const out = cardModel(TRD_OSL.out[1], { otherAlt: TRD_OSL.back[2], values, roundTrip: true, selected: true });
+  assert.equal(out.total, big.marginal, 'the selected card equals the big total');
+});
+
+test('route tolls by powertrain: BEV at the electric price, PHEV at the petrol price (V7)', () => {
+  const withCar = (car, tag) => reprice(TRD_OSL, DATA, opts({ car, tag }));
+  const sum = (p) => p.out[0].priced.tolls + p.back[0].priced.tolls;
+  const car = (o) => ({ ...CAR, ...o });
+  const diesel = sum(withCar(CAR, true));
+  const petrol = sum(withCar(car({ fuel: 'petrol' }), true));
+  const phev = sum(withCar(car({ powertrain: 'phev', fuel: 'petrol' }), true));
+  const phevDiesel = sum(withCar(car({ powertrain: 'phev', fuel: 'diesel' }), true));
+  const bev = sum(withCar(car({ powertrain: 'bev', fuel: null }), true));
+  const hev = sum(withCar(car({ powertrain: 'hev', fuel: 'petrol' }), true));
+  assert.equal(phev, petrol, 'a plug-in pays "Bensin/ladbar hybrid"');
+  assert.equal(phevDiesel, petrol, 'whatever its fuel');
+  assert.equal(hev, petrol, 'a self-charging hybrid pays its fuel');
+  assert.ok(petrol < diesel, 'Oslo charges diesel more');
+  assert.ok(bev < petrol, 'zero-emission prices');
+  assert.equal(opts({ car: car({ powertrain: 'bev', fuel: null }) }).fuel, 'ev');
+  assert.equal(opts({ car: car({ powertrain: 'phev', fuel: 'diesel' }) }).fuel, 'phev');
+});
+
 test('cardModel: refining while the gantry check is pending', async () => {
   const first = [];
   await planTrip({ from: A, to: B, withReturn: false, valhalla: fakeValhalla('trondheim-oslo'), data: DATA, priceOpts: opts(), onUpdate: (p) => first.push(p) });

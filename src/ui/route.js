@@ -73,7 +73,8 @@ const mapLabels = () => ({
  * createRoute({ car, getCar, getValues, onFill, onChange }) -> { el, relabel, readQuery, writeQuery,
  *   setRoundTrip, valuesChanged, carChanged, active, title }
  * getCar(): the car the figures are for (a looked-up car, D-099); defaults to `car`.
- * onFill(fill | null): fill = fillValues() of the current selection; null = route cleared.
+ * onFill(fill | null): fill = fillValues() of the current selection plus `departure` (Date, the
+ *   way out's); null = route cleared.
  * onChange(): route state changed (the app rewrites the URL).
  */
 export function createRoute({ car, getCar = () => car, getValues, onFill = () => {}, onChange = () => {} }) {
@@ -557,7 +558,8 @@ export function createRoute({ car, getCar = () => car, getValues, onFill = () =>
   function fill() {
     if (!s.plan || !s.plan.out.length) return;
     s.filled = true;
-    onFill(fillValues(s.plan, s.sel, s.roundTrip));
+    // The way out's departure sets the season of electric driving for the whole trip (D-106, D-131).
+    onFill({ ...fillValues(s.plan, s.sel, s.roundTrip), departure: osloWallToDate(s.dep) });
     onChange();
   }
   function unfill() {
