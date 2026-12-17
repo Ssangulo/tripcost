@@ -1622,3 +1622,14 @@ Format of an entry:
   typed; tolls are priced as for a petrol car.
 - Why: the field needs one fuel and petrol is the usual pump price; inventing a length would
   invent a ferry class. Open for Daniel: a Petrol/Diesel switch for the no-car state, or diesel.
+
+### D-137 Km per year starts empty for every car but the reference car (amends D-077)
+- Date: 2026-12-17
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-17: "yes, leave km per year empty for picked cars too", when told
+  that a picked or looked-up car still showed the reference car's 13,500 km a year as "Owner's figure".
+- Decision: a picked or looked-up car's km per year is empty (kind `missing`,
+  `pickedOwnership()` in `src/model/car.js`), as with no car (D-135). "Including ownership" waits
+  for insurance, depreciation and km per year (D-077 named the first two). The reference car, still
+  opened by old links, keeps its 13,500 (A-04).
+- Why: km per year is the owner's own driving; the reference car's figure is Daniel's, not the user's.

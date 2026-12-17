@@ -102,7 +102,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Repairs:** a yearly allowance by age/km on the ownership side only, never in the headline. [D-074]
 - **Time-only items** (brake fluid, coolant, rust protection) are ownership costs; marginal wear = km items. [D-075]
 - **Picker:** no picked car shows wear as 0 or a guess (the flag `?picker=1` ended with V6, D-128). [D-076]
-- **Picked car ownership:** hidden until the user enters insurance/depreciation. [D-077]
+- **Picked car ownership:** hidden until the user enters insurance/depreciation and km per year; km per year starts empty. [D-077] [D-137]
 - **Sources registry:** `data/sources.json` lists every dataset/page (licence, date, use); rendered into `docs/SOURCES.md` and the README. [D-078]
 - **Source kinds:** owner, official, published, estimate, typical, assumption, placeholder, missing; a computed value takes its weakest input's kind; estimate/typical carry low/high. [D-079]
 - **Component tables** feed the two wear inputs (parts/km, labour h per 1,000 km); an incomplete table never reaches the result: the placeholder stays, tagged. [D-080]

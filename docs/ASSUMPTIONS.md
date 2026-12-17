@@ -97,7 +97,9 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Where:** `ownership.annualKm`
 - **Why assumed:** 13,500 is the figure in Daniel's Passat notes; the odometer span 163,000 km
   (15 Feb 2025) → 185,060 km (15 Nov 2026) gives ~12,600 km/yr. Not yet resolved.
-- **Impact:** only the "including ownership" figure. 12,600 instead of 13,500 raises ownership/km by ~7%.
+- **Impact:** only the "including ownership" figure, and only for the reference car (old links): a
+  picked or looked-up car starts with km per year empty (D-137). 12,600 instead of 13,500 raises
+  ownership/km by ~7%.
 - **How to fix:** Daniel picks one; or compute from the latest odometer reading each year.
 
 ### A-05 Depreciation: 1,000 NOK/yr (bounds 0–3,000)
