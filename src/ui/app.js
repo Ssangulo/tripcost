@@ -1020,15 +1020,14 @@ function update() {
   renderReceipt(r);
 
   // Ownership: beside, never mixed in (D-008). A picked car has no sourced insurance or
-  // depreciation, so the figure waits until the user enters both (D-077); with no car yet, the km
-  // per year too (D-135).
-  const kmKnown = car !== noCar || v.annualKm > 0;
-  const ownKnown = car === refCar || (kmKnown && changedKeys([PARAM.insurancePerYear, PARAM.depreciationPerYear], nodes, v).length === 2);
+  // depreciation, so the figure waits until the user enters both (D-077), and the km per year,
+  // empty for every car but the reference car (D-135, D-137).
+  const ownKnown = car === refCar || (v.annualKm > 0 && changedKeys([PARAM.insurancePerYear, PARAM.depreciationPerYear], nodes, v).length === 2);
   $('#own-amt').hidden = !ownKnown;
   $('#own-amt').textContent = ownKnown ? money(r.total) : '';
   $('#own-note').textContent = ownKnown
     ? t('result.withOwnership.note', { own: money(r.ownership), km: `${num(v.annualKm)} km` })
-    : t(car === noCar ? 'result.withOwnership.missingKm' : 'result.withOwnership.missing');
+    : t('result.withOwnership.missing');
 
   // Time-only service (D-088): one read-only line in the ownership group, at the current rate.
   const sl = $('#service-line');

@@ -4,6 +4,7 @@
 
 import { electricKwh100, batteryKwh, emptyBatteryL100, depletingKwh100, dnFor } from './gap.js';
 import { archetypeFields } from './archetype.js';
+import { pickedOwnership } from './car.js';
 
 /** Vegvesen fuel codes seen so far (Tesla answers 5); other codes are not supported yet. */
 export const FUEL_CODE = { 1: 'petrol', 2: 'diesel', 5: 'electric' };
@@ -218,7 +219,7 @@ export function carFromPlate(trim, ref, gap, arch = null) {
     context: {},
     tyres: worn.tyres,
     wear: worn.wear,
-    ownership: ref.ownership,
+    ownership: pickedOwnership(ref),
     referenceModel: match,
     wearPending: worn.wearPending,
     archetype: worn.archetype,

@@ -134,9 +134,19 @@ const RDW = 'rdw-open-data';
 const basisName = (b) => String(b ?? '').toUpperCase();
 
 /**
+ * A picked or looked-up car's ownership figures (D-077, D-137): the reference car's nodes, never shown
+ * in the result until the user enters insurance and depreciation, and an empty km per year (the
+ * reference car's is its owner's own driving, not this car's).
+ */
+export const pickedOwnership = (ref) => ({
+  ...ref.ownership,
+  annualKm: { value: null, source: { kind: 'missing', text: 'Your km per year: left empty until you enter it (D-137).' } },
+});
+
+/**
  * A catalogue version → a car in the reference car's shape (like plate.js carFromPlate), so
  * defaultNodes(), compute() and the route take it. `meta` = { make, model, year, id }; `ref` the
- * reference car (tyres, ownership, the wear placeholder); `gap` = data/catalogue/gap.json.
+ * reference car (tyres, ownership without km per year, the wear placeholder); `gap` = data/catalogue/gap.json.
  * Figures (D-113, D-116, D-118): fuel = official × (1 + gap); BEV/PHEV kWh/100 km from
  * electricKwh100, battery = range × official kWh/100 km (a PHEV's battery-only kWh/100 km backed
  * out of its weighted figure, depletingKwh100); PHEV empty battery from emptyBatteryL100 (UF
@@ -207,7 +217,7 @@ export function carFromVersion(v, meta, ref, gap, arch = null) {
     context: {},
     tyres: worn.tyres,
     wear: worn.wear,
-    ownership: ref.ownership,
+    ownership: pickedOwnership(ref),
     referenceModel: false,
     wearPending: worn.wearPending,
     archetype: worn.archetype,
@@ -245,7 +255,7 @@ export function blankCar(ref) {
       insurancePerYear: notEntered('insurance'),
       depreciationPerYear: notEntered('depreciation'),
       otherPerYear: notEntered('other yearly costs'),
-      annualKm: notEntered('the km driven per year'),
+      annualKm: pickedOwnership(ref).annualKm,
     },
     referenceModel: false,
   };

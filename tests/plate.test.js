@@ -74,6 +74,7 @@ test('label: make and model tidied, engine size in litres; no trim name invented
 test('the reference car by plate: official + 15 %, its own wear table, length from the register', () => {
   assert.ok(isReferenceModel(passat));
   const car = carFromPlate(passat, ref, gap);
+  assert.equal(car.ownership.annualKm.value, null, 'km per year starts empty (D-137)');
   assert.equal(car.fuel, 'diesel');
   assert.equal(car.year, 2006);
   assert.deepEqual([car.consumption.value, car.consumption.low, car.consumption.high], [6.7, 6.1, 7.2]);
