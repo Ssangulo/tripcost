@@ -41,7 +41,7 @@ BKC). Its wear figure is a placeholder (D-021, A-07). The goal (D-066):
 ## Choices (Daniel, 2026-12-05)
 - D-067: no season switch; the reference car uses 5.7/6.5 weighted by the legal studded-tyre season.
 - D-068: the UI may name the user's car (share card too), never the reference car.
-- D-069: first visit shows the reference car, unnamed.
+- D-069: first visit shows the reference car, unnamed (superseded by D-135, 2026-12-17: no car, figures empty).
 - D-070: petrol and diesel first.
 - D-071: archetypes plus an age curve.
 - D-072: year plus an optional odometer.

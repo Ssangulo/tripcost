@@ -136,6 +136,12 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   A hit fills the car sentence, "Your car: **Volkswagen Passat 1.9, 2006, diesel**", and a 12.5 px
   muted credit line under it, "Vehicle data: Statens vegvesen" (D-100). Stand-in figures carry the
   receipt's dashed tag "estimate pending" on their row (wear, or fuel without an official figure).
+- **No car yet** (D-135): the car sentence reads "No car chosen yet." with a hint under it. The
+  result panel keeps its heading and puts one sentence where the total goes, "Choose your car to
+  see what this trip costs." (display face, 30 px, balanced, max 16em), then the text button "Or
+  enter your own numbers"; hero, bar, receipt, figures, ownership, rate line and Share are hidden.
+  The phone mini bar shows "–". An empty input shows an empty field with a "–" placeholder, its
+  badge "Not provided"; receipt rows the user left empty carry the dashed tag "not entered".
 - **A missing official figure** (D-134): the Car group's dashed note and the result panel both end
   with "Enter your figure", a text button (underlined ink, 600) that opens "Use my own numbers" at
   the input and focuses it. In the panel the note sits under the thesis, drawn as the receipt's

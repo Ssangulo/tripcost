@@ -709,7 +709,7 @@ Format of an entry:
 
 ### D-069 First visit: the reference car, unnamed, with an empty picker
 - Date: 2026-12-05
-- Status: confirmed
+- Status: superseded-by D-135
 - Confirmed: Daniel, 2026-12-05: chose "Reference car, unnamed".
 - Decision: a first-time visitor sees the reference car's figures and an empty picker that
   invites them to pick their own car. Existing links keep working.
@@ -1589,3 +1589,36 @@ Format of an entry:
 - Why: the headline is the number people read. A Golf 2010 electric showed kr 232 with electricity
   at 0 and only a small "estimate pending" tag in the receipt (V6 "Left open" 2). D-115 still
   holds (nothing is invented); the panel now says so where the total is.
+
+### D-135 First visit: no car, every car figure empty until the user enters something (supersedes D-069)
+- Date: 2026-12-17
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-17: asked to remove the reference car from a first visit and leave
+  the numbers empty until the user enters something, keeping the default map; then chose "Empty
+  until a car or own numbers", "Keep the country price" and "Reference car, as before" for old
+  links.
+- Decision: a first visit shows no car. Every figure that describes a car or its owner is empty
+  (consumption, tyre set price and life, wear parts and labour hours, insurance, depreciation, other
+  yearly costs, km per year): `blankCar()` in `src/model/car.js`, kind `missing`. The country's
+  figures stay: fuel price (D-095), labour rates, and the trip's example distance; the base map
+  shows as before (D-094). The result panel shows "Choose your car to see what this trip costs" and
+  "Or enter your own numbers" (opens the box at consumption) until a car is picked or looked up, or
+  a fuel consumption is entered. Then the total counts what is entered; tyres and wear left empty
+  count 0 and carry a "not entered" tag. "Including ownership" waits for insurance, depreciation
+  and km per year. Clearing a car (selector, plate ×, a plate the page cannot price) goes back to
+  no car. Links: the page writes `car=none` while no car is chosen, so a reload stays empty; a link
+  with `lang` and no `car`/`pc` was made before this decision with the reference car and still
+  opens with it (and so does a `pc` link that cannot be read), so shared totals still reproduce.
+  An empty input shows an empty field, not 0 (also a missing official figure, D-115).
+- Why: Daniel prefers that a first visit shows no numbers that are not the user's; the reference
+  car's figures are one person's car. Old links keep their totals (D-081).
+
+### D-136 No car yet: the fuel-price field is petrol's; no ferry class
+- Date: 2026-12-17
+- Status: proposed
+- Decision: with no car (D-135) the always-visible fuel price (D-095) is the country's petrol
+  (95) price, labelled "Petrol price"; a picked car switches it to its own fuel. No car length is
+  known, so ferries on a route stay "price unknown" (D-033) until a car is chosen or the price is
+  typed; tolls are priced as for a petrol car.
+- Why: the field needs one fuel and petrol is the usual pump price; inventing a length would
+  invent a ferry class. Open for Daniel: a Petrol/Diesel switch for the no-car state, or diesel.
