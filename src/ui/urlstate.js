@@ -65,3 +65,20 @@ export function writePick(q, pick) {
   if (pick.year && pick.v) q.set('v', pick.v);
   return q;
 }
+
+/** `car=none`: no car chosen yet (D-135); written so a reload stays empty instead of opening the reference car. */
+export const NO_CAR = 'none';
+
+/**
+ * Which car a link opens with (D-135): 'plate' (a `pc` key), 'pick' (a `car` key naming a model),
+ * 'reference' (a link from before D-135: it carries `lang`, which every shared link has always
+ * written, and no car, so it was made with the reference car), else 'none' (a first visit or
+ * `car=none`).
+ */
+export function carOfQuery(q) {
+  if (q.get('pc')) return 'plate';
+  const id = q.get('car');
+  if (id && id !== NO_CAR) return 'pick';
+  if (!id && q.has('lang')) return 'reference';
+  return 'none';
+}

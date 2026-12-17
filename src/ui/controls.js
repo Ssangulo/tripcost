@@ -81,7 +81,7 @@ export function slider(param, node, value, onChange, opts = {}) {
   const val = h('div', { class: 'ctl-value' });
   const input = h('input', {
     class: 'ctl-num', id, type: 'text', inputmode: digits ? 'decimal' : 'numeric',
-    autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'done',
+    autocomplete: 'off', spellcheck: 'false', enterkeyhint: 'done', placeholder: '–', // shown while the value is missing (D-135)
   });
   const u = h('span', { class: 'ctl-unit' });
   u.textContent = unitText;
@@ -117,26 +117,30 @@ export function slider(param, node, value, onChange, opts = {}) {
     input.style.width = `${Math.max(2, input.value.length) * 0.62 + 0.3}em`;
   };
   const paint = (fromInput = false) => {
-    const x = toT(param, cur);
+    // A missing value (no car yet, D-135; no official figure, D-115) shows an empty field, not 0.
+    const blank = cur == null;
+    const x = blank ? 0 : toT(param, cur);
     el.style.setProperty('--t', x);
+    el.classList.toggle('is-blank', blank);
     range.value = Math.round(x * P);
-    range.setAttribute('aria-valuetext', `${num(show(cur), digits)} ${unitText}`);
+    range.setAttribute('aria-valuetext', blank ? t('kind.missing') : `${num(show(cur), digits)} ${unitText}`);
     // Grouped digits when reading (13,500), plain while typing (13500).
-    if (!fromInput) input.value = document.activeElement === input ? plain(show(cur), digits) : num(show(cur), digits);
+    if (!fromInput) input.value = blank ? '' : document.activeElement === input ? plain(show(cur), digits) : num(show(cur), digits);
     fit();
     const sourced = isSourced(def);
-    const changed = Math.abs(cur - def.value) > 1e-9;
+    const changed = cur == null || def.value == null ? cur !== def.value : Math.abs(cur - def.value) > 1e-9;
     badge.hidden = !sourced;
-    tick.hidden = !sourced;
+    tick.hidden = !sourced || def.value == null;
     if (!sourced) { src.hidden = true; badge.setAttribute('aria-expanded', 'false'); }
     badge.dataset.kind = changed ? 'custom' : def.source.kind;
     badge.textContent = t(`kind.${badge.dataset.kind}`);
     badge.title = src.textContent ? t('ctl.source') : '';
     reset.hidden = !changed || !sourced;
-    reset.title = t('ctl.reset', { v: `${num(show(def.value), digits)} ${unitText}` });
+    reset.title = def.value == null ? t('ctl.clear') : t('ctl.reset', { v: `${num(show(def.value), digits)} ${unitText}` });
     reset.setAttribute('aria-label', reset.title);
   };
   const paintDefault = () => {
+    if (def.value == null) return; // no default to mark (the tick is hidden)
     tick.style.left = `${toT(param, def.value) * 100}%`;
     tick.title = t('ctl.default', { v: num(show(def.value), digits) });
   };
@@ -153,7 +157,7 @@ export function slider(param, node, value, onChange, opts = {}) {
     const dir = { ArrowUp: 1, ArrowRight: 1, PageUp: 1, ArrowDown: -1, ArrowLeft: -1, PageDown: -1 }[e.key];
     if (dir) {
       e.preventDefault();
-      commit(Math.max(param.min, snap(param, cur + dir * big * param.step)));
+      commit(Math.max(param.min, snap(param, (cur ?? param.min) + dir * big * param.step)));
     } else if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
       commit(e.key === 'Home' ? param.min : param.max);
@@ -169,10 +173,10 @@ export function slider(param, node, value, onChange, opts = {}) {
     if (e.key === 'Enter') input.blur();
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.preventDefault();
-      commit(Math.max(0, snap(param, cur + (e.key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 10 : 1) * param.step)));
+      commit(Math.max(0, snap(param, (cur ?? 0) + (e.key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 10 : 1) * param.step)));
     }
   });
-  input.addEventListener('focus', () => { input.value = plain(show(cur), digits); fit(); input.select(); });
+  input.addEventListener('focus', () => { input.value = cur == null ? '' : plain(show(cur), digits); fit(); input.select(); });
   reset.addEventListener('click', () => commit(def.value, false, { reset: true }));
 
   paintDefault();

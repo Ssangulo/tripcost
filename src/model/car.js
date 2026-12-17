@@ -216,3 +216,37 @@ export function carFromVersion(v, meta, ref, gap, arch = null) {
     v: meta.id ?? null,
   };
 }
+
+const notEntered = (what) => ({ value: null, source: { kind: 'missing', text: `No car chosen yet: ${what} is left empty until the user picks a car or enters it (D-135).` } });
+
+/**
+ * No car chosen yet (D-135): the first visit. Every figure that describes a car or its owner is
+ * empty (null, kind `missing`) until the user picks a car, looks up a plate or enters their own
+ * numbers; nothing is borrowed from the reference car. Fuel for the fuel-price field: petrol
+ * (D-136, proposed). No length, so ferries stay "price unknown" (D-033) until a car is chosen or
+ * the price is typed.
+ */
+export function blankCar(ref) {
+  return {
+    id: 'none',
+    blank: true,
+    label: null,
+    year: null,
+    country: ref.country,
+    powertrain: 'ice',
+    fuel: 'petrol',
+    consumption: notEntered('fuel consumption'),
+    electric: null,
+    lengthM: null,
+    context: {},
+    tyres: { setPrice: notEntered('the tyre set price'), setLifeKm: notEntered('the km a tyre set lasts') },
+    wear: { items: [], interim: { partsPerKm: notEntered('wear parts per km'), labourHoursPer1000Km: notEntered('wear labour hours') } },
+    ownership: {
+      insurancePerYear: notEntered('insurance'),
+      depreciationPerYear: notEntered('depreciation'),
+      otherPerYear: notEntered('other yearly costs'),
+      annualKm: notEntered('the km driven per year'),
+    },
+    referenceModel: false,
+  };
+}

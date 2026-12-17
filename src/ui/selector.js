@@ -24,7 +24,7 @@ const h = (tag, cls, text) => {
  * @param {(file: string) => Promise<object>} o.loadMake data/catalogue/makes/<file>
  * @param {{ entry: object, year: number|null, v: string|null }|null} [o.initial]  a shared link's pick
  * @param {(sel: { entry: object|null, year: number|null, version: object|null }|null) => void} o.onChange
- *   null = cleared (back to the reference car); otherwise as far as it is chosen.
+ *   null = cleared (no car, D-135); otherwise as far as it is chosen.
  * @returns {{ el: HTMLElement, reset(): void, destroy(): void }}
  */
 export function createSelector(o) {

@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { PARAMS, defaultNodes, paramsFor, powertrainOf, defaultsFrom, seasonNodes } from '../src/model/defaults.js';
 import { POWERTRAINS } from '../src/model/energy.js';
 import { compute } from '../src/model/cost.js';
-import { valuesFromQuery, writeValues, changedKeys, pickFromQuery, writePick } from '../src/ui/urlstate.js';
+import { valuesFromQuery, writeValues, changedKeys, pickFromQuery, writePick, carOfQuery, NO_CAR } from '../src/ui/urlstate.js';
+import { blankCar } from '../src/model/car.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const car = read('data/cars/passat_b6_bkc.json');
@@ -147,4 +148,39 @@ test('a chosen season moves the electricity use, not the season default (D-105, 
   assert.deepEqual(seasonNodes(car, country, 'summer'), defaultNodes(car, country), 'petrol/diesel: unchanged');
   const vals = { ...defaultsFrom(bevCar, country, ctx), season: 'summer', kwh100: 18 };
   assert.equal(writeValues(new URLSearchParams(), PARAMS, n, vals).toString(), 'season=s');
+});
+
+test('which car a link opens with (D-135): old links without a car keep the reference car', () => {
+  const of = (s) => carOfQuery(new URLSearchParams(s));
+  assert.equal(of(''), 'none', 'a first visit: no car');
+  assert.equal(of(`lang=nb&car=${NO_CAR}&distanceKm=300`), 'none', 'a link written with no car');
+  assert.equal(of('lang=nb'), 'reference', 'every link before D-135 carries lang');
+  assert.equal(of('lang=en&distanceKm=300&from=a&to=b'), 'reference');
+  assert.equal(of('lang=en&car=volkswagen-golf&yr=2015'), 'pick');
+  assert.equal(of('lang=en&pc=abc&car=x'), 'plate', 'a plate link wins');
+  assert.equal(of('cur=EUR'), 'none', 'no lang: not a shared link');
+});
+
+test('no car yet (D-135): car figures empty, general ones kept, nothing in a link, no invented cost', () => {
+  const blank = blankCar(car);
+  const nodes = defaultNodes(blank, country);
+  for (const k of ['consumptionL100', 'tyreSetPrice', 'tyreSetLifeKm', 'wearPartsPerKm', 'wearLabourHoursPer1000Km', 'insurancePerYear', 'depreciationPerYear', 'otherPerYear', 'annualKm']) {
+    assert.equal(nodes[k].value, null, k);
+    assert.equal(nodes[k].source.kind, 'missing', k);
+  }
+  assert.equal(nodes.fuelPrice.value, country.fuelPrice.petrol95.value, 'the country fuel price stays');
+  assert.equal(nodes.workshopRate.value, country.labourRate.workshop.value);
+  assert.equal(nodes.distanceKm.value, 500);
+  const values = valuesFromQuery(new URLSearchParams(''), PARAMS, nodes, blank);
+  assert.equal([...writeValues(new URLSearchParams(), PARAMS, nodes, values).keys()].length, 0);
+  const r = compute({ ...values, powertrain: 'ice' });
+  assert.equal(r.marginal, 0, 'nothing is counted that the user has not entered');
+  // The user enters a consumption: only fuel is counted; it round-trips through a link.
+  values.consumptionL100 = 7;
+  const q = writeValues(new URLSearchParams(), PARAMS, nodes, values);
+  assert.equal(q.get('consumptionL100'), '7');
+  assert.equal(valuesFromQuery(q, PARAMS, nodes, blank).consumptionL100, 7);
+  const r2 = compute({ ...values, powertrain: 'ice' });
+  assert.ok(Math.abs(r2.marginal - 500 * 0.07 * country.fuelPrice.petrol95.value) < 1e-9);
+  assert.deepEqual(changedKeys(PARAMS, nodes, values), ['consumptionL100']);
 });
