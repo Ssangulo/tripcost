@@ -13,7 +13,7 @@ import {
   ROUTE_KEYS, AGREEMENTS, TAGS, ERROR_CODES, PLACE_KINDS, osloWallToDate, dateToOsloWall, defaultDeparture,
   encodePlace, decodePlace, encodeAlt, decodeAlt, pickAlt, readRouteQuery, writeRouteQuery, discountChain,
   priceOptsFor, fillValues, items, sumTags, cardModel, viaNames, mapView, errorKey, ferryName, placeFromResult,
-  placeKind,
+  placeKind, pairFor, pairedAlt, selectedLegs,
 } from '../src/ui/routeview.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -203,10 +203,13 @@ test('fillValues: return trip = average distance (compute km = out + back exactl
     const f = fillValues(TRD_OSL, sel, true);
     const out = TRD_OSL.out[sel.out].priced;
     const back = TRD_OSL.back[sel.back].priced;
+    const pair = pairFor(TRD_OSL, sel.out, sel.back);
     assert.equal(compute({ ...appValues(), ...f, roundTrip: true }).km, f.legs.outKm + f.legs.backKm);
     assert.ok(Math.abs(f.legs.outKm - out.distanceKm) <= 0.05);
     assert.ok(Math.abs(f.legs.backKm - back.distanceKm) <= 0.05);
-    assert.equal(f.tolls, Math.round((out.tolls + back.tolls) * 100) / 100);
+    // Tolls on one clock across both legs (D-146): the pair's, never more than the legs alone.
+    assert.equal(f.tolls, Math.round((pair.out.tolls + pair.back.tolls) * 100) / 100);
+    assert.ok(f.tolls <= out.tolls + back.tolls);
     assert.equal(f.ferries, Math.round((out.ferries + back.ferries) * 100) / 100);
   }
   const one = fillValues(TRD_OSL, { out: 1, back: 2 }, false);
@@ -297,10 +300,12 @@ test('cardModel: the selected card total equals compute() of the values the app 
   const app = { ...values };
   for (const k of ROUTE_KEYS) app[k] = fill[k];
   const big = compute(app).marginal;
-  const out = cardModel(TRD_OSL.out[1], { otherAlt: TRD_OSL.back[2], values, roundTrip: true, selected: true });
-  const back = cardModel(TRD_OSL.back[2], { otherAlt: TRD_OSL.out[1], values, roundTrip: true, selected: true });
+  const pair = pairFor(TRD_OSL, 1, 2);
+  const out = cardModel(TRD_OSL.out[1], { otherAlt: TRD_OSL.back[2], pair, values, roundTrip: true, selected: true });
+  const back = cardModel(TRD_OSL.back[2], { otherAlt: TRD_OSL.out[1], pair, values, roundTrip: true, selected: true });
   assert.equal(out.total, big);
   assert.equal(back.total, big);
+  assert.equal(Math.round((out.tolls + back.tolls) * 100) / 100, fill.tolls, "the cards' Tolls sums add up to the receipt's");
   assert.equal(out.dir, 'out');
   assert.equal(out.km, TRD_OSL.out[1].priced.distanceKm);
   assert.equal(out.refining, false);
@@ -326,7 +331,7 @@ test('cardModel: a BEV round trip charges each leg on its own battery (V7, D-131
   assert.ok(Math.abs(big.energy.fastKwh - 31.8 * 0.2) < 1e-6);
   const halves = compute({ ...app, legKm: null });
   assert.ok(Math.abs(big.marginal - halves.marginal - 13.1 * 0.2 * (7 - 1.5)) < 1e-6);
-  const out = cardModel(TRD_OSL.out[1], { otherAlt: TRD_OSL.back[2], values, roundTrip: true, selected: true });
+  const out = cardModel(TRD_OSL.out[1], { otherAlt: TRD_OSL.back[2], pair: pairFor(TRD_OSL, 1, 2), values, roundTrip: true, selected: true });
   assert.equal(out.total, big.marginal, 'the selected card equals the big total');
 });
 

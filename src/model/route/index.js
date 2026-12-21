@@ -1,6 +1,6 @@
 // Prices one route: tolls + ferries, ready to feed compute() in src/model/cost.js (D-036).
 // Pure: the caller passes the loaded datasets. Formulas: docs/METHODS.md → "Route: tolls and ferries".
-import { matchStationsDetailed, priceTolls } from './tolls.js';
+import { matchStationsDetailed, priceTolls, tollSummary } from './tolls.js';
 import { matchFerries, priceFerries, vehicleClassFor } from './ferries.js';
 import { timeAt, sailedM } from './normalize.js';
 
@@ -41,7 +41,8 @@ export function tollsAbroad(route, inNorway, norwegianTollsM = []) {
  * @param data    { stations: stations.json `stations`, tables: [project tables], crossings: [crossings.json + manual.json crossings],
  *                  inNorway?: (lonlat) -> boolean (src/route/data.js; without it no toll counts as abroad) }
  * @param opts    { departure: Date, fuel, tag: boolean, ferryDiscount: 'none'|'tag10'|…, lengthM, motorcycle? }
- * @returns { distanceKm, drivenKm, sailedKm, durationS, tolls, ferries, tollsResult, ferriesResult, tollsAbroad, gantries, unidentifiedTolls, complete }
+ * @returns { distanceKm, drivenKm, sailedKm, durationS, tolls, ferries, tollsResult, tollPassings, ferriesResult, tollsAbroad, gantries, unidentifiedTolls, complete }
+ *   tollPassings: the matched passings before pricing (timestamped), for pricePair.
  *   distanceKm: the whole line (road + sea): the map, finding an alternative again, time.
  *   drivenKm / sailedKm: the line split into road and sea (normalize.js sailedM; D-145, sailing is not
  *   driving): drivenKm is what the per-km costs use (energy, tyres, wear, ownership).
@@ -83,10 +84,38 @@ export function priceRoute(route, data, opts) {
     tolls: tollsResult.total,
     ferries: ferriesResult.total,
     tollsResult,
+    tollPassings: passings,
     ferriesResult,
     tollsAbroad: abroad,
     gantries,
     unidentifiedTolls: gantries ? gantries.filter((g) => g.status === 'unmatched').length : null,
     complete: unknownTolls === 0 && !abroad && ferriesResult.unknown === 0 && vehicleClass != null,
   };
+}
+
+/**
+ * One toll clock across both legs (Tursum T4, D-146; amends how D-035 prices tolls): the way out's
+ * and the way back's timestamped passings are priced together by one priceTolls call, so an hour-rule
+ * window opened on the way out also covers the way back, then each passing goes back to its leg.
+ * The legs stay their own routes (D-035); ferries and everything else are unchanged.
+ *
+ * @param out, back   priceRoute results (with tollPassings)
+ * @param tables      the city toll tables (data.tables)
+ * @param opts        { fuel, tag } as for priceRoute
+ * @param backShiftMs moves the way back's passings in time: when the way back leaves on arrival and
+ *                    this pair's way out is not the one the way back was priced after (plan.js).
+ * @returns { out, back }: copies of the two results with `tolls` and `tollsResult` from the joint
+ *          pricing (each passing keeps `leg`). `complete` is unchanged: an unknown price stays unknown.
+ */
+export function pricePair(out, back, tables, opts, { backShiftMs = 0 } = {}) {
+  const legOf = (priced, leg, shift) => (priced.tollPassings ?? []).map((p) => ({
+    ...p, leg, time: shift ? new Date(p.time.getTime() + shift) : p.time,
+  }));
+  const joint = priceTolls([...legOf(out, 'out', 0), ...legOf(back, 'back', backShiftMs)], tables, { fuel: opts.fuel, tag: opts.tag });
+  const part = (priced, leg) => {
+    const passings = joint.passings.filter((p) => p.leg === leg);
+    const tollsResult = { ...tollSummary(passings), passings };
+    return { ...priced, tolls: tollsResult.total, tollsResult };
+  };
+  return { out: part(out, 'out'), back: part(back, 'back') };
 }

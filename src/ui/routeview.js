@@ -187,6 +187,7 @@ export function priceOptsFor({ car, dep, ret, tag, agreement }, outAlt) {
   return {
     departure,
     returnDeparture,
+    returnOnArrival: !ret || ret === 'arrive',
     fuel: car.powertrain === 'bev' ? 'ev' : car.powertrain === 'phev' ? 'phev' : car.fuel, // toll/ferry classes (V7 checks)
     tag: !!tag,
     ferryDiscount: discountChain({ tag, agreement }),
@@ -195,22 +196,46 @@ export function priceOptsFor({ car, dep, ret, tag, agreement }, outAlt) {
 }
 
 /** A comparable key of price options (to tell whether a snapshot needs repricing). */
-export const optsKey = (o) => JSON.stringify([o.departure?.getTime(), o.returnDeparture?.getTime() ?? null, o.fuel, o.tag, o.ferryDiscount, o.lengthM]);
+export const optsKey = (o) => JSON.stringify([o.departure?.getTime(), o.returnDeparture?.getTime() ?? null, !!o.returnOnArrival, o.fuel, o.tag, o.ferryDiscount, o.lengthM]);
 
 /** Arrival of an alternative leaving at `departure`. */
 export const arrivalOf = (alt, departure) => new Date(departure.getTime() + alt.route.durationS * 1000);
 
 // ---------------------------------------------------------------- fill (D-054, D-055)
 
+// ---------------------------------------------------------------- one toll clock (D-146)
+
+/** The pair a way out and a way back were priced in together (plan.js plan.pairs), or null. */
+export const pairFor = (plan, outIdx, backIdx) => plan?.pairs?.[`${outIdx}:${backIdx}`] ?? null;
+
+/** An alternative with its tolls as priced in `pair` (one clock across both legs); unchanged without a pair. */
+export const pairedAlt = (alt, pair) => (alt && pair ? { ...alt, priced: pair[alt.dir === 'back' ? 'back' : 'out'] } : alt);
+
+/**
+ * The selected way out and way back as the receipt counts them: on a return trip both carry the
+ * tolls of their pair (an hour-rule window from the way out covers the way back); otherwise the way
+ * out alone, priced on its own. { out, back|null }.
+ */
+export function selectedLegs(plan, sel, roundTrip) {
+  const oi = plan.out[sel.out] ? sel.out : 0;
+  const out = plan.out[oi];
+  if (!roundTrip) return { out, back: null };
+  const bi = plan.back?.[sel.back] ? sel.back : 0;
+  const back = plan.back?.[bi] ?? null;
+  if (!back) return { out, back: null };
+  const pair = pairFor(plan, oi, bi);
+  return { out: pairedAlt(out, pair), back: pairedAlt(back, pair) };
+}
+
 /**
  * The values the selected route sets. Return trip with a way back: distance = (out + back) / 2 so
- * compute().km = out + back exactly (D-055); tolls and ferries = out + back. Otherwise the way out alone.
+ * compute().km = out + back exactly (D-055); tolls and ferries = out + back, the tolls priced on one
+ * clock across both legs (D-146, selectedLegs). Otherwise the way out alone.
  * Distances are the km DRIVEN (route length − sailing, D-145), rounded after the subtraction;
  * `sailed` holds each leg's km by ferry, for display only.
  */
 export function fillValues(plan, sel, roundTrip) {
-  const out = plan.out[sel.out] ?? plan.out[0];
-  const back = roundTrip ? plan.back?.[sel.back] ?? plan.back?.[0] ?? null : null;
+  const { out, back } = selectedLegs(plan, sel, roundTrip);
   const outKm = round1(drivenKmOf(out));
   const outSailed = round1(sailedKmOf(out));
   if (!back) {
@@ -326,9 +351,15 @@ export const legKmOf = (legs) => (legs && legs.backKm != null ? [legs.outKm, leg
  * One route card. total = compute() of the app's values with this alternative and the selected one
  * of the other direction filled in, exactly as the app fills them (so the selected card equals the
  * big total when no route field is typed over).
- * opts: { otherAlt, values, roundTrip, via, selected }
+ * opts: { otherAlt, pair, values, roundTrip, via, selected }; pair = pairFor(plan, …) of this
+ * alternative and otherAlt: its tolls then count on one clock across both legs (D-146), in the
+ * card's Tolls sum as in its total.
  */
-export function cardModel(alt, { otherAlt = null, values, roundTrip, via = [], selected = false }) {
+export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip, via = [], selected = false }) {
+  if (roundTrip && otherAlt && pair) {
+    alt = pairedAlt(alt, pair);
+    otherAlt = pairedAlt(otherAlt, pair);
+  }
   const isOut = alt.dir !== 'back';
   const plan = { out: [isOut ? alt : otherAlt], back: isOut ? (otherAlt ? [otherAlt] : []) : [alt] };
   const fill = plan.out[0] ? fillValues(plan, { out: 0, back: 0 }, roundTrip) : null;
@@ -400,9 +431,10 @@ export const roadLabel = (n) => (/^\d+$/.test(n) ? t('route.roadNo', { n }) : n)
 /**
  * MapView for map.js: every alternative of one direction as a line (ferry legs as index pairs), the
  * selected one's tolls/ferries/warnings as markers, and the two pins.
- * opts.departure (Date) gives ferry/warning times in marker titles.
+ * opts.departure (Date) gives ferry/warning times in marker titles; opts.roundTrip prices the markers
+ * as the receipt does (selectedLegs, D-146).
  */
-export function mapView(plan, dir, sel, { departure = null } = {}) {
+export function mapView(plan, dir, sel, { departure = null, roundTrip = false } = {}) {
   const alts = plan?.[dir] ?? [];
   const si = sel?.[dir] ?? 0;
   const lines = alts.map((a, i) => ({
@@ -412,7 +444,7 @@ export function mapView(plan, dir, sel, { departure = null } = {}) {
     selected: i === si,
   }));
   const markers = [];
-  const chosen = alts[si];
+  const chosen = alts[si] ? (roundTrip ? selectedLegs(plan, sel, true)[dir] ?? alts[si] : alts[si]) : null;
   if (chosen) {
     for (const it of items(chosen, { departure })) {
       if (!it.lonlat) continue;

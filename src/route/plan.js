@@ -10,6 +10,12 @@
 //
 // Changing departure, fuel, tag or ferry discount does not need the network: reprice().
 //
+// One toll clock across both legs (Tursum T4, D-146): every way out × way back pair is also priced
+// together (model/route/index.js pricePair) into plan.pairs['i:j'] = { out, back }; the page reads the
+// selected pair for the receipt and pairs each card with the selected other leg (ui/routeview.js).
+// When the way back leaves on arrival (priceOpts.returnOnArrival), a pair's way back follows that
+// pair's own way out: its passings move by the difference in arrival.
+//
 // Long trips (E4, D-097): when From→To is over LONG_ROUTE_M in a straight line, one OSRM request gives
 // up to 2 sketches; each is cut (osrm.js cutSketch) into pieces that Valhalla routes one by one
 // (`alternates: 0`, a heading on both sides of each cut) and the pieces are joined (stitchTrips). A
@@ -22,7 +28,7 @@
 // never enters Norway sends no trace and is 'ok' with no gantries.
 import { fromValhalla, stitchTrips } from '../model/route/normalize.js';
 import { parseTrace, applyTrace, tracePieces } from '../model/route/trace.js';
-import { priceRoute } from '../model/route/index.js';
+import { priceRoute, pricePair } from '../model/route/index.js';
 import { haversineM } from '../model/route/geo.js';
 import { LONG_ROUTE_M, cutSketch } from './osrm.js';
 import { RouteError } from './http.js';
@@ -35,7 +41,9 @@ import { routeKey } from './valhalla.js';
  * @typedef {{ dir: 'out'|'back', tripIdx: number, trip: object, routeKey: string, route: object,
  *             priced: object, timing: 'maneuver'|'edge', gantryCheck: 'pending'|'ok'|'unavailable' }} Alt
  * @typedef {{ from: Place, to: Place, out: Alt[], back: Alt[], backError?: string,
- *             returnDepartureAssumed: boolean, done: boolean }} Plan
+ *             returnDepartureAssumed: boolean, done: boolean, pairs: Object<string, {out, back}>|null }} Plan
+ *   PriceOpts.returnOnArrival: the way back leaves when the way out arrives (default: when no
+ *   returnDeparture is given); returnDeparture is then the selected way out's arrival.
  */
 
 /** Departure used to price the way back: the caller's, or (assumed, and said so) arrival of route 1. */
@@ -48,6 +56,26 @@ function backDeparture(priceOpts, out) {
 function price(alt, data, priceOpts, backDate) {
   const departure = alt.dir === 'back' ? backDate : priceOpts.departure;
   return priceRoute(alt.route, data, { ...priceOpts, departure });
+}
+
+/**
+ * plan.pairs: each way out × way back priced on one toll clock (D-146), keyed 'outIdx:backIdx';
+ * null without a way back. backDate: the departure the way back was priced with.
+ */
+function pairAll(plan, data, priceOpts, backDate) {
+  if (!plan.back.length || !plan.out.length) {
+    plan.pairs = null;
+    return;
+  }
+  const onArrival = priceOpts.returnOnArrival ?? !priceOpts.returnDeparture;
+  const pairs = {};
+  plan.out.forEach((o, i) => {
+    const shift = onArrival ? priceOpts.departure.getTime() + o.route.durationS * 1000 - backDate.getTime() : 0;
+    plan.back.forEach((b, j) => {
+      pairs[`${i}:${j}`] = pricePair(o.priced, b.priced, data.tables, priceOpts, { backShiftMs: shift });
+    });
+  });
+  plan.pairs = pairs;
 }
 
 function makeAlts(dir, { key, trips }) {
@@ -135,7 +163,7 @@ const isAbort = (err) => err?.code === 'aborted' || err?.name === 'AbortError';
 export async function planTrip({
   from, to, withReturn = true, valhalla, osrm = null, data, priceOpts, onUpdate = () => {}, onProgress = () => {}, signal, alternates = 2,
 }) {
-  const plan = { from, to, out: [], back: [], returnDepartureAssumed: false, done: false };
+  const plan = { from, to, out: [], back: [], returnDepartureAssumed: false, done: false, pairs: null };
   let backDate = null;
   const emit = () => onUpdate(snapshot(plan));
   const priceAll = () => {
@@ -143,6 +171,7 @@ export async function planTrip({
     backDate = b.date;
     plan.returnDepartureAssumed = withReturn && b.assumed;
     for (const alt of [...plan.out, ...plan.back]) alt.priced = price(alt, data, priceOpts, backDate);
+    pairAll(plan, data, priceOpts, backDate);
   };
 
   // 1. The way out. A failure here is the caller's error state.
@@ -180,6 +209,7 @@ export async function planTrip({
       alt.gantryCheck = 'unavailable';
     }
     alt.priced = price(alt, data, priceOpts, backDate);
+    pairAll(plan, data, priceOpts, backDate);
     emit();
   }
 
@@ -194,5 +224,6 @@ export function reprice(plan, data, priceOpts) {
   const b = backDeparture(priceOpts, next.out);
   next.returnDepartureAssumed = next.back.length > 0 && b.assumed;
   for (const alt of [...next.out, ...next.back]) alt.priced = price(alt, data, priceOpts, b.date);
+  pairAll(next, data, priceOpts, b.date);
   return next;
 }

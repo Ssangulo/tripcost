@@ -424,6 +424,9 @@ function nvdbPrice(record, parts, fuel, tag) {
   return { price: round2(price), rush, flags };
 }
 
+/** Passings at the same instant: the way out's first (a joint pricing of both legs, see index.js pricePair). */
+const LEG_ORDER = { out: 0, back: 1 };
+
 /**
  * Price matched passings.
  * tables: array (or id-keyed object) of city tables from data/tolls/projects/.
@@ -435,6 +438,8 @@ function nvdbPrice(record, parts, fuel, tag) {
  * null when the price is unknown), basis 'table'|'nvdb-estimate'|'unknown', rush, reason
  * ('hour-rule'|null), flags[], table|null, zone|null, hourRuleGroup|null }.
  * total = sum of charged prices; unknown prices are never counted as 0, only counted in flags.
+ * Passings may come from both legs of a return trip (field `leg`, 'out'|'back'): one clock, so an
+ * hour-rule window opened on the way out also covers the way back (index.js pricePair, D-146).
  */
 export function priceTolls(passings, tables, opts = {}) {
   const { tag = false, mode = 'full' } = opts;
@@ -444,7 +449,7 @@ export function priceTolls(passings, tables, opts = {}) {
   const index = mode === 'full' ? indexTables(tables) : new Map();
 
   const priced = [...passings]
-    .sort((a, b) => a.time - b.time || a.alongM - b.alongM)
+    .sort((a, b) => a.time - b.time || (LEG_ORDER[a.leg] ?? 0) - (LEG_ORDER[b.leg] ?? 0) || a.alongM - b.alongM)
     .map((p) => {
       const flags = [...(p.flags || [])];
       const out = { ...p, price: null, charged: null, basis: 'unknown', rush: false, reason: null, flags, table: null, zone: null, hourRuleGroup: null };
@@ -528,9 +533,17 @@ export function priceTolls(passings, tables, opts = {}) {
   }
 
   const result = priced.map(({ out }) => out);
+  return { ...tollSummary(result), passings: result };
+}
+
+/**
+ * { total, flags } of priced passings (priceTolls' output, or one leg of a joint pricing): total =
+ * sum of charged prices; flags count bases, hour-rule passings and each passing flag.
+ */
+export function tollSummary(passings) {
   const flags = { unknownPrice: 0, estimate: 0, table: 0, hourRuleFree: 0 };
   let total = 0;
-  for (const p of result) {
+  for (const p of passings) {
     if (p.charged) total += p.price;
     if (p.basis === 'unknown') flags.unknownPrice++;
     if (p.basis === 'nvdb-estimate') flags.estimate++;
@@ -541,5 +554,5 @@ export function priceTolls(passings, tables, opts = {}) {
       flags[k] = (flags[k] || 0) + 1;
     }
   }
-  return { total: round2(total), passings: result, flags };
+  return { total: round2(total), flags };
 }
