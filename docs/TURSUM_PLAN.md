@@ -5,9 +5,10 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 step 0 done: this file is the only live copy (the Plan Mode draft in
-`~/.claude/plans/` is history). Inputs moved to `/home/daniel/scratch/tursum-inputs/`.
-Next: T1 (ferry prices). It is urgent because every AutoPASS ferry price in the data ends on 2027-01-01.
+Status (2026-12-21): T1 done (ferry prices from AutoPASS's JSON; see its Result). This file is the only
+live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
+Next: Daniel pushes T1 and confirms D-142; then T2 (data refresh), which is urgent: Ferde has published
+2027 toll prices, Moss–Horten ends 2026-12-31, and the ferry prices need re-fetching once AutoPASS offers 2027 dates.
 
 ## Context
 
@@ -152,13 +153,54 @@ and the handoff below.
   the data report shows a reviewed diff; route snapshots updated; `node --test` green. Local.
 - Owner: Daniel pushes; the AutoPASS data permission (D-033) is still pending, as it was.
 
+**T1 Result (2026-12-21): done, local.**
+- Step 0: plan copied here; router rows; D-138–D-141 logged `confirmed` and in the router; BACKLOG B-11;
+  inputs moved; CPU-cap line committed (7feee54).
+- New reader `scripts/lib/autopass.mjs`: it reads the price page's setup block (`data-react-props-for`: API path,
+  parameter names, 9 counties with route ids, `dateRange`) from `https://www.autopassferje.no/priser/`
+  (the bare host 301s to `www`), then the API with every county at once: 1 request per date × class × fuel
+  kind (~250 KB). The answers map into the **unchanged** crossing schema (model untouched): `autoPassTag`→`tag10`,
+  `agreementBusiness`→`company40`, `agreementPrivate`→`private50` (the page's texts say 10/40/50 %); `total`
+  is the price and `toll` the included toll share. A missing class or zero-emission answer stays null or absent, never 0;
+  `free` needs all three classes at 0. The API gives **no validity dates**, so they are found by comparing dates
+  (Rutepris's idea, MIT, method only, credited in `data/sources.json` `rutepris-ferjer`): `validFrom` = last AP1
+  change inside the window (monthly samples + bisection), `validTo` (exclusive) = first later change in any
+  class, else the day after the window. Changes after the build date go to `nextPeriods` (none now).
+  `build-ferries.mjs` uses it (538573a); `extractPriceObject` is gone. A run is ~123 requests and ~90 s;
+  with `FERRY_CACHE` it is offline and byte-identical (checked).
+- **2027 is not available yet:** the API refuses any date after 2026-12-31 ("Date must be between
+  2025-12-21 and 2026-12-31"). Every crossing therefore has `validTo: 2027-01-01`, an explicit end: from 1 January
+  each ferry keeps its 2026 price with the "price list ended" tag (D-042/D-050). The first refresh after AutoPASS
+  extends the window will record 2027 prices, so the refresh must run (T2).
+- Data reviewed against the old file (4a4bf36): the same 795 crossings on 125 routes, 492 free, 9 with toll included, **0 price
+  changes**. Ids changed only for 1097 Storselsøy → Storseløy (the operator's spelling; same NVDB quay, matched by edit
+  distance). 20 names lost a double space or a capital. `validFrom` moved for 300 crossings: 297 unchanged
+  ones now start at the window's first day (2025-12-21), and 3 crossings start earlier (Svelvik–Verket, Skånevik–Matre, Lavik–Oppedal),
+  because the old list had re-issued identical prices (checked live for every class and fuel kind). NVDB: 2 sailing lines moved slightly.
+- Tests: `tests/autopass-parse.test.js` (9 tests, fixtures `tests/fixtures/autopass/`, re-record with
+  `node scripts/record-autopass.mjs [date]`); `data-ferries` gains a validity test; the "not started" test moved
+  from Svelvik–Verket to Hareid–Sulesund (validFrom 2026-09-01). `node --test`: 594 pass, 0 fail, 5 todo.
+  Probes (`tripcost-checks.mjs`): same figures as the Inputs table (prices unchanged); the route fixtures needed no update.
+- Decisions: **D-142 proposed** (AutoPASS JSON, dating by comparing answers, an explicit end when the window
+  stops). Daniel to confirm.
+- Risks: a price that changes and changes back between monthly samples is not seen (validFrom only).
+  Other classes are assumed to change with AP1 for `validFrom` (true for Utåker 2026). If AutoPASS changes
+  the setup block or the API, the build fails loudly (tested) and T2 must keep the last good file.
+- Leads for T2: `check-tables.mjs` checks only `manual.json` ferries, so the 795 AutoPASS crossings ending 2027-01-01
+  raise no warning (add them). Rutepris 669e0c6 found **Ferde showing 2027 toll prices** ("Nye priser (Fra 1.
+  januar …)") on the same page as today's, so check our Bergen, Kristiansand and Nord-Jæren tables, all "until further notice". It
+  also found **Vegamot's tables changed layout** (rush-hour marks); our Trondheim table is hand-entered, so recheck its prices.
+
 **T2 A data refresh that keeps the last good data**
 - Split `npm run data` into named workflow steps (tolls, ferries, sources). If a source fails, keep that
   dataset's last good file, report it in an issue, and still run the rest plus the tests. A separate
   `test.yml` on push and PR. The expiry/calendar check runs as its own job on the committed data.
   Record `checked` (last successful fetch) separately from `changed` (last price change) per dataset in
   `data/sources.json` and the data reports. Moss–Horten 2027 from the operator's page (or tag it
-  "price list ended"). Check Vegamot (Trondheim) and Ferde tariff-year overlaps against our tables.
+  "price list ended"). Check Vegamot (Trondheim) and Ferde tariff-year overlaps against our tables
+  (T1 lead: Ferde already publishes 2027 prices for Bergen, Kristiansand and Nord-Jæren). `check-tables.mjs` also checks
+  AutoPASS crossings' `validTo` (T1 lead). Re-run `npm run data:ferries` once AutoPASS's date window
+  reaches 2027 (T1: the window ended 2026-12-31 on 2026-12-21) and review the report's 2027 periods.
 - Done when: a local dry run with one source made to fail keeps its old file and passes the tests;
   `check-tables.mjs` reports no unexplained expiry. Live: a `workflow_dispatch` run after Daniel's push passes,
   and issues #1–#3 are closed with a comment.
