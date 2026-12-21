@@ -5,11 +5,11 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 and T2 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
-good data; see their Results). This file is the only live copy (the Plan Mode draft in `~/.claude/plans/` is
-history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel pushes T1+T2, confirms D-142, D-143 and D-144, runs `Refresh route data` by hand
-(workflow_dispatch) and closes issues #1–#3 with a comment (T2 Result); then T3 (Sailing is not driving).
+Status (2026-12-21): T1, T2 and T3 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
+good data; sailing is not driving; see their Results). This file is the only live copy (the Plan Mode draft in
+`~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
+Next: Daniel pushes T1–T3, confirms D-142 to D-145, runs `Refresh route data` by hand (workflow_dispatch) and
+closes issues #1–#3 with a comment (T2 Result); then T4 (One toll clock across both legs).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -108,7 +108,7 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 
 | # | Finding | Status (2026-12-21) | Phase |
 |---|---|---|---|
-| A1 | Sailing km billed as driving | open, reproduced | T3 |
+| A1 | Sailing km billed as driving | fixed locally in T3 (D-145 proposed) | T3 |
 | A2 | Hour rule not shared across legs | open, reproduced | T4 |
 | A3 | Missing toll (Dal–Boksrud) vanishes from totals and share | open, reproduced | T5 |
 | A4 | "2.38 kr/km" next to a total that includes fees | open, reproduced | T5 |
@@ -264,6 +264,33 @@ and the handoff below.
 - Done when: tests replay the four fixtures and match the "road only" column above with the fixture data;
   EV legs use driven km; UI shows both distances. Local.
 
+**T3 Result (2026-12-21): done, local.**
+- Model (7ad83ef): `normalize.js` `sailedM(route)` sums every segment of the line inside a ferry span once
+  (overlapping or touching spans too); `priceRoute` adds `drivenKm` and `sailedKm` beside `distanceKm` (the whole
+  line, kept for the map, `alt`/`balt` matching and time, so old links still match). `fillValues` fills
+  `distanceKm` and `legs` with driven km per leg, rounded after the subtraction, and adds `sailed: { outKm, backKm }`
+  (display only); `cardModel` gives `km` (driven) and `sailedKm`, so alternative cards and EV `legKm` use driven km
+  with no change to `compute()`. A typed distance is untouched (`state.own`). `route-receipt.mjs` prints both.
+- UI (291430a): route cards "178.7 km on the road · 30.6 km by ferry"; the distance hint says the same (a split
+  return names each leg: "Average of 179 km out and 7 km back on the road · 31 km and 94 km by ferry"); the Distance
+  figure's note adds the trip's ferry km ("one way · 31 km by ferry"), hidden for a typed distance. Keys
+  `route.km.split`, `route.km.ferry`, `route.hint.distanceFerry` in en/nb/es.
+- Docs (1765601): METHODS "From route to trip cost"; A-52 (sailing costs only the ticket; the sea km are the router's
+  ferry line; loading/queueing under 1 km per crossing not counted); **D-145 proposed** (amends D-036, D-055).
+- Checks: `tests/route-sailing.test.js` (9 tests) replays the four fixtures and matches the Inputs table's road-only
+  column exactly (642.89, 913.01, 310.18, 1501.20 kr; sea 94.34, 30.56, 10.36, 0 km), card total = big total, a
+  synthetic return (Stavanger–Bergen out, Bodø–Moskenes back) gives legs [178.7, 7.1] and a BEV spends its battery on
+  those (home (150 + 7.1) × 0.3 kWh, fast 28.7 × 0.3). `node --test`: 613 pass, 0 fail, 5 todo. Probes
+  (`tripcost-checks.mjs`): `current == roadOnlyPlusFees` on all five routes (difference 0). Browser (playwright-core,
+  Valhalla answered from the fixtures, map tiles blocked): en 1280 px Stavanger–Bergen kr 913 on the card and the
+  hero; nb and es at 320 px with a split return: no overflow, card and hint wrap cleanly.
+- Decisions: **D-145 proposed**, Daniel to confirm.
+- Risks: the sea km come from Valhalla's ferry shape; a few hundred metres per crossing can sit on either side (A-52).
+  The share text and PNG card still say only the driven km ("7 km one way" for Bodø–Moskenes): left for T5's one
+  receipt. Seen at 320 px, not from T3: the passings list breaks long toll names letter by letter ("Nye broe n"):
+  for T7, which collapses that list anyway.
+- Next: T4 (One toll clock across both legs).
+
 **T4 One toll clock across both legs**
 - For the chosen out+back pair, merge timestamped passings and run `priceTolls` once, then give each
   charged row back to its leg; route cards price each alternative with the chosen other leg.
@@ -276,6 +303,7 @@ and the handoff below.
   share-safe text. The hero, route cards, mini bar, clipboard text, PNG card and link use it. An incomplete
   total says so everywhere ("Delsum · 1 bompris mangler"). Label the running rate "Energy, tyres and wear per km"
   or show total ÷ driven km, with the denominator named. Leave out the fuel-ratio sentence when energy is 0 or missing.
+  The share text and card name the driven km only; add the ferry km (`sailedPerWay`, T3) where the distance is shown.
 - Done when: a test matrix (complete or incomplete, solo or group, zero energy, override) gives identical
   figures in every output; en/nb/es keys pass. Local, plus a browser check.
 
@@ -294,6 +322,7 @@ and the handoff below.
   the bar and the dark receipt; take ideas from the sketch, not its saved prices. Settle D-136. Update DESIGN.md.
 - Done when: the first input is visible without scrolling at 320, 390 and 768 px (measured); axe is clean;
   the map-failure path works. Local.
+- T3 note: at 320 px the passings list wraps long toll names letter by letter (`.rc-iname` squeezed by tag + note).
 
 **T8 The group receipt (design direction, part 2)**
 - D-139: with 2+ people, per person leads, with the expenses / with-wear switch (expenses by default), "including
