@@ -20,7 +20,7 @@ import { loadRouteDataOnce } from '../route/data.js';
 import { planTrip, reprice } from '../route/plan.js';
 import {
   AGREEMENTS, ROUTE_KEYS, defaultDeparture, osloWallToDate, pickAlt,
-  readRouteQuery, writeRouteQuery, priceOptsFor, optsKey, arrivalOf, fillValues, items, cardModel,
+  readRouteQuery, writeRouteQuery, priceOptsFor, optsKey, arrivalOf, fillValues, items, cardModel, pairFor, pairedAlt,
   viaNames, roadLabel, mapView, errorKey, placeKind, placeFromResult,
 } from './routeview.js';
 
@@ -431,7 +431,7 @@ export function createRoute({ car, getCar = () => car, getValues, onFill = () =>
   function showMap() {
     if (!mapApi) return;
     const view = s.plan
-      ? mapView(s.plan, s.dir, s.sel, { departure: depOf(s.dir) })
+      ? mapView(s.plan, s.dir, s.sel, { departure: depOf(s.dir), roundTrip: s.roundTrip })
       : { lines: [], markers: [], from: s.from, to: s.to };
     try { mapApi.show(view, { fit: fitNext }); } catch (err) { console.warn(err); }
     if (s.plan && s.plan[s.dir].length) fitNext = false;
@@ -772,7 +772,9 @@ export function createRoute({ car, getCar = () => car, getValues, onFill = () =>
     const departure = depOf(s.dir);
     alts.forEach((alt, i) => {
       const selected = i === s.sel[s.dir];
-      const m = cardModel(alt, { otherAlt: s.dir === 'out' ? other : (s.plan.out[s.sel.out] ?? null), values: v, roundTrip: s.roundTrip, via: s.via[s.dir][i] ?? [], selected });
+      // One toll clock across both legs (D-146): this card with the selected other leg.
+      const pair = s.roundTrip && other ? pairFor(s.plan, s.dir === 'out' ? i : s.sel.out, s.dir === 'out' ? s.sel.back : i) : null;
+      const m = cardModel(alt, { otherAlt: s.dir === 'out' ? other : (s.plan.out[s.sel.out] ?? null), pair, values: v, roundTrip: s.roundTrip, via: s.via[s.dir][i] ?? [], selected });
       const card = h('div', { class: 'route-card', role: 'radio', 'aria-checked': String(selected), tabindex: selected ? '0' : '-1', 'data-i': i, 'data-refining': m.refining });
       const head = h('div', { class: 'rc-head' });
       head.append(h('span', { class: 'rc-name' }, t('route.card.name', { n: i + 1 })));
@@ -794,7 +796,7 @@ export function createRoute({ car, getCar = () => car, getValues, onFill = () =>
       if (m.hasFerries) sum(t('param.ferries'), m.ferries, m.tags.ferries);
       card.append(head, meta, sums);
       if (selected) {
-        const list = items(alt, { departure });
+        const list = items(pairedAlt(alt, pair), { departure });
         if (list.length) {
           const ol = h('ol', { class: 'rc-items' });
           for (const it of list) {
