@@ -5,12 +5,12 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 to T6 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
+Status (2026-12-21): T1 to T7 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
 good data; sailing is not driving; one toll clock across both legs; one receipt for every output; failures,
-loading and private sharing; see their Results). This file is the only live copy (the Plan Mode draft in
+loading and private sharing; phone-first layout; see their Results). This file is the only live copy (the Plan Mode draft in
 `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel pushes T1–T6, confirms D-142 to D-148, runs `Refresh route data` by hand (workflow_dispatch) and
-closes issues #1–#3 with a comment (T2 Result); then T7 (Phone-first layout).
+Next: Daniel pushes T1–T7, confirms D-136 and D-142 to D-149, runs `Refresh route data` by hand (workflow_dispatch) and
+closes issues #1–#3 with a comment (T2 Result); then T8 (The group receipt).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -116,14 +116,14 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 | A5 | Zero energy → "271.6 × a 0 kr fuel bill" | fixed locally in T5 (D-147 proposed) | T5 |
 | A6 | Refresh fails at the ferry build; tests skipped | open; parser confirmed | T1, T2 |
 | A7 | Moss–Horten ends 2026-12-31; **plus all 795 AutoPASS crossings end 2027-01-01** (new) | open, urgent | T1, T2 |
-| A8 | Last check vs last price change; fuel and EUR dates | open; dates go in badges (D-025) | T2, T7 |
+| A8 | Last check vs last price change; fuel and EUR dates | open; in T7 the dates were on demand only (fuel month in the badge's source text, EUR date on the fx line), none in a badge label (not in T7's scope) | T2, T7 |
 | A9 | Workflow: named steps, separate test CI, expiry job on last good data | open | T2 |
 | A10 | Return route fails → outbound fees, doubled km | fixed locally in T6 (D-148 proposed) | T6 |
 | A11 | Cold start waits for 6 JSON files, then the locale; setup text instead of a retry | fixed locally in T6 (D-148 proposed) | T6 |
 | A12 | Links carry labels and coordinates at 5 decimals | fixed locally in T6 (D-148 proposed); labels stay in links (T8) | T6 |
-| A13 | First input far down on a phone (Fra at y≈976 px) | partly changed by D-135; re-measure | T7 |
-| A14 | Settings menu, brand visible under 480 px, one share action | open | T7 |
-| A15 | Car and people above the map, manual km path, map-failure fallback, collapsed passings | open | T7 |
+| A13 | First input far down on a phone (Fra at y≈976 px) | fixed locally in T7: y = 331 px (366 es) at 320/390/768 (D-149 proposed) | T7 |
+| A14 | Settings menu, brand visible under 480 px, one share action | fixed locally in T7 (D-149 proposed) | T7 |
+| A15 | Car and people above the map, manual km path, map-failure fallback, collapsed passings | fixed locally in T7 (D-149 proposed; the car as a row linking to the Car group, D-052) | T7 |
 | A16 | Per-person emphasis, driver label, mini-bar jump | open; D-139 | T8 |
 | A17 | Title and meta omit Norway; English h1 in HTML; empty lede before JS | open | T9 |
 | A18 | Language paths, hreflang, canonical, sitemap | open; brief's URL scheme wins | T9 |
@@ -446,12 +446,61 @@ and the handoff below.
   the map-failure path works. Local.
 - T3 note: at 320 px the passings list wraps long toll names letter by letter (`.rc-iname` squeezed by tag + note).
 
+**T7 Result (2026-12-21): done, local.**
+- A14 (a879123): one settings menu in the header (`#settings-btn` → `#settings`: language by its own name,
+  Bokmål first; currency; theme as Auto / Light / Dark); the button shows what is set ("NB | NOK"); Escape,
+  a click or focus outside close it; a pick keeps focus on the new choice. The name stays beside the mark
+  under 480 px. Share (2ff0e6a) is the panel's one light pill, top right (a foot button would sit below an
+  800 px laptop screen: the sticky panel already reaches y = 790).
+- A13/A15 (2ff0e6a): `route.el` is split into the places (+ messages) and `route.detailEl` (times,
+  AutoPASS, map, direction tabs, cards, passings). Trip reads From/To → Distance (the by-hand path, hint
+  "No route? Type the distance here", a route's split as its hint) → Return trip → People → a car row
+  (`#car-row`: "Car / None chosen yet · Choose car", or the car and "Change"; a tap focuses the Car group's
+  plate field) → the route detail. Under 960 px `#controls` is `display: contents` and `order` puts the
+  result after Trip, before Car; the mini bar shows whenever the panel is out of view, and stays down
+  before a result. The passings fold under the cards ("Tolls and ferries on Route n (k)", outside the radio
+  cards, open state kept across route switches); names wrap at word ends, a tag drops a line first, a wrapped
+  price stays right. No WebGL: the map box is one sunken line, the cards and passings are the list.
+- D-136 settled (8dde189): no Petrol/Diesel switch; with no car a card shows its toll and ferry sums, no
+  total (`cardModel` `context.noCar`). Still **proposed** for Daniel.
+- Fixes found in the browser check (8d23b86): passings times, notes and uncounted rows used `--faint`
+  (3.9:1, axe) → `--muted`; a price wrapped alone sat left; the no-map line wrapped balanced in 3 lines.
+- Docs (7ad6b47): DESIGN.md (header, share, Layout and Trip order, car row, passings, no-WebGL line,
+  no-car cards, design log T7); **D-149 proposed**; D-136 "Settled in T7". 11 new keys in en/nb/es
+  (`settings.label`, `lang.name.*`, `param.distanceKm.hint`, `carRow.*`, `route.passings`).
+- Checks: `tests/layout.test.js` (4: D-136 card, the menu holds `#lang`/`#cur`/`#theme`, phone order,
+  Trip order + passings + no-WebGL CSS). `node --test`: 646 tests, 641 pass, 0 fail, 5 todo. Probes
+  unchanged (67.20/100.80; manual 437.84 / 4.38).
+  Browser (playwright-core, Valhalla from fixtures, tiles blocked): first input `#rt-from` at y = 331–375 px
+  (es 366–410) at 320 × 568, 390 × 844 and 768 × 1024 in nb/en/es, first visit and `?lang=` old link alike
+  (was 976 at 390, 1,023 at 320 on an old link; 555–599 on a first visit, out of a 568 px screen in es);
+  no sideways scroll anywhere. axe (WCAG 2.1 AA, every `<details>` and the settings menu open) clean in 8
+  cases: first visit nb 390; no car + Stavanger–Bergen es 320 dark; reference car + Stavanger–Bergen en 1280
+  return, nb 390 dark, es 768 return; Trondheim–Oslo nb 320, es 390 dark, en 1280. Map failed
+  (`--disable-gpu`): the line shows, Trondheim–Oslo's 3 cards switch by tap and arrow keys, the link's `alt`
+  updates, the fold-out lists 14 items and stays open. Real map (Xvfb + SwiftShader, nb 390): ready at
+  260 px between the car row and the cards, full screen 844 px, Escape back. Car row: "None chosen yet"
+  on a first visit and on a model+year link without a version, "Toyota Corolla, 2019 · Endre" once the
+  version is chosen; a tap focuses `#plate-in`. No-car route card: Tolls 96 kr, Ferries "price unknown",
+  no total.
+- Decisions: **D-149 proposed**, D-136 settled (proposed), Daniel to confirm both.
+- Risks: under 960 px the visual order (Trip, result, Car) differs from the DOM order (controls, then the
+  result), as the old result-first layout did; keyboard and screen readers reach the result after "Use my
+  own numbers". On a phone with a result the mini bar covers the bottom ~70 px of the first screen (the
+  car row at 390 × 844 on an old link). The plate lookup itself was not exercised. A8's dates in the badge
+  label itself are not done (see the ledger). T8: "Copy to group chat" must stay the one share action
+  (fold it into the Share pill and its dialog, not a second button); the mini bar's jump now has a panel
+  that can sit below as well as above.
+- Next: T8 (The group receipt).
+
 **T8 The group receipt (design direction, part 2)**
 - D-139: with 2+ people, per person leads, with the expenses / with-wear switch (expenses by default), "including
   the driver" on the count, the other amount in one line, ownership in its own fold-out. "Copy to group chat"
   with a preview (no plates, no addresses by default). The mini bar jumps to the receipt.
 - Done when: the sketch's Stavanger–Bergen case reads as the sketch does, with the live figures; the share text
   matches the receipt (T5 tests); phone check. Local.
+- T7 note: Share is the panel's one light pill (A14, D-149); "Copy to group chat" goes into that pill's
+  dialog rather than a second button. The panel sits after Trip on phones, so the mini bar's jump may go down.
 
 **T9 The Tursum name and the three language pages**
 - The name Tursum in strings, the share card, `og.png` (via `scripts/og.html`) and download names. A generator
