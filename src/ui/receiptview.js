@@ -11,6 +11,7 @@ export function missingParts(rc) {
   const count = (n, one, many) => { if (n > 0) out.push(t(n === 1 ? one : many, { n: num(n) })); };
   count(m.tolls, 'rcpt.missing.toll', 'rcpt.missing.tolls');
   if (m.abroad) out.push(t('rcpt.missing.abroad'));
+  if (m.back) out.push(t('rcpt.missing.back'));
   count(m.ferries, 'rcpt.missing.ferry', 'rcpt.missing.ferries');
   if (m.energy) out.push(t(`rcpt.missing.${m.energy}`));
   return out;

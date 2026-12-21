@@ -108,10 +108,10 @@ test('receipt: a typed-over field drops the route\'s gaps and sea km for that fi
   const p = { ...base(), distanceKm: 100 };
   const ctx = { unknown: { tolls: 2, ferries: 1, abroad: true }, sailedKm: 30 };
   const rc = receipt(p, ctx);
-  assert.deepEqual(rc.missing, { tolls: 2, ferries: 1, abroad: true, energy: false });
+  assert.deepEqual(rc.missing, { tolls: 2, ferries: 1, abroad: true, back: false, energy: false });
   assert.equal(rc.sailedKm, 30);
   const tolls = receipt(p, { ...ctx, overrides: new Set(['tolls']) });
-  assert.deepEqual(tolls.missing, { tolls: 0, ferries: 1, abroad: false, energy: false });
+  assert.deepEqual(tolls.missing, { tolls: 0, ferries: 1, abroad: false, back: false, energy: false });
   const all = receipt(p, { ...ctx, overrides: ['tolls', 'ferries', 'distanceKm'] });
   assert.equal(all.complete, true);
   assert.equal(all.sailedKm, 0);
@@ -122,7 +122,7 @@ test('receipt: a typed-over field drops the route\'s gaps and sea km for that fi
 test('Trondheim–Oslo: the unpriced Dal–Boksrud toll is counted as a gap, the fill says so, and the receipt is partial', () => {
   const { fill, rc, plan } = appTrip('trondheim-oslo');
   assert.equal(plan.out[0].priced.complete, false);
-  assert.deepEqual(fill.unknown, { tolls: 1, ferries: 0, abroad: false });
+  assert.deepEqual(fill.unknown, { tolls: 1, ferries: 0, abroad: false, back: false });
   assert.deepEqual(unknownOf(plan.out[0]), fill.unknown);
   assert.equal(rc.complete, false);
   assert.equal(rc.total.toFixed(2), '1501.20');
@@ -139,7 +139,7 @@ test('Trondheim–Oslo: the unpriced Dal–Boksrud toll is counted as a gap, the
 
 test('Stavanger–Bergen: every price is known, the fill has no gaps', () => {
   const { fill, rc } = appTrip('stavanger-bergen');
-  assert.deepEqual(fill.unknown, { tolls: 0, ferries: 0, abroad: false });
+  assert.deepEqual(fill.unknown, { tolls: 0, ferries: 0, abroad: false, back: false });
   assert.equal(rc.complete, true);
   assert.equal(rc.total.toFixed(2), '913.01');
 });

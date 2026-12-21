@@ -70,14 +70,15 @@ const mapLabels = () => ({
 });
 
 /**
- * createRoute({ car, getCar, getValues, getContext, onFill, onChange }) -> { el, relabel, readQuery, writeQuery,
+ * createRoute({ car, getCar, getValues, getContext, onFill, onChange, onOneWay }) -> { el, relabel, readQuery, writeQuery,
  *   setRoundTrip, valuesChanged, carChanged, active, title }
  * getCar(): the car the figures are for (a looked-up car, D-099); defaults to `car`.
  * onFill(fill | null): fill = fillValues() of the current selection plus `departure` (Date, the
  *   way out's); null = route cleared.
  * onChange(): route state changed (the app rewrites the URL).
+ * onOneWay(): the user chose "One way only" after a failed way back (T6); the app turns the return off.
  */
-export function createRoute({ car, getCar = () => car, getValues, getContext = () => ({}), onFill = () => {}, onChange = () => {} }) {
+export function createRoute({ car, getCar = () => car, getValues, getContext = () => ({}), onFill = () => {}, onChange = () => {}, onOneWay = () => {} }) {
   const geocoder = createGeocoder({
     // Places abroad (D-096): the allow-list is loaded with the first search; Photon names in the page language.
     region: () => fetch('data/countries/europe.json').then((r) => r.json()),
@@ -123,7 +124,9 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
   const msg = h('p', { class: 'route-msg', hidden: true });
   const msgText = h('span', { class: 'route-msg-text' });
   const retryBtn = h('button', { class: 'btn route-retry', type: 'button' });
-  msg.append(msgText, ' ', retryBtn);
+  // A failed way back (T6, A10): price the way out alone, explicitly, instead of a partial return.
+  const oneWayBtn = h('button', { class: 'btn route-oneway', type: 'button', hidden: true });
+  msg.append(msgText, ' ', retryBtn, ' ', oneWayBtn);
 
   const when = h('div', { class: 'route-when', hidden: true });
   const depField = h('div', { class: 'route-field' });
@@ -608,6 +611,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
   retryBtn.addEventListener('click', () => {
     if (s.from && s.to) plan({ keep: !s.error && !!s.plan });
   });
+  oneWayBtn.addEventListener('click', () => onOneWay());
 
   for (const dir of ['out', 'back']) {
     tabs[dir].addEventListener('click', () => switchDir(dir));
@@ -660,6 +664,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
     swapBtn.setAttribute('aria-label', t('route.swap'));
     swapBtn.title = t('route.swap');
     retryBtn.textContent = t('route.retry');
+    oneWayBtn.textContent = t('route.oneWay');
     depLabel.textContent = t('route.dep');
     tzNote.textContent = t('route.tz');
     retLabel.textContent = t('route.ret.label');
@@ -686,12 +691,13 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
     retSeg.querySelectorAll('[role=radio]').forEach((b, i) => b.setAttribute('aria-checked', String((i === 0) === (s.retMode === 'arrive'))));
   }
 
-  function setMsg(tone, text, retry) {
+  function setMsg(tone, text, retry, oneWay = false) {
     msg.hidden = !text;
     if (!text) return;
     msg.dataset.tone = tone;
     msgText.textContent = text;
     retryBtn.hidden = !retry;
+    oneWayBtn.hidden = !oneWay;
   }
 
   function render() {
@@ -700,7 +706,9 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
     const ek = errorKey(s.error);
     if (ek) setMsg('error', t(ek), true);
     else if (s.plan?.backError && s.roundTrip && !s.loading) {
-      setMsg('warn', t('route.backError', { reason: t(errorKey(s.plan.backError) ?? 'route.err.unavailable') }), true);
+      // The receipt meanwhile counts the way back's km but not its fees, and says so (T6): retry keeps
+      // the trip (the way out comes from the router cache), or price one way only.
+      setMsg('warn', t('route.backError', { reason: t(errorKey(s.plan.backError) ?? 'route.err.unavailable') }), true, true);
     } else if (s.altChanged) setMsg('info', t('route.altChanged'), false);
     else setMsg(null, null);
 
@@ -775,7 +783,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
       const selected = i === s.sel[s.dir];
       // One toll clock across both legs (D-146): this card with the selected other leg.
       const pair = s.roundTrip && other ? pairFor(s.plan, s.dir === 'out' ? i : s.sel.out, s.dir === 'out' ? s.sel.back : i) : null;
-      const m = cardModel(alt, { otherAlt: s.dir === 'out' ? other : (s.plan.out[s.sel.out] ?? null), pair, values: v, roundTrip: s.roundTrip, via: s.via[s.dir][i] ?? [], selected, context });
+      const m = cardModel(alt, { otherAlt: s.dir === 'out' ? other : (s.plan.out[s.sel.out] ?? null), pair, values: v, roundTrip: s.roundTrip, via: s.via[s.dir][i] ?? [], selected, context, backError: s.plan.backError });
       const card = h('div', { class: 'route-card', role: 'radio', 'aria-checked': String(selected), tabindex: selected ? '0' : '-1', 'data-i': i, 'data-refining': m.refining });
       const head = h('div', { class: 'rc-head' });
       head.append(h('span', { class: 'rc-name' }, t('route.card.name', { n: i + 1 })));

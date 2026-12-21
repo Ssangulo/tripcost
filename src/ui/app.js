@@ -164,7 +164,7 @@ async function init() {
   await readCarLink();
   readValues();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
-  route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing() }), onFill, onChange: writeUrl });
+  route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing() }), onFill, onChange: writeUrl, onOneWay });
   const q = new URLSearchParams(location.search);
   await setLang(state.lang);
   // A shared route link: clearing it later goes back to the defaults, not to the link's numbers.
@@ -339,6 +339,12 @@ function onChange(key, value, { reset = false } = {}) {
   }
   update();
   writeUrl();
+}
+
+/** "One way only" after a failed way back (T6, A10): the return switch goes off, as if clicked. */
+function onOneWay() {
+  ctl.roundTrip?.set(false);
+  onChange('roundTrip', false);
 }
 
 /** The route's values (or null: route cleared). Fields the user typed over are left alone. */

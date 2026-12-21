@@ -233,15 +233,20 @@ export function selectedLegs(plan, sel, roundTrip) {
  * clock across both legs (D-146, selectedLegs). Otherwise the way out alone.
  * Distances are the km DRIVEN (route length − sailing, D-145), rounded after the subtraction;
  * `sailed` holds each leg's km by ferry, for display only.
+ * A return trip whose way back failed (plan.backError, Tursum T6, audit A10): the way out alone, so
+ * compute() counts its km twice but its tolls and ferries once; `unknown.back` says the way back's
+ * tolls and ferries are missing, and the receipt calls the total a partial sum.
  */
 export function fillValues(plan, sel, roundTrip) {
   const { out, back } = selectedLegs(plan, sel, roundTrip);
   const outKm = round1(drivenKmOf(out));
   const outSailed = round1(sailedKmOf(out));
   if (!back) {
+    const unknown = unknownOf(out);
+    if (roundTrip && plan.backError) unknown.back = true;
     return {
       distanceKm: outKm, tolls: round2(out.priced.tolls), ferries: round2(out.priced.ferries),
-      legs: { outKm, backKm: null }, sailed: { outKm: outSailed, backKm: null }, unknown: unknownOf(out),
+      legs: { outKm, backKm: null }, sailed: { outKm: outSailed, backKm: null }, unknown,
     };
   }
   const backKm = round1(drivenKmOf(back));
@@ -256,12 +261,13 @@ export function fillValues(plan, sel, roundTrip) {
 }
 
 /**
- * What the legs could not price, for the receipt (T5): { tolls, ferries, abroad }. Toll passings and
+ * What the legs could not price, for the receipt (T5): { tolls, ferries, abroad, back }. Toll passings and
  * ferry crossings with an unknown price are counted (an hour-rule passing costs 0, so it is known);
- * `abroad` is set when a leg passes tolls outside Norway (D-098).
+ * `abroad` is set when a leg passes tolls outside Norway (D-098); `back` (set by fillValues) when a
+ * return trip's way back could not be planned (T6).
  */
 export function unknownOf(...alts) {
-  const u = { tolls: 0, ferries: 0, abroad: false };
+  const u = { tolls: 0, ferries: 0, abroad: false, back: false };
   for (const alt of alts) {
     if (!alt) continue;
     for (const it of items(alt)) {
@@ -377,13 +383,13 @@ export const legKmOf = (legs) => (legs && legs.backKm != null ? [legs.outKm, leg
  * carries what the app's receipt also gets ({ energyMissing, basis }); `complete` is false when the
  * card's legs left a price out, or the energy is missing.
  */
-export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip, via = [], selected = false, context = {} }) {
+export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip, via = [], selected = false, context = {}, backError = null }) {
   if (roundTrip && otherAlt && pair) {
     alt = pairedAlt(alt, pair);
     otherAlt = pairedAlt(otherAlt, pair);
   }
   const isOut = alt.dir !== 'back';
-  const plan = { out: [isOut ? alt : otherAlt], back: isOut ? (otherAlt ? [otherAlt] : []) : [alt] };
+  const plan = { out: [isOut ? alt : otherAlt], back: isOut ? (otherAlt ? [otherAlt] : []) : [alt], backError };
   const fill = plan.out[0] ? fillValues(plan, { out: 0, back: 0 }, roundTrip) : null;
   const rc = fill
     ? receipt(

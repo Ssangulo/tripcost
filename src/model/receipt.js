@@ -9,8 +9,9 @@ export const BASES = ['expenses', 'withWear'];
 
 /**
  * p: compute() inputs. ctx (all optional):
- * - unknown: { tolls, ferries, abroad }: items the route could not price (left out of the sums,
- *   never counted as 0, D-033, D-053, D-098); tolls/ferries are counts, abroad a flag;
+ * - unknown: { tolls, ferries, abroad, back }: items the route could not price (left out of the sums,
+ *   never counted as 0, D-033, D-053, D-098); tolls/ferries are counts, abroad a flag; back: a return
+ *   trip's way back could not be planned, so its tolls and ferries are missing (T6, A10);
  * - overrides: the route fields the user typed over (D-054); a typed tolls/ferries/distance figure
  *   replaces the route's, so the route's unknown items and sea km no longer apply to it;
  * - sailedKm: the trip's km by ferry, both legs (display only, D-145);
@@ -33,9 +34,11 @@ export function receipt(p, ctx = {}) {
     tolls: own.has('tolls') ? 0 : Math.max(0, u.tolls || 0),
     ferries: own.has('ferries') ? 0 : Math.max(0, u.ferries || 0),
     abroad: !own.has('tolls') && !!u.abroad,
+    // Typing over both fees replaces what the way back would have added (D-054).
+    back: !!u.back && !(own.has('tolls') && own.has('ferries')),
     energy: ctx.energyMissing ? (ctx.energyMissing === 'other' ? 'other' : 'electric') : false,
   };
-  const complete = missing.tolls === 0 && missing.ferries === 0 && !missing.abroad && !missing.energy;
+  const complete = missing.tolls === 0 && missing.ferries === 0 && !missing.abroad && !missing.back && !missing.energy;
   const basis = BASES.includes(ctx.basis) ? ctx.basis : 'withWear';
   const totals = {
     expenses: r.trip.fuel + r.trip.extras,
