@@ -14,6 +14,7 @@ import { priceOptsFor, fillValues, cardModel, legKmOf, sailedPerWay, ROUTE_KEYS,
 import { useStrings, setLocale, money, moneyPerKm, t } from '../src/ui/format.js';
 import {
   shareText, cardData, miniData, statusLine, totalText, perPersonText, rateText, missingText, totalLabel, thesisParts,
+  leadText, headingText, basisName, otherLine, peopleText,
 } from '../src/ui/receiptview.js';
 import { loadTraced } from './helpers/trace-fixture.js';
 
@@ -26,6 +27,8 @@ const STRINGS = Object.fromEntries(['en', 'nb', 'es'].map((l) => [l, readJson(`s
 const DEP = '2026-12-08T11:00';
 const COMPONENTS = ['fuel', 'tyres', 'wear', 'extras'];
 const COLOURS = { fuel: '#1', tyres: '#2', wear: '#3', extras: '#4' };
+// Who counts, in every group output (D-139).
+const DRIVER = { en: 'including the driver', nb: 'sjåføren medregnet', es: 'conductor incluido' };
 
 function useLang(lang) {
   useStrings(STRINGS[lang]);
@@ -49,7 +52,7 @@ const base = () => ({ ...defaultsFrom(CAR, COUNTRY, { date: DEP.slice(0, 10) }),
 const PLANS = { 'stavanger-bergen': await planOf('stavanger-bergen'), 'trondheim-oslo': await planOf('trondheim-oslo') };
 
 /** The app's inputs and receipt context for a route trip (app.js modelValues + receiptCtx, one way). */
-function appTrip(id, { people = 1, fuelPrice, typedTolls } = {}) {
+function appTrip(id, { people = 1, fuelPrice, typedTolls, basis } = {}) {
   const plan = PLANS[id];
   const fill = fillValues(plan, { out: 0, back: 0 }, false);
   const values = { ...base(), passengers: people, roundTrip: false };
@@ -58,7 +61,7 @@ function appTrip(id, { people = 1, fuelPrice, typedTolls } = {}) {
   for (const k of ROUTE_KEYS) values[k] = fill[k];
   if (typedTolls != null) { values.tolls = typedTolls; own.add('tolls'); }
   const mv = { ...values, legKm: legKmOf(fill.legs) };
-  const ctx = { unknown: fill.unknown, overrides: own, sailedKm: sailedPerWay(fill), energyMissing: false };
+  const ctx = { unknown: fill.unknown, overrides: own, sailedKm: sailedPerWay(fill), energyMissing: false, basis };
   return { plan, fill, values, mv, ctx, rc: receipt(mv, ctx) };
 }
 
@@ -146,11 +149,12 @@ test('Stavanger–Bergen: every price is known, the fill has no gaps', () => {
 
 // ------------------------------------------------------------------ the matrix
 
+// A solo trip has one basis (D-008); a group's switch gives two (D-139). The app's default is expenses.
 const CASES = [];
 for (const id of ['stavanger-bergen', 'trondheim-oslo']) {
-  for (const people of [1, 3]) {
+  for (const [people, basis] of [[1, 'expenses'], [3, 'expenses'], [3, 'withWear']]) {
     for (const fuelPrice of [undefined, 0]) {
-      for (const typedTolls of [undefined, 250]) CASES.push({ id, people, fuelPrice, typedTolls });
+      for (const typedTolls of [undefined, 250]) CASES.push({ id, people, basis, fuelPrice, typedTolls });
     }
   }
 }
@@ -159,34 +163,51 @@ for (const lang of ['en', 'nb', 'es']) {
   test(`matrix (${lang}): ${CASES.length} trips give the same figures in every output`, () => {
     useLang(lang);
     for (const c of CASES) {
-      const name = `${c.id} people=${c.people} fuel=${c.fuelPrice ?? 'default'} tolls=${c.typedTolls ?? 'route'}`;
+      const name = `${c.id} people=${c.people} basis=${c.basis} fuel=${c.fuelPrice ?? 'default'} tolls=${c.typedTolls ?? 'route'}`;
       const { plan, fill, values, rc } = appTrip(c.id, c);
+      const group = c.people > 1;
+      assert.equal(rc.basis, group ? c.basis : 'withWear', `${name}: a solo trip leads with the with-wear total (D-008)`);
       const total = money(rc.total);
-      const pp = money(rc.perPerson.withWear);
-      // Hero (tween ends at money(total)), receipt total row, mini bar, share title: one amount.
+      const pp = money(rc.perPerson[rc.basis]);
+      // The hero (tween ends at money(lead)), the mini bar and the card lead with one amount: the total, or
+      // with 2+ people each person's part on the basis (D-139). The receipt's total row holds the total.
+      const lead = group ? pp : total;
+      assert.equal(leadText(rc), lead, name);
       assert.equal(totalText(rc), total, name);
-      assert.equal(miniData(rc).amount, total, name);
-      assert.equal(miniData(rc).label, totalLabel(rc), name);
-      assert.equal(miniData(rc).rate, rateText(rc), name);
+      assert.equal(miniData(rc).amount, lead, name);
+      assert.equal(miniData(rc).label, group ? (rc.complete ? t('result.fig.perPerson') : t('result.partial')) : totalLabel(rc), name);
+      assert.equal(miniData(rc).rate, group ? basisName(c.basis) : rateText(rc), name);
       assert.ok(rateText(rc).includes(moneyPerKm(rc.total / rc.km)), `${name}: rate = total ÷ km driven`);
       // Route card (no field typed over): the same total and the same completeness.
       if (c.typedTolls == null) {
-        const card = cardModel(plan.out[0], { values, roundTrip: false, selected: true });
+        const card = cardModel(plan.out[0], { values, roundTrip: false, selected: true, context: { basis: c.basis } });
         assert.equal(card.total, rc.total, name);
         assert.equal(card.complete, rc.complete, name);
       }
       // Share text and PNG card.
       const text = shareText(rc, { pt: '' });
-      const cd = cardData(rc, { label: (k) => k, colours: COLOURS, components: COMPONENTS, brand: 'B', site: 'S', lead: [] });
-      assert.equal(cd.total, total, name);
+      const cd = cardData(rc, { label: (k) => k, colours: COLOURS, brand: 'B', site: 'S', lead: [] });
+      assert.equal(cd.total, lead, name);
       assert.ok(text.includes(total), `${name}: share text has the total: ${text}`);
-      const legend = Object.fromEntries(cd.parts.map((x) => [x.label, x.amount]));
-      for (const k of COMPONENTS) assert.equal(legend[k], money(rc.parts[k]), `${name}: card legend ${k}`);
-      if (c.people > 1) {
-        assert.ok(text.includes(pp), `${name}: share text has the per-person amount`);
-        assert.ok(cd.meta.includes(pp), `${name}: card has the per-person amount`);
-      } else {
-        assert.ok(!cd.meta.includes(t('card.each', { pp, n: 1 })), name);
+      // The legend holds the basis's components (a group's expenses: energy and fees), as shares of its total.
+      const shown = group && c.basis === 'expenses' ? ['fuel', 'extras'] : COMPONENTS;
+      assert.deepEqual(cd.parts.map((x) => x.label), shown, name);
+      for (const x of cd.parts) assert.equal(x.amount, money(rc.parts[x.label]), `${name}: card legend ${x.label}`);
+      const shares = cd.parts.reduce((a, x) => a + x.share, 0);
+      assert.ok(rc.total === 0 || Math.abs(shares - 1) < 1e-9, `${name}: legend shares sum to 1 (${shares})`);
+      if (group) {
+        // The group-chat message: what is shared, each person's part, who counts, the other basis (D-139).
+        const o = c.basis === 'expenses' ? 'withWear' : 'expenses';
+        const opp = money(rc.perPerson[o]);
+        for (const want of [pp, basisName(c.basis), basisName(o), opp, DRIVER[lang]]) {
+          assert.ok(text.includes(want), `${name}: share text has "${want}": ${text}`);
+        }
+        assert.ok(peopleText(rc).includes(DRIVER[lang]), name);
+        assert.ok(cd.meta.includes(opp), `${name}: card has the other basis: ${cd.meta}`);
+        assert.ok(cd.thesis.rest.includes(total), `${name}: card names the amount to share`);
+        assert.ok(otherLine(rc).includes(opp), name);
+        // The share text lists the receipt's own lines on the basis: tyres and wear only with wear.
+        assert.equal(text.includes(t('comp.wear')), c.basis === 'withWear' && rc.parts.wear > 0, `${name}: ${text}`);
       }
       // Gaps: the Trondheim–Oslo route's unpriced toll, unless the tolls are typed over.
       const partial = c.id === 'trondheim-oslo' && c.typedTolls == null;
@@ -196,11 +217,16 @@ for (const lang of ['en', 'nb', 'es']) {
         assert.equal(cd.heading, statusLine(rc), name);
         assert.equal(miniData(rc).label, t('result.partial'), name);
       } else {
-        assert.equal(cd.heading, t('result.heading'), name);
+        assert.equal(cd.heading, headingText(rc), name);
+        assert.equal(cd.heading, t(group ? 'result.heading.group' : 'result.heading'), name);
         assert.ok(!text.includes(t('result.partial')), name);
       }
       // Zero energy: no "× a 0 kr fuel bill" anywhere (A5).
-      if (c.fuelPrice === 0) {
+      if (group) {
+        // A group's point is each person's part: no ratio sentence in the text or on the card.
+        assert.ok(!text.includes('×'), `${name}: ${text}`);
+        assert.equal(cd.thesis.strong, `${basisName(c.basis)}:`, name);
+      } else if (c.fuelPrice === 0) {
         assert.equal(thesisParts(rc), null, name);
         assert.ok(!text.includes('×'), `${name}: ${text}`);
         assert.deepEqual(cd.thesis, { strong: '', rest: '' }, name);
@@ -217,3 +243,30 @@ for (const lang of ['en', 'nb', 'es']) {
     }
   });
 }
+
+// ------------------------------------------------------------------ the group receipt (T8, D-139)
+
+test('the sketch\'s Stavanger–Bergen for 4 (one way, no tag): 196 kr each in expenses, 228 kr with tyres and wear', () => {
+  useLang('nb');
+  const ex = appTrip('stavanger-bergen', { people: 4, basis: 'expenses' }).rc;
+  const ww = appTrip('stavanger-bergen', { people: 4, basis: 'withWear' }).rc;
+  const solo = appTrip('stavanger-bergen', { people: 1, basis: 'expenses' }).rc;
+  assert.equal(solo.basis, 'withWear', 'solo trips keep D-008');
+  assert.equal(Math.round(ex.total), 785);
+  assert.equal(Math.round(ex.perPerson.expenses), 196);
+  assert.equal(Math.round(ww.total), 913);
+  assert.equal(Math.round(ww.perPerson.withWear), 228);
+  assert.equal(ex.totals.expenses, ex.parts.fuel + ex.parts.extras, 'expenses = energy + tolls + ferries + parking');
+  const kr = (n) => money(n); // the page's own format ("kr 196" in nb)
+  assert.equal(leadText(ex), kr(196));
+  assert.equal(headingText(ex), 'Hver person betaler');
+  assert.equal(peopleText(ex), '4 personer, sjåføren medregnet');
+  assert.equal(totalLabel(ex), 'Til deling');
+  assert.equal(otherLine(ex), `Med dekk og slitasje: ${kr(228)} per person (${kr(913)} i alt).`);
+  assert.equal(otherLine(ww), `Kun utlegg: ${kr(196)} per person (${kr(785)} i alt).`);
+  const text = shareText(ex, { pt: '' });
+  const [fuel, tolls, ferries] = [ex.parts.fuel, ex.extras.tolls, ex.extras.ferries].map(kr);
+  assert.equal(text, `Turen på 179 km: Drivstoff ${fuel}, Bompenger ${tolls}, Ferje ${ferries}. Kun utlegg: ${kr(785)}, `
+    + `${kr(196)} hver på 4 personer, sjåføren medregnet. Med dekk og slitasje: ${kr(228)} hver. Pluss 31 km med ferje.`);
+  assert.equal(Math.round(ex.parts.fuel) + ex.extras.tolls + ex.extras.ferries, 785, 'the lines add up to the amount to share');
+});

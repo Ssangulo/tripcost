@@ -19,8 +19,33 @@ export function missingParts(rc) {
 
 export const missingText = (rc) => missingParts(rc).join(' · ');
 
-/** The total's name: "Trip cost", or "Partial sum" when an item was left out. */
-export const totalLabel = (rc) => t(rc.complete ? 'result.total' : 'result.partial');
+/** 2 or more people: the group receipt leads (D-139). */
+export const isGroup = (rc) => rc.people > 1;
+
+/** The basis the group switch does not show, for the one-line comparison (D-139). */
+export const otherBasis = (rc) => (rc.basis === 'expenses' ? 'withWear' : 'expenses');
+
+/** "Expenses only" / "With tyres and wear". */
+export const basisName = (b) => t(`result.basis.${b}`);
+
+/** "4 people, including the driver". */
+export const peopleText = (rc) => t('result.people', { n: num(rc.people) });
+
+/** The amount that leads: the trip's total, or with 2+ people each person's share on the basis (D-139). */
+export const leadAmount = (rc) => (isGroup(rc) ? rc.perPerson[rc.basis] : rc.total);
+export const leadText = (rc) => money(leadAmount(rc));
+
+/** The panel's heading: "This trip costs you" / "Each person pays". */
+export const headingText = (rc) => t(isGroup(rc) ? 'result.heading.group' : 'result.heading');
+
+/** The other basis in one line: "With tyres and wear: kr 228 per person (kr 913 in all)." */
+export function otherLine(rc) {
+  const o = otherBasis(rc);
+  return t('result.other', { basis: basisName(o), pp: money(rc.perPerson[o]), total: money(rc.totals[o]) });
+}
+
+/** The total's name: "Trip cost" (a group's "To share"), or "Partial sum" when an item was left out. */
+export const totalLabel = (rc) => t(!rc.complete ? 'result.partial' : isGroup(rc) ? 'result.toShare' : 'result.total');
 
 /** "Partial sum · 1 toll price missing"; '' for a complete total. */
 export const statusLine = (rc) => (rc.complete ? '' : `${t('result.partial')} · ${missingText(rc)}`);
@@ -57,18 +82,44 @@ export function thesisParts(rc, pt = '') {
 }
 
 /**
+ * The receipt's lines as [label key, amount] on its basis, the fees split out (D-062), zero rows left
+ * out: [['comp.fuel', 412], ['param.tolls', 200], …]. pt: the energy key suffix.
+ */
+export function receiptItems(rc, pt = '') {
+  const out = [];
+  for (const c of rc.components) {
+    if (c === 'extras') {
+      for (const k of ['tolls', 'ferries', 'parking']) if (rc.extras[k] > 0) out.push([`param.${k}`, rc.extras[k]]);
+    } else if (rc.parts[c] > 0) out.push([c === 'fuel' ? `comp.fuel${pt}` : `comp.${c}`, rc.parts[c]]);
+  }
+  return out;
+}
+
+/**
  * The share text (clipboard and the share sheet): the same total, per person, ferry km and gaps as the
  * receipt. `route` ("Stavanger → Bergen") goes in front only when given: places are left out by default (T6).
+ * With 2+ people it is the group-chat message (D-139): the lines on the basis, the amount to share, each
+ * person's part (driver included) and the other basis in one sentence.
  */
 export function shareText(rc, { pt = '', route = null } = {}) {
   const km = `${num(rc.km)} km`;
   const total = totalText(rc);
   const x = ratioText(rc);
-  let text = x
-    ? t(`share.text${pt}`, { km, total, x, fuel: money(rc.parts.fuel) })
-    : t('share.text.plain', { km, total });
+  let text;
+  if (isGroup(rc)) {
+    const o = otherBasis(rc);
+    text = t('share.group', {
+      km,
+      items: receiptItems(rc, pt).map(([k, v]) => `${t(k)} ${money(v)}`).join(', '),
+      basis: basisName(rc.basis), total, pp: perPersonText(rc), n: num(rc.people),
+      other: basisName(o), opp: money(rc.perPerson[o]),
+    });
+  } else {
+    text = x
+      ? t(`share.text${pt}`, { km, total, x, fuel: money(rc.parts.fuel) })
+      : t('share.text.plain', { km, total });
+  }
   if (rc.sailedKm >= 0.05) text += t('share.ferry', { ferry: `${num(rc.sailedKm)} km` });
-  if (rc.people > 1) text += t('share.perPerson', { n: rc.people, pp: perPersonText(rc) });
   if (!rc.complete) text += t('share.partial', { missing: missingText(rc) });
   return route ? t('share.route', { route, text }) : text;
 }
@@ -89,27 +140,43 @@ export function sharePayload(rc, { withPlaces = false, route = null, carName = n
 }
 
 /**
- * The PNG card's data (card.js drawTripCard), from the receipt.
+ * The PNG card's data (card.js drawTripCard), from the receipt. Solo: the total and the thesis. With 2+
+ * people (D-139): each person's amount, "Expenses only: kr 785 to share between 4 people, including
+ * the driver", the other basis in the meta line. The legend holds the basis's components, as shares
+ * of its total.
  * opts: { pt, roundTrip, lead: [strings before the distance, e.g. route title, car], label(c),
- *         colours: { fuel, tyres, wear, extras }, components, brand, site }
+ *         colours: { fuel, tyres, wear, extras }, brand, site }
  */
-export function cardData(rc, { pt = '', roundTrip = false, lead = [], label, colours, components, brand, site }) {
-  const th = thesisParts(rc, pt);
+export function cardData(rc, { pt = '', roundTrip = false, lead = [], label, colours, brand, site }) {
+  const group = isGroup(rc);
+  const th = group ? null : thesisParts(rc, pt);
   const meta = [...lead, distanceText(rc, roundTrip)];
-  if (rc.people > 1) meta.push(t('card.each', { pp: perPersonText(rc), n: rc.people }));
+  let thesis = th ? { strong: `${th.before}${th.x}`.trim(), rest: `${th.mid}${th.fuel}${th.end}`.trim() } : { strong: '', rest: '' };
+  if (group) {
+    const o = otherBasis(rc);
+    thesis = { strong: `${basisName(rc.basis)}:`, rest: t('card.group', { total: totalText(rc), n: num(rc.people) }) };
+    // Mid-line in the meta, so the basis name starts in lower case ("…, with tyres and wear: kr 228 each").
+    const name = basisName(o);
+    meta.push(t('card.other', { basis: name.charAt(0).toLocaleLowerCase() + name.slice(1), pp: money(rc.perPerson[o]) }));
+  }
   return {
     brand,
     site,
-    heading: rc.complete ? t('result.heading') : statusLine(rc),
-    total: totalText(rc),
-    thesis: th ? { strong: `${th.before}${th.x}`.trim(), rest: `${th.mid}${th.fuel}${th.end}`.trim() } : { strong: '', rest: '' },
-    parts: components.map((c) => ({
-      label: label(c), amount: money(rc.parts[c]), share: rc.totals.withWear > 0 ? rc.parts[c] / rc.totals.withWear : 0,
+    heading: rc.complete ? headingText(rc) : statusLine(rc),
+    total: leadText(rc),
+    thesis,
+    parts: rc.components.map((c) => ({
+      label: label(c), amount: money(rc.parts[c]), share: rc.total > 0 ? rc.parts[c] / rc.total : 0,
       color: colours[c], dark: c === 'extras',
     })),
     meta: meta.join(', '),
   };
 }
 
-/** The mini bar (phones): { label, amount, rate }. */
-export const miniData = (rc) => ({ label: totalLabel(rc), amount: totalText(rc), rate: rateText(rc) });
+/**
+ * The mini bar (phones): { label, amount, rate }. Solo: the total and its rate per km driven; with 2+
+ * people each person's amount and the basis ("Per person", kr 196, "Expenses only").
+ */
+export const miniData = (rc) => (isGroup(rc)
+  ? { label: rc.complete ? t('result.fig.perPerson') : t('result.partial'), amount: leadText(rc), rate: basisName(rc.basis) }
+  : { label: totalLabel(rc), amount: totalText(rc), rate: rateText(rc) });

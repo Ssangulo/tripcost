@@ -107,8 +107,6 @@
   "share.copyFailed": "Couldn't copy. Select the link above and copy it by hand.",
   "share.failed": "Couldn't open sharing on this device. Copy the link instead.",
   "share.text": "This {km} trip really costs {total}: {x} what you pay at the pump ({fuel}).",
-  "share.perPerson": " Split {n} ways, that is {pp} each.",
-  "card.each": "{pp} each for {n}",
   "dur.hm": "{h} h {m} min",
   "dur.m": "{m} min",
   "route.from": "From",
@@ -313,5 +311,18 @@
   "share.partial": " Partial sum: {missing}.",
   "share.route": "{route}: {text}",
   "share.places": "Name the places in the text and image",
-  "share.message": "Text and link"
+  "share.message": "Text and link",
+  "result.heading.group": "Each person pays",
+  "result.people": "{n} people, including the driver",
+  "result.basis.label": "What the group shares",
+  "result.basis.expenses": "Expenses only",
+  "result.basis.withWear": "With tyres and wear",
+  "result.toShare": "To share",
+  "result.other": "{basis}: {pp} per person ({total} in all).",
+  "card.group": "{total} to share between {n} people, including the driver",
+  "card.other": "{basis}: {pp} each",
+  "share.group": "The {km} trip: {items}. {basis}: {total}, {pp} each for {n} people, including the driver. {other}: {opp} each.",
+  "share.copyGroup": "Copy to group chat",
+  "mini.jump": "Show the receipt",
+  "param.passengers.hint": "Including the driver"
 }

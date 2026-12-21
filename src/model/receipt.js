@@ -7,6 +7,9 @@ import { compute } from './cost.js';
 /** The amounts a receipt can lead with (D-008, D-139). Ownership is never one of them: it sits beside. */
 export const BASES = ['expenses', 'withWear'];
 
+/** The components each basis counts, in the receipt's order (fixed colour slots). */
+export const COMPONENTS_OF = { expenses: ['fuel', 'extras'], withWear: ['fuel', 'tyres', 'wear', 'extras'] };
+
 /**
  * p: compute() inputs. ctx (all optional):
  * - unknown: { tolls, ferries, abroad, back }: items the route could not price (left out of the sums,
@@ -17,11 +20,12 @@ export const BASES = ['expenses', 'withWear'];
  * - sailedKm: the trip's km by ferry, both legs (display only, D-145);
  * - energyMissing: what a missing official figure leaves out (D-115, D-134): 'electric' (a BEV's
  *   electricity) or 'other' (a plug-in's battery); false/absent when the energy is all counted;
- * - basis: 'withWear' (default, D-008) or 'expenses' (energy + tolls + ferries + parking, D-139).
+ * - basis: 'withWear' (default, D-008) or 'expenses' (energy + tolls + ferries + parking, D-139); it
+ *   applies only with 2 or more people: a solo trip always leads with the with-wear total (D-008).
  *
  * Returns { model (compute() as is), km, sailedKm, people, basis, parts, extras, totals, total,
- * perPerson, perKmDriven, runningPerKm, energyRatio, missing, complete }.
- * - total = totals[basis]; perPerson[b] = totals[b] / people.
+ * components, perPerson, perKmDriven, runningPerKm, energyRatio, missing, complete }.
+ * - total = totals[basis]; perPerson[b] = totals[b] / people; components = COMPONENTS_OF[basis].
  * - perKmDriven = total ÷ driven km (the all-in rate, A4), null without a distance.
  * - runningPerKm = energy, tyres and wear per km (no fees in it).
  * - energyRatio = total ÷ energy cost, null when the energy is 0 or missing (A5).
@@ -39,7 +43,7 @@ export function receipt(p, ctx = {}) {
     energy: ctx.energyMissing ? (ctx.energyMissing === 'other' ? 'other' : 'electric') : false,
   };
   const complete = missing.tolls === 0 && missing.ferries === 0 && !missing.abroad && !missing.back && !missing.energy;
-  const basis = BASES.includes(ctx.basis) ? ctx.basis : 'withWear';
+  const basis = r.people > 1 && BASES.includes(ctx.basis) ? ctx.basis : 'withWear';
   const totals = {
     expenses: r.trip.fuel + r.trip.extras,
     withWear: r.marginal,
@@ -54,6 +58,7 @@ export function receipt(p, ctx = {}) {
     sailedKm: own.has('distanceKm') ? 0 : Math.max(0, ctx.sailedKm || 0),
     people: r.people,
     basis,
+    components: COMPONENTS_OF[basis],
     parts: { ...r.trip },
     extras: { tolls: p.tolls || 0, ferries: p.ferries || 0, parking: p.parking || 0 },
     totals,

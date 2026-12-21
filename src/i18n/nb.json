@@ -107,8 +107,6 @@
   "share.copyFailed": "Kunne ikke kopiere. Marker lenken over og kopier den selv.",
   "share.failed": "Kunne ikke åpne deling på denne enheten. Kopier lenken i stedet.",
   "share.text": "Denne turen på {km} koster egentlig {total}: {x} det du betaler på pumpen ({fuel}).",
-  "share.perPerson": " Delt på {n} blir det {pp} hver.",
-  "card.each": "{pp} hver, delt på {n}",
   "dur.hm": "{h} t {m} min",
   "dur.m": "{m} min",
   "route.from": "Fra",
@@ -313,5 +311,18 @@
   "share.partial": " Delsum: {missing}.",
   "share.route": "{route}: {text}",
   "share.places": "Vis stedene i teksten og bildet",
-  "share.message": "Tekst og lenke"
+  "share.message": "Tekst og lenke",
+  "result.heading.group": "Hver person betaler",
+  "result.people": "{n} personer, sjåføren medregnet",
+  "result.basis.label": "Hva gruppen deler",
+  "result.basis.expenses": "Kun utlegg",
+  "result.basis.withWear": "Med dekk og slitasje",
+  "result.toShare": "Til deling",
+  "result.other": "{basis}: {pp} per person ({total} i alt).",
+  "card.group": "{total} til deling på {n} personer, sjåføren medregnet",
+  "card.other": "{basis}: {pp} hver",
+  "share.group": "Turen på {km}: {items}. {basis}: {total}, {pp} hver på {n} personer, sjåføren medregnet. {other}: {opp} hver.",
+  "share.copyGroup": "Kopier til gruppechatten",
+  "mini.jump": "Vis kvitteringen",
+  "param.passengers.hint": "Sjåføren medregnet"
 }

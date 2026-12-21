@@ -107,8 +107,6 @@
   "share.copyFailed": "No se pudo copiar. Selecciona el enlace de arriba y cópialo a mano.",
   "share.failed": "No se pudo abrir el menú de compartir en este dispositivo. Copia el enlace.",
   "share.text": "Este viaje de {km} cuesta en realidad {total}: {x} lo que pagas en la gasolinera ({fuel}).",
-  "share.perPerson": " Entre {n}, son {pp} por persona.",
-  "card.each": "{pp} por persona, entre {n}",
   "dur.hm": "{h} h {m} min",
   "dur.m": "{m} min",
   "route.from": "Desde",
@@ -313,5 +311,18 @@
   "share.partial": " Suma parcial: {missing}.",
   "share.route": "{route}: {text}",
   "share.places": "Mostrar los lugares en el texto y la imagen",
-  "share.message": "Texto y enlace"
+  "share.message": "Texto y enlace",
+  "result.heading.group": "Cada persona paga",
+  "result.people": "{n} personas, conductor incluido",
+  "result.basis.label": "Qué reparte el grupo",
+  "result.basis.expenses": "Solo gastos",
+  "result.basis.withWear": "Con neumáticos y desgaste",
+  "result.toShare": "A repartir",
+  "result.other": "{basis}: {pp} por persona ({total} en total).",
+  "card.group": "{total} a repartir entre {n} personas, conductor incluido",
+  "card.other": "{basis}: {pp} por persona",
+  "share.group": "El viaje de {km}: {items}. {basis}: {total}, {pp} por persona entre {n}, conductor incluido. {other}: {opp} por persona.",
+  "share.copyGroup": "Copiar al chat del grupo",
+  "mini.jump": "Ver el recibo",
+  "param.passengers.hint": "Conductor incluido"
 }
