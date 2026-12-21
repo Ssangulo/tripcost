@@ -294,9 +294,13 @@
   "rcpt.missing.ferries": "{n} ferjepriser mangler",
   "rcpt.missing.abroad": "bompenger utenfor Norge ikke med",
   "rcpt.missing.back": "bom og ferje på hjemturen mangler",
+  "rcpt.missing.backPending": "hjemturen planlegges fortsatt",
   "rcpt.missing.electric": "strøm ikke regnet med",
   "rcpt.missing.other": "batteriet ikke regnet med",
   "share.text.plain": "Denne turen på {km} koster egentlig {total}.",
   "share.ferry": " Pluss {ferry} med ferje.",
-  "share.partial": " Delsum: {missing}."
+  "share.partial": " Delsum: {missing}.",
+  "share.route": "{route}: {text}",
+  "share.places": "Vis stedene i teksten og bildet",
+  "share.message": "Tekst og lenke"
 }

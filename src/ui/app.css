@@ -843,3 +843,13 @@ html:has(.map-wrap.full) { overflow: hidden; }
 .msg.boot-msg .btn { margin-left: auto; padding: 7px 12px; font-size: var(--fs-sm); }
 @media (prefers-reduced-motion: reduce) { .boot-skel span { animation: none; } }
 .result:empty { display: none; } /* nothing to show before the first render (no dark bar on phones) */
+
+/* Share: places off by default, the exact text and link shown before sending (Tursum T6) */
+dialog.share .share-places { margin-top: var(--s-3); }
+.share-msg-label { display: block; margin-bottom: var(--s-1); font-size: var(--fs-xs); color: var(--muted); }
+.share-link textarea {
+  display: block; width: 100%; box-sizing: border-box; resize: none; overflow: hidden; overflow-wrap: anywhere;
+  font: 400 var(--fs-sm)/1.45 var(--sans); color: var(--muted); background: var(--sunken);
+  border: 0; border-radius: var(--r-sm); padding: 9px 12px;
+}
+.share-link textarea:focus { outline: 2px solid var(--ink); outline-offset: 0; color: var(--ink); }

@@ -66,10 +66,10 @@ test('A10: a failed way back keeps the way out and says so (backError)', () => {
 test('A10: the way back\'s km count, its tolls and ferries are missing, and the total is a partial sum', () => {
   const { fill, rc } = appReceipt(plan, true);
   const out = plan.out[0].priced;
-  assert.equal(fill.unknown.back, true);
+  assert.equal(fill.unknown.back, 'failed');
   assert.equal(fill.tolls, Math.round(out.tolls * 100) / 100, 'only the way out\'s tolls are known');
   assert.equal(rc.km, fill.distanceKm * 2, 'the way back\'s km are estimated as the way out\'s');
-  assert.equal(rc.missing.back, true);
+  assert.equal(rc.missing.back, 'failed');
   assert.equal(rc.complete, false);
   const expect = {
     en: ['Partial sum', "way back's tolls and ferries missing"],
@@ -90,8 +90,23 @@ test('A10: the route card of a failed return carries the same partial total', ()
   const { rc } = appReceipt(plan, true);
   assert.equal(m.complete, false);
   assert.equal(m.total, rc.total);
-  const ok = cardModel(plan.out[0], { values, roundTrip: true, selected: true });
-  assert.equal(ok.complete, true, 'without a failure (still loading) the card is not marked');
+  const loading = cardModel(plan.out[0], { values, roundTrip: true, selected: true });
+  assert.equal(loading.complete, false, 'a way back still loading is a gap too');
+  assert.equal(loading.total, rc.total);
+});
+
+test('A10: a way back still being planned is a gap too, named as such (a share opened mid-load says so)', () => {
+  const loading = { ...plan, backError: undefined };
+  const { fill, rc } = appReceipt(loading, true);
+  assert.equal(fill.unknown.back, 'pending');
+  assert.equal(rc.missing.back, 'pending');
+  assert.equal(rc.complete, false);
+  const expect = { en: 'way back still being planned', nb: 'hjemturen planlegges fortsatt', es: 'la vuelta aún se está planificando' };
+  for (const [lang, gap] of Object.entries(expect)) {
+    useLang(lang);
+    assert.ok(statusLine(rc).endsWith(gap), lang);
+    assert.ok(shareText(rc).includes(gap), lang);
+  }
 });
 
 test('A10: one way only, or both fees typed over, leaves no gap', () => {
@@ -103,7 +118,7 @@ test('A10: one way only, or both fees typed over, leaves no gap', () => {
   assert.equal(typed.rc.missing.back, false);
   assert.equal(typed.rc.complete, true);
   const tollsOnly = appReceipt(plan, true, { typed: { tolls: 400 } });
-  assert.equal(tollsOnly.rc.missing.back, true, 'the way back\'s ferries are still missing');
+  assert.equal(tollsOnly.rc.missing.back, 'failed', 'the way back\'s ferries are still missing');
 });
 
 // - A11: the first paint waits for the strings, the reference car and the country only; a failed
@@ -128,4 +143,36 @@ test('A11: archetype data is not part of the first load; the HTML holds a skelet
   assert.match(init, /kind === 'plate' \|\| kind === 'pick' \? loadCarData\(\) : null/);
   const html = readFileSync(new URL('index.html', ROOT), 'utf8');
   assert.match(html, /<div id="controls" aria-busy="true"><div class="boot-skel"/);
+});
+
+// - A12: the share text and the card leave the places out unless the user asks; the link rounds them
+//   (route-ui.test.js); plates never appear.
+test('A12: the share text and card name no places by default, and do when asked, in en, nb and es', async () => {
+  const { sharePayload } = await import('../src/ui/receiptview.js');
+  const { rc } = appReceipt(plan, false);
+  const route = 'Stavanger → Bergen';
+  const opts = { route, carName: 'Toyota Corolla 2019', label: (c) => c, colours: {}, components: ['fuel', 'tyres', 'wear', 'extras'], brand: 'Tripcost', site: 'x' };
+  for (const lang of ['en', 'nb', 'es']) {
+    useLang(lang);
+    const off = sharePayload(rc, opts);
+    const blob = JSON.stringify(off);
+    assert.ok(!/Stavanger|Bergen/.test(blob), `${lang}: no place in the default text or card`);
+    assert.match(off.card.meta, /Toyota Corolla 2019/, 'the car the user chose stays');
+    assert.equal(off.text, shareText(rc), 'the default text is the receipt\'s share text');
+    const on = sharePayload(rc, { ...opts, withPlaces: true });
+    assert.ok(on.text.startsWith(`${route}: `), `${lang}: places in front when asked`);
+    assert.match(on.card.meta, /Stavanger → Bergen/);
+    assert.equal(on.card.total, off.card.total, 'the same figures either way');
+    assert.equal(sharePayload(rc, { ...opts, route: null, withPlaces: true }).text, off.text, 'no route, nothing to name');
+  }
+});
+
+test('A12: the share dialog is built from sharePayload, starts with places off, and never reads the plate', () => {
+  const app = readFileSync(new URL('src/ui/app.js', ROOT), 'utf8');
+  const body = /\nfunction share\(\) \{([\s\S]*?)\n\}/.exec(app)[1];
+  assert.match(body, /build: \(withPlaces\) => sharePayload\(/);
+  assert.ok(!/plate/i.test(body.replace(/never the plate, D-091/, '')), 'share() never touches the plate');
+  const dlg = readFileSync(new URL('src/ui/share.js', ROOT), 'utf8');
+  assert.match(dlg, /placesBox\.checked = false;/);
+  assert.match(dlg, /await paint\(opts, false\);/);
 });

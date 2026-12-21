@@ -11,7 +11,7 @@ export function missingParts(rc) {
   const count = (n, one, many) => { if (n > 0) out.push(t(n === 1 ? one : many, { n: num(n) })); };
   count(m.tolls, 'rcpt.missing.toll', 'rcpt.missing.tolls');
   if (m.abroad) out.push(t('rcpt.missing.abroad'));
-  if (m.back) out.push(t('rcpt.missing.back'));
+  if (m.back) out.push(t(m.back === 'pending' ? 'rcpt.missing.backPending' : 'rcpt.missing.back'));
   count(m.ferries, 'rcpt.missing.ferry', 'rcpt.missing.ferries');
   if (m.energy) out.push(t(`rcpt.missing.${m.energy}`));
   return out;
@@ -56,8 +56,11 @@ export function thesisParts(rc, pt = '') {
   return { before, x, mid, fuel: money(rc.parts.fuel), end };
 }
 
-/** The share text (clipboard and the share sheet): the same total, per person, ferry km and gaps as the receipt. */
-export function shareText(rc, { pt = '' } = {}) {
+/**
+ * The share text (clipboard and the share sheet): the same total, per person, ferry km and gaps as the
+ * receipt. `route` ("Stavanger → Bergen") goes in front only when given: places are left out by default (T6).
+ */
+export function shareText(rc, { pt = '', route = null } = {}) {
   const km = `${num(rc.km)} km`;
   const total = totalText(rc);
   const x = ratioText(rc);
@@ -67,7 +70,22 @@ export function shareText(rc, { pt = '' } = {}) {
   if (rc.sailedKm >= 0.05) text += t('share.ferry', { ferry: `${num(rc.sailedKm)} km` });
   if (rc.people > 1) text += t('share.perPerson', { n: rc.people, pp: perPersonText(rc) });
   if (!rc.complete) text += t('share.partial', { missing: missingText(rc) });
-  return text;
+  return route ? t('share.route', { route, text }) : text;
+}
+
+/** A route title for the card's meta line, cut to fit. */
+const fitTitle = (s) => (s.length > 48 ? `${s.slice(0, 47)}…` : s);
+
+/**
+ * What the share dialog sends (Tursum T6, audit A12): { text, card }. Places (the route's From → To)
+ * appear only with `withPlaces`; by default the text and the card name the distance, the car the
+ * user chose and the figures, never where the trip goes. Plates never appear (D-091): `carName` is
+ * the picked or looked-up car's name. opts: { withPlaces, route, carName, pt, ...cardData opts }.
+ */
+export function sharePayload(rc, { withPlaces = false, route = null, carName = null, pt = '', ...card } = {}) {
+  const places = withPlaces && route ? route : null;
+  const lead = [places && fitTitle(places), carName].filter(Boolean);
+  return { text: shareText(rc, { pt, route: places }), card: cardData(rc, { ...card, pt, lead }) };
 }
 
 /**

@@ -2,7 +2,7 @@ import { receipt } from '../model/receipt.js';
 import { PARAMS, PARAM, defaultNodes, seasonNodes, wearNodes, serviceInputs, powertrainOf } from '../model/defaults.js';
 import { t, loadStrings, setLocale, money, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
-import { shareText, cardData, thesisParts, totalText, perPersonText, totalLabel, rateText, missingParts, miniData } from './receiptview.js';
+import { sharePayload, thesisParts, totalText, perPersonText, totalLabel, rateText, missingParts, miniData } from './receiptview.js';
 import { slider, toggle, stepper, choice } from './controls.js';
 import { valuesFromQuery, writeValues, changedKeys, pickFromQuery, writePick, carOfQuery, NO_CAR } from './urlstate.js';
 import { createSelector } from './selector.js';
@@ -1006,28 +1006,31 @@ const SHARE_ICON = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" 
 
 let last = null; // latest computed result, for sharing
 
-/** Build the share text + card from the latest receipt and open the share dialog (T5: the receipt's figures). */
+/**
+ * Build the share text + card from the latest receipt and open the share dialog (T5: the receipt's
+ * figures). Places only when the user ticks "Name the places" (T6, A12; receiptview.js sharePayload).
+ */
 function share() {
   if (!last) return;
   const rc = last;
-  const lead = [];
-  const via = route?.title();
-  if (via) lead.push(via.length > 48 ? `${via.slice(0, 47)}…` : via);
+  const route0 = route?.title() ?? null;
   // The user's own car, picked or looked up (never the plate, D-091; never the reference car, D-068).
-  if (car !== refCar && car !== noCar) lead.push([car.label, car.year].filter(Boolean).join(' '));
+  const carName = car !== refCar && car !== noCar ? [car.label, car.year].filter(Boolean).join(' ') : null;
   const panelColour = { fuel: '#338ced', tyres: '#e76624', wear: '#00a888', extras: '#d28e05' };
   openShare({
     title: `${t('app.name')}: ${totalText(rc)}`,
-    text: shareText(rc, { pt: ptSuffix() }),
     url: shareUrl(),
     filename: `tripcost-${Math.round(rc.km)}km.png`,
-    card: cardData(rc, {
-      pt: ptSuffix(), roundTrip: !!state.values.roundTrip, lead, label: compLabel, colours: panelColour, components: COMPONENTS,
+    hasPlaces: !!route0,
+    build: (withPlaces) => sharePayload(rc, {
+      withPlaces, route: route0, carName, pt: ptSuffix(), roundTrip: !!state.values.roundTrip,
+      label: compLabel, colours: panelColour, components: COMPONENTS,
       brand: t('app.name'), site: location.host + location.pathname.replace(/\/$/, ''),
     }),
     labels: {
       heading: t('share.title'), native: t('share.native'), copy: t('share.copy'), download: t('share.download'),
       close: t('share.close'), copied: t('share.copied'), copyFailed: t('share.copyFailed'), failed: t('share.failed'),
+      places: t('share.places'), message: t('share.message'),
     },
   });
 }

@@ -78,9 +78,14 @@ export function defaultDeparture(now = new Date()) {
 
 // ---------------------------------------------------------------- URL state (D-059)
 
-/** { lat, lon, label } -> 'lat,lon,label' with 5 decimals. */
+// A link's places are rounded to 3 decimals (Tursum T6, audit A12): about 110 m north–south and
+// 55 m east–west in Norway, enough to plan the same route, not enough to point at a house. Routing
+// on the page itself keeps the full point; old links with 5 decimals still open as they were.
+const round3 = (x) => Math.round(Number(x) * 1e3) / 1e3;
+
+/** { lat, lon, label } -> 'lat,lon,label' with 3 decimals (about 100 m). */
 export function encodePlace({ lat, lon, label = '' }) {
-  return `${round5(lat)},${round5(lon)},${label ?? ''}`;
+  return `${round3(lat)},${round3(lon)},${label ?? ''}`;
 }
 
 /** 'lat,lon,label' -> { lat, lon, label } | null. The label may itself contain commas. */
@@ -233,9 +238,10 @@ export function selectedLegs(plan, sel, roundTrip) {
  * clock across both legs (D-146, selectedLegs). Otherwise the way out alone.
  * Distances are the km DRIVEN (route length − sailing, D-145), rounded after the subtraction;
  * `sailed` holds each leg's km by ferry, for display only.
- * A return trip whose way back failed (plan.backError, Tursum T6, audit A10): the way out alone, so
- * compute() counts its km twice but its tolls and ferries once; `unknown.back` says the way back's
- * tolls and ferries are missing, and the receipt calls the total a partial sum.
+ * A return trip without its way back (Tursum T6, audit A10): the way out alone, so compute() counts
+ * its km twice but its tolls and ferries once; `unknown.back` says why the way back's tolls and
+ * ferries are missing ('failed': plan.backError; 'pending': still being planned), and the receipt
+ * calls the total a partial sum.
  */
 export function fillValues(plan, sel, roundTrip) {
   const { out, back } = selectedLegs(plan, sel, roundTrip);
@@ -243,7 +249,7 @@ export function fillValues(plan, sel, roundTrip) {
   const outSailed = round1(sailedKmOf(out));
   if (!back) {
     const unknown = unknownOf(out);
-    if (roundTrip && plan.backError) unknown.back = true;
+    if (roundTrip) unknown.back = plan.backError ? 'failed' : 'pending';
     return {
       distanceKm: outKm, tolls: round2(out.priced.tolls), ferries: round2(out.priced.ferries),
       legs: { outKm, backKm: null }, sailed: { outKm: outSailed, backKm: null }, unknown,
@@ -264,7 +270,7 @@ export function fillValues(plan, sel, roundTrip) {
  * What the legs could not price, for the receipt (T5): { tolls, ferries, abroad, back }. Toll passings and
  * ferry crossings with an unknown price are counted (an hour-rule passing costs 0, so it is known);
  * `abroad` is set when a leg passes tolls outside Norway (D-098); `back` (set by fillValues) when a
- * return trip's way back could not be planned (T6).
+ * return trip has no way back: 'failed' or 'pending' (T6).
  */
 export function unknownOf(...alts) {
   const u = { tolls: 0, ferries: 0, abroad: false, back: false };

@@ -64,7 +64,7 @@ test('places round-trip through the URL, labels with commas and Norwegian letter
     const q = new URLSearchParams();
     writeRouteQuery(q, { from: p, to: { lat: 59.9139, lon: 10.7522, label: 'Oslo' }, dep: '2026-12-08T07:30', ret: 'arrive', alt: { idx: 1, km: 487.49 }, balt: null, tag: true, fdisc: 'private50' });
     const back = readRouteQuery(new URLSearchParams(q.toString()));
-    assert.deepEqual(back.from, { lat: 62.47225, lon: 6.15492, label });
+    assert.deepEqual(back.from, { lat: 62.472, lon: 6.155, label }, 'links round places to about 100 m (T6)');
     assert.equal(back.to.label, 'Oslo');
     assert.equal(back.dep, '2026-12-08T07:30');
     assert.equal(back.ret, 'arrive');
@@ -73,7 +73,8 @@ test('places round-trip through the URL, labels with commas and Norwegian letter
     assert.equal(back.tag, true);
     assert.equal(back.fdisc, 'private50');
   }
-  assert.equal(encodePlace({ lat: 63.430512, lon: 10.39509, label: 'Trondheim' }), '63.43051,10.39509,Trondheim');
+  assert.equal(encodePlace({ lat: 63.430512, lon: 10.39509, label: 'Trondheim' }), '63.431,10.395,Trondheim');
+  assert.deepEqual(decodePlace('63.43051,10.39509,Trondheim'), { lat: 63.43051, lon: 10.39509, label: 'Trondheim' }, 'an old 5-decimal link opens as it was');
   assert.deepEqual(decodePlace('63.4,10.4'), { lat: 63.4, lon: 10.4, label: '63.4, 10.4' });
   assert.equal(decodePlace('91,10,North pole-ish'), null);
   assert.equal(decodePlace('abc'), null);

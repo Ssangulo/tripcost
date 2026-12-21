@@ -294,9 +294,13 @@
   "rcpt.missing.ferries": "faltan {n} precios de ferri",
   "rcpt.missing.abroad": "peajes fuera de Noruega no incluidos",
   "rcpt.missing.back": "faltan peajes y ferris de la vuelta",
+  "rcpt.missing.backPending": "la vuelta aún se está planificando",
   "rcpt.missing.electric": "electricidad no incluida",
   "rcpt.missing.other": "batería no incluida",
   "share.text.plain": "Este viaje de {km} cuesta en realidad {total}.",
   "share.ferry": " Más {ferry} en ferri.",
-  "share.partial": " Suma parcial: {missing}."
+  "share.partial": " Suma parcial: {missing}.",
+  "share.route": "{route}: {text}",
+  "share.places": "Mostrar los lugares en el texto y la imagen",
+  "share.message": "Texto y enlace"
 }

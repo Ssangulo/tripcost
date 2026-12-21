@@ -294,9 +294,13 @@
   "rcpt.missing.ferries": "{n} ferry prices missing",
   "rcpt.missing.abroad": "tolls outside Norway not included",
   "rcpt.missing.back": "way back's tolls and ferries missing",
+  "rcpt.missing.backPending": "way back still being planned",
   "rcpt.missing.electric": "electricity not counted",
   "rcpt.missing.other": "battery not counted",
   "share.text.plain": "This {km} trip really costs {total}.",
   "share.ferry": " Plus {ferry} by ferry.",
-  "share.partial": " Partial sum: {missing}."
+  "share.partial": " Partial sum: {missing}.",
+  "share.route": "{route}: {text}",
+  "share.places": "Name the places in the text and image",
+  "share.message": "Text and link"
 }
