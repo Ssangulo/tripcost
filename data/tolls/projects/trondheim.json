@@ -43,7 +43,7 @@
   "source": {
     "kind": "official",
     "url": "https://www.vegamot.no/takster-og-bomstasjoner/miljopakken-trondheim/",
-    "checked": "2026-12-04"
+    "checked": "2026-12-21"
   },
   "stationCoverage": {
     "nvdbNotPlaced": [],
@@ -57,7 +57,7 @@
       "source": {
         "url": "https://www.vegamot.no/takster-og-bomstasjoner/miljopakken-trondheim/historiske/historiske-takster",
         "text": "Historiske takstpriser — Periode: 01.09.2025 - nå (the current tables on the main page are identical to this period; the main page itself shows no valid-from date).",
-        "checked": "2026-12-04"
+        "checked": "2026-12-21"
       },
       "tagDiscount": {
         "rates": {

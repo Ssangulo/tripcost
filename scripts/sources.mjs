@@ -1,5 +1,6 @@
 // Generates docs/SOURCES.md and the README's source block from the data files, so the list of
 // defaults, datasets and their licences can never drift from what the calculator actually uses.
+// It also copies each built dataset's checked/changed dates into data/sources.json (syncedRegistry).
 // Run: node scripts/sources.mjs
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { defaultNodes, wearNodes, paramsFor, powertrainOf } from '../src/model/defaults.js';
@@ -149,13 +150,34 @@ ${rows.join('\n')}
 `;
 }
 
+/**
+ * Built datasets carry their own `checked` (last successful fetch) and `changed` (last build that found
+ * different prices or geometry) in their source block (scripts/lib/freshness.mjs, TURSUM_PLAN T2). A
+ * registry entry whose `dataset` points at such a block ("file#path.to.block") takes both dates from it,
+ * so a failed refresh leaves the last good dates in place. Returns the registry with the dates filled in.
+ */
+export function syncedRegistry(reg = read('data/sources.json')) {
+  const sources = reg.sources.map((s) => {
+    if (!s.dataset) return s;
+    const [file, path = 'source'] = s.dataset.split('#');
+    if (!existsSync(new URL(file, root))) return s;
+    const block = path.split('.').reduce((o, k) => o?.[k], read(file));
+    if (!block?.checked || !block?.changed) return s;
+    return { ...s, checked: block.checked, changed: block.changed };
+  });
+  return { ...reg, sources };
+}
+
+/** The "Checked" cell: a dataset's last fetch and last change, else the date the page was last looked at. */
+const checkedCell = (s) => (s.checked ? `${s.checked} (changed ${s.changed})` : s.retrieved);
+
 /** The registry as a markdown table, used items first (D-078). */
 export function registryTable() {
-  const reg = read('data/sources.json').sources;
+  const reg = syncedRegistry().sources;
   const order = { used: 0, planned: 1, 'not used': 2 };
   const rows = [...reg].sort((a, b) => order[a.status] - order[b.status]).map((s) => {
     const lic = s.licenceUrl ? `[${esc(s.licence)}](${s.licenceUrl})` : esc(s.licence);
-    return `| [${esc(s.title)}](${s.url}) | ${esc(s.publisher)} | ${lic} | ${s.status} | ${esc(s.usedFor)} | ${s.retrieved} |`;
+    return `| [${esc(s.title)}](${s.url}) | ${esc(s.publisher)} | ${lic} | ${s.status} | ${esc(s.usedFor)} | ${checkedCell(s)} |`;
   });
   return `| Source | Publisher | Licence | Status | Used for | Checked |
 |---|---|---|---|---|---|
@@ -176,23 +198,28 @@ export function renderReadme(text) {
 /** Route-planner datasets (D-032, D-033): source, licence and size of each generated or curated file. */
 function datasets() {
   const has = (p) => existsSync(new URL(p, root));
+  const fresh = (src) => (src.checked ? `checked ${src.checked}, changed ${src.changed}` : src.date);
   const link = (url) => `[${new URL(url).hostname}](${url})`;
   const out = [];
   if (has('data/tolls/stations.json')) {
     const t = read('data/tolls/stations.json');
     const c = t.counts;
-    out.push(`| \`data/tolls/stations.json\` | ${c.stations} toll stations (${c.autopass} AutoPASS, ${c.autopassPriced} with a price; ${c.oneWay} one-way, ${c.headingResolved} with a charged heading) | ${esc(t.source.text)} ${link(t.source.url)} | ${t.source.licence} | ${t.source.date} |`);
+    out.push(`| \`data/tolls/stations.json\` | ${c.stations} toll stations (${c.autopass} AutoPASS, ${c.autopassPriced} with a price; ${c.oneWay} one-way, ${c.headingResolved} with a charged heading) | ${esc(t.source.text)} ${link(t.source.url)} | ${t.source.licence} | ${fresh(t.source)} |`);
   }
   if (has('data/ferries/crossings.json')) {
     const f = read('data/ferries/crossings.json');
     const c = f.counts;
-    out.push(`| \`data/ferries/crossings.json\` (prices) | ${c.crossings} crossings on ${c.routes} routes (${c.free} free, ${c.tollIncluded} with toll included) | ${esc(f.source.prices.text)} ${link(f.source.prices.url)} | ${esc(f.source.prices.licence)} | ${f.source.prices.date} |`);
-    out.push(`| \`data/ferries/crossings.json\` (quays), \`routes.geojson\` | ${c.endpointsMatched} of ${c.endpoints} quay ends located; ${c.nvdbRoutes} sailing lines | ${esc(f.source.geometry.text)} ${link(f.source.geometry.url)} | ${f.source.geometry.licence} | ${f.source.geometry.date} |`);
+    out.push(`| \`data/ferries/crossings.json\` (prices) | ${c.crossings} crossings on ${c.routes} routes (${c.free} free, ${c.tollIncluded} with toll included) | ${esc(f.source.prices.text)} ${link(f.source.prices.url)} | ${esc(f.source.prices.licence)} | ${fresh(f.source.prices)} |`);
+    out.push(`| \`data/ferries/crossings.json\` (quays), \`routes.geojson\` | ${c.endpointsMatched} of ${c.endpoints} quay ends located; ${c.nvdbRoutes} sailing lines | ${esc(f.source.geometry.text)} ${link(f.source.geometry.url)} | ${f.source.geometry.licence} | ${fresh(f.source.geometry)} |`);
   }
   if (has('data/ferries/manual.json')) {
     for (const x of read('data/ferries/manual.json').crossings) {
       const src = x.source || {};
       out.push(`| \`data/ferries/manual.json\` | ${esc(x.routeName)}, valid ${x.validFrom} to ${x.validTo} | ${esc(src.text || '')} ${src.url ? link(src.url) : ''} | operator's published prices | ${src.date || src.checked || ''} |`);
+      for (const n of x.nextPeriods || []) {
+        const ns = n.source || {};
+        out.push(`| \`data/ferries/manual.json\` (next period) | ${esc(x.routeName)}, valid ${n.validFrom} to ${n.validTo} | ${esc(ns.text || '')} ${ns.url ? link(ns.url) : ''} | operator's published prices | ${ns.date || ''} |`);
+      }
     }
   }
   const dir = new URL('data/tolls/projects/', root);
@@ -210,15 +237,17 @@ Generated by \`npm run data\` (NVDB, AutoPASS) or curated by hand (city toll tab
 Coverage and gaps: \`docs/data-reports/\`. Inneholder data under norsk lisens for offentlige data (NLOD)
 tilgjengeliggjort av Statens vegvesen.
 
-| File | Contents | Source | Licence | Date |
+| File | Contents | Source | Licence | Dates |
 |---|---|---|---|---|
 ${out.join('\n')}
 `;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  const reg = new URL('data/sources.json', root);
+  writeFileSync(reg, `${JSON.stringify(syncedRegistry(), null, 2)}\n`);
   writeFileSync(new URL('docs/SOURCES.md', root), render());
   const readme = new URL('README.md', root);
   writeFileSync(readme, renderReadme(readFileSync(readme, 'utf8')));
-  console.log('wrote docs/SOURCES.md and the README source block');
+  console.log('wrote data/sources.json (dataset dates), docs/SOURCES.md and the README source block');
 }

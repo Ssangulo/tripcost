@@ -4,6 +4,8 @@
     "text": "NVDB object type 45 \"Bomstasjon\" (Statens vegvesen), versions valid on 2026-12-04 and on 2027-01-01; charged direction derived from the NVDB road network (D-037)",
     "url": "https://nvdbapiles.atlas.vegvesen.no/vegobjekter/api/v4/vegobjekter/45",
     "date": "2026-12-04",
+    "checked": "2026-12-04",
+    "changed": "2026-12-04",
     "licence": "NLOD",
     "attribution": "Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Statens vegvesen"
   },

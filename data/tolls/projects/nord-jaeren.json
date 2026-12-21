@@ -43,7 +43,7 @@
   "source": {
     "kind": "official",
     "url": "https://www.ferde.no/bomanlegg-og-priser/nord-jaeren",
-    "checked": "2026-12-04"
+    "checked": "2026-12-21"
   },
   "stationCoverage": {
     "nvdbNotPlaced": [
@@ -98,7 +98,7 @@
       "source": {
         "url": "https://www.ferde.no/bomanlegg-og-priser/nord-jaeren",
         "text": "Gjeldende priser Fra 4. august 2026 — Ordinære kjøretøy: Med avtale 24,00, Uten avtale 30,00; Nullutslippskjøretøy: Med avtale 16,80, Uten avtale 30,00.",
-        "checked": "2026-12-04"
+        "checked": "2026-12-21"
       },
       "tagDiscount": {
         "rates": {

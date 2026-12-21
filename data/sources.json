@@ -1,5 +1,5 @@
 {
-  "_comment": "Source registry (D-078): every dataset, service and page the calculator's data comes from, plus sources looked at and set aside, with the reason. Data values point here with source.ref. Rendered into docs/SOURCES.md and the README by `node scripts/sources.mjs`; tests/registry.test.js keeps both in step. status: used | planned | not used. 'retrieved' = when the licence/page was last checked.",
+  "_comment": "Source registry (D-078): every dataset, service and page the calculator's data comes from, plus sources looked at and set aside, with the reason. Data values point here with source.ref. Rendered into docs/SOURCES.md and the README by `node scripts/sources.mjs`; tests/registry.test.js keeps both in step. status: used | planned | not used. 'retrieved' = when the licence/page was last checked. Built datasets: `dataset` = \"file#source block\"; `checked` (last successful fetch) and `changed` (last build that found different prices or geometry) are copied from that block by scripts/sources.mjs, never edited here.",
   "sources": [
     {
       "id": "ssb-09654",
@@ -70,11 +70,14 @@
       "licenceUrl": "https://data.norge.no/nlod/no/2.0",
       "attribution": "Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Statens vegvesen",
       "retrieved": "2026-12-04",
+      "dataset": "data/tolls/stations.json#source",
       "status": "used",
       "usedFor": "toll stations: position, prices, rush hours, hour rule, charged direction (D-032)",
       "files": [
         "data/tolls/stations.json"
-      ]
+      ],
+      "checked": "2026-12-04",
+      "changed": "2026-12-04"
     },
     {
       "id": "nvdb-770-64",
@@ -85,12 +88,15 @@
       "licenceUrl": "https://data.norge.no/nlod/no/2.0",
       "attribution": "Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Statens vegvesen",
       "retrieved": "2026-12-04",
+      "dataset": "data/ferries/crossings.json#source.geometry",
       "status": "used",
       "usedFor": "ferry sailing lines and quay positions",
       "files": [
         "data/ferries/crossings.json",
         "data/ferries/routes.geojson"
-      ]
+      ],
+      "checked": "2026-12-21",
+      "changed": "2026-12-21"
     },
     {
       "id": "autopass-ferje",
@@ -101,11 +107,14 @@
       "licenceUrl": null,
       "attribution": "AutoPASS for ferje",
       "retrieved": "2026-12-21",
+      "dataset": "data/ferries/crossings.json#source.prices",
       "status": "used",
       "usedFor": "ferry prices per crossing, vehicle class (AP1, AP2, MC), fuel kind and discount, from the price search's JSON API (/api/autopassferje/ferry-prices; one date per answer, no validity dates: periods found by comparing dates, TURSUM_PLAN T1)",
       "files": [
         "data/ferries/crossings.json"
-      ]
+      ],
+      "checked": "2026-12-21",
+      "changed": "2026-12-04"
     },
     {
       "id": "rutepris-ferjer",
@@ -124,15 +133,15 @@
     },
     {
       "id": "torghatten-moss-horten",
-      "title": "Taksttabell RV.19 Moss - Horten 2026",
+      "title": "Taksttabell RV.19 Moss - Horten 2026 and 2027 (Detaljert prisliste 2026, 2027)",
       "publisher": "Bastø Fosen / Torghatten",
       "url": "https://torghatten.no/our-routes/BF",
       "licence": "operator's published prices, cited",
       "licenceUrl": null,
       "attribution": "Bastø Fosen",
-      "retrieved": "2026-12-04",
+      "retrieved": "2026-12-21",
       "status": "used",
-      "usedFor": "Moss–Horten ferry prices (outside AutoPASS)",
+      "usedFor": "Moss–Horten ferry prices (outside AutoPASS): 2026 list, and the 2027 list as the next period",
       "files": [
         "data/ferries/manual.json"
       ]

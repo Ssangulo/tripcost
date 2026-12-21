@@ -43,7 +43,7 @@
   "source": {
     "kind": "official",
     "url": "https://www.ferde.no/bomanlegg-og-priser/bypakke-bergen",
-    "checked": "2026-12-04"
+    "checked": "2026-12-21"
   },
   "stationCoverage": {
     "nvdbNotPlaced": [],
@@ -57,7 +57,7 @@
       "source": {
         "url": "https://www.ferde.no/bomanlegg-og-priser/bypakke-bergen",
         "text": "Gjeldende priser Fra 1. januar 2026 til 31. desember 2026 kl. 23:59 ... Elektrisk * — * Endret fra 25. mars 2026. (Petrol, diesel and hydrogen prices apply from 2026-01-01; the EV price before 2026-03-25 is not on the page, so the table starts on 2026-03-25.)",
-        "checked": "2026-12-04"
+        "checked": "2026-12-21"
       },
       "tagDiscount": {
         "rates": {
@@ -353,7 +353,7 @@
       "source": {
         "url": "https://www.ferde.no/bomanlegg-og-priser/bypakke-bergen",
         "text": "Nye priser (Fra 1. januar 2027): Bensin/hybrid 32,00 (rush 66,00), Diesel 39,00 (73,00), Elektrisk 22,00 (46,00), Hydrogen 14,00 (25,00) uten avtale.",
-        "checked": "2026-12-04"
+        "checked": "2026-12-21"
       },
       "tagDiscount": {
         "rates": {

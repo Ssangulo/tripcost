@@ -61,7 +61,7 @@
         "value": 0,
         "text": "Passasjerer: GRATIS (foot passengers and cyclists travel free)."
       },
-      "notes": "Moss–Horten has its own AutoPASS regulation: 10 % off with a valid AutoPASS tag and no agreement; 30 % (agreement30) needs a tag plus a prepaid Moss–Horten agreement. The 40 %/50 % ferry-account discounts of the national AutoPASS list do not apply, so company40/private50 are null. Zero-emission prices apply to vehicles in the Norwegian register with fuel code 5 (electric) or 6 (hydrogen). Prices include 12 % VAT. The source does not say whether a toll share is included, so tollShare is null. validTo is the last valid day (the table says 'til 31. desember 2026'), unlike the AutoPASS list whose gyldig_til_dato is 2027-01-01.",
+      "notes": "Moss–Horten has its own AutoPASS regulation: 10 % off with a valid AutoPASS tag and no agreement; 30 % (agreement30) needs a tag plus a prepaid Moss–Horten agreement. The 40 %/50 % ferry-account discounts of the national AutoPASS list do not apply, so company40/private50 are null. Zero-emission prices apply to vehicles in the Norwegian register with fuel code 5 (electric) or 6 (hydrogen). Prices include 12 % VAT. The source does not say whether a toll share is included, so tollShare is null. validTo is the last valid day (the table says 'til 31. desember 2026'), unlike the AutoPASS list whose gyldig_til_dato is 2027-01-01. nextPeriods holds the next published price list (same rules); the model picks the period by the day of travel.",
       "source": {
         "kind": "official",
         "text": "Bastø Fosen / Torghatten: 'Priser 01.01.2026 - 31.12.2026. Taksttabell for RV.19 Moss - Horten, gjeldende fra 1. januar til 31. desember 2026' (PDF linked from the operator's Moss - Horten route page, https://torghatten.no/our-routes/BF). Quay ids and coordinates: NVDB type 64 Ferjekai (NLOD), route id = NVDB 770 FDB_Ferjesambands_Id.",
@@ -69,7 +69,51 @@
         "date": "2026-12-04",
         "validFrom": "2026-01-01",
         "validTo": "2026-12-31"
-      }
+      },
+      "nextPeriods": [
+        {
+          "validFrom": "2027-01-01",
+          "validTo": "2027-12-31",
+          "validToInclusive": true,
+          "prices": {
+            "AP1": {
+              "full": 332,
+              "tag10": 298.8,
+              "company40": null,
+              "private50": null,
+              "agreement30": 232.4,
+              "zeroEmission": { "full": 232, "tag10": 208.8, "company40": null, "private50": null, "agreement30": 162.4 },
+              "tollShare": null
+            },
+            "AP2": {
+              "full": 738,
+              "tag10": 664.2,
+              "company40": null,
+              "private50": null,
+              "agreement30": 516.6,
+              "zeroEmission": { "full": 369, "tag10": 332.1, "company40": null, "private50": null, "agreement30": 258.3 },
+              "tollShare": null
+            },
+            "MC": {
+              "full": 125,
+              "tag10": 112.5,
+              "company40": null,
+              "private50": null,
+              "agreement30": 87.5,
+              "zeroEmission": { "full": 63, "tag10": 56.7, "company40": null, "private50": null, "agreement30": 44.1 },
+              "tollShare": null
+            }
+          },
+          "source": {
+            "kind": "official",
+            "text": "Bastø Fosen / Torghatten: 'Priser 01.01.2027 - 31.12.2027. Taksttabell for RV.19 Moss - Horten, gjeldende fra 1. januar til 31. desember 2027' ('Detaljert prisliste 2027', PDF linked from https://torghatten.no/our-routes/BF; created 2026-12-18). Zero-emission column: Elektriske og Hydrogenkjøretøy (fuel codes 5 and 6).",
+            "url": "https://cdn.sanity.io/files/ufla9djl/production/61dc7d0ba06477fd48f3d0e15c808ca1262934c5.pdf",
+            "date": "2026-12-21",
+            "validFrom": "2027-01-01",
+            "validTo": "2027-12-31"
+          }
+        }
+      ]
     }
   ]
 }

@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { renderReadme } from '../scripts/sources.mjs';
+import { renderReadme, syncedRegistry } from '../scripts/sources.mjs';
+import { fingerprints, freshness } from '../scripts/lib/freshness.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => JSON.parse(readFileSync(new URL(p, root), 'utf8'));
@@ -42,4 +43,36 @@ test('every source.ref in data/ points to a registry entry', () => {
 test('the README source block is up to date (run: node scripts/sources.mjs)', () => {
   const text = readFileSync(new URL('README.md', root), 'utf8');
   assert.equal(text, renderReadme(text));
+});
+
+test('built datasets: checked/changed in the registry match the dataset files (run: node scripts/sources.mjs)', () => {
+  const file = read('data/sources.json');
+  assert.deepEqual(file, syncedRegistry(file));
+  const withDataset = reg.filter((s) => s.dataset);
+  assert.deepEqual(withDataset.map((s) => s.id).sort(), ['autopass-ferje', 'nvdb-45', 'nvdb-770-64']);
+  for (const s of withDataset) {
+    assert.match(s.checked, /^\d{4}-\d{2}-\d{2}$/, s.id);
+    assert.match(s.changed, /^\d{4}-\d{2}-\d{2}$/, s.id);
+    assert.ok(s.changed <= s.checked, `${s.id}: changed ${s.changed} after checked ${s.checked}`);
+  }
+});
+
+test('freshness: same prices keep the old changed date; new prices, a first build or an undated file take today', () => {
+  const d = { crossings: [{ id: 'a', free: false, prices: { AP1: { full: 81 } }, validFrom: '2025-12-21', validTo: '2027-01-01' }] };
+  const slid = { crossings: [{ ...d.crossings[0], validFrom: '2025-12-28', validTo: '2028-01-01' }] };
+  const moved = { crossings: [{ ...d.crossings[0], prices: { AP1: { full: 85 } } }] };
+  const fp = fingerprints.ferryPrices;
+  const prev = { checked: '2026-12-21', changed: '2026-12-04' };
+  // The API window slides: validity dates move, prices do not → not a change.
+  assert.deepEqual(freshness(prev, fp(d), fp(slid), '2026-12-28'), { checked: '2026-12-28', changed: '2026-12-04' });
+  assert.deepEqual(freshness(prev, fp(d), fp(moved), '2026-12-28'), { checked: '2026-12-28', changed: '2026-12-28' });
+  assert.deepEqual(freshness(null, null, fp(d), '2026-12-28'), { checked: '2026-12-28', changed: '2026-12-28' });
+  assert.deepEqual(freshness({ date: '2026-12-21' }, fp(d), fp(d), '2026-12-28'), { checked: '2026-12-28', changed: '2026-12-28' });
+  // A known next period counts as a price change.
+  const next = { crossings: [{ ...d.crossings[0], nextPeriods: [{ validFrom: '2027-01-01', prices: { AP1: { full: 90 } } }] }] };
+  assert.notEqual(fp(d), fp(next));
+  // Tolls: a new price period is a change; the build date is not part of the fingerprint.
+  const t = { source: { date: '2026-12-04' }, stations: [{ id: 1, validFrom: '2026-01-01', prices: { small: 38 }, rush: null }] };
+  assert.equal(fingerprints.tolls(t), fingerprints.tolls({ ...t, source: { date: '2026-12-28' } }));
+  assert.notEqual(fingerprints.tolls(t), fingerprints.tolls({ stations: [...t.stations, { id: 1, validFrom: '2027-01-01', prices: { small: 40 } }] }));
 });
