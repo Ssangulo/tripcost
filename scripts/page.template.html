@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- {{generated}} -->
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+{{redirect}}  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+{{alternates}}
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{brand}}">
+  <meta property="og:locale" content="{{ogLocale}}">
+{{ogAlternates}}
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ogImageAlt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="{{root}}vendor/barlow/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{root}}vendor/barlow/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{root}}src/ui/tokens.css">
+  <link rel="stylesheet" href="{{root}}src/ui/app.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231c2024'/%3E%3Cpath d='M6 17 L10 7 M18 17 L14 7 M12 8v2M12 12v2M12 16v1' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    // Apply the saved theme before first paint (no flash).
+    try { const t = localStorage.getItem('tripcost.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor"/><path d="M6 17 L10 7 M18 17 L14 7 M12 8v2M12 12v2M12 16v1" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span data-i18n="app.name">{{brand}}</span>
+    </div>
+    <span class="spacer"></span>
+    <a class="lang-hint" id="lang-hint" hidden></a>
+    <!-- One settings menu (Tursum T7, audit A14): language, currency, theme. -->
+    <div class="settings">
+      <button class="settings-btn" id="settings-btn" type="button" aria-expanded="false" aria-controls="settings"><span class="sr-only">{{settings}}</span></button>
+      <div class="settings-panel" id="settings" hidden>
+        <div class="settings-row"><span class="settings-label" id="lang-l"></span><div class="seg" id="lang" role="group" aria-labelledby="lang-l"></div></div>
+        <div class="settings-row"><span class="settings-label" id="cur-l"></span><div class="seg" id="cur" role="group" aria-labelledby="cur-l"></div></div>
+        <div class="settings-row"><span class="settings-label" id="theme-l"></span><div class="seg" id="theme" role="group" aria-labelledby="theme-l"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="controls">
+      <div class="intro">
+        <h1 data-i18n="app.title">{{h1}}</h1>
+        <p data-i18n="app.lede">{{lede}}</p>
+      </div>
+      <div id="controls" aria-busy="true"><div class="boot-skel" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+    </div>
+    <aside class="result-col">
+      <section class="result" id="result" aria-live="polite" tabindex="-1"></section>
+    </aside>
+  </main>
+
+  <button type="button" class="mini" id="mini" inert></button>
+
+  <noscript><p style="padding:24px">{{noscript}}</p></noscript>
+  <script type="module" src="{{root}}src/ui/app.js"></script>
+</body>
+</html>

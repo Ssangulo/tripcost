@@ -1,7 +1,10 @@
 {
-  "app.name": "Tripcost",
+  "app.name": "Tursum",
   "app.title": "Hva koster turen egentlig?",
   "app.lede": "Drivstoff er bare en del av det.",
+  "page.title": "Bilturkalkulator med bom, ferje og slitasje i Norge | Tursum",
+  "page.description": "Hva koster bilturen per person? Beregn bompenger, ferje, drivstoff eller strøm og slitasje. Velg bil eller bruk norsk registreringsnummer.",
+  "page.noscript": "Tursum regner ut hva en biltur i Norge koster: drivstoff eller strøm, bompenger, ferje, dekk og slitasje, og hva hver person betaler. Kalkulatoren trenger JavaScript.",
   "boot.error": "Kalkulatoren kunne ikke lastes. Sjekk tilkoblingen.",
   "lang.label": "Språk",
   "settings.label": "Innstillinger",

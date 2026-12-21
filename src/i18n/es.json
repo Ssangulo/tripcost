@@ -1,7 +1,10 @@
 {
-  "app.name": "Tripcost",
+  "app.name": "Tursum",
   "app.title": "¿Cuánto cuesta realmente este viaje?",
   "app.lede": "El combustible es solo una parte.",
+  "page.title": "Coste de un viaje en coche por Noruega: peajes y ferris | Tursum",
+  "page.description": "¿Cuánto cuesta un viaje en coche por Noruega y cuánto paga cada uno? Peajes, ferris, combustible o carga, neumáticos y desgaste, para tu coche o una matrícula noruega.",
+  "page.noscript": "Tursum calcula lo que cuesta un viaje en coche por Noruega: combustible o carga, peajes, ferris, neumáticos y desgaste, y lo que paga cada persona. La calculadora necesita JavaScript.",
   "boot.error": "No se pudo cargar la calculadora. Comprueba la conexión.",
   "lang.label": "Idioma",
   "settings.label": "Ajustes",

@@ -14,20 +14,21 @@ import { createRoute } from './route.js';
 import { ROUTE_KEYS, readRouteQuery, osloWallToDate, legKmOf, sailedPerWay } from './routeview.js';
 import { supportOf, canPrice, carFromPlate, decodePc } from '../model/plate.js';
 import { lookupPlate } from './plate.js';
+import { asset, PAGE_LANGS, pagePath, siteName } from './paths.js';
+import { countPage, countEvent } from './count.js';
 
-const CAR_URL = 'data/cars/passat_b6_bkc.json'; // the reference car: never named in the UI (D-068)
-const CATALOGUE_URL = 'data/catalogue/index.json'; // built from RDW open data (EV_PLAN V3)
-const MAKE_URL = (file) => `data/catalogue/makes/${file}`; // one file per make, loaded when chosen
-const GAP_URL = 'data/catalogue/gap.json'; // a looked-up car's real-world gap (D-101)
+const CAR_URL = asset('data/cars/passat_b6_bkc.json'); // the reference car: never named in the UI (D-068)
+const CATALOGUE_URL = asset('data/catalogue/index.json'); // built from RDW open data (EV_PLAN V3)
+const MAKE_URL = (file) => asset(`data/catalogue/makes/${file}`); // one file per make, loaded when chosen
+const GAP_URL = asset('data/catalogue/gap.json'); // a looked-up car's real-world gap (D-101)
 // Archetype wear and tyre tables for cars without their own table (EV_PLAN V5, D-122 to D-124).
-const ARCH_URLS = ['classes', 'chassis', 'powertrain'].map((f) => `data/archetypes/${f}.json`);
+const ARCH_URLS = ['classes', 'chassis', 'powertrain'].map((f) => asset(`data/archetypes/${f}.json`));
 const BOX_GROUPS = ['fuel', 'energy', 'tyres', 'wear', 'ownership']; // inside "Use my own numbers" (D-066)
 // Always visible under the car, though their group is in the box: the prices (D-095, D-129) and the
 // plain electric choices (D-130).
 const PRICE_KEYS = ['fuelPrice', 'elHome', 'elFast'];
 const CHOICE_KEYS = ['season', 'plugIn'];
 const MAIN_KEYS = [...PRICE_KEYS, ...CHOICE_KEYS, 'destCharge'];
-const LANGS = ['en', 'nb', 'es'];
 
 const $ = (s) => document.querySelector(s);
 const h = (tag, cls, text) => {
@@ -74,10 +75,22 @@ const nodesFor = (c) => seasonNodes(c, country, state.seasonChosen ? state.value
 
 /* ---------------- boot ---------------- */
 
+/**
+ * The page's language is its path (Tursum T9): `/` Bokmål, `/en/`, `/es/`; scripts/pages.mjs writes it
+ * into `<html lang>`. An explicit path wins: neither a link's `lang` key nor the browser's language
+ * changes it (an old `?lang=en|es` link at `/` is sent to its page before this runs, in the HTML).
+ */
 function pickLang() {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (LANGS.includes(q)) return q;
-  try { const s = localStorage.getItem('tripcost.lang'); if (LANGS.includes(s)) return s; } catch {}
+  const page = document.documentElement.lang;
+  return PAGE_LANGS.includes(page) ? page : 'nb';
+}
+
+/**
+ * The language the visitor prefers: the one they last picked here, else the browser's. When it is not
+ * the page's, the header offers that page in one small link instead of redirecting (renderLangHint).
+ */
+function preferredLang() {
+  try { const s = localStorage.getItem('tripcost.lang'); if (PAGE_LANGS.includes(s)) return s; } catch {}
   const nav = (navigator.language || 'en').toLowerCase();
   if (/^(nb|nn|no)\b/.test(nav)) return 'nb';
   if (nav.startsWith('es')) return 'es';
@@ -153,12 +166,16 @@ const modelValues = () => ({
   legKm: state.own.has('distanceKm') ? null : legKmOf(routeFill?.legs),
   ...serviceInputs(car),
 });
-const shareUrl = (opts) => `${location.origin}${location.pathname}?${stateQuery(opts)}`;
+// The language's own page (T9): a switch in the menu moves the address to /en/, /es/ or /.
+const shareUrl = (opts) => `${location.origin}${pagePath(state.lang)}?${stateQuery(opts)}`;
 
 let urlTimer;
 function writeUrl() {
   clearTimeout(urlTimer);
-  urlTimer = setTimeout(() => history.replaceState(null, '', `${location.pathname}?${stateQuery()}`), 250);
+  urlTimer = setTimeout(() => {
+    history.replaceState(null, '', `${pagePath(state.lang)}?${stateQuery()}`);
+    renderLangHint(); // its link carries the trip too
+  }, 250);
 }
 
 /** A JSON file of the page's own data; a missing file is an error, not an HTML page parsed as JSON. */
@@ -191,7 +208,7 @@ async function init() {
   state.lang = pickLang();
   const kind = carOfQuery(new URLSearchParams(location.search));
   [refCar, country] = await Promise.all([
-    getJson(CAR_URL), getJson(`data/countries/${'no'}.json`),
+    getJson(CAR_URL), getJson(asset(`data/countries/${'no'}.json`)),
     loadStrings(state.lang).then(paintIntro),
     kind === 'plate' || kind === 'pick' ? loadCarData() : null,
   ]);
@@ -207,6 +224,7 @@ async function init() {
   wireSettings();
   await setLang(state.lang);
   $('#controls').removeAttribute('aria-busy');
+  countPage(); // off until T11 (count.js); the path only, never the query
   // A shared route link: clearing it later goes back to the defaults, not to the link's numbers.
   if (route.readQuery(q)) preRoute = Object.fromEntries(ROUTE_KEYS.map((k) => [k, nodes[k].value]));
 }
@@ -252,9 +270,10 @@ function bootSkeleton() {
   return sk;
 }
 
-async function setLang(lang) {
+/** chosen: the visitor picked it (menu or hint), so it is remembered as their language. */
+async function setLang(lang, { chosen = false } = {}) {
   state.lang = lang;
-  try { localStorage.setItem('tripcost.lang', lang); } catch {}
+  if (chosen) try { localStorage.setItem('tripcost.lang', lang); } catch {}
   await loadStrings(lang);
   applyCurrency();
   document.documentElement.lang = lang === 'nb' ? 'nb' : lang;
@@ -370,12 +389,13 @@ function paintTheme() {
 
 function renderHeader() {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-  document.title = `${t('app.name')}: ${t('app.title')}`;
+  document.title = t('page.title'); // the same title scripts/pages.mjs writes into the page's HTML
   // A pick inside the open menu rebuilds its buttons: focus goes back to the new pressed one.
   const refocus = document.activeElement?.closest?.('.settings-panel .seg')?.id ?? null;
 
   $('#lang-l').textContent = t('lang.label');
-  menuSeg($('#lang'), MENU_LANGS.map((l) => ({ value: l, label: t(`lang.name.${l}`), lang: l })), state.lang, setLang);
+  menuSeg($('#lang'), MENU_LANGS.map((l) => ({ value: l, label: t(`lang.name.${l}`), lang: l })), state.lang, (l) => setLang(l, { chosen: true }));
+  renderLangHint();
   $('#cur-l').textContent = t('currency.label');
   menuSeg($('#cur'), currencies().map((c) => {
     const fx = country.exchangeRates?.[c];
@@ -397,6 +417,29 @@ function renderHeader() {
   btn.innerHTML = `${SETTINGS_ICON}<span class="sr-only">${t('settings.label')}: </span><span class="settings-now" lang="${state.lang}">${state.lang.toUpperCase()}</span> <span class="settings-now">${state.currency}</span>`;
   btn.title = t('settings.label');
   if (refocus) $(`#${refocus} [aria-pressed="true"]`)?.focus();
+}
+
+/**
+ * The page in the visitor's own language, as one small link in the header, never a redirect (T9):
+ * a real link to that page with the trip's query; a plain click switches in place.
+ */
+function renderLangHint() {
+  const a = $('#lang-hint');
+  if (!a) return;
+  const want = preferredLang();
+  a.hidden = want === state.lang;
+  if (a.hidden) return;
+  a.textContent = t(`lang.name.${want}`);
+  a.lang = want;
+  a.hreflang = want;
+  const q = stateQuery();
+  q.set('lang', want);
+  a.href = `${pagePath(want)}?${q}`;
+  a.onclick = (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab follows the link
+    e.preventDefault();
+    setLang(want, { chosen: true });
+  };
 }
 
 /** Open and close the settings menu: the button, Escape, a click or focus outside (wired once). */
@@ -456,6 +499,7 @@ function onOneWay() {
 
 /** The route's values (or null: route cleared). Fields the user typed over are left alone. */
 function onFill(fill) {
+  if (fill && !routeFill) countEvent('route'); // a route planned (D-141: the event, never the places)
   dateChanged(fill?.departure ?? null);
   if (fill) {
     if (!preRoute) preRoute = Object.fromEntries(ROUTE_KEYS.map((k) => [k, state.values[k]]));
@@ -940,6 +984,7 @@ async function doLookup() {
   let res;
   const ready = loadCarData().then(() => true, () => false); // building the car needs it (T6)
   try {
+    countEvent('plate'); // a lookup sent (D-141: never the plate)
     res = await lookupPlate(country.plateLookup.url, raw, { signal: ctrl.signal });
   } catch {
     return; // a newer lookup (or ×) took over
@@ -1107,9 +1152,10 @@ function share() {
   // The user's own car, picked or looked up (never the plate, D-091; never the reference car, D-068).
   const carName = car !== refCar && car !== noCar ? [car.label, car.year].filter(Boolean).join(' ') : null;
   const panelColour = { fuel: '#338ced', tyres: '#e76624', wear: '#00a888', extras: '#d28e05' };
+  countEvent(isGroup(rc) ? 'share-group' : 'share');
   openShare({
     title: `${t('app.name')}: ${leadText(rc)}`,
-    filename: `tripcost-${Math.round(rc.km)}km.png`,
+    filename: `tursum-${Math.round(rc.km)}km.png`,
     hasPlaces: !!route0,
     // A group's message goes to a group chat first (D-139): "Copy to group chat" leads.
     group: isGroup(rc),
@@ -1118,7 +1164,7 @@ function share() {
       ...sharePayload(rc, {
         withPlaces, route: route0, carName, pt: ptSuffix(), roundTrip: !!state.values.roundTrip,
         label: compLabel, colours: panelColour,
-        brand: t('app.name'), site: location.host + location.pathname.replace(/\/$/, ''),
+        brand: t('app.name'), site: siteName(),
       }),
       url: shareUrl({ privatePlaces: !withPlaces }),
     }),

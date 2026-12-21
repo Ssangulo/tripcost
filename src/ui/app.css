@@ -24,6 +24,12 @@ button { font: inherit; color: inherit; }
 .brand { display: flex; align-items: center; gap: var(--s-2); font-weight: 600; font-size: var(--fs-lg); letter-spacing: 0.005em; }
 .brand svg { width: 24px; height: 24px; }
 .top .spacer { flex: 1; }
+/* The page in the visitor's own language (Tursum T9): one small link, never a redirect. */
+.lang-hint {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px;
+  color: var(--muted); font-size: var(--fs-sm); font-weight: 500; text-underline-offset: 3px;
+}
+.lang-hint:hover { color: var(--ink); }
 
 /* Settings menu (Tursum T7, A14): one quiet button that says what is set; the panel drops under it. */
 .settings { position: relative; }

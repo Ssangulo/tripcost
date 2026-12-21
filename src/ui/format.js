@@ -11,7 +11,7 @@ const loaded = new Map(); // lang -> Promise<strings>: each file is fetched once
 
 export async function loadStrings(lang) {
   if (!loaded.has(lang)) {
-    const p = fetch(`src/i18n/${lang}.json`).then((res) => {
+    const p = fetch(new URL(`../i18n/${lang}.json`, import.meta.url)).then((res) => {
       if (!res.ok) throw new Error(`strings ${lang}: ${res.status}`);
       return res.json();
     });

@@ -17,6 +17,7 @@ import { createValhalla } from '../route/valhalla.js';
 import { createOsrm } from '../route/osrm.js';
 import { createQueue } from '../route/http.js';
 import { loadRouteDataOnce } from '../route/data.js';
+import { asset } from './paths.js';
 import { planTrip, reprice } from '../route/plan.js';
 import {
   AGREEMENTS, ROUTE_KEYS, defaultDeparture, osloWallToDate, pickAlt,
@@ -81,7 +82,7 @@ const mapLabels = () => ({
 export function createRoute({ car, getCar = () => car, getValues, getContext = () => ({}), onFill = () => {}, onChange = () => {}, onOneWay = () => {} }) {
   const geocoder = createGeocoder({
     // Places abroad (D-096): the allow-list is loaded with the first search; Photon names in the page language.
-    region: () => fetch('data/countries/europe.json').then((r) => r.json()),
+    region: () => fetch(asset('data/countries/europe.json')).then((r) => r.json()),
     lang: () => photonLang(document.documentElement.lang),
     bias: () => mapApi?.center?.() ?? null,
   });

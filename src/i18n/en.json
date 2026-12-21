@@ -1,7 +1,10 @@
 {
-  "app.name": "Tripcost",
+  "app.name": "Tursum",
   "app.title": "What does this trip really cost?",
   "app.lede": "Fuel is only part of it.",
+  "page.title": "Norway road trip cost calculator: tolls, ferries, fuel | Tursum",
+  "page.description": "What does a drive in Norway really cost, and what does each person pay? Tolls, ferries, fuel or charging, tyres and wear, for your car or a Norwegian plate.",
+  "page.noscript": "Tursum works out what a drive in Norway costs: fuel or charging, tolls, ferries, tyres and wear, and what each person pays. The calculator needs JavaScript.",
   "boot.error": "The calculator could not load. Check your connection.",
   "lang.label": "Language",
   "settings.label": "Settings",

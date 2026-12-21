@@ -39,12 +39,17 @@ export async function loadRouteData({ readJson }) {
   };
 }
 
-/** Browser loader: fetches once per page and shares the promise (a failed load can be retried). */
+/**
+ * Browser loader: fetches once per page and shares the promise (a failed load can be retried).
+ * The paths are resolved from the project root (this module's URL), so the pages at /, /en/ and
+ * /es/ load the same files (Tursum T9).
+ */
 let cached = null;
+const ROOT = new URL('../../', import.meta.url);
 export function loadRouteDataOnce(fetchImpl = globalThis.fetch) {
   if (!cached) {
     const readJson = async (p) => {
-      const res = await fetchImpl(p);
+      const res = await fetchImpl(new URL(p, ROOT).href);
       if (!res.ok) throw new Error(`${p}: HTTP ${res.status}`);
       return res.json();
     };

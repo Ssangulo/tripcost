@@ -14,8 +14,10 @@ test('no i18n string names the reference car', () => {
   }
 });
 
-test('index.html and the UI modules never name the reference car', () => {
-  assert.doesNotMatch(readFileSync(new URL('index.html', root), 'utf8'), NAME, 'index.html');
+test('the pages and the UI modules never name the reference car', () => {
+  for (const page of ['index.html', 'en/index.html', 'es/index.html', 'scripts/page.template.html']) {
+    assert.doesNotMatch(readFileSync(new URL(page, root), 'utf8'), NAME, page);
+  }
   for (const f of readdirSync(new URL('src/ui/', root)).filter((x) => x.endsWith('.js'))) {
     const code = readFileSync(new URL(`src/ui/${f}`, root), 'utf8')
       .replace(/data\/cars\/[a-z0-9_]+\.json/g, ''); // the preset's file path is not shown to users
