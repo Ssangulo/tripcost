@@ -19,7 +19,7 @@ import { PRICE_PAGE_URL, CLASSES, parseSearchSetup, priceUrl } from './lib/autop
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'tests', 'fixtures', 'autopass');
 const ROUTES = [1013, 1031, 1137];
-const polite = createPoliteFetch({ minGapMs: 1500, maxRequests: 10, ua: 'tripcost-reference-recorder (github.com/Ssangulo/tripcost)' });
+const polite = createPoliteFetch({ minGapMs: 1500, maxRequests: 10, ua: 'tursum-reference-recorder (https://tursum.no; github.com/Ssangulo/tripcost)' });
 
 const date = process.argv[2] || new Date().toISOString().slice(0, 10);
 const recorded = new Date().toISOString().slice(0, 10);

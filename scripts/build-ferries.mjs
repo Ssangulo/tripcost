@@ -39,7 +39,7 @@ const MANUAL = join(ROOT, 'data/ferries/manual.json');
 
 export const PRICE_URL = 'https://autopassferje.no/priser';
 const ENTUR_URL = 'https://api.entur.io/geocoder/v1/autocomplete';
-const DATA_UA = 'tripcost-data-build (github.com/Ssangulo/tripcost)';
+const DATA_UA = 'tursum-data-build (https://tursum.no; github.com/Ssangulo/tripcost)';
 const MIN_CROSSINGS = 780;
 const MAX_QUAY_TO_LINE_KM = 20; // a name match farther than this from the route's sailing line …
 const MAX_QUAY_TO_OTHER_END_KM = 40; // … and from the crossing's other end is rejected
@@ -151,7 +151,7 @@ async function entur(text) {
   for (let attempt = 0; attempt < 3 && !body; attempt++) {
     await sleep(300 * (attempt + 1)); // polite: at most ~3 requests a second
     try {
-      const res = await fetch(`${ENTUR_URL}?${q}`, { headers: { 'ET-Client-Name': 'tripcost-calculator', Accept: 'application/json' } });
+      const res = await fetch(`${ENTUR_URL}?${q}`, { headers: { 'ET-Client-Name': 'tursum-calculator', Accept: 'application/json' } });
       if (res.ok) body = await res.json();
       else if (res.status < 500 && res.status !== 429) throw new Error(`Entur HTTP ${res.status}`);
     } catch (err) {

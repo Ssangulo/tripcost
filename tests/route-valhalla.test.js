@@ -30,7 +30,7 @@ const deferred = () => {
 };
 const routeOnly = (calls) => calls.filter((c) => c.url.endsWith('/route'));
 
-test('routes(): POST /route with the fixed body, id tripcost, rounded points, 20 s timeout, retry on', async () => {
+test('routes(): POST /route with the fixed body, id tursum, rounded points, 20 s timeout, retry on', async () => {
   const q = fakeQueue(() => fixture('oslo-trondheim'));
   const v = createValhalla({ queue: q, baseUrl: 'https://valhalla.test/' });
   await v.routes({ lon: 10.3951614, lat: 63.4308381 }, OSL, { alternates: 1 });
@@ -43,7 +43,7 @@ test('routes(): POST /route with the fixed body, id tripcost, rounded points, 20
     costing: 'auto',
     alternates: 1,
     units: 'kilometers',
-    id: 'tripcost',
+    id: 'tursum',
   });
   assert.equal(c.opts.timeoutMs, ROUTE_TIMEOUT_MS);
   assert.equal(c.opts.retry, true);
@@ -170,7 +170,7 @@ test('trace(): one /trace_attributes call per leg, in order, with the fixed body
       encoded_polyline: `leg${i}shape`,
       shape_match: 'edge_walk',
       costing: 'auto',
-      id: 'tripcost',
+      id: 'tursum',
       filters: {
         attributes: ['edge.use', 'edge.toll', 'edge.begin_shape_index', 'edge.end_shape_index', 'node.elapsed_time', 'node.type', 'shape'],
         action: 'include',

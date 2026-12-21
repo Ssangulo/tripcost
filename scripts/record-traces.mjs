@@ -94,7 +94,7 @@ async function recordErrors(force) {
   for (const c of cases) {
     const out = join(ERRORS, c.file);
     if (!force && await exists(out)) { console.log(`${c.file}: exists, skipped`); continue; }
-    const { status, body } = await post('/route', { ...c.body, units: 'kilometers', id: 'tripcost' }, { allowError: true });
+    const { status, body } = await post('/route', { ...c.body, units: 'kilometers', id: 'tursum' }, { allowError: true });
     await writeFile(out, JSON.stringify({ recorded: new Date().toISOString().slice(0, 10), request: c.body, status, body }, null, 2) + '\n');
     console.log(`${c.file}: HTTP ${status} ${JSON.stringify(body).slice(0, 120)}`);
   }

@@ -33,7 +33,7 @@ import {
 } from './lib/rdw.mjs';
 
 const API = 'https://opendata.rdw.nl/resource';
-const UA = 'tripcost-catalogue-builder (github.com/Ssangulo/tripcost)';
+const UA = 'tursum-catalogue-builder (https://tursum.no; github.com/Ssangulo/tripcost)';
 const LIMIT = 50000;
 
 const args = process.argv.slice(2);

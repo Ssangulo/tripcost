@@ -135,7 +135,7 @@ async function record(r, force) {
     for (const p of pieces) {
       const ans = await polite.fetchJson('https://valhalla1.openstreetmap.de/trace_attributes', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ encoded_polyline: p.shape, shape_match: 'edge_walk', costing: 'auto', id: 'tripcost', filters: { attributes: TRACE_ATTRIBUTES, action: 'include' } }),
+        body: JSON.stringify({ encoded_polyline: p.shape, shape_match: 'edge_walk', costing: 'auto', id: 'tursum', filters: { attributes: TRACE_ATTRIBUTES, action: 'include' } }),
       });
       out.push({ fromIdx: p.fromIdx, toIdx: p.toIdx, ...trimEdges(ans, p.shape) });
     }

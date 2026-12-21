@@ -15,7 +15,7 @@
 //
 // Decisions:
 // - Request bodies are fixed here (D-044). The browser cannot set a User-Agent, so every body carries
-//   `id: 'tripcost'`, which Valhalla echoes back.
+//   `id: 'tursum'`, which Valhalla echoes back.
 // - Coordinates are rounded to 5 decimals (about 1 m) BEFORE the request, and the same rounded values
 //   form the cache key: a cached answer is then exactly the answer for its key. Key = from + to +
 //   costing + alternates. Departure, fuel and AutoPASS tag are NOT in the key: they change the price,
@@ -34,7 +34,7 @@ import { RouteError } from './http.js';
 
 export const ROUTE_TIMEOUT_MS = 20000;
 export const TRACE_TIMEOUT_MS = 15000;
-export const CLIENT_ID = 'tripcost';
+export const CLIENT_ID = 'tursum';
 export const HEADING_TOLERANCE_DEG = 45;
 /** FOSSGIS refuses a /trace_attributes shape over 16,000 points (error 153); trace.js keeps below this. */
 export const MAX_TRACE_POINTS = 15000;

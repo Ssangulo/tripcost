@@ -7,7 +7,7 @@ export const NLOD_ATTRIBUTION =
   'Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Statens vegvesen';
 
 // NVDB answers HTTP 400 without an X-Client header identifying the application.
-const HEADERS = { 'X-Client': 'tripcost (github.com/Ssangulo/tripcost)', Accept: 'application/json' };
+const HEADERS = { 'X-Client': 'tursum (https://tursum.no; github.com/Ssangulo/tripcost)', Accept: 'application/json' };
 
 /** GET a JSON document from NVDB, with a few retries on network errors / 5xx / 429. */
 export async function getJson(url, { retries = 3 } = {}) {

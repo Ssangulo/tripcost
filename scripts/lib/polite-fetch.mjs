@@ -2,7 +2,7 @@
 // One request at a time, a minimum gap per host, and a hard cap per run.
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export const RECORDER_UA = 'tripcost-reference-recorder (github.com/Ssangulo/tripcost)';
+export const RECORDER_UA = 'tursum-reference-recorder (https://tursum.no; github.com/Ssangulo/tripcost)';
 
 /**
  * createPoliteFetch({ minGapMs, maxRequests, ua }) -> { fetchJson(url, init, { allowError }), count() }

@@ -6,6 +6,10 @@
 // Off while COUNTER is null. T11 sets it to the GoatCounter site's count endpoint, e.g.
 // 'https://<code>.goatcounter.com/count', after checking the endpoint's parameters against
 // GoatCounter's documentation (p = path, t = title, r = referrer, e = event).
+// Checked in T11 (2026-12-21, goatcounter.com/help/pixel, /help/events and count.js): p is the path or
+// the event name (an event name must not start with '/'), e=true marks an event, r the referrer, rnd is
+// ignored (a cache buster); count.js itself sends with navigator.sendBeacon (falls back to an image).
+// We send no t (title) and no q (query). Like count.js, nothing is counted from a local or private host.
 
 export const COUNTER = null;
 
@@ -31,8 +35,11 @@ export function countUrl(endpoint, { path, event, referrer = '', origin = '' }) 
   return u.href;
 }
 
+/** Local and private hosts, never counted (count.js skips the same ones). */
+export const isLocal = (host) => /(localhost$|^127\.|^10\.|^172\.(1[6-9]|2[0-9]|3[0-1])\.|^192\.168\.|^0\.0\.0\.0$|^\[?::1\]?$)/.test(String(host));
+
 function send(url) {
-  if (!url) return;
+  if (!url || isLocal(location.hostname)) return;
   try { navigator.sendBeacon?.(url) || fetch(url, { mode: 'no-cors', keepalive: true }); } catch {}
 }
 
