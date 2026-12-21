@@ -31,13 +31,18 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 
 ## Run
 - `python3 -m http.server 8765`, open http://localhost:8765 (no build step). Test: `node --test`.
+- **CPU cap (shared 96-core server, `~/CLAUDE.md`):** run every local job as
+  `nice -n 19 taskset -c 88-95 <cmd>` (8 cores): tests, data builds, headless browser checks, scripts.
+  Uncapped, `node --test` starts one worker per core it sees (up to 95); capped it sees 8 and the
+  suite still takes ~4 s. More cores only if Daniel agrees; `http.server` sits idle, no cap needed.
 - Repo https://github.com/Ssangulo/tripcost (public), live https://ssangulo.github.io/tripcost/
   (Pages redeploys ~1 min after a push to `main`). `gh` is logged in as Ssangulo.
 
 ## Where to go
 | Task | Read first |
 |---|---|
-| What's next, status | `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
+| What's next, status | `docs/TURSUM_PLAN.md` (launch, phases T1–T14), `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
+| Tursum launch (name, domain, audit fixes, ferries, group receipt), phases T1–T14 | `docs/TURSUM_PLAN.md`: Context, Decisions, Inputs and your phase only; backlog B-11 |
 | Electric cars, hybrids, make/model selector (V0–V9, done) | `docs/BACKLOG.md` B-10; finished plan `docs/_archive/ev-V0-V9.md` (read only the section needed) |
 | Route planner (tolls, ferries, map), phase R4 | `docs/ROUTE_PLAN.md`; code `src/route/`, `src/model/route/` |
 | Routes across Europe, base map by default, visible fuel price (E1–E5, done) | `docs/BACKLOG.md` B-08; finished plan `docs/_archive/europe-E1-E5.md` (read only the section needed) |
@@ -68,14 +73,16 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **GitHub repository:** all calculations and models must be reproducible and transparent. [D-005]
 - **How to work:** lean context (router `CLAUDE.md`, folder contracts, "Do NOT load" lists), one session per task; Plan Mode uses agents when it judges them useful, each pointed at the files it needs. Rigour comes from sources, tests and Daniel's checks. [D-093]
 - **Labour:** workshop hourly rate by default; a DIY switch sets labour to 0, and a slider + number field allows any rate. The wear table keeps parts and labour hours separate. [D-007]
-- **Result:** marginal cost (what the trip adds) is the headline; cost including ownership is shown beside it, never mixed. [D-008]
+- **Result:** marginal cost (what the trip adds) is the headline; cost including ownership is shown beside it, never mixed. [D-008] With 2+ people the per-person amount leads, switch "Expenses only / With tyres and wear" defaulting to expenses only, the other amount in one line. [D-139]
 - **Languages:** English, Norwegian (bokmål) and Spanish from day one. [D-009]
 - **Car defaults:** Daniel's own figures where he has them; anything else is a labelled, sourced estimate. [D-010]
-- **No method/sources text in the UI:** formulas, sources and assumptions live in `docs/`; example inputs (distance) show no source. [D-025]
+- **No method/sources text in the UI:** formulas, sources and assumptions live in `docs/`; example inputs (distance) show no source. [D-025] Separate guide pages may explain the method in plain words, dated, linking to `docs/METHODS.md`. [D-140]
 - **Currency:** NOK/EUR display switch at a fixed official rate; the model always computes in NOK; daily auto-update pending (B-01). [D-026]
 - **Share card:** Share button → card image + text + link (native share / copy / download). [D-027]
 - **Car names:** the UI and share card may show the car the user picked; the reference car is never named ("Reference car (diesel estate, 2006)"). [D-068]
 - **Hosting:** public GitHub repo `tripcost`, served by GitHub Pages from `main`. [D-023]
+- **Tursum:** the product is Tursum at https://tursum.no/ (GitHub Pages, custom domain); Bokmål at `/`, English `/en/`, Spanish `/es/`. [D-138]
+- **Measuring use:** Search Console + a cookieless counter; paths without query, a few named events; never places, plates, coordinates or prices. [D-141]
 - **Routing:** FOSSGIS Valhalla on the live page; trips over 1,400 km: a FOSSGIS OSRM sketch cut into Valhalla pieces, joined; the Statens vegvesen route API only offline, as a test reference. [D-030] [D-097]
 - **Map:** custom vector style matching the app (MapLibre + OpenFreeMap), light and dark. [D-031]
 - **Toll prices:** NVDB stations and rules + our own sourced price tables for the big city rings; NVDB-only prices are labelled "estimate". [D-032]

@@ -113,3 +113,13 @@ CAR_PLAN W3 and W5. Proxy with the EV fields deployed 2026-12-15.
   the Car group down on desktop; collapsing it needs the list outside the radio card.
 - Idea: depreciation defaults from RDW list prices (`catalogusprijs`); summer/winter for petrol and
   diesel with tyre types (B-03).
+
+## B-11 Tursum launch (D-138 to D-141; phases T1–T14, started 2026-12-21)
+Plan: `docs/TURSUM_PLAN.md` (Status/Next at the top; read Context, Decisions, Inputs and one phase).
+Renames the product Tursum at https://tursum.no/ (Bokmål first), fixes the product audit's pricing
+errors (sailing km billed as driving, toll hour rule across legs, missing tolls vanishing from
+totals), repairs the data refresh (AutoPASS ferry prices; every crossing ended 2027-01-01), then
+the phone-first layout, the group receipt, language pages, guide pages, the domain cutover and
+ferry departures. Inputs (audit, brief, sketch, probes): `/home/daniel/scratch/tursum-inputs/`, not committed.
+- Later, only if T14 justifies it: L1 compare two cars on one trip; L2 fastest/cheapest routes.
+- Known, not launch-blocking: 5 TODO station-match tests (audit A24).

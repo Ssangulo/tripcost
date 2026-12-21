@@ -1,0 +1,301 @@
+# Tursum launch: plan
+
+Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the product audit
+`Tripcost-review.pdf` (audited revision 9102ffc, 2026-12-21), the design sketch `Tripcost-Norge.html`
+and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
+Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
+
+Status (2026-12-21): T1 step 0 done: this file is the only live copy (the Plan Mode draft in
+`~/.claude/plans/` is history). Inputs moved to `/home/daniel/scratch/tursum-inputs/`.
+Next: T1 (ferry prices). It is urgent because every AutoPASS ferry price in the data ends on 2027-01-01.
+
+## Context
+
+Daniel bought `tursum.no`. Tripcost becomes **Tursum**, served at **https://tursum.no/**, with
+Norwegian Bokmål first, English fully usable and findable on its own, and Spanish kept. The depth
+stays the same: a solo driver sees what the trip costs in their car, and a group agrees what each
+person pays before leaving (vehicle-specific costs, Norwegian tolls and ferries, optional wear, and
+an explanation worth sharing). The audit found pricing errors and a broken data refresh that must be
+fixed before a public launch, plus interface, discovery and engineering gaps. This plan orders that
+work into sessions small enough to do one at a time. Code, comments, docs and GitHub text stay in
+English.
+
+## Inputs and evidence (kept here so sessions work after `/clear`)
+
+- Inputs live in `/home/daniel/scratch/tursum-inputs/` (moved there from the repo root in T1; never
+  committed: the repo is public, the audit names other products, and the sketch is a mock-up):
+  `Tursum-Plan-Mode.md` (brief), `Tripcost-review.pdf` (8 pages), `Tripcost-Norge.html` (open in a
+  browser), `tripcost-checks.mjs` (read-only and offline; run
+  `nice -n 19 taskset -c 88-95 node /home/daniel/scratch/tursum-inputs/tripcost-checks.mjs [--json]` from the repo root).
+- **Re-run at HEAD 5eaf44d on 2026-12-21: every audit probe still reproduces.** Reference diesel, no tag,
+  departure 2026-12-08 11:00:
+
+  | Route | Sea km | Road km | App kr | Road only kr |
+  |---|---|---|---|---|
+  | Bodø–Moskenes | 94.34 | 7.1 | 867.40 | 642.89 |
+  | Stavanger–Bergen | 30.56 | 178.7 | 985.79 | 913.01 |
+  | Moss–Horten | 10.36 | 2.6 | 334.92 | 310.18 |
+  | Trondheim–Oslo | 0 | 493.7 | 1501.20, `complete:false` (Dal–Boksrud unpriced) | same |
+
+  The probe's Drammen–Oslo S return with AutoPASS: the app gives 100.80 kr; priced together the legs give 67.20 kr
+  (E18 Maritim 11:34 and Bygdøylokket 11:50 are both in `oslo:osloringen-indre-ring`); a return at
+  14:00 stays at 100.80. A manual 100 km trip with 200 kr of tolls gives a total of 437.84 kr, shown next to "2.38 kr/km"; the
+  all-in rate is 4.38 kr/km.
+- **Data, 2026-12-21:** `refresh-data.yml` failed on 12-14 and 12-21 at "Rebuild datasets" (issues
+  #2, #3 open; #1 "City toll tables need new prices"). `extractPriceObject` in
+  `scripts/build-ferries.mjs` throws `priceObject not found in the price page`. All **795** AutoPASS
+  crossings in `data/ferries/crossings.json` have `validTo: 2027-01-01` (exclusive), and 492 are free.
+  `check-tables.mjs` warns that Moss–Horten (`data/ferries/manual.json`) ends 2026-12-31 with no next period.
+  City tables: Oslo since 2026-01-01, Trondheim since 2025-09-01, Nord-Jæren since 2026-08-04,
+  Bergen since 2026-03-25, Kristiansand since 2026-06-03.
+- **AutoPASS JSON (verified by the brief):** `https://autopassferje.no/api/autopassferje/ferry-prices?c=rogaland&d=2026-12-21&vc=AP1&ze=false`;
+  query fields are county `c`, route ids `r`, date `d`, vehicle class `vc` and zero emission `ze`; prices are under
+  `crossings[].vehicleClasses[].prices`, with totals and toll parts. Our schema per crossing:
+  `prices.{AP1,AP2,MC}.{full,tag10,company40,private50}` plus `zeroEmission` and `tollShare`, `free`, `validFrom/validTo`.
+- **Reference fix:** Rutepris commit `669e0c662caa1684fd77c33f53ef3ed82d667188` (2026-12-16):
+  `scripts/lib/ferjer.js` (AutoPASS), `scripts/lib/selskaper.js` (Vegamot's changed tables, Ferde's
+  overlapping tariff years), `test/tolkere.test.js`. Check its licence (code and data terms are
+  separate) before reusing anything, and credit it in `data/sources.json`.
+- **Timetables:** Rutepris uses Entur, see its `docs/beregning.md` and `docs/begrensninger.md` on GitHub (Mathias-EH/rutepris).
+  We already call Entur's geocoder in `build-ferries.mjs` (`ET-Client-Name` header).
+- **Code map for the fixes:** ferry spans `src/model/route/normalize.js` (`ferries:[{fromIdx,toIdx}]`,
+  `cumM`); `fillValues`/`priceOptsFor`/alternative pricing `src/ui/routeview.js` (`fillValues` ~l.209,
+  alternatives `compute` ~l.315); `priceTolls` `src/model/route/tolls.js`; `planTrip` `src/route/plan.js`;
+  `compute` `src/model/cost.js` (`passengers`, `perPerson` l.71–81); share text, card and result figures
+  `src/ui/app.js` ~l.915–1020, `src/ui/share.js`, `src/ui/card.js`; init and fetches `src/ui/app.js`
+  l.14–17 and l.153; `src/ui/format.js` l.11 (strings); `src/route/data.js` l.16–19; language
+  `pickLang` in `src/ui/app.js` l.72 (URL `lang` → localStorage → `navigator.language`).
+- **Domain dependencies:** `index.html` (title, meta, `og:url`/`og:image` point to ssangulo.github.io);
+  `proxy/wrangler.toml` `ALLOWED_ORIGINS = "https://ssangulo.github.io,http://localhost:8765"` (worker
+  `tripcost-plate.tripcost.workers.dev`, deployed with `npx -y wrangler@4 deploy`, see `proxy/README.md`);
+  `scripts/og.html`; README; client ids (`'tripcost'` in `src/route/valhalla.js`, user agents in
+  `scripts/lib/*.mjs`, `build-catalogue.mjs`). GitHub: description set, homepage empty, no topics.
+
+## Decisions
+
+Daniel confirmed these in the planning session; T1 logged them in `docs/DECISIONS.md` and the router's "Decided by Daniel":
+- **D-138 Tursum.** The name is Tursum, the home is https://tursum.no/; Bokmål is the main language at the root,
+  English at `/en/` and Spanish at `/es/`, all three kept (D-009 unchanged). Hosting stays GitHub Pages (D-023),
+  now on a custom domain. Supersedes the audit's "Tripcost Norge" and `/tripcost/nb/`.
+- **D-139 Group receipt (amends D-008).** With 2 or more people, the per-person amount leads, with a switch
+  "Kun utlegg / Med dekk og slitasje" that **defaults to expenses only** (energy + tolls + ferries + parking).
+  The other amount is always shown in one line. Solo trips keep D-008 unchanged. Ownership stays separate, never mixed.
+- **D-140 Guide pages (third exception to D-025).** Separate guide pages may explain the method in
+  plain words, with a date and links to `docs/METHODS.md`. The calculator page keeps D-025.
+- **D-141 Measuring use.** Google Search Console plus a cookieless counter (GoatCounter or similar):
+  page paths with the query string removed and a few named events; never places, plates, coordinates or prices.
+
+These are Claude's to propose; each is logged as `proposed` in its phase and confirmed by Daniel at the handoff:
+- **Sailing is not driving** (T3): energy, tyres, wear and ownership per km use driven km; route km stay for the map, matching and time.
+- **One toll clock across both legs** (T4): this amends how D-035 prices tolls. The way back is still fetched as its own route.
+- **Repo name stays `tripcost` for launch.** Renaming breaks every `ssangulo.github.io/tripcost/` link that
+  GitHub would otherwise redirect to the custom domain, plus the workers.dev and docs links. Revisit
+  after launch as a separate owner decision. If renamed: GitHub keeps git/web redirects, but not Pages paths.
+- **Internal identifiers stay** (`tripcost.*` localStorage keys, `tripcost:theme` event, test names).
+  The new origin starts with empty storage anyway, so renaming them is churn. User-visible text, file names of
+  downloads, user agents and client ids change to Tursum.
+- **Language URLs:** an explicit path wins; `/` is never redirected by browser language (a small "English?" link
+  instead); an old `?lang=en|es` link at `/` goes to `/en/` or `/es/` with its query kept; `x-default` → `/en/`.
+
+Conflicts checked: D-025 vs the audit's inline "SSB · okt. 2026 · endre" → put the date inside the existing
+source badge (allowed by D-025), no inline method text. D-039 and D-038 (proposed) are amended by T2. D-136
+(proposed, no-car fuel price and ferry class) is settled in T7. D-052, D-065, D-068 and D-027 still hold.
+
+## Audit findings ledger
+
+| # | Finding | Status (2026-12-21) | Phase |
+|---|---|---|---|
+| A1 | Sailing km billed as driving | open, reproduced | T3 |
+| A2 | Hour rule not shared across legs | open, reproduced | T4 |
+| A3 | Missing toll (Dal–Boksrud) vanishes from totals and share | open, reproduced | T5 |
+| A4 | "2.38 kr/km" next to a total that includes fees | open, reproduced | T5 |
+| A5 | Zero energy → "271.6 × a 0 kr fuel bill" | open | T5 |
+| A6 | Refresh fails at the ferry build; tests skipped | open; parser confirmed | T1, T2 |
+| A7 | Moss–Horten ends 2026-12-31; **plus all 795 AutoPASS crossings end 2027-01-01** (new) | open, urgent | T1, T2 |
+| A8 | Last check vs last price change; fuel and EUR dates | open; dates go in badges (D-025) | T2, T7 |
+| A9 | Workflow: named steps, separate test CI, expiry job on last good data | open | T2 |
+| A10 | Return route fails → outbound fees, doubled km | open | T6 |
+| A11 | Cold start waits for 6 JSON files, then the locale; setup text instead of a retry | open | T6 |
+| A12 | Links carry labels and coordinates at 5 decimals | open | T6 |
+| A13 | First input far down on a phone (Fra at y≈976 px) | partly changed by D-135; re-measure | T7 |
+| A14 | Settings menu, brand visible under 480 px, one share action | open | T7 |
+| A15 | Car and people above the map, manual km path, map-failure fallback, collapsed passings | open | T7 |
+| A16 | Per-person emphasis, driver label, mini-bar jump | open; D-139 | T8 |
+| A17 | Title and meta omit Norway; English h1 in HTML; empty lede before JS | open | T9 |
+| A18 | Language paths, hreflang, canonical, sitemap | open; brief's URL scheme wins | T9 |
+| A19 | Three guide pages | open; D-140 | T10 |
+| A20 | GitHub website, topics, description; README picker "future"; long source list | open | T9, T11 |
+| A21 | Measure in Search Console before expanding; 4-week pilot | open | T11, T14 |
+| A22 | "Official" is an input's kind, not the result's | mostly covered by D-079; check in T5 | T5 |
+| A23 | Name "Tripcost Norge"; English-first `/tripcost/nb/` | superseded by D-138 | n/a |
+| A24 | 5 TODO station-match tests | known, deferred (not launch-blocking) | n/a |
+
+## Phases
+
+Each phase: outcome, scope, depends on, owner actions, and done-when. "Local" means verified on
+`python3 -m http.server 8765` + `node --test`; "Live" means it needs the deployed site or domain.
+Every phase ends with `node --test` green, a browser check for UI work, commits per logical change,
+and the handoff below.
+
+**T1 Ferry prices from AutoPASS's JSON (urgent; before 2027-01-01)**
+- Step 0: copy this plan to `docs/TURSUM_PLAN.md`; add router rows ("Tursum launch" → this file) and
+  log D-138–D-141 (confirmed) in DECISIONS and the router's "Decided by Daniel"; add BACKLOG B-11; move the four
+  inputs to `/home/daniel/scratch/tursum-inputs/` and fix the paths here. Commit, together with the
+  CPU-cap line Daniel asked for in `CLAUDE.md` → Run (left uncommitted by the planning session).
+- Replace `extractPriceObject` with a fetch of the JSON endpoint per county and vehicle class (AP1, AP2,
+  MC; `ze` true/false), mapped into the **existing** crossing schema so the model doesn't change. Map discount
+  levels from the response if present, otherwise from documented AutoPASS rules (METHODS). Keep genuinely
+  free crossings and the difference between 0 and unknown. Fetch both today's date and the first day of 2027 to
+  record the next period (`validFrom/validTo`). Fixture-based parser tests (`tests/fixtures/autopass/`).
+- Check Rutepris's licence; reuse what applies, with credit. Note the Vegamot and Ferde leads for T2.
+- Done when: `npm run data:ferries` succeeds; crossings carry 2027 prices or an explicit, tagged end;
+  the data report shows a reviewed diff; route snapshots updated; `node --test` green. Local.
+- Owner: Daniel pushes; the AutoPASS data permission (D-033) is still pending, as it was.
+
+**T2 A data refresh that keeps the last good data**
+- Split `npm run data` into named workflow steps (tolls, ferries, sources). If a source fails, keep that
+  dataset's last good file, report it in an issue, and still run the rest plus the tests. A separate
+  `test.yml` on push and PR. The expiry/calendar check runs as its own job on the committed data.
+  Record `checked` (last successful fetch) separately from `changed` (last price change) per dataset in
+  `data/sources.json` and the data reports. Moss–Horten 2027 from the operator's page (or tag it
+  "price list ended"). Check Vegamot (Trondheim) and Ferde tariff-year overlaps against our tables.
+- Done when: a local dry run with one source made to fail keeps its old file and passes the tests;
+  `check-tables.mjs` reports no unexplained expiry. Live: a `workflow_dispatch` run after Daniel's push passes,
+  and issues #1–#3 are closed with a comment.
+
+**T3 Sailing is not driving**
+- Driven km = route length − each unique sailing edge once (`normalize.js` spans), subtracted before rounding,
+  per leg, and passed through `fillValues` to `compute` (incl. `legKm` for batteries) and to alternative cards.
+  Typed distance overrides are untouched. Show "178.7 km on the road · 30.6 km by ferry". Update METHODS,
+  ASSUMPTIONS, and DECISIONS (proposed).
+- Done when: tests replay the four fixtures and match the "road only" column above with the fixture data;
+  EV legs use driven km; UI shows both distances. Local.
+
+**T4 One toll clock across both legs**
+- For the chosen out+back pair, merge timestamped passings and run `priceTolls` once, then give each
+  charged row back to its leg; route cards price each alternative with the chosen other leg.
+- Done when: tests cover an immediate return (67.20), a return outside the hour (100.80) and the edges of
+  the limit; receipt and cards agree. Local.
+
+**T5 One receipt for every output**
+- One pure function (model side, e.g. `src/model/receipt.js`) returns totals, the expense basis (expenses
+  only / with tyres and wear / ownership beside), per person, rounding, unknown items, overrides and
+  share-safe text. The hero, route cards, mini bar, clipboard text, PNG card and link use it. An incomplete
+  total says so everywhere ("Delsum · 1 bompris mangler"). Label the running rate "Energy, tyres and wear per km"
+  or show total ÷ driven km, with the denominator named. Leave out the fuel-ratio sentence when energy is 0 or missing.
+- Done when: a test matrix (complete or incomplete, solo or group, zero energy, override) gives identical
+  figures in every output; en/nb/es keys pass. Local, plus a browser check.
+
+**T6 Failures, loading and private sharing**
+- A failed way back marks the trip incomplete (or offers one-way explicitly), with a retry that keeps the trip.
+  Render the intro and inputs before the data loads, defer archetype data, and replace setup text with a retry.
+  Sharing: the default summary has no places; links round coordinates (about 100 m) and a preview shows the
+  full link before copying; plates never appear (as now).
+- Done when: simulated failures (offline return, a slow or failed JSON) show the right states; the shared text
+  has no place names by default. Local.
+
+**T7 Phone-first layout (design direction, part 1)**
+- From/To, car, people and a clear "enter km by hand" path come first; the brand stays visible under 480 px;
+  language, theme and currency move into one settings menu; one strong share action; passings collapse under the
+  chosen route; if WebGL fails, a one-line notice and a working list replace the map. Keep Barlow, the road mark,
+  the bar and the dark receipt; take ideas from the sketch, not its saved prices. Settle D-136. Update DESIGN.md.
+- Done when: the first input is visible without scrolling at 320, 390 and 768 px (measured); axe is clean;
+  the map-failure path works. Local.
+
+**T8 The group receipt (design direction, part 2)**
+- D-139: with 2+ people, per person leads, with the expenses / with-wear switch (expenses by default), "including
+  the driver" on the count, the other amount in one line, ownership in its own fold-out. "Copy to group chat"
+  with a preview (no plates, no addresses by default). The mini bar jumps to the receipt.
+- Done when: the sketch's Stavanger–Bergen case reads as the sketch does, with the live figures; the share text
+  matches the receipt (T5 tests); phone check. Local.
+
+**T9 The Tursum name and the three language pages**
+- The name Tursum in strings, the share card, `og.png` (via `scripts/og.html`) and download names. A generator
+  (`scripts/pages.mjs`, checked for freshness by a test, like `sources.mjs`) writes `index.html` (nb),
+  `en/index.html` and `es/index.html` from one template: translated `<title>`, description, h1, intro text and
+  noscript content in the HTML; self-canonical to the clean `https://tursum.no/…`; reciprocal hreflang +
+  x-default; OG/Twitter per language; `sitemap.xml`, `robots.txt`. The app resolves data and strings from the
+  project root through `import.meta.url` (works at `/`, `/en/` and under `/tripcost/`); `document.title`
+  follows the language; old `?lang=` links are handled as above; analytics are prepared but not yet live (D-141).
+  README rewritten to lead with Tursum, a Norwegian example, a phone image and the live link; the generated
+  source table folded behind a link (adjust `sources.mjs`).
+- Done when: all three pages work at localhost root and under a simulated `/tripcost/` path; old links
+  (car, `pc`, route, `lang`) open the same trip; HTML validates; tests green. Local.
+
+**T10 Guide pages (D-140)**
+- Three Norwegian pages with English versions: "Hva koster det å kjøre fra Stavanger til Bergen?" (both ferries,
+  driven km, tariff date, what a tag changes), "Hvordan dele utgifter på biltur?" (the two per-person amounts,
+  why the driver counts, a group message), "Hva koster en elbiltur om vinteren?" (home vs fast charging). Figures
+  are built from recorded fixtures and the model, dated, regenerated by the generator, and open the calculator with
+  public endpoints only. Use the brief's search themes where they read naturally.
+- Done when: pages build, link to and from the calculator, sit in the sitemap and hreflang sets; figures match the
+  model test. Local.
+
+**T11 Domain cutover (live)**
+- Owner (Daniel): DNS at the registrar (apex A/AAAA to GitHub Pages, `www` CNAME); GitHub verified domain;
+  set the custom domain in Pages; Enforce HTTPS; a Search Console domain property (DNS TXT); a GoatCounter account (D-141).
+- Claude: the `CNAME` file; `ALLOWED_ORIGINS` gains `https://tursum.no` and `https://www.tursum.no` (keep
+  github.io during the move); Daniel runs `wrangler deploy` or approves Claude running it; client ids and user agents
+  renamed; turn the counter on; GitHub description, homepage and topics (with Daniel's OK, `gh repo edit`).
+- Done when (live): `https://tursum.no/`, `/en/` and `/es/` serve over HTTPS; `www` redirects; old
+  `ssangulo.github.io/tripcost/?…` links land on the same trip at tursum.no (path and query kept: check this,
+  since it's GitHub's redirect); a plate lookup works from tursum.no; OG previews show Tursum; the sitemap is submitted;
+  the counter records paths without queries.
+
+**T12 Ferry departures, part 1: show them**
+- From the route's ferry legs (quay ids/NSR from `crossings.json`), ask Entur's journey planner for the next
+  departures after the estimated arrival at the quay; show 2–3 departures and the expected wait, with
+  clear states for no timetable, a stale timetable or uncertainty. No effect on prices yet. Read Rutepris's
+  `beregning.md`/`begrensninger.md` first.
+- Done when: recorded Entur fixtures drive tests; the UI states work; Live: a real lookup from tursum.no (CORS, client name).
+
+**T13 Ferry departures, part 2: the wait shifts the timeline**
+- The wait moves later arrival times: time-dependent tolls after the ferry, connections, arrival and a
+  return that leaves on arrival (D-047). Say clearly when the wait is an estimate.
+- Done when: tests show a rush-hour toll change caused by a wait; the receipt explains it. Local.
+
+**T14 Evidence and closeout (2–4 weeks after T11)**
+- Search Console indexing, non-brand impressions and clicks by page; counter paths and events; the audit's
+  pilot (10 organisers: EV and diesel, an AutoPASS user, a ferry route; aim for 7 who finish and 3 who share).
+  Decide on L1/L2. Write the closeout: what's verified and what the owner still has to do.
+
+**Later, only if justified (not launch work)**
+- **L1 Compare two cars on one trip** (recommended first): the model is pure, so it's two `compute` runs and one
+  receipt view, a stronger point of difference.
+- **L2 Fastest/cheapest/compromise routes** (Rutepris-style): only if T14 shows people asking for it; it
+  multiplies routing calls on a free server (D-030) and pricing combinations.
+
+**Owner prep any time (none of this moves the site):** check access at the registrar; add the GitHub verified-domain TXT;
+add the Search Console domain TXT; follow up on the AutoPASS permission (D-033).
+
+## Session protocol (every phase)
+
+1. Read `CLAUDE.md`, this file's Context, Decisions and your phase, and only the files the phase names.
+2. Do only that phase. Commit after each logical change (no push; Daniel pushes).
+3. Verify: `node --test`; a browser check for UI; live checks only where the phase says so. Every
+   local job runs under the CPU cap in `CLAUDE.md` → Run (`nice -n 19 taskset -c 88-95`, 8 cores).
+4. Hand off: under the phase, add a dated "Result" with what changed, checks and results, decisions (and
+   their status), remaining risks, blockers and the next action; update `Status:`/`Next:` at the top; revise later
+   phases if the evidence changed. Finish the reply with one fenced block that holds the exact prompt to
+   paste after `/clear`: a resume prompt for this phase if unfinished, or the next ready phase's prompt.
+   After T14: a verified closeout and the owner actions still open.
+
+## Starter prompts
+
+Each one is pasted alone after `/clear`. `<ID>` and the title are the only parts that change:
+
+```
+Tursum launch, phase <ID> (<title>). Read CLAUDE.md, then docs/TURSUM_PLAN.md: Context, Decisions, Inputs and phase <ID>, and only the files it names. Do only phase <ID>. Verify it as the phase says, then follow the plan's Session protocol: update the plan with a dated Result and Status/Next, and end with one fenced block holding the exact prompt to paste after /clear (resume this phase or start the next ready one), with the instruction to repeat this handoff. Do not start the next phase.
+```
+
+Phase titles: T1 Ferry prices from AutoPASS's JSON · T2 A data refresh that keeps the last good data ·
+T3 Sailing is not driving · T4 One toll clock across both legs · T5 One receipt for every output · T6 Failures,
+loading and private sharing · T7 Phone-first layout · T8 The group receipt · T9 The Tursum name and the three
+language pages · T10 Guide pages · T11 Domain cutover · T12 Ferry departures, part 1 · T13 Ferry departures, part 2 · T14 Evidence and closeout.
+
+## Verification (whole project)
+
+- After every phase: `node --test` green; the probes (`tripcost-checks.mjs`) show the fixed findings
+  (after T3 `current == roadOnlyPlusFees`; after T4 the immediate return = 67.20 kr).
+- Before T11: a full local QA pass (phones at 320, 390 and 768 px, axe, old links, all three languages).
+- After T11: the live checks listed in T11; after T14: the closeout.

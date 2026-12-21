@@ -1633,3 +1633,45 @@ Format of an entry:
   for insurance, depreciation and km per year (D-077 named the first two). The reference car, still
   opened by old links, keeps its 13,500 (A-04).
 - Why: km per year is the owner's own driving; the reference car's figure is Daniel's, not the user's.
+
+### D-138 The name is Tursum, at tursum.no; Bokmål at the root, English and Spanish under paths
+- Date: 2026-12-21
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-21, in the Tursum launch planning session (`docs/TURSUM_PLAN.md`,
+  Decisions): he bought `tursum.no` and chose the name, the home and the language order.
+- Decision: the product is called Tursum and lives at https://tursum.no/. Norwegian Bokmål is the
+  main language at the root `/`, English at `/en/`, Spanish at `/es/`; all three stay (D-009
+  unchanged). Hosting stays GitHub Pages (D-023), now on a custom domain. Code, comments, docs and
+  GitHub text stay in English. This replaces the audit's suggested "Tripcost Norge" name and its
+  English-first `/tripcost/nb/` path.
+- Why: a Norwegian name and a Norwegian-first page fit the users the calculator is built for
+  (Norwegian tolls, ferries and prices); English stays fully usable and findable on its own path.
+
+### D-139 Group receipt: per person leads, expenses only by default (amends D-008)
+- Date: 2026-12-21
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-21, in the Tursum launch planning session (`docs/TURSUM_PLAN.md`, Decisions).
+- Decision: with 2 or more people the per-person amount leads, with a switch "Kun utlegg / Med dekk og
+  slitasje" (Expenses only / With tyres and wear) that defaults to expenses only (energy + tolls +
+  ferries + parking). The other amount is always shown in one line. Solo trips keep D-008 unchanged.
+  Ownership stays separate, never mixed.
+- Why: a group agrees what each person pays before leaving; most groups split what is paid out on
+  the trip, and the wear-inclusive figure stays one line away.
+
+### D-140 Guide pages may explain the method (third exception to D-025)
+- Date: 2026-12-21
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-21, in the Tursum launch planning session (`docs/TURSUM_PLAN.md`, Decisions).
+- Decision: separate guide pages may explain the method in plain words, with a date and links to
+  `docs/METHODS.md`. The calculator page keeps D-025 (no method or sources text).
+- Why: people search for questions ("what does it cost to drive Stavanger–Bergen?"); a guide page
+  answers them and leads to the calculator without cluttering it.
+
+### D-141 Measuring use: Search Console and a cookieless counter, no trip data
+- Date: 2026-12-21
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-21, in the Tursum launch planning session (`docs/TURSUM_PLAN.md`, Decisions).
+- Decision: Google Search Console plus a cookieless counter (GoatCounter or similar), recording page
+  paths with the query string removed and a few named events; never places, plates, coordinates or prices.
+- Why: the launch needs evidence of whether people find and use the page (TURSUM_PLAN T14), without
+  collecting anything about a person's trip or car.
