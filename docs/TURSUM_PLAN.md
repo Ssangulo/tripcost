@@ -5,11 +5,11 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1, T2, T3 and T4 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
-good data; sailing is not driving; one toll clock across both legs; see their Results). This file is the only live copy (the Plan Mode draft in
+Status (2026-12-21): T1 to T5 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
+good data; sailing is not driving; one toll clock across both legs; one receipt for every output; see their Results). This file is the only live copy (the Plan Mode draft in
 `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel pushes T1–T4, confirms D-142 to D-146, runs `Refresh route data` by hand (workflow_dispatch) and
-closes issues #1–#3 with a comment (T2 Result); then T5 (One receipt for every output).
+Next: Daniel pushes T1–T5, confirms D-142 to D-147, runs `Refresh route data` by hand (workflow_dispatch) and
+closes issues #1–#3 with a comment (T2 Result); then T6 (Failures, loading and private sharing).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -110,9 +110,9 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 |---|---|---|---|
 | A1 | Sailing km billed as driving | fixed locally in T3 (D-145 proposed) | T3 |
 | A2 | Hour rule not shared across legs | fixed locally in T4 (D-146 proposed) | T4 |
-| A3 | Missing toll (Dal–Boksrud) vanishes from totals and share | open, reproduced | T5 |
-| A4 | "2.38 kr/km" next to a total that includes fees | open, reproduced | T5 |
-| A5 | Zero energy → "271.6 × a 0 kr fuel bill" | open | T5 |
+| A3 | Missing toll (Dal–Boksrud) vanishes from totals and share | fixed locally in T5 (D-147 proposed) | T5 |
+| A4 | "2.38 kr/km" next to a total that includes fees | fixed locally in T5 (D-147 proposed) | T5 |
+| A5 | Zero energy → "271.6 × a 0 kr fuel bill" | fixed locally in T5 (D-147 proposed) | T5 |
 | A6 | Refresh fails at the ferry build; tests skipped | open; parser confirmed | T1, T2 |
 | A7 | Moss–Horten ends 2026-12-31; **plus all 795 AutoPASS crossings end 2027-01-01** (new) | open, urgent | T1, T2 |
 | A8 | Last check vs last price change; fuel and EUR dates | open; dates go in badges (D-025) | T2, T7 |
@@ -129,7 +129,7 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 | A19 | Three guide pages | open; D-140 | T10 |
 | A20 | GitHub website, topics, description; README picker "future"; long source list | open | T9, T11 |
 | A21 | Measure in Search Console before expanding; 4-week pilot | open | T11, T14 |
-| A22 | "Official" is an input's kind, not the result's | mostly covered by D-079; check in T5 | T5 |
+| A22 | "Official" is an input's kind, not the result's | checked in T5: no output names a kind (test) | T5 |
 | A23 | Name "Tripcost Norge"; English-first `/tripcost/nb/` | superseded by D-138 | n/a |
 | A24 | 5 TODO station-match tests | known, deferred (not launch-blocking) | n/a |
 
@@ -338,6 +338,46 @@ and the handoff below.
   The share text and card name the driven km only; add the ferry km (`sailedPerWay`, T3) where the distance is shown.
 - Done when: a test matrix (complete or incomplete, solo or group, zero energy, override) gives identical
   figures in every output; en/nb/es keys pass. Local, plus a browser check.
+
+**T5 Result (2026-12-21): done, local.**
+- Model (271fd6b): `src/model/receipt.js` `receipt(inputs, { unknown, overrides, sailedKm, energyMissing, basis })`
+  calls `compute()` once and returns totals (`expenses`, `withWear`, `ownership`, `withOwnership`), `total` on the
+  basis (`withWear` by default; `expenses` ready for T8; ownership is never a basis), per person, `perKmDriven`
+  (total ÷ driven km), `runningPerKm`, `energyRatio` (null when the energy is 0 or missing), `missing` and
+  `complete`. A typed-over tolls/ferries/distance field drops that field's gaps and sea km. `routeview.js`
+  `unknownOf(...legs)` counts unpriced tolls and ferries and tolls abroad; `fillValues` returns it as `unknown`
+  (from the selected pair, T4); `cardModel` takes `context` and returns the receipt's `total` and `complete`.
+  `src/ui/receiptview.js` formats it: `statusLine` ("Partial sum · 1 toll price missing"), `rateText`
+  ("kr 4.38/km driven"), `thesisParts`, `shareText`, `cardData`, `miniData`. `format.js` `useStrings` lets node
+  tests load the string files. 12 keys in en/nb/es (`result.partial`, `result.perKmDriven`, `rcpt.missing.*`,
+  `share.text.plain`, `share.ferry`, `share.partial`).
+- UI (9404a0e): `app.js` computes one receipt per update (`receiptCtx`: the fill's gaps, `state.own`, sea km, a
+  missing energy figure) and the hero, a new partial line under it (gaps other than energy, which keeps its D-134
+  line with the fix button), the receipt rows and total row ("Partial sum", the rate per km driven), the figures,
+  the mini bar, ownership and the share dialog (text, card, title) read it. Route cards get the same energy
+  context (`createRoute` `getContext`) and a "Partial sum" tag before an incomplete total.
+- Docs: METHODS "The receipt"; **D-147 proposed**; ledger A3, A4, A5 fixed locally, A22 checked.
+- Checks: `tests/receipt.test.js` (9 tests): the manual 100 km + 200 kr trip = 437.84 kr, 4.38 kr/km driven,
+  running 2.38; bases and per person; zero energy → no ratio; missing energy → partial; overrides drop gaps;
+  Trondheim–Oslo `unknown` = 1 toll, "Partial sum · 1 toll price missing" / "Delsum · 1 bompris mangler" /
+  "Suma parcial · falta 1 precio de peaje"; a 16-trip matrix (Stavanger–Bergen and Trondheim–Oslo × solo/3 people
+  × default/0 fuel price × route/typed tolls) in en, nb and es: hero, mini bar, route card, share text, card total,
+  legend, per person, gaps, ratio, ferry km identical; no output says "Official" (A22). `node --test`: 628 pass,
+  0 fail, 5 todo. Probes unchanged (T3 difference 0, T4 67.20/100.80). Browser (playwright-core, Valhalla from the
+  fixtures, tiles blocked): en 1280 Trondheim–Oslo: hero, partial line, total row, mini bar, three cards, share
+  text and PNG card all kr 1,501 and "Partial sum · 1 toll price missing" (all three alternatives pass Dal–Boksrud);
+  nb 320 Stavanger–Bergen return, 3 people: 1 794 kr, 598 kr each, "61 km med ferje" on the figure, share and
+  card, 5,02 kr/kjørt km, no overflow; es 390 typed 100 km + 200 kr, consumption 0: "Este viaje de 100 km cuesta
+  en realidad 272 kr." (no ratio); en typed 100 km + 200 kr: kr 438 beside "kr 4.38/km driven"; es 320 dark and
+  1280 light panels read cleanly (a class clash that boxed the total row was caught and fixed here).
+- Decisions: **D-147 proposed**, Daniel to confirm.
+- Risks: a missing energy figure (BEV without an official figure) is tested in the model, not in the browser (it
+  needs a plate lookup). At 320 px the card's "Partial sum" tag squeezes the via names further (T7 lays the card
+  out). With no car the route cards still show a total without energy (as before T5; T7 settles the no-car path,
+  D-136). The card legend's shares are of the with-wear total; T8's expenses basis must pick the components it
+  shows. The share text still names places through the card's route title (T6). Download file names still say
+  `tripcost` (T9).
+- Next: T6 (Failures, loading and private sharing).
 
 **T6 Failures, loading and private sharing**
 - A failed way back marks the trip incomplete (or offers one-way explicitly), with a retry that keeps the trip.

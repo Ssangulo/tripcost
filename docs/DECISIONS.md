@@ -1757,3 +1757,22 @@ Format of an entry:
   A2) found Drammen–Oslo S and back with an AutoPASS tag priced at 100.80 kr, while E18 Maritim (11:34,
   out) and E18 Bygdøylokket (11:50, back) are both in Osloringen indre ring: 67.20 kr. Trondheim–Oslo and
   straight back saves one Osloringen price the same way. Assumptions in A-53.
+
+### D-147 One receipt for every output; a partial sum says so; the total's rate is per km driven
+- Date: 2026-12-21
+- Status: proposed
+- Decision: one pure function (`src/model/receipt.js`) gives every figure the page and its shares show:
+  totals on two bases (expenses only, with tyres and wear), ownership beside, per person, the all-in rate
+  per km driven and the energy ratio; `src/ui/receiptview.js` formats it for the hero, receipt, mini bar,
+  route cards, share text and PNG card. An item left out of the sum (an unpriced toll or ferry, tolls
+  abroad, a missing official energy figure) makes the total a "Partial sum" everywhere, with what is
+  missing ("Partial sum · 1 toll price missing"); a typed-over route field drops its gaps. The total row
+  and the mini bar show the total over the km driven, named so ("kr 4.38/km driven"); the component rows
+  keep their own rates. With no energy cost (0 or missing) the "1.7× what you pay at the pump" sentence is
+  left out of the hero, the share text and the card. The share text and card name the ferry km beside the
+  driven km (D-145).
+- Why: the audit (Tursum A3–A5) found the Trondheim–Oslo total silently missing the Dal–Boksrud toll in
+  the hero and the share, "2.38 kr/km" beside a total that included 200 kr of tolls (4.38 kr/km all in),
+  and "271.6× a 0 kr fuel bill" in the share text when the energy was 0. One source of figures makes the
+  outputs agree by construction; `tests/receipt.test.js` checks a 16-trip matrix in en, nb and es.
+

@@ -29,6 +29,33 @@ time-only service per year = Σ time items (parts or hours) ÷ (interval months 
 with ownership = trip cost + km × ownership/km
 ```
 
+## The receipt: one set of figures for every output (Tursum T5, D-147, `src/model/receipt.js`)
+
+The hero, the receipt list, the mini bar, each route card, the share text and the PNG card all read
+one `receipt(inputs, context)`, which calls `compute()` once; `src/ui/receiptview.js` only formats it.
+
+```
+expenses      = energy + tolls + ferries + parking                       (D-139 basis)
+with wear     = trip cost (above)                                          (D-008 headline)
+total         = the basis shown (with wear until the group switch, T8)
+per person    = total ÷ people
+rate per km driven = total ÷ km driven         (shown beside the total, "kr 4.38/km driven")
+energy ratio  = total ÷ energy cost, only when the energy cost is above 0 and nothing is missing
+```
+
+- **Route tolls** come from the selected pair (`fillValues`, D-146), never each leg's own price.
+- **Gaps.** A toll or ferry the route could not price is left out of the sum (never 0, D-033, D-053),
+  and so are tolls abroad (D-098) and a missing official energy figure (D-134). The receipt counts them;
+  every output then names the total "Partial sum" and says what is missing ("1 toll price missing").
+  A route field the user typed over (D-054) replaces the route's figure, so that field's gaps (and, for
+  the distance, the ferry km) no longer apply.
+- **Rates.** Each component row keeps its own per-km rate (energy, tyres, wear); the total row's rate
+  is the total, fees included, over the km driven (not the running rate energy + tyres + wear, which
+  left the fees out: audit A4).
+- **Rounding.** Amounts are computed unrounded and formatted once, at display, to whole currency units
+  (per-km rates to øre / 0.1 cent); every output formats the same number, so they agree to the krone.
+  Rows are rounded one by one and may differ from the total by 1 in the last digit.
+
 ## Wear from a component table (D-013, D-080, `src/model/wear.js`)
 
 A car's `wear.items` lists every scheduled job: parts cost, labour hours and an interval, each a
