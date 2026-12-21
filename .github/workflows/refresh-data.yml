@@ -79,6 +79,11 @@ jobs:
       - name: Refresh reference-route price snapshots
         run: UPDATE_SNAPSHOTS=1 node --test tests/route-reference.test.js
 
+      # The guide pages' figures are computed from the same data (Tursum T10): write them again so a
+      # price change reaches the guides in the same commit/PR instead of failing the freshness test.
+      - name: Guide pages
+        run: node scripts/pages.mjs
+
       - name: Test
         id: test
         run: node --test
@@ -100,7 +105,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs/SOURCES.md docs/data-reports README.md tests/fixtures/routes
+          git add data docs/SOURCES.md docs/data-reports README.md tests/fixtures/routes guide en/guide
           git commit -m "Refresh route data ($(date -u +%F))" -m "$SUMMARY"
           git push
           # Ask Pages to rebuild: pushes made with the workflow token may not trigger it by themselves.
@@ -115,7 +120,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add data docs/SOURCES.md docs/data-reports README.md tests/fixtures/routes
+          git add data docs/SOURCES.md docs/data-reports README.md tests/fixtures/routes guide en/guide
           git commit -m "Refresh route data ($(date -u +%F)): large change, needs review" -m "$SUMMARY"
           git push -u origin "$branch"
           gh pr create --base main --head "$branch" --title "Route data refresh $(date -u +%F): large change" \

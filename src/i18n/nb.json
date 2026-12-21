@@ -327,5 +327,6 @@
   "share.group": "Turen på {km}: {items}. {basis}: {total}, {pp} hver på {n} personer, sjåføren medregnet. {other}: {opp} hver.",
   "share.copyGroup": "Kopier til gruppechatten",
   "mini.jump": "Vis kvitteringen",
-  "param.passengers.hint": "Sjåføren medregnet"
+  "param.passengers.hint": "Sjåføren medregnet",
+  "footer.guides": "Guider"
 }

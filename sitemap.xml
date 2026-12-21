@@ -21,4 +21,46 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://tursum.no/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tursum.no/en/"/>
   </url>
+  <url>
+    <loc>https://tursum.no/guide/stavanger-bergen/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://tursum.no/guide/stavanger-bergen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tursum.no/en/guide/stavanger-bergen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tursum.no/en/guide/stavanger-bergen/"/>
+  </url>
+  <url>
+    <loc>https://tursum.no/en/guide/stavanger-bergen/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://tursum.no/guide/stavanger-bergen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tursum.no/en/guide/stavanger-bergen/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tursum.no/en/guide/stavanger-bergen/"/>
+  </url>
+  <url>
+    <loc>https://tursum.no/guide/dele-utgifter-biltur/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://tursum.no/guide/dele-utgifter-biltur/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tursum.no/en/guide/split-car-trip-costs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tursum.no/en/guide/split-car-trip-costs/"/>
+  </url>
+  <url>
+    <loc>https://tursum.no/en/guide/split-car-trip-costs/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://tursum.no/guide/dele-utgifter-biltur/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tursum.no/en/guide/split-car-trip-costs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tursum.no/en/guide/split-car-trip-costs/"/>
+  </url>
+  <url>
+    <loc>https://tursum.no/guide/elbil-vinter/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://tursum.no/guide/elbil-vinter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tursum.no/en/guide/ev-winter-trip/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tursum.no/en/guide/ev-winter-trip/"/>
+  </url>
+  <url>
+    <loc>https://tursum.no/en/guide/ev-winter-trip/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="nb" href="https://tursum.no/guide/elbil-vinter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tursum.no/en/guide/ev-winter-trip/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tursum.no/en/guide/ev-winter-trip/"/>
+  </url>
 </urlset>

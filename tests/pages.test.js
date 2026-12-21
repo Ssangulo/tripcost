@@ -3,7 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { renderAll, LANGS, SITE, pageUrl, pageFile, OG_IMAGE } from '../scripts/pages.mjs';
+import { renderAll, LANGS, SITE, pageUrl, pageFile, OG_IMAGE, guideUrl } from '../scripts/pages.mjs';
+import { GUIDES, GUIDE_LANGS } from '../scripts/guides/content.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -84,10 +85,11 @@ test('an old ?lang= link at the root opens the same trip on its language page', 
   assert.equal(run('https://tursum.no/?distanceKm=300'), null);
 });
 
-test('sitemap: the three pages with their language versions; robots names it and leaves the app open', () => {
+test('sitemap: the three pages and the guides with their language versions; robots names it and leaves the app open', () => {
   const xml = read('sitemap.xml');
-  assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), LANGS.map(pageUrl));
-  assert.equal((xml.match(/hreflang="x-default"/g) || []).length, 3);
+  const guideUrls = GUIDES.flatMap((g) => GUIDE_LANGS.map((l) => guideUrl(g, l)));
+  assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), [...LANGS.map(pageUrl), ...guideUrls]);
+  assert.equal((xml.match(/hreflang="x-default"/g) || []).length, LANGS.length + guideUrls.length);
   const robots = read('robots.txt');
   assert.match(robots, /^Sitemap: https:\/\/tursum\.no\/sitemap\.xml$/m);
   for (const open of ['/src/', '/data/', '/vendor/', '/en/', '/es/']) assert.ok(!robots.includes(`Disallow: ${open}`), open);

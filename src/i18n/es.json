@@ -327,5 +327,6 @@
   "share.group": "El viaje de {km}: {items}. {basis}: {total}, {pp} por persona entre {n}, conductor incluido. {other}: {opp} por persona.",
   "share.copyGroup": "Copiar al chat del grupo",
   "mini.jump": "Ver el recibo",
-  "param.passengers.hint": "Conductor incluido"
+  "param.passengers.hint": "Conductor incluido",
+  "footer.guides": "Guías (en inglés)"
 }

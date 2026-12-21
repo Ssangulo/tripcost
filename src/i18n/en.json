@@ -327,5 +327,6 @@
   "share.group": "The {km} trip: {items}. {basis}: {total}, {pp} each for {n} people, including the driver. {other}: {opp} each.",
   "share.copyGroup": "Copy to group chat",
   "mini.jump": "Show the receipt",
-  "param.passengers.hint": "Including the driver"
+  "param.passengers.hint": "Including the driver",
+  "footer.guides": "Guides"
 }

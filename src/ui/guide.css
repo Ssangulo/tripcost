@@ -1,0 +1,123 @@
+/* The guide pages (Tursum T10, D-140): a quiet reading page in the calculator's voice. Tokens from
+   tokens.css; the one bold element is the same dark "pump display" panel, small. DESIGN.md "Guide pages". */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--fs-md)/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+a:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Header: the road mark and the name, a link home; the other language on the right ---------- */
+.top {
+  max-width: 1200px; margin: 0 auto; padding: var(--s-5) var(--s-8);
+  display: flex; align-items: center; gap: var(--s-4);
+}
+.brand { display: flex; align-items: center; gap: var(--s-2); font-weight: 600; font-size: var(--fs-lg); letter-spacing: 0.005em; text-decoration: none; min-height: 44px; }
+.brand svg { width: 24px; height: 24px; }
+.top .spacer { flex: 1; }
+.g-lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--muted); font-size: var(--fs-sm); font-weight: 500; }
+
+/* ---------- The article ---------- */
+.g-main { max-width: 1200px; margin: 0 auto; padding: var(--s-6) var(--s-8) var(--s-12); }
+.g { max-width: 680px; }
+.g-kicker { margin: 0 0 var(--s-2); color: var(--muted); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.g h1 {
+  margin: 0; font: 600 var(--fs-h1)/1.04 var(--display); letter-spacing: -0.01em;
+  text-wrap: balance; max-width: 20ch;
+}
+.g-lede { margin: var(--s-4) 0 0; font-size: var(--fs-xl); line-height: 1.4; text-wrap: pretty; }
+.g-dated { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--fs-sm); }
+.g section { padding-top: var(--s-8); }
+.g h2 { margin: 0 0 var(--s-3); font: 600 var(--fs-2xl)/1.15 var(--display); letter-spacing: -0.005em; text-wrap: balance; }
+.g p { margin: 0 0 var(--s-4); max-width: 64ch; text-wrap: pretty; }
+.g strong { font-weight: 600; }
+
+/* ---------- The panel: the calculator's result display, one figure ---------- */
+.g-panel {
+  margin: var(--s-8) 0 0; padding: var(--s-6) var(--s-6) var(--s-5);
+  background: var(--panel); color: var(--panel-ink); border-radius: var(--r-lg);
+  max-width: 452px;
+}
+.g .g-panel p { margin: 0; max-width: none; }
+.g-panel-label { color: var(--panel-muted); font-size: var(--fs-sm); font-weight: 500; }
+.g-panel-amount { font: 600 clamp(56px, 9vw, 76px)/1 var(--display); letter-spacing: -0.01em; margin-top: var(--s-2) !important; }
+.g-panel-line { margin-top: var(--s-3) !important; font-size: var(--fs-lg); font-weight: 500; }
+.g-panel-sub { margin-top: var(--s-2) !important; color: var(--panel-muted); font-size: var(--fs-sm); }
+
+/* ---------- The way into the calculator: one ink pill ---------- */
+.g .g-cta-row { margin: var(--s-5) 0 0; }
+.g-cta {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 10px 18px;
+  background: var(--ink); color: var(--on-ink); border-radius: 999px; font-weight: 600; text-decoration: none;
+  transition: background var(--dur) var(--ease);
+}
+.g-cta svg { width: 16px; height: 16px; flex: none; }
+.g-cta:hover { background: color-mix(in oklab, var(--ink) 86%, var(--bg)); }
+
+/* ---------- Tables: the receipt (dotted leaders, swatches) and plain comparisons ---------- */
+.g table { width: 100%; border-collapse: collapse; margin: var(--s-2) 0 var(--s-5); font-variant-numeric: tabular-nums; }
+.g caption { text-align: left; color: var(--muted); font-size: var(--fs-sm); font-weight: 500; padding-bottom: var(--s-2); }
+.g th, .g td { padding: 10px 0; text-align: left; vertical-align: baseline; font-weight: 400; }
+.g td.num, .g th.num { text-align: right; padding-left: var(--s-4); white-space: nowrap; }
+.g-detail { display: block; color: var(--muted); font-size: var(--fs-sm); }
+.g-receipt tbody th { position: relative; }
+.g-receipt tbody tr { border-bottom: 1px dotted var(--line-strong); }
+.g-receipt tfoot th, .g-receipt tfoot td { font-weight: 600; font-size: var(--fs-lg); border-top: 2px solid var(--ink); }
+.g-sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: var(--s-2); }
+.g-sw-fuel { background: var(--c-fuel); }
+.g-sw-tyres { background: var(--c-tyres); }
+.g-sw-wear { background: var(--c-wear); }
+.g-sw-extras { background: var(--c-extras); }
+.g-scroll { overflow-x: auto; }
+.g-compare thead th { color: var(--muted); font-size: var(--fs-sm); font-weight: 500; border-bottom: 1px solid var(--line); }
+.g-compare tbody tr { border-bottom: 1px solid var(--hairline); }
+.g-compare tbody tr:last-child { border-bottom: 0; }
+.g-compare tbody tr:last-child th, .g-compare tbody tr:last-child td { font-weight: 600; }
+
+/* ---------- The group message: what the calculator's share text says, ready to copy ---------- */
+.g-message { margin: var(--s-2) 0 var(--s-5); }
+.g-message blockquote {
+  margin: 0; padding: var(--s-4) var(--s-5); background: var(--sunken); border-radius: var(--r-md);
+  border-left: 3px solid var(--line-strong);
+}
+.g .g-message blockquote p { margin: 0; }
+.g-copy {
+  margin-top: var(--s-3); min-height: 44px; padding: 0 var(--s-4); cursor: pointer;
+  background: transparent; border: 1px solid var(--line-strong); border-radius: 999px; font-weight: 600;
+  transition: background var(--dur) var(--ease);
+}
+.g-copy:hover { background: var(--hover); }
+
+.g-method { color: var(--muted); }
+.g-method h2 { color: var(--ink); }
+.g-method a { color: var(--ink); }
+
+/* ---------- Footer: the calculator and the other guides ---------- */
+.g-foot { max-width: 1200px; margin: 0 auto; padding: 0 var(--s-8) var(--s-12); }
+.g-foot nav { max-width: 680px; border-top: 1px solid var(--hairline); padding-top: var(--s-6); }
+.g-foot h2 { margin: 0 0 var(--s-2); color: var(--muted); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.g-foot ul { list-style: none; margin: 0; padding: 0; }
+.g-foot li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.g-foot a[aria-current='page'] { color: var(--muted); text-decoration: none; }
+
+@media (max-width: 640px) {
+  .top { padding: var(--s-3) var(--s-4); }
+  .g-main { padding: var(--s-4) var(--s-4) var(--s-10); }
+  .g-foot { padding: 0 var(--s-4) var(--s-10); }
+  .g-lede { font-size: var(--fs-lg); }
+  .g-panel { padding: var(--s-5) var(--s-5) var(--s-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-cta, .g-copy { transition: none; }
+}

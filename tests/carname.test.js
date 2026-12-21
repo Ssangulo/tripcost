@@ -15,7 +15,9 @@ test('no i18n string names the reference car', () => {
 });
 
 test('the pages and the UI modules never name the reference car', () => {
-  for (const page of ['index.html', 'en/index.html', 'es/index.html', 'scripts/page.template.html']) {
+  const guides = ['guide', 'en/guide'].flatMap((d) => readdirSync(new URL(`${d}/`, root)).map((g) => `${d}/${g}/index.html`));
+  assert.ok(guides.length >= 6, 'the guide pages (T10)');
+  for (const page of ['index.html', 'en/index.html', 'es/index.html', 'scripts/page.template.html', 'scripts/guide.template.html', 'scripts/guides/content.mjs', ...guides]) {
     assert.doesNotMatch(readFileSync(new URL(page, root), 'utf8'), NAME, page);
   }
   for (const f of readdirSync(new URL('src/ui/', root)).filter((x) => x.endsWith('.js'))) {
