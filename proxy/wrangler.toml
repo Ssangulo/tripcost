@@ -5,7 +5,8 @@ compatibility_date = "2025-06-01"
 workers_dev = true
 
 [vars]
-ALLOWED_ORIGINS = "https://ssangulo.github.io,http://localhost:8765"
+# tursum.no and www since Tursum T11; github.io stays while old links move.
+ALLOWED_ORIGINS = "https://tursum.no,https://www.tursum.no,https://ssangulo.github.io,http://localhost:8765"
 
 # 10 lookups per minute per IP address.
 [[ratelimits]]

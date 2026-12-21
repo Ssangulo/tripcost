@@ -140,3 +140,10 @@ test('worker: sends the key, returns the trimmed car with CORS, maps errors', as
   const limited = await call('/no/AB12345', { e: { ...env, LIMITER: { limit: async () => ({ success: false }) } } });
   assert.equal(limited.status, 429);
 });
+
+test('wrangler.toml lets tursum.no, www, the old github.io site and localhost ask (Tursum T11)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const toml = readFileSync(new URL('../proxy/wrangler.toml', import.meta.url), 'utf8');
+  const origins = toml.match(/^ALLOWED_ORIGINS = "([^"]*)"/m)[1].split(',');
+  assert.deepEqual(origins, ['https://tursum.no', 'https://www.tursum.no', 'https://ssangulo.github.io', 'http://localhost:8765']);
+});
