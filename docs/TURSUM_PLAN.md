@@ -10,10 +10,10 @@ good data; sailing is not driving; one toll clock across both legs; one receipt 
 loading and private sharing; phone-first layout; the group receipt; the Tursum name and the three language
 pages; three guide pages with English versions; see their Results). T11 (Domain cutover) is half done: Claude's
 local part is committed, the plate proxy (with tursum.no allowed) is deployed and the GitHub description and
-topics are set; the live part waits for Daniel's DNS and GitHub steps (T11 Result, "Owner steps"). This file is
+topics are set; the counter is on (GoatCounter `tursum`); the live part waits for Daniel's DNS and GitHub steps (T11 Result, "Owner steps"). This file is
 the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel does T11's owner steps 1–7 in order (DNS at infohost, GitHub verified domain, push T1–T11 once
-the DNS resolves, the Pages custom domain and HTTPS, Search Console, a GoatCounter code), confirms D-136 and
+Next: Daniel does T11's owner steps 1–6 in order (DNS at infohost, GitHub verified domain, push T1–T11 once
+the DNS resolves, the Pages custom domain and HTTPS, Search Console; GoatCounter is done), confirms D-136 and
 D-142 to D-154, reads the guides' Bokmål, runs `Refresh route data` by hand and closes issues #1–#3 (T2
 Result); then resume T11 for the live checks.
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
@@ -718,7 +718,12 @@ and the handoff below.
   `X-Client`, builders and recorders); GoatCounter's `/count` parameters checked against its docs
   (goatcounter.com/help/pixel, /help/events, count.js): `p`, `e=true`, `r` and `rnd` are right, an event
   name must not start with `/` (ours don't), count.js itself uses `sendBeacon`; the counter now skips
-  localhost and private hosts as count.js does (`isLocal`, tested); `COUNTER` stays null (no account yet).
+  localhost and private hosts as count.js does (`isLocal`, tested). Daniel then made the GoatCounter site
+  `tursum` (dashboard https://tursum.goatcounter.com): `COUNTER` = `https://tursum.goatcounter.com/count`
+  (6e0d0a0; GoatCounter's own `<script … count.js>` snippet is not used: it would send the title and the
+  query, where the trip lives). Browser check (playwright, local server): no counter request from
+  `localhost` or `127.0.0.1`; on a public host name (`tursum.test` mapped to the local server, requests
+  intercepted and blocked, nothing recorded) a trip link sends exactly `p=/en/` and the `route` event.
   Proxy `ALLOWED_ORIGINS` adds `https://tursum.no` and `https://www.tursum.no` (75c8364),
   **deployed** with Daniel's OK (worker version 08e713a7): a preflight from tursum.no and www answers
   204 with the origin echoed (after ~20 s of propagation), github.io still answers. GitHub description and
@@ -744,10 +749,8 @@ and the handoff below.
      "Enforce HTTPS".
   6. Search Console: add a **Domain** property `tursum.no`; it gives a `google-site-verification` TXT
      record for infohost; verify.
-  7. GoatCounter (the visitor counter, D-141): sign up free at goatcounter.com and pick a short site code,
-     e.g. `tursum`; the dashboard then lives at `https://tursum.goatcounter.com`. Give Claude the code.
-- Next (resume T11 after the owner steps): pull `CNAME`; set `COUNTER` to the GoatCounter code's
-  `/count`; README line 5 and the router's live URL → `https://tursum.no/`; `gh repo edit --homepage`;
+  7. GoatCounter (the visitor counter, D-141): done, site code `tursum`.
+- Next (resume T11 after owner steps 1–6): pull `CNAME`; README line 5 and the router's live URL → `https://tursum.no/`; `gh repo edit --homepage`;
   the live checks under "Done when", including `/guide/stavanger-bergen/` and `/en/guide/…`, a plate lookup
   from tursum.no, OG previews, old `ssangulo.github.io/tripcost/?…` links (path and query kept);
   Daniel submits `https://tursum.no/sitemap.xml` in Search Console.
