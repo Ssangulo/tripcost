@@ -1622,6 +1622,12 @@ Format of an entry:
   typed; tolls are priced as for a petrol car.
 - Why: the field needs one fuel and petrol is the usual pump price; inventing a length would
   invent a ferry class. Open for Daniel: a Petrol/Diesel switch for the no-car state, or diesel.
+- Settled in Tursum T7 (2026-12-21), still for Daniel to confirm: no switch. With no car there is
+  no total anywhere, so the fuel price only matters once the user types their own consumption, and
+  then the field is theirs to edit; a switch would add a state to a screen that asks for a car. The
+  route cards follow the result panel: with no car (and no own consumption) a card shows its toll and
+  ferry sums but no total, because a total without energy reads as the trip's cost (T5 risk);
+  `cardModel` takes `context.noCar` (`tests/layout.test.js`).
 
 ### D-137 Km per year starts empty for every car but the reference car (amends D-077)
 - Date: 2026-12-17
@@ -1796,3 +1802,26 @@ Format of an entry:
   "Serve the folder over http"; links carried labels and 5-decimal coordinates, and the card named the
   route. Checked in T6 with simulated failures (offline way back, slow and failed JSON, failed strings)
   and `tests/failures.test.js`.
+
+### D-149 Phone-first page: the trip's inputs first, one settings menu, one share action
+- Date: 2026-12-21
+- Status: proposed
+- Decision: (1) The Trip group reads From/To, Distance (typed by hand, hint "No route? Type the
+  distance here"; filled by a route, badge "From route"), Return trip, People, then a car row
+  ("Car: None chosen yet · Choose car", or the car and "Change", a tap focusing the Car group's plate
+  field), and only then departure, AutoPASS, the map and the route cards (D-052 holds: From/To lead
+  Trip, the map stays inside it). (2) Under 960 px the result panel sits after the Trip group and
+  before the Car group; the mini bar shows the total whenever the panel is out of view, above or
+  below, and stays down before there is a result. Desktop is unchanged: the panel sticky on the right.
+  (3) Language (by its own name, Bokmål first), currency and theme (Auto / Light / Dark) sit in one
+  settings menu; its button shows the language and currency set; the name stays beside the mark at
+  every width. (4) Share is the panel's one light pill, top right. (5) The selected route's tolls and
+  ferries fold under the cards in "Tolls and ferries on Route n (k)", outside the radio cards (no
+  control inside a radio, V8); long names wrap and a tag drops a line before a name breaks. (6) With no
+  WebGL the map box becomes one sunken line ("The map can't be shown on this device. The routes below
+  still work."); the cards are the working list.
+- Why: the audit (Tursum A13–A15): on a 390 px phone "Fra" started at y ≈ 976 px under the example's
+  receipt, the plate field near 1,758 px; three switches pushed the name off narrow phones; the share
+  button was a faint chip; the passings list made the selected card long and wrapped names letter by
+  letter; a failed map kept a 260 px empty box. Measured in T7: From starts at y = 331 px (366 in
+  Spanish) at 320, 390 and 768 px, first visit and old link alike.

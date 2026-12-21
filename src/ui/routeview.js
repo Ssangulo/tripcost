@@ -386,7 +386,7 @@ export const legKmOf = (legs) => (legs && legs.backKm != null ? [legs.outKm, leg
  * opts: { otherAlt, pair, values, roundTrip, via, selected, context }; pair = pairFor(plan, …) of this
  * alternative and otherAlt: its tolls then count on one clock across both legs (D-146), in the
  * card's Tolls sum as in its total. The total is the receipt's (T5, src/model/receipt.js): `context`
- * carries what the app's receipt also gets ({ energyMissing, basis }); `complete` is false when the
+ * carries what the app's receipt also gets ({ energyMissing, basis, noCar }); `complete` is false when the
  * card's legs left a price out, or the energy is missing.
  */
 export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip, via = [], selected = false, context = {}, backError = null }) {
@@ -414,7 +414,9 @@ export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip
     ferries: alt.priced.ferries,
     hasFerries: alt.priced.ferriesResult.crossings.length > 0,
     tags: sumTags(alt),
-    total: rc ? rc.total : null,
+    // No car yet (D-135, D-136): no total on the card either, as in the result panel; the toll and
+    // ferry sums stay (T7).
+    total: rc && !context.noCar ? rc.total : null,
     complete: rc ? rc.complete : true,
     refining: alt.gantryCheck === 'pending',
     selected,
