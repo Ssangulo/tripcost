@@ -753,6 +753,15 @@ and the handoff below.
      pull it in GitHub Desktop). When the DNS check is green and the certificate is issued (up to 24 h;
      if it hangs for long: Remove, type it again, Save), tick "Enforce HTTPS".
   GoatCounter (the visitor counter, D-141): done, site code `tursum`.
+- Later the same day: Daniel did owner steps 1–3; checked at Infodesk's nameserver (`ns1.infohost.no`; the
+  registrar is Infodesk AS per Norid) and publicly: four A, four AAAA, `www` CNAME → `ssangulo.github.io.`,
+  the GitHub and Google TXT records, no wildcard; `http://tursum.no` reaches GitHub (404 until step 6).
+  Claude pushed T1–T11 on Daniel's request (`9102ffc..c1e6b86`, fetch first: nothing upstream); Pages
+  rebuilt, github.io serves Tursum. The new Test workflow failed: GitHub's latest Node 20 writes Norwegian
+  money as "913 kr", the server's 20.17.0 as "kr 913", so the built guide pages and their tests disagreed.
+  Fixed by pinning Node 20.17.0 in Test and Refresh (1ca293b). Risk (pre-existing): the calculator formats
+  money with the browser's own locale data, so a newer browser shows "913 kr" while the static guides say
+  "kr 913"; making `format.js` place the symbol itself would settle it (a wording choice for Daniel).
 - Next (resume T11 after owner steps 1–6): pull `CNAME`; README line 5 and the router's live URL → `https://tursum.no/`; `gh repo edit --homepage`;
   the live checks under "Done when", including `/guide/stavanger-bergen/` and `/en/guide/…`, a plate lookup
   from tursum.no, OG previews, old `ssangulo.github.io/tripcost/?…` links (path and query kept);
