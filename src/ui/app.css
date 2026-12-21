@@ -409,7 +409,21 @@ details.adv > summary:hover { color: var(--ink); }
   text-wrap: balance; max-width: 16em;
 }
 .result-empty .link-btn { margin-top: var(--s-4); color: var(--panel-ink); font-size: var(--fs-md); }
-.result.is-empty :is(.hero, .partial, .thesis, .pending, .bar, .receipt, .figures, .own, .fx, .share-btn) { display: none; }
+.result.is-empty :is(.basis, .hero, .hero-sub, .partial, .thesis, .pending, .bar, .receipt, .other, .figures, .own, .own-fold, .fx, .share-btn) { display: none; }
+.result:focus { outline: none; } /* focused by the mini bar's jump (A16), not a control */
+
+/* The group receipt (Tursum T8, D-139): what the group shares, as a two-way switch at panel scale;
+   the per-person hero, who counts under it; the other basis in one line under the receipt. */
+.basis { margin: var(--s-4) 0 var(--s-2); }
+.basis-seg.seg { display: flex; width: 100%; max-width: 26rem; background: rgb(255 255 255 / 0.08); }
+.basis-seg.seg button {
+  flex: 1 1 0; min-height: 40px; padding: 6px 12px; color: var(--panel-muted); font-size: var(--fs-sm); letter-spacing: 0;
+  line-height: 1.2; text-wrap: balance;
+}
+.basis-seg.seg button:hover { color: var(--panel-ink); }
+.basis-seg.seg button[aria-checked='true'] { background: var(--panel-ink); color: #1c2024; box-shadow: none; }
+.hero-sub { margin: var(--s-2) 0 0; font-size: var(--fs-md); color: var(--panel-muted); }
+.other { margin: var(--s-3) 0 0; font-size: var(--fs-sm); color: var(--panel-muted); text-wrap: pretty; }
 
 /* Tall segmented bar (28px, 2px gaps, 4px corners, share printed inside) */
 .bar { display: flex; gap: 2px; height: 28px; margin: var(--s-6) 0 var(--s-1); position: relative; }
@@ -449,6 +463,8 @@ details.adv > summary:hover { color: var(--ink); }
 .receipt li.zero .tag { border-color: rgb(255 255 255 / 0.18); }
 .receipt li.total { border-top: 1px solid var(--panel-line); margin-top: var(--s-1); padding-top: var(--s-2); }
 .receipt li.total .name, .receipt li.total .amt { font-weight: 600; }
+/* The total's name stays on one line ("A repartir" broke in two at 320 px, T8); the rate wraps instead */
+.receipt li.total .name { white-space: nowrap; }
 
 /* Key figures as labelled values */
 .figures {
@@ -467,6 +483,20 @@ details.adv > summary:hover { color: var(--ink); }
 .own-label { font-size: var(--fs-md); font-weight: 500; }
 .own-amt { font: 600 var(--fs-2xl)/1 var(--display); font-variant-numeric: tabular-nums; }
 .own-note { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--panel-muted); max-width: 48ch; }
+/* A group's ownership folds away (D-139): the owner's cost, never part of what is shared */
+.own-fold { margin-top: var(--s-5); border-top: 1px solid var(--panel-line); }
+.own-fold > summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content;
+  font-size: var(--fs-sm); font-weight: 500; color: var(--panel-muted);
+}
+.own-fold > summary::-webkit-details-marker { display: none; }
+.own-fold > summary::before {
+  content: ''; width: 6px; height: 6px; margin: 0 4px 2px 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg); transition: transform var(--dur) var(--ease);
+}
+.own-fold[open] > summary::before { transform: rotate(45deg); margin-bottom: 4px; }
+.own-fold > summary:hover { color: var(--panel-ink); }
+.own-fold .own { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* Sticky total on small screens */
 .mini {
@@ -476,8 +506,15 @@ details.adv > summary:hover { color: var(--ink); }
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.28); transform: translateY(160%);
   transition: transform 220ms var(--ease-out);
 }
+.mini { border: 0; font: inherit; text-align: left; cursor: pointer; }
+.mini:focus-visible { outline: 2px solid var(--panel-ink); outline-offset: 2px; }
+.mini .mini-col, .mini .mini-sub, .mini .mini-amt { display: block; }
 .mini .mini-amt { font: 600 24px/1 var(--display); font-variant-numeric: tabular-nums; }
 .mini .mini-sub { font-size: var(--fs-xs); color: var(--panel-muted); }
+/* The bar jumps to the receipt (A16): a chevron points where the panel is */
+.mini .mini-end { display: flex; align-items: center; gap: var(--s-3); text-align: right; }
+.mini .mini-jump { flex: none; color: var(--panel-muted); transition: transform var(--dur) var(--ease); }
+.mini.panel-above .mini-jump { transform: rotate(180deg); }
 .mini[data-empty='true'] { visibility: hidden; } /* no result yet: no bar with a dash in it */
 
 /* ---------- Small screens ---------- */
@@ -901,7 +938,7 @@ html:has(.map-wrap.full) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .map-wrap[data-state='loading'] .map-placeholder, .rc-refining { animation: none; }
-  .bar .seg-part, .mini { transition: none; }
+  .bar .seg-part, .mini, .mini .mini-jump, .own-fold > summary::before { transition: none; }
 }
 
 /* First load (Tursum T6): grey blocks where the inputs will be, then the inputs; a failed load is one

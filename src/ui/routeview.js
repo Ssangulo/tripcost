@@ -83,9 +83,28 @@ export function defaultDeparture(now = new Date()) {
 // on the page itself keeps the full point; old links with 5 decimals still open as they were.
 const round3 = (x) => Math.round(Number(x) * 1e3) / 1e3;
 
-/** { lat, lon, label } -> 'lat,lon,label' with 3 decimals (about 100 m). */
-export function encodePlace({ lat, lon, label = '' }) {
-  return `${round3(lat)},${round3(lon)},${label ?? ''}`;
+/** { lat, lon, label } -> 'lat,lon,label' with 3 decimals (about 100 m). privateLabel: publicLabel(label). */
+export function encodePlace({ lat, lon, label = '' }, { privateLabel = false } = {}) {
+  return `${round3(lat)},${round3(lon)},${privateLabel ? publicLabel(label) : label ?? ''}`;
+}
+
+const COORD_LABEL = /^\s*-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?\s*$/;
+// A street address's first part: a house number at its end ("Kongens gate 1", "Storgata 12-14",
+// "Nedre gate 5 B") or its start ("12 Rue de Rivoli").
+const HOUSE = /(?:\s\d+(?:\s?[A-Za-z])?(?:-\d+)?$)|(?:^\d+[A-Za-z]?\s)/;
+
+/**
+ * A place's label as a shared link may carry it by default (Tursum T8, D-139: no precise home
+ * addresses): a street address keeps only its town ("Kongens gate 1, Trondheim" -> "Trondheim",
+ * "Rue de Rivoli 12, Paris, France" -> "Paris, France"), a bare address or a coordinate label
+ * becomes '' (the link then names the rounded point); a place name stays as it is.
+ */
+export function publicLabel(label) {
+  const s = String(label ?? '').trim();
+  if (COORD_LABEL.test(s)) return '';
+  const parts = s.split(',').map((x) => x.trim()).filter(Boolean);
+  if (parts.length && HOUSE.test(parts[0])) parts.shift();
+  return parts.join(', ');
 }
 
 /** 'lat,lon,label' -> { lat, lon, label } | null. The label may itself contain commas. */
@@ -152,16 +171,17 @@ export function readRouteQuery(q) {
 
 /**
  * Write a RouteUrl into `q` (null removes every route key, `own` included). Fields left null are
- * removed; `own` is only touched when the object has it (the app owns it).
+ * removed; `own` is only touched when the object has it (the app owns it). privatePlaces: the
+ * places' labels as publicLabel gives them (a shared link, T8).
  */
-export function writeRouteQuery(q, r) {
+export function writeRouteQuery(q, r, { privatePlaces = false } = {}) {
   if (!r) {
     for (const k of [...ROUTE_PARAMS, 'own']) q.delete(k);
     return q;
   }
   const set = (k, v) => (v == null || v === '' ? q.delete(k) : q.set(k, v));
-  set('from', r.from ? encodePlace(r.from) : null);
-  set('to', r.to ? encodePlace(r.to) : null);
+  set('from', r.from ? encodePlace(r.from, { privateLabel: privatePlaces }) : null);
+  set('to', r.to ? encodePlace(r.to, { privateLabel: privatePlaces }) : null);
   set('dep', r.dep ?? null);
   set('ret', r.ret ?? null);
   set('alt', r.alt ? encodeAlt(r.alt) : null);

@@ -170,7 +170,9 @@ test('A12: the share text and card name no places by default, and do when asked,
 test('A12: the share dialog is built from sharePayload, starts with places off, and never reads the plate', () => {
   const app = readFileSync(new URL('src/ui/app.js', ROOT), 'utf8');
   const body = /\nfunction share\(\) \{([\s\S]*?)\n\}/.exec(app)[1];
-  assert.match(body, /build: \(withPlaces\) => sharePayload\(/);
+  assert.match(body, /build: \(withPlaces\) => \(\{\s*\.\.\.sharePayload\(/);
+  // The link follows the places box (T8): unticked, street addresses are cut to their town.
+  assert.match(body, /url: shareUrl\(\{ privatePlaces: !withPlaces \}\)/);
   assert.ok(!/plate/i.test(body.replace(/never the plate, D-091/, '')), 'share() never touches the plate');
   const dlg = readFileSync(new URL('src/ui/share.js', ROOT), 'utf8');
   assert.match(dlg, /placesBox\.checked = false;/);

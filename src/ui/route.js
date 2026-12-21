@@ -884,8 +884,8 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
       plan();
       return r;
     },
-    /** Route keys into the app's query (`own` is the app's). */
-    writeQuery(q) {
+    /** Route keys into the app's query (`own` is the app's). opts.privatePlaces: a shared link (T8). */
+    writeQuery(q, opts = {}) {
       if (!(s.from && s.to)) return writeRouteQuery(q, { from: null, to: null });
       const alt = (dir) => {
         const a = s.plan?.[dir]?.[s.sel[dir]];
@@ -899,7 +899,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
         balt: s.roundTrip ? alt('back') : null,
         tag: s.tag,
         fdisc: s.agreement,
-      });
+      }, opts);
     },
     setRoundTrip(on) {
       on = !!on;

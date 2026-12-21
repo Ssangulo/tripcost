@@ -2,8 +2,11 @@ import { receipt } from '../model/receipt.js';
 import { PARAMS, PARAM, defaultNodes, seasonNodes, wearNodes, serviceInputs, powertrainOf } from '../model/defaults.js';
 import { t, loadStrings, setLocale, money, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
-import { sharePayload, thesisParts, totalText, perPersonText, totalLabel, rateText, missingParts, miniData } from './receiptview.js';
-import { slider, toggle, stepper, choice } from './controls.js';
+import {
+  sharePayload, thesisParts, totalText, totalLabel, rateText, missingParts, miniData, isGroup, leadAmount, leadText,
+  headingText, peopleText, otherLine, basisName,
+} from './receiptview.js';
+import { slider, toggle, stepper, choice, segmented } from './controls.js';
 import { valuesFromQuery, writeValues, changedKeys, pickFromQuery, writePick, carOfQuery, NO_CAR } from './urlstate.js';
 import { createSelector } from './selector.js';
 import { findEntry, modelKey, yearsIn, pickerVersions, carFromVersion, blankCar } from '../model/car.js';
@@ -25,7 +28,6 @@ const PRICE_KEYS = ['fuelPrice', 'elHome', 'elFast'];
 const CHOICE_KEYS = ['season', 'plugIn'];
 const MAIN_KEYS = [...PRICE_KEYS, ...CHOICE_KEYS, 'destCharge'];
 const LANGS = ['en', 'nb', 'es'];
-const COMPONENTS = ['fuel', 'tyres', 'wear', 'extras']; // fixed order = fixed colour slots
 
 const $ = (s) => document.querySelector(s);
 const h = (tag, cls, text) => {
@@ -46,6 +48,9 @@ const state = {
   plateNote: null, // 'busy' or a plate.err.* key
   boxOpen: false,
   seasonChosen: false, // the user (or a link's `season` key) chose the season; else it follows the date (D-106)
+  // What a group shares (D-139): 'expenses' (energy and fees, the default) or 'withWear'. Only with 2+
+  // people; a solo trip always leads with the with-wear total (D-008). Link key `basis=wear`.
+  basis: 'expenses',
 };
 // refCar: the reference car, only for links made before D-135. noCar: no car chosen yet, every car
 // figure empty (D-135). car: the car the figures are for (noCar, refCar, state.plate or a picked version).
@@ -118,10 +123,14 @@ function readValues() {
   // A link that carries own numbers opens the box, so the reader sees what was changed (D-081).
   state.boxOpen = changedKeys(boxParams(), nodes, state.values).length > 0;
   for (const k of (q.get('own') || '').split(',')) if (ROUTE_KEYS.includes(k)) state.own.add(k);
+  state.basis = q.get('basis') === 'wear' ? 'withWear' : 'expenses';
 }
 
-/** Query string of the current state. Values stay in the base currency whatever is displayed. */
-function stateQuery() {
+/**
+ * Query string of the current state. Values stay in the base currency whatever is displayed.
+ * privatePlaces: a shared link names no street address, only its town (T8; routeview.js publicLabel).
+ */
+function stateQuery({ privatePlaces = false } = {}) {
   const q = new URLSearchParams();
   q.set('lang', state.lang);
   if (state.currency !== country.currency) q.set('cur', state.currency);
@@ -129,8 +138,9 @@ function stateQuery() {
   else if (state.pick) writePick(q, state.pick);
   else if (car === noCar) q.set('car', NO_CAR); // a reload stays empty, not the reference car (D-135)
   writeValues(q, PARAMS, nodes, state.values);
+  if (state.values.passengers > 1 && state.basis === 'withWear') q.set('basis', 'wear');
   if (route?.active()) {
-    route.writeQuery(q);
+    route.writeQuery(q, { privatePlaces });
     if (state.own.size) q.set('own', [...state.own].join(','));
   }
   return q;
@@ -143,7 +153,7 @@ const modelValues = () => ({
   legKm: state.own.has('distanceKm') ? null : legKmOf(routeFill?.legs),
   ...serviceInputs(car),
 });
-const shareUrl = () => `${location.origin}${location.pathname}?${stateQuery()}`;
+const shareUrl = (opts) => `${location.origin}${location.pathname}?${stateQuery(opts)}`;
 
 let urlTimer;
 function writeUrl() {
@@ -192,7 +202,7 @@ async function init() {
   await readCarLink();
   readValues();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
-  route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing(), noCar: noResult() }), onFill, onChange: writeUrl, onOneWay });
+  route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing(), noCar: noResult(), basis: state.basis }), onFill, onChange: writeUrl, onOneWay });
   const q = new URLSearchParams(location.search);
   wireSettings();
   await setLang(state.lang);
@@ -1033,10 +1043,12 @@ function renderResultShell() {
   r.setAttribute('aria-label', t('result.heading'));
   r.innerHTML = `
     <div class="result-top">
-      <p class="result-heading"></p>
+      <p class="result-heading" id="result-heading"></p>
       <button type="button" class="share-btn" id="share-btn"></button>
     </div>
+    <div class="basis" id="basis" hidden></div>
     <p class="hero" id="hero"></p>
+    <p class="hero-sub" id="hero-sub" hidden></p>
     <p class="partial" id="partial" hidden></p>
     <p class="thesis" id="thesis"></p>
     <p class="pending" id="pending" hidden></p>
@@ -1046,15 +1058,25 @@ function renderResultShell() {
     </div>
     <div class="bar" id="bar" role="group"></div>
     <ul class="receipt" id="receipt"></ul>
+    <p class="other" id="other" hidden></p>
     <dl class="figures" id="figures"></dl>
-    <div class="own">
+    <div class="own" id="own">
       <span class="own-label"></span>
       <span class="own-amt" id="own-amt"></span>
       <span class="own-note" id="own-note"></span>
     </div>
+    <details class="own-fold" id="own-fold" hidden><summary></summary></details>
     <p class="fx" id="fx"></p>`;
-  r.querySelector('.result-heading').textContent = t('result.heading');
   r.querySelector('.own-label').textContent = t('result.withOwnership');
+  r.querySelector('#own-fold > summary').textContent = t('comp.ownership');
+  // The group switch (D-139): what the group shares; expenses only by default.
+  basisCtl = segmented(['expenses', 'withWear'].map((b) => ({ value: b, label: basisName(b) })), state.basis, (b) => {
+    state.basis = b;
+    update();
+    writeUrl();
+  }, t('result.basis.label'));
+  basisCtl.el.classList.add('basis-seg');
+  r.querySelector('#basis').append(basisCtl.el);
   const sb = r.querySelector('#share-btn');
   sb.innerHTML = `${SHARE_ICON}<span>${t('share.button')}</span>`;
   sb.addEventListener('click', share);
@@ -1072,6 +1094,7 @@ function renderResultShell() {
 const SHARE_ICON = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2.5M5 5l3-3 3 3"/><path d="M3 8.5v4a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-4"/></svg>';
 
 let last = null; // latest computed result, for sharing
+let basisCtl = null; // the group switch in the panel (D-139)
 
 /**
  * Build the share text + card from the latest receipt and open the share dialog (T5: the receipt's
@@ -1085,17 +1108,22 @@ function share() {
   const carName = car !== refCar && car !== noCar ? [car.label, car.year].filter(Boolean).join(' ') : null;
   const panelColour = { fuel: '#338ced', tyres: '#e76624', wear: '#00a888', extras: '#d28e05' };
   openShare({
-    title: `${t('app.name')}: ${totalText(rc)}`,
-    url: shareUrl(),
+    title: `${t('app.name')}: ${leadText(rc)}`,
     filename: `tripcost-${Math.round(rc.km)}km.png`,
     hasPlaces: !!route0,
-    build: (withPlaces) => sharePayload(rc, {
-      withPlaces, route: route0, carName, pt: ptSuffix(), roundTrip: !!state.values.roundTrip,
-      label: compLabel, colours: panelColour, components: COMPONENTS,
-      brand: t('app.name'), site: location.host + location.pathname.replace(/\/$/, ''),
+    // A group's message goes to a group chat first (D-139): "Copy to group chat" leads.
+    group: isGroup(rc),
+    // The link follows the places box too: unticked, a street address is cut to its town (T8).
+    build: (withPlaces) => ({
+      ...sharePayload(rc, {
+        withPlaces, route: route0, carName, pt: ptSuffix(), roundTrip: !!state.values.roundTrip,
+        label: compLabel, colours: panelColour,
+        brand: t('app.name'), site: location.host + location.pathname.replace(/\/$/, ''),
+      }),
+      url: shareUrl({ privatePlaces: !withPlaces }),
     }),
     labels: {
-      heading: t('share.title'), native: t('share.native'), copy: t('share.copy'), download: t('share.download'),
+      heading: t('share.title'), native: t('share.native'), copy: t(isGroup(rc) ? 'share.copyGroup' : 'share.copy'), download: t('share.download'),
       close: t('share.close'), copied: t('share.copied'), copyFailed: t('share.copyFailed'), failed: t('share.failed'),
       places: t('share.places'), message: t('share.message'),
     },
@@ -1125,6 +1153,7 @@ const receiptCtx = () => ({
   overrides: state.own,
   sailedKm: routeFill ? sailedPerWay(routeFill) * (state.values.roundTrip ? 2 : 1) : 0,
   energyMissing: energyMissing(),
+  basis: state.basis, // used only with 2+ people (receipt.js)
 });
 
 function update() {
@@ -1135,8 +1164,13 @@ function update() {
   const empty = noResult();
   last = empty ? null : rc;
   const pk = (x) => moneyPerKm(x);
+  const group = isGroup(rc); // 2+ people: each person's amount leads (D-139)
   $('#result').classList.toggle('is-empty', empty);
+  $('#result').classList.toggle('is-group', group);
   $('#result-empty').hidden = !empty;
+  $('#result-heading').textContent = empty ? t('result.heading') : headingText(rc);
+  $('#basis').hidden = !group;
+  basisCtl?.set(rc.basis);
 
   // Group headers: live per-km rate of each component
   const setRate = (id, html) => { if (groupRate[id]) groupRate[id].innerHTML = html; };
@@ -1152,9 +1186,13 @@ function update() {
   const wl = $('#wear-line');
   if (wl) wl.innerHTML = `= ${t('wear.rateLine', { rate: `<b class="num">${pk(r.perKm.wear)}</b>`, labour: money(r.labourRate) })}`;
 
-  // Hero + thesis: what the pump shows vs what the trip costs
+  // Hero + thesis: what the pump shows vs what the trip costs; a group's hero is each person's part,
+  // with who counts under it ("4 people, including the driver", D-139).
   if (empty) { cancelAnimationFrame(raf); clearTimeout(tween.done); shown = 0; $('#hero').textContent = ''; }
-  else tween($('#hero'), rc.total);
+  else tween($('#hero'), leadAmount(rc));
+  const sub = $('#hero-sub');
+  sub.hidden = !group;
+  sub.textContent = group ? peopleText(rc) : '';
   // An incomplete total says so where it is shown (T5). A missing energy figure has its own line
   // below, with the way to fix it (D-134), so this line names only the other gaps.
   const partial = $('#partial');
@@ -1162,7 +1200,8 @@ function update() {
   partial.hidden = empty || gaps.length === 0;
   partial.textContent = partial.hidden ? '' : [t('result.partial'), ...gaps].join(' · ');
   const th = $('#thesis');
-  const parts = empty ? null : thesisParts(rc, ptSuffix()); // no ratio when the energy is 0 or missing (A5)
+  // No ratio when the energy is 0 or missing (A5), nor for a group: its point is each person's part.
+  const parts = empty || group ? null : thesisParts(rc, ptSuffix());
   th.hidden = !parts;
   th.innerHTML = '';
   if (parts) th.append(parts.before, h('strong', 'num', parts.x), parts.mid, h('span', 'pump num', parts.fuel), parts.end);
@@ -1190,10 +1229,13 @@ function update() {
   const dir = t(v.roundTrip ? 'result.return' : 'result.oneWay');
   item(t('result.fig.distance'), `${num(r.km)} km`,
     sailed >= 0.05 ? `${dir} · ${t('route.km.ferry', { ferry: `${num(sailed)} km` })}` : dir);
-  if (rc.people > 1) item(t('result.fig.perPerson'), perPersonText(rc), t('result.fig.people', { n: rc.people }));
 
   renderBar(rc);
   renderReceipt(rc);
+  // The other basis in one line (D-139): "With tyres and wear: kr 228 per person (kr 913 in all)."
+  const other = $('#other');
+  other.hidden = !group;
+  other.textContent = group ? otherLine(rc) : '';
 
   // Ownership: beside, never mixed in (D-008). A picked car has no sourced insurance or
   // depreciation, so the figure waits until the user enters both (D-077), and the km per year,
@@ -1204,6 +1246,12 @@ function update() {
   $('#own-note').textContent = ownKnown
     ? t('result.withOwnership.note', { own: money(rc.totals.ownership), km: `${num(v.annualKm)} km` })
     : t('result.withOwnership.missing');
+  // A group's ownership folds away (D-139): it is the owner's cost, never part of what is shared.
+  const fold = $('#own-fold');
+  const ownEl = $('#own');
+  if (group && ownEl.parentElement !== fold) fold.append(ownEl);
+  if (!group && ownEl.parentElement === fold) fold.before(ownEl);
+  fold.hidden = !group;
 
   // Time-only service (D-088): one read-only line in the ownership group, at the current rate.
   const sl = $('#service-line');
@@ -1233,29 +1281,34 @@ function update() {
   const rb = $('#own-reset');
   if (rb) rb.disabled = n === 0;
 
-  // Mini bar (mobile)
+  // Mini bar (mobile): a button that jumps to the receipt (A16).
   const mini = $('#mini');
   mini.innerHTML = '';
   mini.dataset.empty = String(empty); // nothing to show yet: the bar stays down
   const md = miniData(rc);
-  const col = h('div');
-  col.append(h('div', 'mini-sub', empty ? t('result.total') : md.label), h('div', 'mini-amt', empty ? '–' : md.amount));
+  const col = h('span', 'mini-col');
+  col.append(h('span', 'sr-only', `${t('mini.jump')}: `), h('span', 'mini-sub', empty ? t('result.total') : md.label), h('span', 'mini-amt', empty ? '–' : md.amount));
   mini.append(col);
-  if (!empty && md.rate) mini.append(h('div', 'mini-sub num', md.rate));
+  const end = h('span', 'mini-end');
+  if (!empty && md.rate) end.append(h('span', 'mini-sub num', md.rate));
+  end.insertAdjacentHTML('beforeend', JUMP_ICON);
+  mini.append(end);
+  syncMini();
 
   route?.valuesChanged();
 }
 
+/** The bar and the receipt list hold the basis's components (D-139: a group's expenses leave tyres and wear out). */
 function renderBar(rc) {
   const r = { trip: rc.parts };
   const bar = $('#bar');
-  const total = rc.totals.withWear || 1;
+  const total = rc.total || 1;
   bar.innerHTML = '';
-  bar.setAttribute('aria-label', `${t('result.breakdown')}: ${COMPONENTS.map((c) => `${compLabel(c)} ${money(r.trip[c])}`).join(', ')}`);
+  bar.setAttribute('aria-label', `${t('result.breakdown')}: ${rc.components.map((c) => `${compLabel(c)} ${money(r.trip[c])}`).join(', ')}`);
   const tip = h('div', 'tip');
   tip.hidden = true;
   const width = bar.clientWidth || 380;
-  for (const c of COMPONENTS) {
+  for (const c of rc.components) {
     const val = r.trip[c];
     if (val <= 0) continue;
     const share = val / total;
@@ -1309,7 +1362,7 @@ function renderReceipt(rc) {
   const pending = { wear: !!car.wearPending, fuel: !!(car.consumptionPending || car.electricPending) };
   // An archetype's figures (D-071): typical for a car of this powertrain and weight, not this car's own.
   const typical = { wear: !!car.archetype && !car.wearPending, tyres: !!car.archetype?.tyresFromBand };
-  for (const c of COMPONENTS) {
+  for (const c of rc.components) {
     const li = h('li', r.trip[c] > 0 ? null : 'zero');
     const sw = h('span', 'swatch');
     sw.style.setProperty('--c', `var(--p-${c})`);
@@ -1344,14 +1397,33 @@ function renderReceipt(rc) {
 
 /* ---------------- mobile mini bar ---------------- */
 
+const JUMP_ICON = '<svg class="mini-jump" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+
 let io;
+let panelSeen = true; // the panel is in view: the mini bar stays down
+/** The bar is a button only while it shows: off screen it is inert, so focus never lands on it. */
+function syncMini() {
+  const mini = $('#mini');
+  const show = !panelSeen && mini.dataset.empty !== 'true';
+  mini.classList.toggle('show', !panelSeen);
+  mini.inert = !show;
+  // The arrow points where the panel is: down while it is still below, up once it is above.
+  mini.classList.toggle('panel-above', $('#result').getBoundingClientRect().top < 0);
+}
 function watchHero() {
   io?.disconnect();
-  const mini = $('#mini');
   // On a phone the panel sits after the Trip group (T7): the bar shows the total whenever the panel
   // is out of view, above or below.
-  io = new IntersectionObserver(([e]) => mini.classList.toggle('show', !e.isIntersecting), { threshold: 0 });
+  io = new IntersectionObserver(([e]) => { panelSeen = e.isIntersecting; syncMini(); }, { threshold: 0 });
   io.observe($('#result'));
+  $('#mini').onclick = jumpToReceipt;
+}
+/** A tap on the mini bar brings the receipt into view and moves focus to it (A16). */
+function jumpToReceipt() {
+  const r = $('#result');
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  r.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  r.focus({ preventScroll: true });
 }
 
 function renderAll() {

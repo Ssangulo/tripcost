@@ -2,11 +2,13 @@
 // (image + text + link where supported), copy link, download image.
 // Private by default (Tursum T6, audit A12): the text and the image leave the places out unless the
 // user ticks "Name the places"; the full text and link that will be sent are shown before sending.
+// The link follows the same box (T8): unticked, a street address in it is cut to its town. With 2+
+// people the text is the group-chat message and "Copy to group chat" leads (D-139).
 
 import { drawTripCard, loadCardFonts } from './card.js';
 
 let dlg, img, msgField, msgLabel, placesBox, placesRow, placesText, status, nativeBtn, copyBtn, dlBtn, titleEl, closeBtn;
-let current = null; // { blob, objectUrl, opts, text }
+let current = null; // { blob, objectUrl, opts, text, url }
 let drawSeq = 0;
 
 const CLOSE = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -59,10 +61,10 @@ function build() {
   nativeBtn.addEventListener('click', async () => {
     const { opts, blob } = current;
     const file = new File([blob], opts.filename, { type: 'image/png' });
-    const text = `${current.text}\n${opts.url}`;
+    const text = `${current.text}\n${current.url}`;
     try {
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: opts.title, text });
-      else await navigator.share({ title: opts.title, text: current.text, url: opts.url });
+      else await navigator.share({ title: opts.title, text: current.text, url: current.url });
     } catch (err) {
       if (err?.name !== 'AbortError') status.textContent = opts.labels.failed;
     }
@@ -70,7 +72,7 @@ function build() {
   copyBtn.addEventListener('click', async () => {
     const { opts } = current;
     try {
-      await navigator.clipboard.writeText(`${current.text}\n${opts.url}`);
+      await navigator.clipboard.writeText(`${current.text}\n${current.url}`);
       status.textContent = opts.labels.copied;
     } catch {
       msgField.focus();
@@ -94,10 +96,10 @@ function fitMessage() {
 /** Text, card image and message for the places choice; a newer call wins. */
 async function paint(opts, withPlaces) {
   const my = ++drawSeq;
-  const { text, card } = opts.build(withPlaces);
-  msgField.value = `${text}\n${opts.url}`;
+  const { text, card, url } = opts.build(withPlaces);
+  msgField.value = `${text}\n${url}`;
   img.alt = text;
-  if (current) Object.assign(current, { opts, text }); // copy sends the new text even mid-redraw
+  if (current) Object.assign(current, { opts, text, url }); // copy sends the new text even mid-redraw
   if (dlg.open) fitMessage();
   await loadCardFonts();
   if (my !== drawSeq) return;
@@ -105,14 +107,15 @@ async function paint(opts, withPlaces) {
   const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
   if (my !== drawSeq) return;
   if (current?.objectUrl) URL.revokeObjectURL(current.objectUrl);
-  current = { blob, objectUrl: URL.createObjectURL(blob), opts, text };
+  current = { blob, objectUrl: URL.createObjectURL(blob), opts, text, url };
   img.src = current.objectUrl;
 }
 
 /**
- * opts = { title, url, filename, build(withPlaces) -> { text, card (drawTripCard data) }, hasPlaces,
+ * opts = { title, filename, build(withPlaces) -> { text, card (drawTripCard data), url }, hasPlaces, group,
  *          labels: { heading, native, copy, download, close, copied, copyFailed, failed, places, message } }
  * hasPlaces: the trip has a route whose places can be named; the box starts unticked every time.
+ * group: 2+ people; copying (to a group chat) is the first and primary action.
  */
 export async function openShare(opts) {
   if (!dlg) build();
@@ -127,10 +130,14 @@ export async function openShare(opts) {
   placesRow.hidden = !opts.hasPlaces;
   placesBox.checked = false;
   nativeBtn.hidden = !navigator.share;
-  copyBtn.classList.toggle('btn-primary', !navigator.share);
+  const copyFirst = !!opts.group || !navigator.share;
+  copyBtn.classList.toggle('btn-primary', copyFirst);
+  nativeBtn.classList.toggle('btn-primary', !copyFirst);
+  if (copyFirst) nativeBtn.before(copyBtn);
+  else copyBtn.before(nativeBtn);
   status.textContent = '';
   await paint(opts, false);
   if (!dlg.open) dlg.showModal();
   fitMessage();
-  (nativeBtn.hidden ? copyBtn : nativeBtn).focus();
+  (copyFirst ? copyBtn : nativeBtn).focus();
 }

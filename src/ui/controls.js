@@ -240,8 +240,11 @@ export function stepper(param, value, onChange) {
   const txt = h('div', { class: 'txt' });
   const label = h('span', { class: 'ctl-label', id: `lbl-${param.key}` });
   label.textContent = t(`param.${param.key}`);
-  txt.append(label);
-  const box = h('div', { class: 'step-box', role: 'group', 'aria-labelledby': `lbl-${param.key}` });
+  // The hint says who counts ("Including the driver", D-139) and is read with the buttons.
+  const hint = hintEl(param.key);
+  hint.el.id = `hint-${param.key}`;
+  txt.append(label, hint.el);
+  const box = h('div', { class: 'step-box', role: 'group', 'aria-labelledby': `lbl-${param.key}`, ...(hint.el.hidden ? {} : { 'aria-describedby': hint.el.id }) });
   const dec = h('button', { type: 'button', 'aria-label': t('ctl.decrease') }, MINUS);
   const out = h('output', { 'aria-live': 'polite' });
   const inc = h('button', { type: 'button', 'aria-label': t('ctl.increase') }, PLUS);

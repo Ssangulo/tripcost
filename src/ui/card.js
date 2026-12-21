@@ -52,6 +52,16 @@ export async function loadCardFonts() {
 /**
  * d = { brand, site, heading, total, thesis: {strong, rest}, parts: [{label, amount, share, color}], meta }
  */
+/**
+ * The largest size (whole px, down to `min`) at which `measure(size)` fits in `maxW`; a group's thesis
+ * and a meta line with places can be long, above all in Spanish (T8).
+ */
+function fitSize(size, min, maxW, measure) {
+  let s = size;
+  while (s > min && measure(s) > maxW) s -= 1;
+  return s;
+}
+
 export function drawTripCard(canvas, d) {
   canvas.width = CARD_W;
   canvas.height = CARD_H;
@@ -69,12 +79,14 @@ export function drawTripCard(canvas, d) {
   ctx.fillStyle = C.ink;
   ctx.fillText(d.total, PAD - 4, 310);
 
-  // Thesis: "1.7×" strong, rest regular
+  // Thesis: "1.7×" strong, rest regular; both shrink together to fit the card
+  const width = (weight, size, text) => { ctx.font = `${weight} ${size}px ${SANS}`; return ctx.measureText(text).width; };
+  const ts = fitSize(34, 22, CARD_W - 2 * PAD, (z) => width(600, z, d.thesis.strong) + 10 + width(400, z, d.thesis.rest));
   let x = PAD;
-  ctx.font = `600 34px ${SANS}`;
+  ctx.font = `600 ${ts}px ${SANS}`;
   ctx.fillText(d.thesis.strong, x, 366);
   x += ctx.measureText(d.thesis.strong).width + 10;
-  ctx.font = `400 34px ${SANS}`;
+  ctx.font = `400 ${ts}px ${SANS}`;
   ctx.fillText(d.thesis.rest, x, 366);
 
   // Segmented bar
@@ -125,8 +137,12 @@ export function drawTripCard(canvas, d) {
   ctx.lineTo(CARD_W - PAD, CARD_H - 84);
   ctx.stroke();
   ctx.font = `500 24px ${SANS}`;
+  const siteW = ctx.measureText(d.site).width;
+  const ms = fitSize(24, 17, CARD_W - 2 * PAD - siteW - 24, (z) => width(500, z, d.meta));
+  ctx.font = `500 ${ms}px ${SANS}`;
   ctx.fillStyle = C.muted;
   ctx.fillText(d.meta, PAD, CARD_H - 44);
+  ctx.font = `500 24px ${SANS}`;
   ctx.textAlign = 'right';
   ctx.fillStyle = C.faint;
   ctx.fillText(d.site, CARD_W - PAD, CARD_H - 44);
