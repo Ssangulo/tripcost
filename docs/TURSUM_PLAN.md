@@ -5,14 +5,14 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 to T9 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
+Status (2026-12-21): T1 to T10 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
 good data; sailing is not driving; one toll clock across both legs; one receipt for every output; failures,
 loading and private sharing; phone-first layout; the group receipt; the Tursum name and the three language
-pages; see their Results). This file is the only live copy (the Plan Mode draft in
+pages; three guide pages with English versions; see their Results). This file is the only live copy (the Plan Mode draft in
 `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel pushes T1–T8 (T9 too, or holds it until the DNS is ready: T9 Result, Risks), confirms D-136 and
-D-142 to D-152, runs `Refresh route data` by hand (workflow_dispatch) and closes issues #1–#3 with a comment
-(T2 Result); then T10 (Guide pages).
+Next: Daniel pushes T1–T10 (T9 and T10 together, or held until the DNS is ready: T9 Result, Risks), confirms D-136
+and D-142 to D-153, reads the guides' Bokmål, runs `Refresh route data` by hand (workflow_dispatch) and closes
+issues #1–#3 with a comment (T2 Result); then T11 (Domain cutover: his DNS and GitHub steps first).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -129,7 +129,7 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 | A16 | Per-person emphasis, driver label, mini-bar jump | fixed locally in T8 (D-150 proposed, carrying out D-139) | T8 |
 | A17 | Title and meta omit Norway; English h1 in HTML; empty lede before JS | fixed locally in T9 (D-151 proposed) | T9 |
 | A18 | Language paths, hreflang, canonical, sitemap | fixed locally in T9 (D-151 proposed); goes live with T11 | T9 |
-| A19 | Three guide pages | open; D-140 | T10 |
+| A19 | Three guide pages | done locally in T10 (D-153 proposed): Stavanger–Bergen, splitting, an EV in winter, nb + en | T10 |
 | A20 | GitHub website, topics, description; README picker "future"; long source list | README and source list done in T9; GitHub settings open | T9, T11 |
 | A21 | Measure in Search Console before expanding; 4-week pilot | open | T11, T14 |
 | A22 | "Official" is an input's kind, not the result's | checked in T5: no output names a kind (test) | T5 |
@@ -627,6 +627,72 @@ and the handoff below.
   public endpoints only. Use the brief's search themes where they read naturally.
 - Done when: pages build, link to and from the calculator, sit in the sitemap and hreflang sets; figures match the
   model test. Local.
+
+**T10 Result (2026-12-21): done, local.**
+- Pages (f6c4c38, d050947): six guide pages written by the same `scripts/pages.mjs` (T9's note: no second
+  generator) from `scripts/guide.template.html` and `scripts/guides/`: `figures.mjs` replays the recorded
+  reference routes (`tests/fixtures/routes/`, via `tests/helpers/trace-fixture.js`) through the app's own
+  path (planTrip → fillValues → receipt, `tripEnergy`), `content.mjs` holds the words (Bokmål and English)
+  and formats with `src/ui/format.js`. Paths: `/guide/stavanger-bergen/` + `/en/guide/stavanger-bergen/`,
+  `/guide/dele-utgifter-biltur/` + `/en/guide/split-car-trip-costs/`, `/guide/elbil-vinter/` +
+  `/en/guide/ev-winter-trip/`. All figures are for one fixed departure, `GUIDE_DEP` = Tue 2026-12-08 11:00
+  (the model tests' trip), shown on every page with the ferry price periods, the Bergen table's period, the
+  SSB fuel month and the electricity sources' dates; "text last updated" = `UPDATED` (2026-12-21).
+  - Stavanger–Bergen (reference car, "a 2006 diesel estate", never named): kr 913 one way (3.1× the pump's
+    kr 297), the receipt, both ferries (Mortavika–Arsvågen kr 178 incl. a kr 74 toll share, Sandvikvåg–Halhjem
+    kr 176; with tag 167.60/158.40) and their periods, 209.3 km route = 178.7 driven + 30.6 by ferry (kr 986
+    if the sea counted as driving, the audit's A1), the four toll passings with clock time, rush and the
+    60-minute "dearest passing" rule from the Bergen table, and the tag: kr 858 (−kr 55; 20 % on tolls,
+    10 % on ferry fares outside the toll share).
+  - Splitting: 4 people, kr 785 / kr 196 each in expenses, kr 913 / kr 228 with tyres and wear (T8's tested
+    case), why the driver counts (kr 262 each if only the 3 passengers paid), fixed costs left out, and the
+    group message = the app's own `shareText`, with a copy button (`src/ui/guide.js`; falls back to
+    selecting the text).
+  - EV in winter: Tesla Model Y 2024 (the selector's first version, `bev-378kW-mpv-533km`, 16.9 kWh/100 km,
+    battery 90.1 kWh), Oslo–Trondheim 492.5 km driven, electricity only: summer kr 160 (433 km on home power,
+    60 km fast), winter kr 317 (336 + 157 km); home kr 94 both seasons; one assumption at a time: fast
+    charging at its low/high (kr 244 / kr 354), home power without support (kr 378), leaving at 80 %
+    (kr 407), all at home (kr 138), all fast (kr 701); diesel estate's fuel for comparison kr 819.
+  - Each guide: CTA into the calculator in its language with city centres only (`?lang=…&from=…&to=…`,
+    plus `passengers=4` or the EV's `car/yr/v`), today's departure; a methods section linking
+    `docs/METHODS.md` and `docs/ASSUMPTIONS.md` on GitHub; a footer with the calculator and the other guides;
+    the other language's version in the header. Head: self-canonical, nb/en/x-default (→ en) hreflang,
+    `og:type` article with the language's preview image, a schema.org Article.
+  - Calculator pages: a "Guides" footer (i18n `footer.guides`) in the controls' column; the Spanish page lists
+    the English guides ("Guías (en inglés)", `lang`/`hreflang` en). `sitemap.xml` lists the six guides with
+    `lastmod` and their pairs. The weekly refresh runs `node scripts/pages.mjs` before its tests and commits
+    `guide/` and `en/guide/` with the data.
+- Checks: `tests/guides.test.js` (7: the figures equal the model test's 913/858/785/196/228/262, the audit's
+  986, both ferries priced inside their periods; EV consistency; the pages show the figures as the calculator
+  formats them; the group message equals `shareText`; dated, canonical, hreflang, OG, JSON-LD, methods link;
+  every relative link on the 9 pages resolves to a file; guide links open `/` or `/en/` with public places
+  only, no `dep`/`pc`; the footer links in nb/en/es); `tests/pages.test.js` sitemap test extended;
+  `tests/carname.test.js` reads the guides, their template and words. `node --test`: 669 tests, 664 pass,
+  0 fail, 5 todo. Probes unchanged (67.20/100.80; manual 437.84/4.38). html-validate (recommended) clean on
+  the six guides (an English title was cut to fit 70 characters); the calculator pages still report the
+  `<noscript>` paragraph's inline style (there before T10). Browser (playwright-core + axe-core, outside
+  services blocked): the six guides at 320 dark, 390 light, 768 dark, 1280 light: no console error or 404,
+  no overflow, no table scrolls, axe clean; the copy button puts exactly the quoted message on the clipboard
+  and says "Kopiert"; the header link goes to the other version; the Stavanger–Bergen CTA opens the
+  calculator with Stavanger → Bergen and the reference car ("Referansebil: stasjonsvogn med diesel, 2006"),
+  the EV CTA opens `/en/` with "Tesla Model Y, 2024" and Oslo → Trondheim; the calculator footer at es 320,
+  nb 390 (above the mini bar: last link bottom 580 px, bar top 621 px) and en 1280, axe clean, no overflow,
+  a footer link opens its guide.
+- Decisions: **D-153 proposed** (the guides, their paths and languages, figures computed at one dated
+  departure, the cars, the EV guide prices electricity only, the links, the footer), Daniel to confirm.
+- Risks: (1) The guides show December 2026 prices on a site that launches later; they say so, and moving
+  `GUIDE_DEP` (with `DEP` in `tests/receipt.test.js`) re-dates them. (2) Pre-existing, now shared with the
+  guides: when the refresh replaces the 2026 AutoPASS or Bergen periods with 2027's, a trip on 2026-12-08 may
+  price differently or not at all; then `tests/receipt.test.js` (and `tests/guides.test.js`) fail and the
+  refresh commits nothing, which would hold back the 2027 ferry prices. Check this before or at the first
+  2027 refresh (T2's handling of past periods). (3) The EV guide picks a named car by a rule (RDW's most
+  registered version, Dutch registrations, not Norwegian); Daniel may prefer another. (4) The English guide
+  slugs differ from the Norwegian ones by design; the hreflang pairs tie them. (5) The guides' `og:image` is
+  the calculator's preview card (no guide-specific image). (6) The guide texts are mine: Daniel should read
+  the Bokmål for tone before launch.
+- Next: T11 (Domain cutover). Note for T11: the guides live under the same domain; check
+  `https://tursum.no/guide/stavanger-bergen/` and `/en/guide/…` serve, and that the submitted sitemap lists
+  them; `guide.js` counts their page views once `COUNTER` is set.
 
 **T11 Domain cutover (live)**
 - Owner (Daniel): DNS at the registrar (apex A/AAAA to GitHub Pages, `www` CNAME); GitHub verified domain;

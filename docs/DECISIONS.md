@@ -1902,3 +1902,40 @@ Format of an entry:
   `ssangulo.github.io/tripcost/…` to the custom domain, which keeps every shared link working. A rename
   would end that redirect for Pages paths (GitHub keeps git and web redirects, not Pages paths), and
   would break the workers.dev and docs links.
+
+### D-153 Three guide pages, computed from the model at one dated departure
+- Date: 2026-12-21
+- Status: proposed
+- Decision: (1) Three guides in Bokmål with English versions (D-140): "Hva koster det å kjøre fra
+  Stavanger til Bergen?" (`/guide/stavanger-bergen/`, `/en/guide/stavanger-bergen/`), "Hvordan dele
+  utgifter på biltur?" (`/guide/dele-utgifter-biltur/`, `/en/guide/split-car-trip-costs/`) and "Hva
+  koster en elbiltur om vinteren?" (`/guide/elbil-vinter/`, `/en/guide/ev-winter-trip/`). No Spanish
+  guides: the Spanish page links to the English ones, marked "(en inglés)". (2) `scripts/pages.mjs`
+  writes them (no second generator) from `scripts/guide.template.html` and `scripts/guides/`
+  (`figures.mjs` computes, `content.mjs` words them); every figure comes from the recorded reference
+  routes and the model, the calculator's own path (planTrip → fillValues → receipt) and formatting,
+  never typed by hand. (3) One fixed departure for every figure, `GUIDE_DEP` = Tuesday 2026-12-08 11:00
+  (the model tests' trip), shown on each page with the price periods and source dates; a "text last
+  updated" date (`UPDATED`) changes by hand. The weekly refresh writes the pages again. When the data no
+  longer cover that day, `GUIDE_DEP` moves together with `DEP` in `tests/receipt.test.js`. (4) The cars:
+  the reference car, described as "a 2006 diesel estate" and never named (D-068); for the electric car,
+  the Tesla Model Y 2024 in the version the selector lists first (most registered in RDW's data,
+  D-128). (5) The electric guide prices electricity only (Oslo–Trondheim one way, summer and winter,
+  home vs fast, one assumption moved at a time); tolls are mentioned, not priced (the route has an
+  unpriced toll, Dal–Boksrud). (6) Each guide opens the calculator in its language with city centres
+  only (`from`/`to` as a shared link writes them, no `dep`, no plate), the reference car by the link's
+  `lang` key (as the app writes it) or the electric car by `car`/`yr`/`v`. (7) The calculator pages get
+  a quiet "Guides" footer; guides link to `docs/METHODS.md` and `docs/ASSUMPTIONS.md` on GitHub.
+  (8) Search: self-canonical, nb/en hreflang pairs with x-default → English, `og:type` article, a
+  schema.org Article, the sitemap with `lastmod`.
+- Why: the audit's A19 and the brief's search themes (*hva koster bilturen*, *ferjepriser*, *dele
+  bilutgifter*, *bilspleis*, a real journey such as Stavanger–Bergen). Computing the figures keeps the
+  guides from drifting away from the calculator; a fixed, dated departure keeps them reproducible and
+  honest (prices change; the page says which day's). A named, common electric car is easier to follow
+  than an abstract one; the selector's own first choice keeps the pick a rule rather than a taste.
+- Checked: `tests/guides.test.js` (figures equal the model test's 913/858/785/196/228/262 and the
+  audit's 986 with the sea counted; the pages show them as the calculator formats them; the group
+  message is the app's share text; dated, canonical, hreflang, Open Graph, JSON-LD; every link inside
+  the site resolves; calculator links carry public places only; the footer links in all three pages),
+  `tests/pages.test.js` (fresh files, the sitemap), `tests/carname.test.js` over the guides;
+  html-validate clean on the six guides; a browser check at 320/390/768/1280, light and dark.

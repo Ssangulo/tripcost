@@ -182,6 +182,23 @@ Page chrome, like the route block: the pump panel stays the one bold element.
 - **Badges:** `estimate` and `typical` are dashed like assumption; `published` is solid like
   official; `owner` now reads "Owner's figure" (the reference car's owner, not the visitor).
 
+- **Guide pages** (T10, D-140, D-153): a quiet reading page in the calculator's voice
+  (`src/ui/guide.css`, tokens only). The header is the road mark and the name, a link home, and the other
+  language's version as a muted link on the right. One column of 680 px: a small uppercase "Guide"
+  kicker, the h1 in Barlow Semi Condensed, a lede at 22 px, then the date line in muted. The one bold
+  element is the same dark pump-display panel, small (max 452 px, hero 56–76 px): a label, the amount,
+  one line, one muted sub-line. Under it the way into the calculator: one ink pill with an arrow (44 px).
+  Tables are the receipt (swatches in the four data colours, dotted rows, a 2 px ink rule over the total)
+  or plain comparisons (hairline rows, tabular figures right-aligned, a total row only where it is one,
+  scrolling inside its box if ever too wide). The group message sits in a sunken box with a left rule and
+  an outlined "Copy" pill under it. The method note is muted with ink links; the footer lists the
+  calculator and the guides (44 px rows), the current one muted. No settings menu: the theme follows the
+  one saved by the calculator.
+- **Calculator footer** (T10): under the layout, in the controls' column (the footer uses the layout's
+  grid), a hairline, a small uppercase "Guides" label and the three guide titles as underlined 44 px
+  links. On the Spanish page the English guides, the label "Guías (en inglés)" and `lang`/`hreflang` en.
+  On phones it keeps clear of the mini bar.
+
 ## Tokens
 | role | light | dark |
 |---|---|---|

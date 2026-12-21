@@ -12,6 +12,9 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
 - The page's language is its path: `/` Bokmål, `/en/`, `/es/` (D-138, T9). The three pages are written by
   `node scripts/pages.mjs` from `scripts/page.template.html` + `src/i18n`; never edit `index.html` by hand.
   Fetch project files through `asset()` (`paths.js`), never a path relative to the page.
+- Guide pages (T10, D-140, D-153): `guide/<slug>/` and `en/guide/<slug>/`, also written by `pages.mjs`
+  (`scripts/guide.template.html`, words and figures in `scripts/guides/`); styles `guide.css`, script
+  `guide.js` (copy button, counter). Their method text is allowed there (D-140), never in the app.
 
 ## Browser checks
 - Plain pages: playwright-core (not in the repo) driving `~/.cache/ms-playwright/chromium-1134`
