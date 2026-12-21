@@ -1939,3 +1939,24 @@ Format of an entry:
   the site resolves; calculator links carry public places only; the footer links in all three pages),
   `tests/pages.test.js` (fresh files, the sitemap), `tests/carname.test.js` over the guides;
   html-validate clean on the six guides; a browser check at 320/390/768/1280, light and dark.
+
+### D-154 Domain cutover: GitHub writes the CNAME, the counter skips local hosts, client ids say Tursum
+- Date: 2026-12-21
+- Status: proposed
+- Decision: (1) The `CNAME` file is not committed by Claude ahead of time: Daniel sets the custom domain
+  `tursum.no` in GitHub Pages' settings once the DNS resolves, and GitHub commits `CNAME` to `main`
+  itself (branch publishing does this); a test checks the file names `tursum.no` once it exists.
+  (2) The plate proxy's `ALLOWED_ORIGINS` adds `https://tursum.no` and `https://www.tursum.no`; github.io
+  and localhost stay while old links move (deployed 2026-12-21). (3) Client ids and user agents say
+  Tursum: Valhalla's `id: 'tursum'`, Entur's `ET-Client-Name: tursum-calculator`, NVDB's `X-Client` and
+  the builders' and recorders' user agents (`tursum-… (https://tursum.no; github.com/Ssangulo/tripcost)`);
+  internal names stay (D-151: storage keys, the map style's name, the worker `tripcost-plate`).
+  (4) The counter's GoatCounter parameters were checked against its documentation (`p` path or event
+  name, an event name never starting with `/`, `e=true`, `r`, `rnd` ignored; count.js itself uses
+  `sendBeacon`); like count.js, nothing is sent from localhost or a private address. (5) The repo's
+  description and topics name Tursum and Norway; the homepage is set once `https://tursum.no/` serves.
+- Why: a `CNAME` pushed before the DNS exists makes GitHub redirect every github.io link to a name that
+  does not resolve, so the site would go dark; letting the Pages setting write it ties the switch to the
+  one moment Daniel has checked the DNS, and the 56 local commits can be pushed before or after it.
+  Skipping local hosts keeps test runs and local checks out of the figures (D-141 counts real use).
+- Amends: TURSUM_PLAN T11's "Claude: the `CNAME` file".

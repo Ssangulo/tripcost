@@ -8,11 +8,14 @@ Each phase is its own session (D-093); `/clear` between them; never start the ne
 Status (2026-12-21): T1 to T10 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
 good data; sailing is not driving; one toll clock across both legs; one receipt for every output; failures,
 loading and private sharing; phone-first layout; the group receipt; the Tursum name and the three language
-pages; three guide pages with English versions; see their Results). This file is the only live copy (the Plan Mode draft in
-`~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel pushes T1–T10 (T9 and T10 together, or held until the DNS is ready: T9 Result, Risks), confirms D-136
-and D-142 to D-153, reads the guides' Bokmål, runs `Refresh route data` by hand (workflow_dispatch) and closes
-issues #1–#3 with a comment (T2 Result); then T11 (Domain cutover: his DNS and GitHub steps first).
+pages; three guide pages with English versions; see their Results). T11 (Domain cutover) is half done: Claude's
+local part is committed, the plate proxy (with tursum.no allowed) is deployed and the GitHub description and
+topics are set; the live part waits for Daniel's DNS and GitHub steps (T11 Result, "Owner steps"). This file is
+the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
+Next: Daniel does T11's owner steps 1–7 in order (DNS at infohost, GitHub verified domain, push T1–T11 once
+the DNS resolves, the Pages custom domain and HTTPS, Search Console, a GoatCounter code), confirms D-136 and
+D-142 to D-154, reads the guides' Bokmål, runs `Refresh route data` by hand and closes issues #1–#3 (T2
+Result); then resume T11 for the live checks.
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -130,8 +133,8 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 | A17 | Title and meta omit Norway; English h1 in HTML; empty lede before JS | fixed locally in T9 (D-151 proposed) | T9 |
 | A18 | Language paths, hreflang, canonical, sitemap | fixed locally in T9 (D-151 proposed); goes live with T11 | T9 |
 | A19 | Three guide pages | done locally in T10 (D-153 proposed): Stavanger–Bergen, splitting, an EV in winter, nb + en | T10 |
-| A20 | GitHub website, topics, description; README picker "future"; long source list | README and source list done in T9; GitHub settings open | T9, T11 |
-| A21 | Measure in Search Console before expanding; 4-week pilot | open | T11, T14 |
+| A20 | GitHub website, topics, description; README picker "future"; long source list | README and source list done in T9; description and topics set in T11; homepage when tursum.no serves | T9, T11 |
+| A21 | Measure in Search Console before expanding; 4-week pilot | open; counter checked and ready in T11, waits for a GoatCounter code; Search Console is an owner step | T11, T14 |
 | A22 | "Official" is an input's kind, not the result's | checked in T5: no output names a kind (test) | T5 |
 | A23 | Name "Tripcost Norge"; English-first `/tripcost/nb/` | superseded by D-138 | n/a |
 | A24 | 5 TODO station-match tests | known, deferred (not launch-blocking) | n/a |
@@ -706,6 +709,48 @@ and the handoff below.
   `ssangulo.github.io/tripcost/?…` links land on the same trip at tursum.no (path and query kept: check this,
   since it's GitHub's redirect); a plate lookup works from tursum.no; OG previews show Tursum; the sitemap is submitted;
   the counter records paths without queries.
+
+**T11 Result (2026-12-21): Claude's local part done; live part blocked on Daniel's owner steps.**
+- State found: the 56 local commits (T1–T10) not pushed; `tursum.no` has nameservers (infohost) but no A,
+  AAAA, CNAME or TXT records; Pages has no custom domain (`cname: null`, legacy branch build from `main`).
+  So none of the live checks could run.
+- Done: client ids and user agents say Tursum (b3ab874: Valhalla `id`, Entur `ET-Client-Name`, NVDB
+  `X-Client`, builders and recorders); GoatCounter's `/count` parameters checked against its docs
+  (goatcounter.com/help/pixel, /help/events, count.js): `p`, `e=true`, `r` and `rnd` are right, an event
+  name must not start with `/` (ours don't), count.js itself uses `sendBeacon`; the counter now skips
+  localhost and private hosts as count.js does (`isLocal`, tested); `COUNTER` stays null (no account yet).
+  Proxy `ALLOWED_ORIGINS` adds `https://tursum.no` and `https://www.tursum.no` (75c8364),
+  **deployed** with Daniel's OK (worker version 08e713a7): a preflight from tursum.no and www answers
+  204 with the origin echoed (after ~20 s of propagation), github.io still answers. GitHub description and
+  topics set with Daniel's OK (`gh repo edit`); homepage left empty until the site serves. A test (d7a5322) checks a
+  future `CNAME` names `tursum.no`.
+- Changed from the plan: Claude does **not** commit `CNAME` (D-154 proposed): pushed before the DNS, it
+  would redirect every github.io link to a name that does not resolve. Daniel's Pages setting writes it.
+- Checks: `node --test` 671 tests, 666 pass, 0 fail, 5 todo; probes unchanged (67.20/100.80; manual
+  437.84/4.38).
+- Decisions: **D-154 proposed** (above), Daniel to confirm.
+- Owner steps, in this order (Daniel):
+  1. At infohost (DNS for tursum.no): four A records on the apex `@` → `185.199.108.153`,
+     `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; four AAAA → `2606:50c0:8000::153`,
+     `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`; `www` CNAME → `ssangulo.github.io.`
+     (GitHub's documented Pages addresses: check them against docs.github.com "Managing a custom domain"
+     on the day).
+  2. GitHub verified domain: github.com → your Settings → Pages → "Add a domain" → `tursum.no`; it shows a
+     TXT record (`_github-pages-challenge-ssangulo`); add it at infohost, then "Verify".
+  3. Wait until `dig +short tursum.no` shows the four 185.199.x.153 addresses.
+  4. Push T1–T11 from GitHub Desktop.
+  5. Repo Ssangulo/tripcost → Settings → Pages → Custom domain `tursum.no` → Save (GitHub commits `CNAME`;
+     pull it in GitHub Desktop). When the DNS check is green and the certificate is issued, tick
+     "Enforce HTTPS".
+  6. Search Console: add a **Domain** property `tursum.no`; it gives a `google-site-verification` TXT
+     record for infohost; verify.
+  7. GoatCounter (the visitor counter, D-141): sign up free at goatcounter.com and pick a short site code,
+     e.g. `tursum`; the dashboard then lives at `https://tursum.goatcounter.com`. Give Claude the code.
+- Next (resume T11 after the owner steps): pull `CNAME`; set `COUNTER` to the GoatCounter code's
+  `/count`; README line 5 and the router's live URL → `https://tursum.no/`; `gh repo edit --homepage`;
+  the live checks under "Done when", including `/guide/stavanger-bergen/` and `/en/guide/…`, a plate lookup
+  from tursum.no, OG previews, old `ssangulo.github.io/tripcost/?…` links (path and query kept);
+  Daniel submits `https://tursum.no/sitemap.xml` in Search Console.
 
 **T12 Ferry departures, part 1: show them**
 - From the route's ferry legs (quay ids/NSR from `crossings.json`), ask Entur's journey planner for the next
