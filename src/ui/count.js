@@ -3,15 +3,15 @@
 // places, plates, coordinates or prices: the query (where a trip lives) is never read here, and an
 // event is one of the fixed names below.
 //
-// Off while COUNTER is null. T11 sets it to the GoatCounter site's count endpoint, e.g.
-// 'https://<code>.goatcounter.com/count', after checking the endpoint's parameters against
-// GoatCounter's documentation (p = path, t = title, r = referrer, e = event).
+// On since T11 (site code `tursum`; dashboard https://tursum.goatcounter.com). We call the endpoint
+// ourselves instead of GoatCounter's count.js, which would also send the title and the query. Off when
+// COUNTER is null.
 // Checked in T11 (2026-12-21, goatcounter.com/help/pixel, /help/events and count.js): p is the path or
 // the event name (an event name must not start with '/'), e=true marks an event, r the referrer, rnd is
 // ignored (a cache buster); count.js itself sends with navigator.sendBeacon (falls back to an image).
 // We send no t (title) and no q (query). Like count.js, nothing is counted from a local or private host.
 
-export const COUNTER = null;
+export const COUNTER = 'https://tursum.goatcounter.com/count';
 
 /** The only events that are counted: a route planned, a plate looked up, the share dialog opened. */
 export const EVENTS = ['route', 'plate', 'share', 'share-group'];

@@ -126,9 +126,9 @@ test('the name is Tursum in every language; download names say tursum', () => {
   assert.doesNotMatch(app, /filename: `tripcost/);
 });
 
-test('the counter (D-141) sends only a path or a named event, never from a local host', async () => {
+test('the counter (D-141) is on for tursum and sends only a path or a named event, never from a local host', async () => {
   const { COUNTER, countUrl, EVENTS, isLocal } = await import('../src/ui/count.js');
-  if (COUNTER !== null) assert.match(COUNTER, /^https:\/\/[a-z0-9-]+\.goatcounter\.com\/count$/, 'a GoatCounter site\'s count endpoint');
+  assert.equal(COUNTER, 'https://tursum.goatcounter.com/count', 'the tursum GoatCounter site (T11)');
   for (const e of EVENTS) assert.doesNotMatch(e, /^\//, 'GoatCounter: an event name must not start with /');
   for (const h of ['localhost', '127.0.0.1', '10.1.2.3', '172.16.0.1', '192.168.1.10', '0.0.0.0', '[::1]']) assert.ok(isLocal(h), h);
   for (const h of ['tursum.no', 'www.tursum.no', 'ssangulo.github.io', '172.32.0.1']) assert.ok(!isLocal(h), h);
