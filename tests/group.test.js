@@ -43,9 +43,11 @@ test('a private link: the town or the rounded point, never the street; the place
 
 test('the app: the group switch, the basis link key, the share link and the mini bar\'s jump', () => {
   const app = read('src/ui/app.js');
-  assert.match(app, /basis: 'expenses',/, 'expenses only by default (D-139)');
-  assert.match(app, /q\.get\('basis'\) === 'wear' \? 'withWear' : 'expenses'/);
-  assert.match(app, /if \(state\.values\.passengers > 1 && state\.basis === 'withWear'\) q\.set\('basis', 'wear'\);/);
+  assert.match(app, /const defaultBasis = \(\) => \(state\.values\.passengers > 1 \? 'expenses' : 'withWear'\);/,
+    'a group starts on expenses only (D-139), a solo trip on with tyres and wear (D-008, D-156)');
+  assert.match(app, /state\.basis = \{ wear: 'withWear', expenses: 'expenses' \}\[q\.get\('basis'\)\] \?\? null;/, 'old basis=wear links still open');
+  assert.match(app, /if \(basisOf\(\) !== defaultBasis\(\)\) q\.set\('basis', basisOf\(\) === 'withWear' \? 'wear' : 'expenses'\);/,
+    'a link carries the basis only when it is not the default (D-157)');
   assert.match(app, /route\.writeQuery\(q, \{ privatePlaces \}\)/);
   assert.match(app, /\$\('#mini'\)\.onclick = jumpToReceipt;/);
   assert.match(app, /fold\.hidden = !group;/, 'a group\'s ownership folds away');

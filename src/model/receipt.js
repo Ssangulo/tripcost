@@ -20,15 +20,16 @@ export const COMPONENTS_OF = { expenses: ['fuel', 'extras'], withWear: ['fuel', 
  * - sailedKm: the trip's km by ferry, both legs (display only, D-145);
  * - energyMissing: what a missing official figure leaves out (D-115, D-134): 'electric' (a BEV's
  *   electricity) or 'other' (a plug-in's battery); false/absent when the energy is all counted;
- * - basis: 'withWear' (default, D-008) or 'expenses' (energy + tolls + ferries + parking, D-139); it
- *   applies only with 2 or more people: a solo trip always leads with the with-wear total (D-008).
+ * - basis: 'withWear' (default, D-008) or 'expenses' (energy + tolls + ferries + parking, D-139); the
+ *   switch shows for every trip, solo too (D-156). Which side a trip starts on is the app's choice.
  *
  * Returns { model (compute() as is), km, sailedKm, people, basis, parts, extras, totals, total,
  * components, perPerson, perKmDriven, runningPerKm, energyRatio, missing, complete }.
  * - total = totals[basis]; perPerson[b] = totals[b] / people; components = COMPONENTS_OF[basis].
  * - perKmDriven = total ÷ driven km (the all-in rate, A4), null without a distance.
  * - runningPerKm = energy, tyres and wear per km (no fees in it).
- * - energyRatio = total ÷ energy cost, null when the energy is 0 or missing (A5).
+ * - energyRatio = total ÷ energy cost, null when the energy is 0 or missing (A5), or on expenses only:
+ *   the ratio says what the trip costs beyond the pump, which expenses leave out (D-157).
  */
 export function receipt(p, ctx = {}) {
   const r = compute(p);
@@ -43,7 +44,7 @@ export function receipt(p, ctx = {}) {
     energy: ctx.energyMissing ? (ctx.energyMissing === 'other' ? 'other' : 'electric') : false,
   };
   const complete = missing.tolls === 0 && missing.ferries === 0 && !missing.abroad && !missing.back && !missing.energy;
-  const basis = r.people > 1 && BASES.includes(ctx.basis) ? ctx.basis : 'withWear';
+  const basis = BASES.includes(ctx.basis) ? ctx.basis : 'withWear';
   const totals = {
     expenses: r.trip.fuel + r.trip.extras,
     withWear: r.marginal,
@@ -66,7 +67,7 @@ export function receipt(p, ctx = {}) {
     perPerson: { expenses: per(totals.expenses), withWear: per(totals.withWear), withOwnership: per(totals.withOwnership) },
     perKmDriven: r.km > 0 ? total / r.km : null,
     runningPerKm: r.perKm.marginal,
-    energyRatio: r.trip.fuel > 0 && !missing.energy ? total / r.trip.fuel : null,
+    energyRatio: basis === 'withWear' && r.trip.fuel > 0 && !missing.energy ? total / r.trip.fuel : null,
     missing,
     complete,
   };

@@ -418,7 +418,7 @@ details.adv > summary:hover { color: var(--ink); }
 .result.is-empty :is(.basis, .hero, .hero-sub, .partial, .thesis, .pending, .bar, .receipt, .other, .figures, .own, .own-fold, .fx, .share-btn) { display: none; }
 .result:focus { outline: none; } /* focused by the mini bar's jump (A16), not a control */
 
-/* The group receipt (Tursum T8, D-139): what the group shares, as a two-way switch at panel scale;
+/* The group receipt (Tursum T8, D-139): what the total counts, as a two-way switch at panel scale (solo too, D-156);
    the per-person hero, who counts under it; the other basis in one line under the receipt. */
 .basis { margin: var(--s-4) 0 var(--s-2); }
 .basis-seg.seg { display: flex; width: 100%; max-width: 26rem; background: rgb(255 255 255 / 0.08); }

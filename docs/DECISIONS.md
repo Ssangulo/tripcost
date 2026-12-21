@@ -1976,3 +1976,34 @@ Format of an entry:
   (3e0e141) did not help: the ICU data, not the Node version, differs. Daniel chose "913 kr", the form
   browsers already show. With the order fixed in code the Node pin is dropped (`node-version: 20`).
 - Tests: `tests/format.test.js` (exact strings in nb, en, es for NOK and EUR).
+
+### D-156 The "Expenses only / With tyres and wear" switch shows on solo trips too, starting on with wear
+- Date: 2026-12-21
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-21, in chat after T11 ("show the switch for solo trips too"; solo default: with tyres and wear).
+- Decision: the switch D-139 gave groups shows on every trip. A solo trip starts on "With tyres and
+  wear", so its headline is the D-008 trip cost as before; a group still starts on "Expenses only". The
+  receipt follows the switch for any number of people (`src/model/receipt.js`). A side the user picks
+  stays when the number of people changes.
+- Why: Daniel asked for it (2026-12-21): a driver alone may also want the plain outlay, and the switch was
+  missing for them. He chose with wear as the solo default, so the number solo drivers see does not change.
+- Amends: D-008 (the solo headline can now be expenses only, by choice) and D-139 (the switch is no longer
+  group-only).
+
+### D-157 How a solo trip shows expenses only; the link key `basis=expenses`
+- Date: 2026-12-21
+- Status: proposed
+- Decision: (1) Solo on expenses only: the hero, bar, receipt, rate per km driven and card hold energy and
+  fees; the other basis is one line under the receipt ("With tyres and wear: kr 526."; on with wear
+  "Expenses only: kr 428."); the "N× what you pay at the pump" ratio is not shown (it says what the trip
+  costs beyond the pump, which expenses leave out); the share text reads "This 137 km trip costs kr 428 in
+  expenses only; kr 526 with tyres and wear."; the card names the basis and the with-wear total; the
+  mini bar shows the basis instead of the rate. (2) The switch's accessible name is "What to count" solo,
+  "What the group shares" for a group. (3) Links: `basis=wear` or `basis=expenses`, written only when the
+  side differs from the default for the trip's people; old `basis=wear` links open as before; no key =
+  the default.
+- Why: one clear amount at a time, the other always one line away (as D-139 does for groups); the ratio
+  next to an expenses total would contradict it. Writing the key only when it differs keeps links short
+  and lets a link without it follow the people count.
+- Tests: `tests/receipt.test.js` (matrix: solo on both bases in en/nb/es; Stavanger–Bergen solo
+  785/913 kr), `tests/group.test.js` (default and link key).

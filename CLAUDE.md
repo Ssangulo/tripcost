@@ -75,7 +75,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **GitHub repository:** all calculations and models must be reproducible and transparent. [D-005]
 - **How to work:** lean context (router `CLAUDE.md`, folder contracts, "Do NOT load" lists), one session per task; Plan Mode uses agents when it judges them useful, each pointed at the files it needs. Rigour comes from sources, tests and Daniel's checks. [D-093]
 - **Labour:** workshop hourly rate by default; a DIY switch sets labour to 0, and a slider + number field allows any rate. The wear table keeps parts and labour hours separate. [D-007]
-- **Result:** marginal cost (what the trip adds) is the headline; cost including ownership is shown beside it, never mixed. [D-008] With 2+ people the per-person amount leads, switch "Expenses only / With tyres and wear" defaulting to expenses only, the other amount in one line. [D-139]
+- **Result:** marginal cost (what the trip adds) is the headline; cost including ownership is shown beside it, never mixed. [D-008] With 2+ people the per-person amount leads, switch "Expenses only / With tyres and wear" defaulting to expenses only, the other amount in one line. [D-139] Solo trips show the same switch, defaulting to with tyres and wear. [D-156]
 - **Languages:** English, Norwegian (bokmål) and Spanish from day one. [D-009]
 - **Car defaults:** Daniel's own figures where he has them; anything else is a labelled, sourced estimate. [D-010]
 - **No method/sources text in the UI:** formulas, sources and assumptions live in `docs/`; example inputs (distance) show no source. [D-025] Separate guide pages may explain the method in plain words, dated, linking to `docs/METHODS.md`. [D-140]

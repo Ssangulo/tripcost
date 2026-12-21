@@ -37,16 +37,20 @@ one `receipt(inputs, context)`, which calls `compute()` once; `src/ui/receiptvie
 ```
 expenses      = energy + tolls + ferries + parking                       (D-139 basis)
 with wear     = trip cost (above)                                          (D-008 headline)
-total         = the basis shown: with wear for a solo trip (D-008); a group's switch,
-                expenses by default (T8, D-150)
+total         = the basis on the switch: a solo trip starts on with wear (D-008, D-156),
+                a group on expenses (T8, D-150)
 per person    = total ÷ people
 rate per km driven = total ÷ km driven         (shown beside the total, "kr 4.38/km driven")
-energy ratio  = total ÷ energy cost, only when the energy cost is above 0 and nothing is missing
+energy ratio  = total ÷ energy cost, only on with wear, when the energy cost is above 0 and nothing
+                is missing (D-157)
 ```
 
 - **The group receipt** (2+ people, T8, D-150): the amount per person on the switch's basis leads; the
   bar, the receipt list and the card hold that basis's lines only (expenses: energy and the fees); the
   other basis is one line, per person and in all. Ownership is never a basis and never shared.
+- **The solo switch** (D-156, D-157): the same switch on a solo trip, starting on with wear; on expenses
+  only the bar, the receipt and the card hold energy and fees, the other basis is one line ("With tyres
+  and wear: kr 526."), the share text and card give both amounts, and there is no pump ratio.
 - **Route tolls** come from the selected pair (`fillValues`, D-146), never each leg's own price.
 - **Gaps.** A toll or ferry the route could not price is left out of the sum (never 0, D-033, D-053),
   and so are tolls abroad (D-098) and a missing official energy figure (D-134). The receipt counts them;

@@ -49,9 +49,10 @@ const state = {
   plateNote: null, // 'busy' or a plate.err.* key
   boxOpen: false,
   seasonChosen: false, // the user (or a link's `season` key) chose the season; else it follows the date (D-106)
-  // What a group shares (D-139): 'expenses' (energy and fees, the default) or 'withWear'. Only with 2+
-  // people; a solo trip always leads with the with-wear total (D-008). Link key `basis=wear`.
-  basis: 'expenses',
+  // What the trip's total counts (D-139, D-156): 'expenses' (energy and fees) or 'withWear'; null until
+  // the user (or a link) chooses, then the default follows the people: a group starts on expenses only,
+  // a solo trip on with tyres and wear (D-008). A choice stays. Link key `basis=wear|expenses` (D-157).
+  basis: null,
 };
 // refCar: the reference car, only for links made before D-135. noCar: no car chosen yet, every car
 // figure empty (D-135). car: the car the figures are for (noCar, refCar, state.plate or a picked version).
@@ -136,7 +137,7 @@ function readValues() {
   // A link that carries own numbers opens the box, so the reader sees what was changed (D-081).
   state.boxOpen = changedKeys(boxParams(), nodes, state.values).length > 0;
   for (const k of (q.get('own') || '').split(',')) if (ROUTE_KEYS.includes(k)) state.own.add(k);
-  state.basis = q.get('basis') === 'wear' ? 'withWear' : 'expenses';
+  state.basis = { wear: 'withWear', expenses: 'expenses' }[q.get('basis')] ?? null;
 }
 
 /**
@@ -151,7 +152,7 @@ function stateQuery({ privatePlaces = false } = {}) {
   else if (state.pick) writePick(q, state.pick);
   else if (car === noCar) q.set('car', NO_CAR); // a reload stays empty, not the reference car (D-135)
   writeValues(q, PARAMS, nodes, state.values);
-  if (state.values.passengers > 1 && state.basis === 'withWear') q.set('basis', 'wear');
+  if (basisOf() !== defaultBasis()) q.set('basis', basisOf() === 'withWear' ? 'wear' : 'expenses');
   if (route?.active()) {
     route.writeQuery(q, { privatePlaces });
     if (state.own.size) q.set('own', [...state.own].join(','));
@@ -219,7 +220,7 @@ async function init() {
   await readCarLink();
   readValues();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
-  route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing(), noCar: noResult(), basis: state.basis }), onFill, onChange: writeUrl, onOneWay });
+  route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing(), noCar: noResult(), basis: basisOf() }), onFill, onChange: writeUrl, onOneWay });
   const q = new URLSearchParams(location.search);
   wireSettings();
   await setLang(state.lang);
@@ -1091,7 +1092,7 @@ function renderResultShell() {
       <p class="result-heading" id="result-heading"></p>
       <button type="button" class="share-btn" id="share-btn"></button>
     </div>
-    <div class="basis" id="basis" hidden></div>
+    <div class="basis" id="basis"></div>
     <p class="hero" id="hero"></p>
     <p class="hero-sub" id="hero-sub" hidden></p>
     <p class="partial" id="partial" hidden></p>
@@ -1115,6 +1116,7 @@ function renderResultShell() {
   r.querySelector('.own-label').textContent = t('result.withOwnership');
   r.querySelector('#own-fold > summary').textContent = t('comp.ownership');
   // The group switch (D-139): what the group shares; expenses only by default.
+  // The switch (D-139), on every trip since D-156: a group's starts on expenses only, a solo trip's on with wear.
   basisCtl = segmented(['expenses', 'withWear'].map((b) => ({ value: b, label: basisName(b) })), state.basis, (b) => {
     state.basis = b;
     update();
@@ -1194,12 +1196,17 @@ const energyMissing = () => {
  * What the receipt needs beyond the model inputs (T5): the route's unpriced items and sea km, the
  * route fields typed over, and a missing energy figure.
  */
+/** The side the switch starts on: expenses only for a group (D-139), with tyres and wear solo (D-008, D-156). */
+const defaultBasis = () => (state.values.passengers > 1 ? 'expenses' : 'withWear');
+/** What the trip's total counts: the user's choice, else the default for the people. */
+const basisOf = () => state.basis ?? defaultBasis();
+
 const receiptCtx = () => ({
   unknown: routeFill?.unknown,
   overrides: state.own,
   sailedKm: routeFill ? sailedPerWay(routeFill) * (state.values.roundTrip ? 2 : 1) : 0,
   energyMissing: energyMissing(),
-  basis: state.basis, // used only with 2+ people (receipt.js)
+  basis: basisOf(),
 });
 
 function update() {
@@ -1215,8 +1222,8 @@ function update() {
   $('#result').classList.toggle('is-group', group);
   $('#result-empty').hidden = !empty;
   $('#result-heading').textContent = empty ? t('result.heading') : headingText(rc);
-  $('#basis').hidden = !group;
   basisCtl?.set(rc.basis);
+  basisCtl?.el.setAttribute('aria-label', t(group ? 'result.basis.label' : 'result.basis.label.solo'));
 
   // Group headers: live per-km rate of each component
   const setRate = (id, html) => { if (groupRate[id]) groupRate[id].innerHTML = html; };
@@ -1278,10 +1285,11 @@ function update() {
 
   renderBar(rc);
   renderReceipt(rc);
-  // The other basis in one line (D-139): "With tyres and wear: kr 228 per person (kr 913 in all)."
+  // The other basis in one line (D-139): "With tyres and wear: kr 228 per person (kr 913 in all).";
+  // solo "Expenses only: kr 228." (D-157).
   const other = $('#other');
-  other.hidden = !group;
-  other.textContent = group ? otherLine(rc) : '';
+  other.hidden = false;
+  other.textContent = otherLine(rc);
 
   // Ownership: beside, never mixed in (D-008). A picked car has no sourced insurance or
   // depreciation, so the figure waits until the user enters both (D-077), and the km per year,
