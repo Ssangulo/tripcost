@@ -33,9 +33,15 @@
       <span data-i18n="app.name">Tripcost</span>
     </div>
     <span class="spacer"></span>
-    <div class="seg" id="cur" role="group" aria-label="Currency"></div>
-    <div class="seg" id="lang" role="group" aria-label="Language"></div>
-    <button class="icon-btn" id="theme" type="button"></button>
+    <!-- One settings menu (Tursum T7, audit A14): language, currency, theme. -->
+    <div class="settings">
+      <button class="settings-btn" id="settings-btn" type="button" aria-expanded="false" aria-controls="settings"></button>
+      <div class="settings-panel" id="settings" hidden>
+        <div class="settings-row"><span class="settings-label" id="lang-l"></span><div class="seg" id="lang" role="group" aria-labelledby="lang-l"></div></div>
+        <div class="settings-row"><span class="settings-label" id="cur-l"></span><div class="seg" id="cur" role="group" aria-labelledby="cur-l"></div></div>
+        <div class="settings-row"><span class="settings-label" id="theme-l"></span><div class="seg" id="theme" role="group" aria-labelledby="theme-l"></div></div>
+      </div>
+    </div>
   </header>
 
   <main class="layout">

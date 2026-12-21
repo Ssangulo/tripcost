@@ -194,6 +194,7 @@ async function init() {
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
   route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing() }), onFill, onChange: writeUrl, onOneWay });
   const q = new URLSearchParams(location.search);
+  wireSettings();
   await setLang(state.lang);
   $('#controls').removeAttribute('aria-busy');
   // A shared route link: clearing it later goes back to the defaults, not to the link's numbers.
@@ -333,50 +334,75 @@ const THEME_ICONS = {
   dark: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.5A7 7 0 0 1 7.5 3.5a7 7 0 1 0 9 9z"/></svg>',
 };
 
+const SETTINGS_ICON = '<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>';
+const MENU_LANGS = ['nb', 'en', 'es']; // Bokmål first (D-138); the language's own name on each button
+
+/** A segmented row of toggle buttons in the settings menu. */
+function menuSeg(el, items, current, pick) {
+  el.innerHTML = '';
+  for (const it of items) {
+    const b = h('button', null, it.label);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(it.value === current));
+    if (it.lang) b.lang = it.lang;
+    if (it.icon) b.insertAdjacentHTML('afterbegin', it.icon);
+    if (it.title) b.title = it.title;
+    b.addEventListener('click', () => { if (it.value !== current) pick(it.value); });
+    el.append(b);
+  }
+}
+
+/** Theme into the page (and the map, through the event). */
+function paintTheme() {
+  if (state.theme === 'auto') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = state.theme;
+}
+
 function renderHeader() {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.title = `${t('app.name')}: ${t('app.title')}`;
+  // A pick inside the open menu rebuilds its buttons: focus goes back to the new pressed one.
+  const refocus = document.activeElement?.closest?.('.settings-panel .seg')?.id ?? null;
 
-  const lang = $('#lang');
-  lang.setAttribute('aria-label', t('lang.label'));
-  lang.innerHTML = '';
-  for (const l of LANGS) {
-    const b = h('button', null, l.toUpperCase());
-    b.type = 'button';
-    b.setAttribute('aria-pressed', String(l === state.lang));
-    b.lang = l;
-    b.addEventListener('click', () => { if (l !== state.lang) setLang(l); });
-    lang.append(b);
-  }
-
-  const cur = $('#cur');
-  cur.setAttribute('aria-label', t('currency.label'));
-  cur.innerHTML = '';
-  for (const c of currencies()) {
-    const b = h('button', null, c);
-    b.type = 'button';
-    b.setAttribute('aria-pressed', String(c === state.currency));
+  $('#lang-l').textContent = t('lang.label');
+  menuSeg($('#lang'), MENU_LANGS.map((l) => ({ value: l, label: t(`lang.name.${l}`), lang: l })), state.lang, setLang);
+  $('#cur-l').textContent = t('currency.label');
+  menuSeg($('#cur'), currencies().map((c) => {
     const fx = country.exchangeRates?.[c];
-    if (fx) b.title = fxText('currency.rate', c, fx);
-    b.addEventListener('click', () => { if (c !== state.currency) setCurrency(c); });
-    cur.append(b);
-  }
-
-  const th = $('#theme');
-  const paintTheme = () => {
-    th.innerHTML = THEME_ICONS[state.theme];
-    th.title = `${t('theme.label')}: ${t(`theme.${state.theme}`)}`;
-    th.setAttribute('aria-label', th.title);
-    if (state.theme === 'auto') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = state.theme;
-  };
-  th.onclick = () => {
-    state.theme = { auto: 'light', light: 'dark', dark: 'auto' }[state.theme];
-    try { localStorage.setItem('tripcost.theme', state.theme); } catch {}
+    return { value: c, label: c, title: fx ? fxText('currency.rate', c, fx) : undefined };
+  }), state.currency, setCurrency);
+  $('#theme-l').textContent = t('theme.label');
+  const pickTheme = (th) => {
+    state.theme = th;
+    try { localStorage.setItem('tripcost.theme', th); } catch {}
     paintTheme();
-    document.dispatchEvent(new CustomEvent('tripcost:theme', { detail: state.theme }));
+    renderHeader();
+    document.dispatchEvent(new CustomEvent('tripcost:theme', { detail: th }));
   };
+  menuSeg($('#theme'), ['auto', 'light', 'dark'].map((th) => ({ value: th, label: t(`theme.${th}`), icon: THEME_ICONS[th] })), state.theme, pickTheme);
   paintTheme();
+
+  // The button says what is set (language and currency), so the menu needs opening only to change it.
+  const btn = $('#settings-btn');
+  btn.innerHTML = `${SETTINGS_ICON}<span class="sr-only">${t('settings.label')}: </span><span class="settings-now" lang="${state.lang}">${state.lang.toUpperCase()}</span> <span class="settings-now">${state.currency}</span>`;
+  btn.title = t('settings.label');
+  if (refocus) $(`#${refocus} [aria-pressed="true"]`)?.focus();
+}
+
+/** Open and close the settings menu: the button, Escape, a click or focus outside (wired once). */
+function wireSettings() {
+  const btn = $('#settings-btn');
+  const panel = $('#settings');
+  const wrap = btn.parentElement;
+  const set = (open, { focusBtn = false } = {}) => {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (!open && focusBtn) btn.focus();
+  };
+  btn.addEventListener('click', () => set(panel.hidden));
+  wrap.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); set(false, { focusBtn: true }); } });
+  document.addEventListener('pointerdown', (e) => { if (!panel.hidden && !wrap.contains(e.target)) set(false); });
+  wrap.addEventListener('focusout', (e) => { if (!panel.hidden && e.relatedTarget && !wrap.contains(e.relatedTarget)) set(false); });
 }
 
 /* ---------------- controls ---------------- */
