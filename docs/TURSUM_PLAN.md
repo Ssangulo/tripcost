@@ -12,9 +12,9 @@ pages; three guide pages with English versions; see their Results). T11 (Domain 
 `/en/`, `/es/` and the guides serve over HTTPS, `www` and old github.io links redirect with path and query, the
 plate proxy and the counter work from tursum.no, the repo homepage is set (T11 Result, resumed). This file is
 the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel ticks Enforce HTTPS, pushes the 4 local commits (the Node pin turns Test green), submits
-`https://tursum.no/sitemap.xml` in Search Console; then a short T11 resume re-checks the HTTPS redirects and CI and
-closes T11. Still open from earlier: confirm D-136 and D-142 to D-154, read the guides' Bokmål, run `Refresh route
+Next: Enforce HTTPS is on and T1–T11 are pushed. Daniel submits `https://tursum.no/sitemap.xml` in Search Console and
+picks the money wording ("913 kr", as browsers write it, or "kr 913"): Test is red until `format.js` places the symbol
+itself (T11 Result, resumed: Later). Then a short T11 resume makes that fix, sees Test green and closes T11. Still open from earlier: confirm D-136 and D-142 to D-154, read the guides' Bokmål, run `Refresh route
 data` by hand and close issues #1–#3 (T2 Result).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
@@ -796,12 +796,23 @@ and the handoff below.
   (money "913 kr" vs "kr 913" in the guide tests) until 3e0e141 is pushed.
 - Checks: `node --test` 671 tests, 666 pass, 0 fail, 5 todo.
 - Decisions: none new; D-154 still proposed.
-- Owner items left for T11 (Daniel): (a) Repo → Settings → Pages → tick **Enforce HTTPS**; (b) push the 4 local
-  commits (GitHub Desktop), then Test should go green; (c) Search Console → Sitemaps → submit
+- Owner items left for T11 (Daniel): (a) ~~Enforce HTTPS~~ done by Claude; (b) ~~push~~ done (Test stays red, see
+  below); (c) Search Console → Sitemaps → submit
   `https://tursum.no/sitemap.xml`. Optional: look up your own plate on tursum.no.
 - Next (resume T11 after (a)–(c), short): check `http://tursum.no/…` and old github.io links → 301 to
   `https://tursum.no/…` with path and query; `https_enforced: true`; Test green on `main`; sitemap shows as
   submitted (Daniel says so); then mark T11 done and hand off to T12.
+- Later (~22:15 UTC), on Daniel's request: Claude pushed the 4 commits (`b36b0f2..8c915e2`, fetch first: nothing
+  upstream) and turned on Enforce HTTPS (`gh api -X PUT …/pages -F https_enforced=true` → `true`). Now
+  `http://tursum.no/…` and `http://www.tursum.no/…` → 301 `https://tursum.no/…` (query kept); old github.io links
+  → 301 `http://tursum.no/…` → 301 `https://…` (2 hops, path and query kept, ends 200).
+- **Test is still red on `main` (8c915e2), and the Node pin was the wrong diagnosis.** CI ran Node 20.17.0, the
+  server's version, and still wrote "913 kr". The cause is ICU data, not Node: the server's conda Node is linked to
+  ICU 73.1 ("kr 913"); GitHub's official binary bundles a newer ICU, as do browsers: Chromium 129 writes
+  `Intl.NumberFormat('nb-NO', NOK)` as **"913 kr"**. So live visitors see "913 kr" in the calculator and "kr 913" on
+  the guide pages and in their group message (built on the server). Fix (a wording choice for Daniel): `format.js`
+  places the symbol itself, the same everywhere (CLDR's current Bokmål is "913 kr"), then rebuild the pages; the
+  Node pin and its comment in `test.yml`/`refresh-data.yml` can then go. Until then every push shows a red Test run.
 
 **T12 Ferry departures, part 1: show them**
 - From the route's ferry legs (quay ids/NSR from `crossings.json`), ask Entur's journey planner for the next
