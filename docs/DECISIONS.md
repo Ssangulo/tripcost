@@ -1675,3 +1675,24 @@ Format of an entry:
   paths with the query string removed and a few named events; never places, plates, coordinates or prices.
 - Why: the launch needs evidence of whether people find and use the page (TURSUM_PLAN T14), without
   collecting anything about a person's trip or car.
+
+### D-142 Ferry prices from AutoPASS's JSON price search, dated by comparing answers
+- Date: 2026-12-21
+- Status: proposed
+- Decision: `build-ferries.mjs` reads the price search setup on autopassferje.no/priser (API path,
+  counties, date window) and its JSON API (`scripts/lib/autopass.mjs`) instead of the embedded
+  `priceObject`, which the page dropped in December 2026. The answers map into the existing crossing
+  schema, so the model is unchanged: `autoPassTag` → `tag10`, `agreementBusiness` → `company40`,
+  `agreementPrivate` → `private50` (the page's own texts give 10, 40 and 50 %); a class or a
+  zero-emission answer that is missing stays null or absent, never 0 (D-033); `free` needs all three
+  classes at 0 kr. The API gives no validity dates, so `validFrom` is the day the AP1 prices last
+  changed inside the API window, and `validTo` (exclusive) the first later change or the day after the
+  window's last date (METHODS, Ferry price data). When the API offers no date in the next year yet
+  (2026-12-21: window ends 2026-12-31), every crossing ends there and a trip after it keeps the price
+  with the "price list ended" tag (D-042, D-050); the weekly refresh picks up the next year once the
+  API offers it. The approach follows Rutepris (MIT; method only, credited in `data/sources.json`).
+- Why: the old parser failed, so the weekly refresh stopped (audit A6) and every AutoPASS price
+  ends on 2027-01-01 (A7). On 2026-12-21 the JSON gave the same 795 crossings on 125 routes with
+  identical prices. Dating by the price instead of the published list row moved three crossings'
+  `validFrom` earlier (Svelvik–Verket, Skånevik–Matre, Lavik–Oppedal: the list had re-issued the same
+  prices; checked for every class) and 297 unchanged crossings to the window's first day (2025-12-21).

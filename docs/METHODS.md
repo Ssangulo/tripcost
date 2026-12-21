@@ -302,6 +302,17 @@ published period is flagged, not extrapolated (D-042). The discount may be a fal
 tag and a prepaid agreement it is agreement → tag price → full price, the first one the crossing
 offers (D-057).
 
+*Ferry price data* (`scripts/build-ferries.mjs`, `scripts/lib/autopass.mjs`, D-142): AutoPASS's price
+search answers one date, one vehicle class (AP1, AP2, MC) and one fuel kind (ordinary or zero
+emission) per request, with every discount (full, AutoPASS tag 10 %, ferry agreement company 40 % /
+private 50 %) and the toll share inside each price, but no validity dates. The build takes the prices
+on the build date and dates them by comparing answers: `validFrom` is the day the crossing's AP1 prices
+last changed inside the API's date window (sampled on the 1st of each month, change days found by
+bisection; the window's first day if they did not change), and `validTo` (exclusive) is the first day
+any class differs after the build date, or the day after the window's last date. A price that changes
+and changes back between two sampled days is not seen. A trip after `validTo` keeps the price and is
+tagged "price list ended" (D-042).
+
 **From route to trip cost** (`src/ui/routeview.js`, R3):
 - The selected route fills distance, tolls and ferries (D-054). One way: that route's values.
 - Return trip (D-035, D-055): the way back is its own route. Tolls and ferries are the sums of both
