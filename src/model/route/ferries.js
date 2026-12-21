@@ -109,6 +109,20 @@ function lastValidDay(c) {
   return c.validToInclusive === true ? c.validTo : addDays(c.validTo, -1);
 }
 
+/**
+ * The price period a crossing uses on `day`: the record itself or one of its `nextPeriods`
+ * ([{validFrom, validTo, validToInclusive?, prices}], in date order; AutoPASS changes after the build
+ * date, or a hand-entered next price list). The last period that has started wins; before the first
+ * one starts, the first is used (flagged not started); after the last one ends, the last (flagged
+ * ended). A next period with `prices: null` is a known change whose prices are unknown → price-missing.
+ */
+function periodOn(c, day) {
+  let p = c;
+  for (const n of c.nextPeriods || []) if (n.validFrom && n.validFrom <= day) p = n;
+  if (p === c) return c;
+  return { prices: p.prices, validFrom: p.validFrom, validTo: p.validTo ?? null, validToInclusive: p.validToInclusive ?? c.validToInclusive };
+}
+
 function basisOf(c) {
   // AutoPASS records carry no per-record `source`; hand-entered manual.json records do.
   return c.source ? 'manual' : 'autopass';
@@ -167,7 +181,8 @@ function priceOne(m, { day, vehicleClass, zeroEmission, keys }) {
 
   const flags = [];
   const unknown = (flag) => ({ ...base, status: 'unknown', basis: 'unknown', price: null, tollShare: null, flags: [...flags, flag] });
-  const cls = vehicleClass ? c.prices?.[vehicleClass] : null;
+  const period = periodOn(c, day);
+  const cls = vehicleClass ? period.prices?.[vehicleClass] : null;
   if (!vehicleClass) return unknown('vehicle-class-unknown');
   if (!cls) return unknown('price-missing');
 
@@ -188,8 +203,8 @@ function priceOne(m, { day, vehicleClass, zeroEmission, keys }) {
   const price = table[used];
   if (price == null) return unknown('price-missing');
 
-  if (c.validFrom && day < c.validFrom) flags.push('price-period-not-started');
-  const last = lastValidDay(c);
+  if (period.validFrom && day < period.validFrom) flags.push('price-period-not-started');
+  const last = lastValidDay(period);
   if (last && day > last) flags.push('price-period-ended');
 
   const tollShare = shares && typeof shares[used] === 'number' ? shares[used] : null;

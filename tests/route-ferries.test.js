@@ -184,9 +184,16 @@ test('price periods use the Oslo calendar date (D-042)', () => {
   const ended = price1(LAVIK, { date: new Date('2026-12-31T23:30:00Z') }).c; // 00:30 Oslo, 1 Jan
   assert.equal(ended.price, 81); // used, not extrapolated or dropped
   assert.deepEqual(ended.flags, ['price-period-ended']);
-  // Moss–Horten: validTo 2026-12-31 with validToInclusive → valid on 31 Dec, ended on 1 Jan.
+  // Moss–Horten: validTo 2026-12-31 with validToInclusive → valid on 31 Dec; from 1 Jan its 2027 list
+  // (nextPeriods, also inclusive) applies, and it ends after 31 Dec 2027.
   assert.deepEqual(price1(MOSS, { date: new Date('2026-12-31T20:00:00Z') }).c.flags, []);
-  assert.deepEqual(price1(MOSS, { date: new Date('2027-01-01T08:00:00Z') }).c.flags, ['price-period-ended']);
+  assert.equal(price1(MOSS, { date: new Date('2026-12-31T22:59:00Z') }).c.price, 304); // 23:59 Oslo
+  const jan1 = price1(MOSS, { date: new Date('2026-12-31T23:30:00Z') }).c; // 00:30 Oslo, 1 Jan 2027
+  assert.equal(jan1.price, 332);
+  assert.deepEqual(jan1.flags, []);
+  const after = price1(MOSS, { date: new Date('2028-01-01T08:00:00Z') }).c;
+  assert.equal(after.price, 332);
+  assert.deepEqual(after.flags, ['price-period-ended']);
   // Before validFrom (Hareid–Sulesund: today's price since 2026-09-01; the JSON API dates a price by
   // the day it last changed, TURSUM_PLAN T1).
   const hs = byId('1068:Hareid-Sulesund');
@@ -198,8 +205,34 @@ test('price periods use the Oslo calendar date (D-042)', () => {
   assert.equal(early.price, 110);
   assert.deepEqual(early.flags, ['price-period-not-started']);
   // Flags combine.
-  assert.deepEqual(price1(MOSS, { date: new Date('2027-02-01T12:00:00Z'), discount: 'private50' }).c.flags,
+  assert.deepEqual(price1(MOSS, { date: new Date('2028-02-01T12:00:00Z'), discount: 'private50' }).c.flags,
     ['discount-not-offered', 'price-period-ended']);
+});
+
+test('Moss–Horten 2027 (nextPeriods): every class, discount and the zero-emission column', () => {
+  const d = { date: new Date('2027-03-01T12:00:00Z') };
+  assert.equal(price1(MOSS, d).c.price, 332);
+  assert.equal(price1(MOSS, { ...d, discount: 'tag10' }).c.price, 298.8);
+  assert.equal(price1(MOSS, { ...d, discount: 'agreement30' }).c.price, 232.4);
+  assert.equal(price1(MOSS, { ...d, fuel: 'ev' }).c.price, 232);
+  assert.equal(price1(MOSS, { ...d, vehicleClass: 'AP2' }).c.price, 738);
+  assert.equal(price1(MOSS, { ...d, vehicleClass: 'MC', fuel: 'hydrogen' }).c.price, 63);
+  assert.deepEqual(price1(MOSS, d).c.flags, []);
+});
+
+test('nextPeriods (AutoPASS shape, exclusive validTo): the period that has started wins; null prices are unknown', () => {
+  const p = (full) => ({ AP1: { full, tag10: full * 0.9, company40: null, private50: null, tollShare: null } });
+  const lavik = byId('1045:Lavik-Oppedal');
+  const c = { ...lavik, validFrom: '2026-01-01', validTo: '2027-01-01', prices: p(81),
+    nextPeriods: [{ validFrom: '2027-01-01', validTo: '2027-07-01', prices: p(90) }, { validFrom: '2027-07-01', validTo: '2028-01-01', prices: null }] };
+  const one = (date) => priceFerries(matchFerries(route(LAVIK), [c]), { ...base, date: new Date(date) }).crossings[0];
+  assert.equal(one('2026-12-31T12:00:00Z').price, 81);
+  assert.deepEqual(one('2027-01-01T12:00:00Z').flags, []);
+  assert.equal(one('2027-01-01T12:00:00Z').price, 90);
+  const later = one('2027-08-01T12:00:00Z');
+  assert.equal(later.price, null); // a known change with unknown prices: never the old price, never 0
+  assert.deepEqual(later.flags, ['price-missing']);
+  assert.equal(one('2025-06-01T12:00:00Z').flags.includes('price-period-not-started'), true);
 });
 
 test('shared quay pair: the crossing named in the leg direction wins, the other is an alternative', () => {
