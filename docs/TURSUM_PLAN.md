@@ -5,17 +5,14 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 to T10 done and live at https://tursum.no/ (ferry prices from AutoPASS's JSON; a refresh that
+Status (2026-12-21): T1 to T11 done and live at https://tursum.no/ (ferry prices from AutoPASS's JSON; a refresh that
 keeps the last good data; sailing is not driving; one toll clock across both legs; one receipt for every output;
 failures, loading and private sharing; phone-first layout; the group receipt; the Tursum name and the three language
-pages; three guide pages with English versions; see their Results). T11 (Domain cutover) is almost done: tursum.no,
-`/en/`, `/es/` and the guides serve over HTTPS, `www` and old github.io links redirect with path and query, the
-plate proxy and the counter work from tursum.no, the repo homepage is set (T11 Result, resumed). This file is
+pages; three guide pages with English versions; the domain cutover with HTTPS, redirects, counter, sitemap submitted,
+and money written "913 kr" everywhere (D-155); see their Results). Test is green on `main`. This file is
 the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Enforce HTTPS is on, T1–T11 are pushed and the sitemap is submitted in Search Console (Daniel, 2026-12-21). Daniel
-picks the money wording ("913 kr", as browsers write it, or "kr 913"): Test is red until `format.js` places the symbol
-itself (T11 Result, resumed: Later). Then a short T11 resume makes that fix, sees Test green and closes T11. Still open from earlier: confirm D-136 and D-142 to D-154, read the guides' Bokmål, run `Refresh route
-data` by hand and close issues #1–#3 (T2 Result).
+Next: T12 (Ferry departures, part 1). Still open from earlier: confirm D-136 and D-142 to D-155, read the guides'
+Bokmål, run `Refresh route data` by hand and close issues #1–#3 (T2 Result).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -131,10 +128,10 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 | A15 | Car and people above the map, manual km path, map-failure fallback, collapsed passings | fixed locally in T7 (D-149 proposed; the car as a row linking to the Car group, D-052) | T7 |
 | A16 | Per-person emphasis, driver label, mini-bar jump | fixed locally in T8 (D-150 proposed, carrying out D-139) | T8 |
 | A17 | Title and meta omit Norway; English h1 in HTML; empty lede before JS | fixed locally in T9 (D-151 proposed) | T9 |
-| A18 | Language paths, hreflang, canonical, sitemap | fixed in T9 (D-151 proposed); live at tursum.no since T11 (sitemap to submit) | T9, T11 |
+| A18 | Language paths, hreflang, canonical, sitemap | fixed in T9 (D-151 proposed); live at tursum.no since T11 (sitemap submitted) | T9, T11 |
 | A19 | Three guide pages | done locally in T10 (D-153 proposed): Stavanger–Bergen, splitting, an EV in winter, nb + en | T10 |
 | A20 | GitHub website, topics, description; README picker "future"; long source list | README and source list done in T9; description, topics and homepage `https://tursum.no/` set in T11 | T9, T11 |
-| A21 | Measure in Search Console before expanding; 4-week pilot | open; counter live in T11 (paths without query, checked); Search Console verified, sitemap to submit; evidence in T14 | T11, T14 |
+| A21 | Measure in Search Console before expanding; 4-week pilot | open; counter live in T11 (paths without query, checked); Search Console verified, sitemap submitted; evidence in T14 | T11, T14 |
 | A22 | "Official" is an input's kind, not the result's | checked in T5: no output names a kind (test) | T5 |
 | A23 | Name "Tripcost Norge"; English-first `/tripcost/nb/` | superseded by D-138 | n/a |
 | A24 | 5 TODO station-match tests | known, deferred (not launch-blocking) | n/a |
@@ -812,6 +809,28 @@ and the handoff below.
   the guide pages and in their group message (built on the server). Fix (a wording choice for Daniel): `format.js`
   places the symbol itself, the same everywhere (CLDR's current Bokmål is "913 kr"), then rebuild the pages; the
   Node pin and its comment in `test.yml`/`refresh-data.yml` can then go. Until then every push shows a red Test run.
+
+**T11 Result, closed (2026-12-21, ~22:20–22:35 UTC): money wording fixed, Test green, T11 done.**
+- Daniel chose **"913 kr"** (the form browsers and current CLDR write for Bokmål).
+- Done: `src/ui/format.js` places the symbol itself (4e6b5ac): the number keeps the locale's grouping, decimal
+  sign and minus (`num`), the narrow symbol (`kr`, `€`, from a small table) goes after it with a no-break space in
+  Bokmål and Spanish ("913 kr", "1 913 kr", "913 €") and before it in English ("kr 913", "€913"); `moneyRange`
+  carries one symbol ("1 054–1 787 kr"); `currencySymbol` reads the same table. The app, share text, card and the
+  guide pages all go through `money`, so they agree whatever the ICU. Guide pages rebuilt (`node scripts/pages.mjs`:
+  the three Bokmål guides change, the English ones and the three app pages do not). New `tests/format.test.js`
+  (exact strings in nb/en/es, NOK and EUR; it passes on the server's ICU 73, which itself writes "kr 913").
+  The Node 20.17.0 pin and its comment are gone from `test.yml` and `refresh-data.yml` (`node-version: 20`, ba1567c).
+- Decisions: **D-155 proposed** (the wording and the fixed placement), Daniel to confirm.
+- Checks: `node --test` 675 tests, 670 pass, 0 fail, 5 todo. Browser (Chromium 129, local server, reference car
+  via an old `?lang=` link, 137 km, after the headline's count-up): nb and es "326 kr", "228 kr", "1,66 kr/km"; en
+  "kr 326", "kr 1.66/km"; EUR nb/es "31 €", "0,156 €/km", en "€31", "€0.156/km"; built guides nb "913 kr", en "kr 913".
+- Pushed with Daniel's OK (`8c915e2..ba1567c`, 4 commits, fetch first: nothing upstream; this Result's docs commit is not pushed). **Test green on
+  `main`** (run 50913269615, GitHub's Node 20.20.2: 675 / 670 pass / 0 fail / 5 todo); Pages deployed. Live:
+  `https://tursum.no/guide/stavanger-bergen/`, `/guide/dele-utgifter-biltur/` and `/guide/elbil-vinter/` write money
+  only as "N kr" (42, 29 and 29 amounts, none "kr N"); `/en/guide/…` write "kr 913"; the live `format.js` is the new one.
+- Remaining risk: GitHub warns that Node 20 actions are deprecated (forced onto Node 24); `actions/checkout@v4` and
+  `setup-node@v4` will need a bump some day (not a T11 item). Still open from earlier: D-136, D-142 to D-155 to confirm.
+- **T11 is done.** Next: T12 (Ferry departures, part 1).
 
 **T12 Ferry departures, part 1: show them**
 - From the route's ferry legs (quay ids/NSR from `crossings.json`), ask Entur's journey planner for the next
