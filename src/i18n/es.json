@@ -2,6 +2,7 @@
   "app.name": "Tripcost",
   "app.title": "¿Cuánto cuesta realmente este viaje?",
   "app.lede": "El combustible es solo una parte.",
+  "boot.error": "No se pudo cargar la calculadora. Comprueba la conexión.",
   "lang.label": "Idioma",
   "theme.label": "Tema",
   "theme.auto": "Auto",

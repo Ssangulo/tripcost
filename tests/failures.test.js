@@ -105,3 +105,27 @@ test('A10: one way only, or both fees typed over, leaves no gap', () => {
   const tollsOnly = appReceipt(plan, true, { typed: { tolls: 400 } });
   assert.equal(tollsOnly.rc.missing.back, true, 'the way back\'s ferries are still missing');
 });
+
+// - A11: the first paint waits for the strings, the reference car and the country only; a failed
+//   load is a translated message with a retry, never server setup text.
+test('A11: the boot fallback (used when even the strings failed) says what boot.error and route.retry say', () => {
+  const app = readFileSync(new URL('src/ui/app.js', ROOT), 'utf8');
+  assert.ok(!/http\.server|Serve the folder/.test(app), 'no server setup text in the page');
+  const block = /const BOOT_FALLBACK = \{([\s\S]*?)\n\};/.exec(app)?.[1];
+  assert.ok(block, 'BOOT_FALLBACK found');
+  for (const lang of ['en', 'nb', 'es']) {
+    const m = new RegExp(`${lang}: \\['([^']*)', '([^']*)'\\]`).exec(block);
+    assert.ok(m, lang);
+    assert.equal(m[1], STRINGS[lang]['boot.error']);
+    assert.equal(m[2], STRINGS[lang]['route.retry']);
+  }
+});
+
+test('A11: archetype data is not part of the first load; the HTML holds a skeleton, not an empty box', () => {
+  const app = readFileSync(new URL('src/ui/app.js', ROOT), 'utf8');
+  const init = /async function init\(\) \{([\s\S]*?)\n\}/.exec(app)[1];
+  assert.ok(!/ARCH_URLS|GAP_URL/.test(init), 'init fetches no archetype or gap file itself');
+  assert.match(init, /kind === 'plate' \|\| kind === 'pick' \? loadCarData\(\) : null/);
+  const html = readFileSync(new URL('index.html', ROOT), 'utf8');
+  assert.match(html, /<div id="controls" aria-busy="true"><div class="boot-skel"/);
+});

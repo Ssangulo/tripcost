@@ -7,9 +7,18 @@ let locale = 'en-GB';
 let currency = 'NOK'; // display currency
 let rate = 1; // display units per base unit (e.g. EUR per NOK)
 
+const loaded = new Map(); // lang -> Promise<strings>: each file is fetched once; a failed one can be tried again
+
 export async function loadStrings(lang) {
-  const res = await fetch(`src/i18n/${lang}.json`);
-  strings = await res.json();
+  if (!loaded.has(lang)) {
+    const p = fetch(`src/i18n/${lang}.json`).then((res) => {
+      if (!res.ok) throw new Error(`strings ${lang}: ${res.status}`);
+      return res.json();
+    });
+    loaded.set(lang, p);
+    p.catch(() => loaded.delete(lang));
+  }
+  strings = await loaded.get(lang);
 }
 
 /** Strings already loaded (node tests read the JSON themselves). */

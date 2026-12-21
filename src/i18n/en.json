@@ -2,6 +2,7 @@
   "app.name": "Tripcost",
   "app.title": "What does this trip really cost?",
   "app.lede": "Fuel is only part of it.",
+  "boot.error": "The calculator could not load. Check your connection.",
   "lang.label": "Language",
   "theme.label": "Theme",
   "theme.auto": "Auto",

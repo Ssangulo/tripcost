@@ -833,3 +833,13 @@ html:has(.map-wrap.full) { overflow: hidden; }
   .map-wrap[data-state='loading'] .map-placeholder, .rc-refining { animation: none; }
   .bar .seg-part, .mini { transition: none; }
 }
+
+/* First load (Tursum T6): grey blocks where the inputs will be, then the inputs; a failed load is one
+   message with a retry. */
+.boot-skel { display: grid; gap: var(--s-4); }
+.boot-skel span { display: block; height: 52px; border-radius: var(--r-md); background: var(--sunken); animation: route-pulse 1.6s ease-in-out infinite; }
+.boot-skel span:first-child { height: 112px; }
+.msg.boot-msg { flex-wrap: wrap; align-items: center; }
+.msg.boot-msg .btn { margin-left: auto; padding: 7px 12px; font-size: var(--fs-sm); }
+@media (prefers-reduced-motion: reduce) { .boot-skel span { animation: none; } }
+.result:empty { display: none; } /* nothing to show before the first render (no dark bar on phones) */

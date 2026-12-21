@@ -151,14 +151,42 @@ function writeUrl() {
   urlTimer = setTimeout(() => history.replaceState(null, '', `${location.pathname}?${stateQuery()}`), 250);
 }
 
+/** A JSON file of the page's own data; a missing file is an error, not an HTML page parsed as JSON. */
+const getJson = (u) => fetch(u).then((r) => {
+  if (!r.ok) throw new Error(`${u}: ${r.status}`);
+  return r.json();
+});
+
+let carData = null;
+/**
+ * The archetype tables and the real-world gap (~0.5 MB): only a picked or looked-up car needs them,
+ * so they stay off the first paint (Tursum T6, audit A11) and load on first use: a link with such a
+ * car, the selector, a plate lookup. A failed load can be tried again.
+ */
+const loadCarData = () => (carData ??= Promise.all([GAP_URL, ...ARCH_URLS].map(getJson))
+  .then(([g, classes, chassis, powertrain]) => { gap = g; arch = { classes, chassis, powertrain }; })
+  .catch((err) => { carData = null; throw err; }));
+
+/** The intro's text as soon as the strings are in, before the data (T6). */
+function paintIntro() {
+  document.querySelectorAll('.intro [data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+}
+
+/**
+ * First paint (T6, A11): the language's strings, the reference car's structure (the blank car is
+ * built from it) and the country's prices, fetched together; the archetype data only when the link
+ * carries a picked or looked-up car. Then the inputs render; route data loads on first use (route.js).
+ */
 async function init() {
-  let classes, chassis, powertrain;
-  [refCar, country, gap, classes, chassis, powertrain] = await Promise.all([CAR_URL, `data/countries/${'no'}.json`, GAP_URL, ...ARCH_URLS]
-    .map((u) => fetch(u).then((r) => r.json())));
-  arch = { classes, chassis, powertrain };
+  state.lang = pickLang();
+  const kind = carOfQuery(new URLSearchParams(location.search));
+  [refCar, country] = await Promise.all([
+    getJson(CAR_URL), getJson(`data/countries/${'no'}.json`),
+    loadStrings(state.lang).then(paintIntro),
+    kind === 'plate' || kind === 'pick' ? loadCarData() : null,
+  ]);
   noCar = blankCar(refCar);
   car = noCar;
-  state.lang = pickLang();
   state.currency = pickCurrency();
   readUrl();
   await readCarLink();
@@ -167,8 +195,50 @@ async function init() {
   route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing() }), onFill, onChange: writeUrl, onOneWay });
   const q = new URLSearchParams(location.search);
   await setLang(state.lang);
+  $('#controls').removeAttribute('aria-busy');
   // A shared route link: clearing it later goes back to the defaults, not to the link's numbers.
   if (route.readQuery(q)) preRoute = Object.fromEntries(ROUTE_KEYS.map((k) => [k, nodes[k].value]));
+}
+
+// When even the strings failed, the boot message has nothing to read from: these three lines are
+// the only text outside src/i18n (keep them in step with boot.error / route.retry there).
+const BOOT_FALLBACK = {
+  en: ['The calculator could not load. Check your connection.', 'Try again'],
+  nb: ['Kalkulatoren kunne ikke lastes. Sjekk tilkoblingen.', 'Prøv igjen'],
+  es: ['No se pudo cargar la calculadora. Comprueba la conexión.', 'Reintentar'],
+};
+
+/** A failed first load (T6, A11): one plain message and a retry, never server setup text. */
+function bootFailed(err) {
+  console.error(err);
+  const box = $('#controls');
+  const has = (k) => t(k) !== k;
+  const [text, again] = has('boot.error') && has('route.retry')
+    ? [t('boot.error'), t('route.retry')] : BOOT_FALLBACK[state.lang] ?? BOOT_FALLBACK.en;
+  const msg = h('p', 'msg boot-msg');
+  msg.dataset.tone = 'error';
+  msg.setAttribute('role', 'alert');
+  const btn = h('button', 'btn', again);
+  btn.type = 'button';
+  btn.addEventListener('click', () => {
+    // Nothing is built before the inputs render, so the boot can simply run again; a later
+    // failure (rare) reloads the page, which keeps the link and so the trip.
+    if (route) { location.reload(); return; }
+    box.replaceChildren(bootSkeleton());
+    box.setAttribute('aria-busy', 'true');
+    init().catch(bootFailed);
+  });
+  msg.append(h('span', null, text), btn);
+  box.replaceChildren(msg);
+  box.removeAttribute('aria-busy');
+}
+
+/** The grey blocks shown while the first data loads (index.html has the same). */
+function bootSkeleton() {
+  const sk = h('div', 'boot-skel');
+  sk.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 4; i++) sk.append(h('span'));
+  return sk;
 }
 
 async function setLang(lang) {
@@ -237,7 +307,8 @@ async function readCarLink() {
   const p = pickFromQuery(new URLSearchParams(location.search));
   if (!p || p.id === NO_CAR || state.plate) return;
   try {
-    const entry = findEntry(await loadCatalogue(), p.id);
+    const [index] = await Promise.all([loadCatalogue(), loadCarData()]);
+    const entry = findEntry(index, p.id);
     if (!entry) { state.carNote = 'notFound'; return; }
     const data = await loadMake(entry.makeFile);
     const year = yearsIn(data, modelKey(entry)).includes(p.year) ? p.year : null;
@@ -623,8 +694,9 @@ function selectorBox() {
       noResults: t('car.noResults'), loadError: t('car.loadError'), count: (n) => t('car.count', { n }), clear: t('car.clear'),
     },
     words: versionWords(),
-    loadIndex: loadCatalogue,
-    loadMake,
+    // A version's car needs the archetype data (T6: loaded on first use): it comes with the make.
+    loadIndex: () => { loadCarData().catch(() => {}); return loadCatalogue(); },
+    loadMake: (file) => Promise.all([loadMake(file), loadCarData()]).then(([d]) => d),
     initial: selInitial,
     onChange: onSelect,
   });
@@ -789,6 +861,7 @@ async function doLookup() {
   state.plateNote = 'busy';
   paintPlateMsg();
   let res;
+  const ready = loadCarData().then(() => true, () => false); // building the car needs it (T6)
   try {
     res = await lookupPlate(country.plateLookup.url, raw, { signal: ctrl.signal });
   } catch {
@@ -796,6 +869,8 @@ async function doLookup() {
   }
   if (ctrl !== plateAbort) return;
   if (res.error) { state.plateNote = res.error; paintPlateMsg(); return; }
+  if (!(await ready)) { if (ctrl === plateAbort) { state.plateNote = 'unavailable'; paintPlateMsg(); } return; }
+  if (ctrl !== plateAbort) return;
   const support = supportOf(res.trim);
   // A car the page cannot price (an unread hybrid type, other fuels; D-070): say so, and the
   // figures go back to no car (D-135).
@@ -1217,7 +1292,4 @@ function renderAll() {
 let resizeTimer;
 addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(update, 120); });
 
-init().catch((err) => {
-  console.error(err);
-  document.querySelector('#controls').textContent = `Could not load data: ${err.message}. Serve the folder over http (python3 -m http.server).`;
-});
+init().catch(bootFailed);
