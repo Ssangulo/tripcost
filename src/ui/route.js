@@ -104,6 +104,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
     wanted: null, altChanged: false,
     filled: false,
     via: { out: [], back: [] },
+    passOpen: false,
   };
   let data = null;
   let mapApi = null;
@@ -165,7 +166,20 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
   const status = h('p', { class: 'route-status', 'aria-live': 'polite' });
   const cards = h('div', { class: 'route-cards', role: 'radiogroup', hidden: true });
 
-  el.append(placesEl, msg, when, opts, mapWrap, dirs, status, cards);
+  // The selected route's passings, folded under the cards (T7, A15): outside the radio cards, so a
+  // card stays one control with nothing interactive inside it (V8).
+  const passings = document.createElement('details');
+  passings.className = 'rc-passings';
+  passings.hidden = true;
+  const passSum = h('summary', { class: 'rc-passings-sum' });
+  passings.append(passSum);
+  passings.addEventListener('toggle', () => { s.passOpen = passings.open; });
+
+  // Two parts (T7): the places lead the Trip group; the times, map and cards come after the
+  // trip's own inputs (distance, people, car), so those are on a phone's first screen.
+  el.append(placesEl, msg);
+  const detailEl = h('div', { class: 'route route-detail' });
+  detailEl.append(when, opts, mapWrap, dirs, status, cards, passings);
 
   /* ---------------- combobox (ARIA 1.2) ---------------- */
   function makeCombo(end) {
@@ -769,9 +783,34 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
     return tags.map((x) => h('span', { class: 'tag', 'data-tag': x }, t(`tag.${x}`)));
   }
 
+  /** The selected route's passings as a receipt, in the fold-out under the cards. */
+  function passingsOf(alt, departure, i) {
+    const list = items(alt, { departure });
+    if (!list.length) return;
+    const ol = h('ol', { class: 'rc-items' });
+    for (const it of list) {
+      const li = h('li', { class: 'rc-item', 'data-kind': it.kind, 'data-counted': String(it.counted) });
+      // DOM order = reading order (time, name, tags, note, price); CSS places the price.
+      li.append(
+        h('span', { class: 'rc-time' }, it.time ? clock(it.time) : ''),
+        h('span', { class: 'rc-iname' }, it.kind === 'warning' ? t('route.item.unidentified') : it.kind === 'toll-abroad' ? t('route.item.abroad') : it.name ?? ''),
+        ...tagSpans(it.tags),
+      );
+      if (it.note) li.append(h('span', { class: 'rc-note' }, t(`route.note.${it.note}`)));
+      li.append(h('span', { class: 'lead' }), h('span', { class: 'rc-iprice' }, it.price != null && it.kind !== 'warning' ? money(it.price) : ''));
+      ol.append(li);
+    }
+    passSum.textContent = t('route.passings', { n: list.length, route: t('route.card.name', { n: i + 1 }) });
+    passings.append(ol);
+    passings.open = s.passOpen;
+    passings.hidden = false;
+  }
+
   function paintCards() {
     const focused = cards.contains(document.activeElement) ? document.activeElement.dataset?.i : null;
     cards.innerHTML = '';
+    passings.hidden = true;
+    passings.querySelector('ol')?.remove();
     const alts = s.plan?.[s.dir] ?? [];
     if (!alts.length) return;
     const otherDir = s.dir === 'out' ? 'back' : 'out';
@@ -806,25 +845,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
       sum(t('param.tolls'), m.tolls, m.tags.tolls);
       if (m.hasFerries) sum(t('param.ferries'), m.ferries, m.tags.ferries);
       card.append(head, meta, sums);
-      if (selected) {
-        const list = items(pairedAlt(alt, pair), { departure });
-        if (list.length) {
-          const ol = h('ol', { class: 'rc-items' });
-          for (const it of list) {
-            const li = h('li', { class: 'rc-item', 'data-kind': it.kind, 'data-counted': String(it.counted) });
-            // DOM order = reading order (time, name, tags, note, price); CSS places the price.
-            li.append(
-              h('span', { class: 'rc-time' }, it.time ? clock(it.time) : ''),
-              h('span', { class: 'rc-iname' }, it.kind === 'warning' ? t('route.item.unidentified') : it.kind === 'toll-abroad' ? t('route.item.abroad') : it.name ?? ''),
-              ...tagSpans(it.tags),
-            );
-            if (it.note) li.append(h('span', { class: 'rc-note' }, t(`route.note.${it.note}`)));
-            li.append(h('span', { class: 'lead' }), h('span', { class: 'rc-iprice' }, it.price != null && it.kind !== 'warning' ? money(it.price) : ''));
-            ol.append(li);
-          }
-          card.append(ol);
-        }
-      }
+      if (selected) passingsOf(pairedAlt(alt, pair), departure, i);
       cards.append(card);
     });
     if (focused != null) cards.querySelector(`[data-i="${focused}"]`)?.focus();
@@ -836,6 +857,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
   /* ---------------- API ---------------- */
   return {
     el,
+    detailEl,
     relabel() {
       paintStatic();
       render();

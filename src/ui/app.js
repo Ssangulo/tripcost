@@ -192,7 +192,7 @@ async function init() {
   await readCarLink();
   readValues();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
-  route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing() }), onFill, onChange: writeUrl, onOneWay });
+  route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing(), noCar: noResult() }), onFill, onChange: writeUrl, onOneWay });
   const q = new URLSearchParams(location.search);
   wireSettings();
   await setLang(state.lang);
@@ -487,7 +487,8 @@ function paintRouteHints() {
   } else if (ferry >= 0.05) {
     hint = t('route.km.split', { road: km(routeFill.distanceKm), ferry: km(ferry) });
   }
-  ctl.distanceKm?.setHint?.(hint);
+  // No route: the hint says the distance can be typed (T7); with a route, it is the route's.
+  ctl.distanceKm?.setHint?.(hint ?? (routeFill ? '' : null));
   ctl.roundTrip?.setHint?.(routeFill ? t('route.hint.roundTrip') : null);
 }
 
@@ -581,6 +582,10 @@ function groupSection(g) {
     if (multi) body.classList.add('two');
     if (g.id === 'trip' && route) body.append(route.el); // persistent: survives every re-render (D-052)
     for (const k of keys) body.append(makeControl(k).el);
+    // Phone-first order (T7, A13/A15): From/To, distance (typed, or filled by the route), return,
+    // people and the car come before the map and the route cards.
+    if (g.id === 'trip') body.append(carRow());
+    if (g.id === 'trip' && route) body.append(route.detailEl);
     const adv = PARAMS.filter((p) => p.group === g.id && p.advanced && p.powertrains.includes(pt));
     if (adv.length) {
       const box = document.createElement('details');
@@ -788,7 +793,43 @@ const fixButton = (key) => {
 };
 
 /** The line saying which car the figures are for. */
+/** The car in one row of the Trip group (T7): which car the figures are for; a tap goes to the Car group. */
+function carRow() {
+  const b = h('button', 'car-row');
+  b.type = 'button';
+  b.id = 'car-row';
+  b.addEventListener('click', goToCar);
+  paintCarRow(b);
+  return b;
+}
+
+function paintCarRow(b = $('#car-row')) {
+  if (!b) return;
+  let name;
+  if (car === noCar) name = t('carRow.none');
+  else if (car === refCar) {
+    const d = car.descriptor;
+    name = t('carRow.ref', { car: t('car.ref', { kind: t(`car.kind.${d.fuel}.${d.body}`), year: d.year }) });
+  } else name = [car.label, car.year].filter(Boolean).join(', ');
+  const none = car === noCar;
+  b.dataset.none = String(none);
+  b.innerHTML = '';
+  b.append(h('span', 'car-row-label', t('carRow.label')), h('span', 'car-row-name', name), h('span', 'car-row-go', t(none ? 'carRow.choose' : 'carRow.change')));
+  b.querySelector('.car-row-go').insertAdjacentHTML('beforeend', CHEVRON);
+}
+
+const CHEVRON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
+
+/** To the Car group: its plate field (or the selector when the plate field is not there). */
+function goToCar() {
+  const target = carSec?.querySelector('.plate input') ?? carSec?.querySelector('summary');
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  carSec.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+}
+
 function paintCar() {
+  paintCarRow();
   const basis = $('#car-basis');
   if (!basis) return;
   basis.innerHTML = '';
@@ -1195,6 +1236,7 @@ function update() {
   // Mini bar (mobile)
   const mini = $('#mini');
   mini.innerHTML = '';
+  mini.dataset.empty = String(empty); // nothing to show yet: the bar stays down
   const md = miniData(rc);
   const col = h('div');
   col.append(h('div', 'mini-sub', empty ? t('result.total') : md.label), h('div', 'mini-amt', empty ? '–' : md.amount));
@@ -1306,7 +1348,9 @@ let io;
 function watchHero() {
   io?.disconnect();
   const mini = $('#mini');
-  io = new IntersectionObserver(([e]) => mini.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 });
+  // On a phone the panel sits after the Trip group (T7): the bar shows the total whenever the panel
+  // is out of view, above or below.
+  io = new IntersectionObserver(([e]) => mini.classList.toggle('show', !e.isIntersecting), { threshold: 0 });
   io.observe($('#result'));
 }
 
