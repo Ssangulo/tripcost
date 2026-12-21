@@ -1,10 +1,14 @@
-# Weekly refresh of the route-planner datasets (D-039).
-# Rebuilds tolls (NVDB) and ferries (AutoPASS + NVDB), regenerates docs/SOURCES.md and runs the tests.
+# Weekly refresh of the route-planner datasets (D-039, amended by TURSUM_PLAN T2).
+# Job "refresh": one step per source (scripts/refresh.mjs): tolls (NVDB), ferries (AutoPASS + NVDB),
+# sources (registry + docs). A source that fails keeps its last good files, gets an issue, and the
+# other sources, the snapshots and the tests still run.
 # - tests fail            -> nothing is committed; an issue is opened
 # - small, green change   -> committed to main (Pages redeploys)
 # - large change          -> a pull request for Daniel to review
-# It also opens an issue when a city toll table's current period ends within 30 days (D-038), and a
-# monthly reminder to re-check the operators' price pages by hand.
+# Job "calendar": on the committed data, opens an issue when a price list (city toll table, hand-entered
+# or AutoPASS ferry prices) ends within 30 days without an explanation (D-038), plus a monthly
+# reminder to re-check the operators' price pages by hand.
+# Tests on every push and pull request: test.yml.
 name: Refresh route data
 
 on:
@@ -27,6 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,9 +42,37 @@ jobs:
       - name: Keep the current data for comparison
         run: mkdir -p "$RUNNER_TEMP/old" && cp -r data "$RUNNER_TEMP/old/"
 
-      - name: Rebuild datasets
-        id: build
-        run: npm run data
+      # Each source is its own step; a failure keeps that source's last good files (scripts/refresh.mjs).
+      - name: Tolls (NVDB)
+        id: tolls
+        continue-on-error: true
+        run: node scripts/refresh.mjs tolls --status="$RUNNER_TEMP/step-tolls.json"
+
+      - name: Ferries (AutoPASS, NVDB)
+        id: ferries
+        continue-on-error: true
+        run: node scripts/refresh.mjs ferries --status="$RUNNER_TEMP/step-ferries.json"
+
+      - name: Sources (registry, docs/SOURCES.md, README)
+        id: sources
+        continue-on-error: true
+        run: node scripts/refresh.mjs sources --status="$RUNNER_TEMP/step-sources.json"
+
+      - name: Report failed sources in an issue
+        if: always() && (steps.tolls.outcome == 'failure' || steps.ferries.outcome == 'failure' || steps.sources.outcome == 'failure')
+        run: |
+          for step in tolls ferries sources; do
+            f="$RUNNER_TEMP/step-$step.json"
+            [ -f "$f" ] || continue
+            ok=$(node -p 'require(process.argv[1]).ok' "$f")
+            [ "$ok" = "true" ] && continue
+            err=$(node -p 'require(process.argv[1]).error' "$f")
+            files=$(node -p 'require(process.argv[1]).files.join(", ")' "$f")
+            title="Data refresh: $step failed"
+            body="The $step step of the weekly data refresh failed on $(date -u +%F): $err. Its last good files were kept ($files); the other sources and the tests still ran. Run: $RUN_URL"
+            n=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number' | head -n 1)
+            if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          done
 
       # The reference routes store total prices; a routine price change moves them. Refresh those
       # snapshots so the change shows up in the same commit/PR (station-set checks still run as tests).
@@ -50,11 +83,11 @@ jobs:
         id: test
         run: node --test
 
-      - name: Open an issue if the build or tests failed
+      - name: Open an issue if the tests failed
         if: failure()
         run: |
           gh issue create --title "Route data refresh failed ($(date -u +%F))" \
-            --body "The weekly data refresh failed at the build or test step. Nothing was committed. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            --body "The weekly data refresh failed at the snapshot or test step. Nothing was committed. Run: $RUN_URL"
 
       - name: Compare with the previous data
         id: compare
@@ -67,7 +100,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs/SOURCES.md docs/data-reports tests/fixtures/routes
+          git add data docs/SOURCES.md docs/data-reports README.md tests/fixtures/routes
           git commit -m "Refresh route data ($(date -u +%F))" -m "$SUMMARY"
           git push
           # Ask Pages to rebuild: pushes made with the workflow token may not trigger it by themselves.
@@ -82,23 +115,37 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add data docs/SOURCES.md docs/data-reports tests/fixtures/routes
+          git add data docs/SOURCES.md docs/data-reports README.md tests/fixtures/routes
           git commit -m "Refresh route data ($(date -u +%F)): large change, needs review" -m "$SUMMARY"
           git push -u origin "$branch"
           gh pr create --base main --head "$branch" --title "Route data refresh $(date -u +%F): large change" \
             --body "The weekly refresh changed more than the auto-commit limits allow (D-039). $SUMMARY"
 
-      - name: City toll tables expiring soon
+  # Runs on the committed data, whatever the refresh job does (no network fetch).
+  calendar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Price lists ending soon
         run: |
+          node scripts/check-tables.mjs | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/check-tables.mjs --json > "$RUNNER_TEMP/tables.json"
+          # Only an expiry without a reason needs a person; explained ones (the AutoPASS window) are in the summary above.
           node -e '
             const r = require(process.argv[1]);
-            const list = [...r.expiringSoon.map((x) => `${x.project}: current period ends ${x.validTo}`),
+            const list = [...r.expiringSoon.filter((x) => !x.reason).map((x) => `${x.project}: prices end ${x.validTo} and no next period is entered`),
                           ...r.noCurrentPeriod.map((x) => `${x.project ?? x}: no current period`)];
             if (list.length) console.log(list.join("\n"));
           ' "$RUNNER_TEMP/tables.json" > "$RUNNER_TEMP/expiring.txt"
           if [ -s "$RUNNER_TEMP/expiring.txt" ]; then
-            title="City toll tables need new prices"
+            title="Price lists end soon: enter the next prices"
             if ! gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number' | grep -q .; then
               gh issue create --title "$title" --body-file "$RUNNER_TEMP/expiring.txt"
             fi
@@ -110,6 +157,6 @@ jobs:
           if [ "$(date -u +%d)" -le 7 ]; then
             title="Monthly check: city toll price pages ($(date -u +%Y-%m))"
             if ! gh issue list --state all --search "in:title \"$title\"" --json number --jq '.[0].number' | grep -q .; then
-              gh issue create --title "$title" --body "Re-check the official price pages listed in data/tolls/projects/*.json (source.url of each period) against the tables, and update the 'checked' dates (D-038). Operators change prices mid-year (e.g. Bergen EV 2026-03-25, Nord-Jæren 2026-08-04)."
+              gh issue create --title "$title" --body "Re-check the official price pages listed in data/tolls/projects/*.json (source.url of each period) and data/ferries/manual.json against the tables, and update the 'checked' dates (D-038). Operators change prices mid-year (e.g. Bergen EV 2026-03-25, Nord-Jæren 2026-08-04) and publish next year's prices in November–December (Ferde, Fjellinjen, Bastø Fosen)."
             fi
           fi
