@@ -5,11 +5,12 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 to T5 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
-good data; sailing is not driving; one toll clock across both legs; one receipt for every output; see their Results). This file is the only live copy (the Plan Mode draft in
+Status (2026-12-21): T1 to T6 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
+good data; sailing is not driving; one toll clock across both legs; one receipt for every output; failures,
+loading and private sharing; see their Results). This file is the only live copy (the Plan Mode draft in
 `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel pushes T1–T5, confirms D-142 to D-147, runs `Refresh route data` by hand (workflow_dispatch) and
-closes issues #1–#3 with a comment (T2 Result); then T6 (Failures, loading and private sharing).
+Next: Daniel pushes T1–T6, confirms D-142 to D-148, runs `Refresh route data` by hand (workflow_dispatch) and
+closes issues #1–#3 with a comment (T2 Result); then T7 (Phone-first layout).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -117,9 +118,9 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 | A7 | Moss–Horten ends 2026-12-31; **plus all 795 AutoPASS crossings end 2027-01-01** (new) | open, urgent | T1, T2 |
 | A8 | Last check vs last price change; fuel and EUR dates | open; dates go in badges (D-025) | T2, T7 |
 | A9 | Workflow: named steps, separate test CI, expiry job on last good data | open | T2 |
-| A10 | Return route fails → outbound fees, doubled km | open | T6 |
-| A11 | Cold start waits for 6 JSON files, then the locale; setup text instead of a retry | open | T6 |
-| A12 | Links carry labels and coordinates at 5 decimals | open | T6 |
+| A10 | Return route fails → outbound fees, doubled km | fixed locally in T6 (D-148 proposed) | T6 |
+| A11 | Cold start waits for 6 JSON files, then the locale; setup text instead of a retry | fixed locally in T6 (D-148 proposed) | T6 |
+| A12 | Links carry labels and coordinates at 5 decimals | fixed locally in T6 (D-148 proposed); labels stay in links (T8) | T6 |
 | A13 | First input far down on a phone (Fra at y≈976 px) | partly changed by D-135; re-measure | T7 |
 | A14 | Settings menu, brand visible under 480 px, one share action | open | T7 |
 | A15 | Car and people above the map, manual km path, map-failure fallback, collapsed passings | open | T7 |
@@ -386,6 +387,55 @@ and the handoff below.
   full link before copying; plates never appear (as now).
 - Done when: simulated failures (offline return, a slow or failed JSON) show the right states; the shared text
   has no place names by default. Local.
+
+**T6 Result (2026-12-21): done, local.**
+- A10 (14d14b6, da79d20): `fillValues` marks a return trip without its way back (`unknown.back`: 'failed' when
+  `plan.backError`, 'pending' while it is being planned); `receipt` carries `missing.back` (typing over both tolls
+  and ferries drops it); every output then reads "Partial sum · way back's tolls and ferries missing" / "… way
+  back still being planned" (nb "bom og ferje på hjemturen mangler" / "hjemturen planlegges fortsatt", es "faltan
+  peajes y ferris de la vuelta" / "la vuelta aún se está planificando"); `cardModel` takes `backError`. The warning
+  gets "One way only" beside "Try again" (route.js `onOneWay` → the app turns the return off). Found in the browser
+  check: a share opened while the way back was loading sent kr 1,338 as a complete return (the hero settled at
+  kr 1,794 a second later); the 'pending' gap fixes that.
+- A11 (e4a5543): `init` fetches the strings, the reference car and the country together (the intro text is
+  painted as soon as the strings land); archetype and gap data (~0.5 MB) load on first use (`loadCarData`: a
+  `car`/`pc` link at boot, the selector's make, a plate lookup), and can be retried; `getJson` checks `r.ok`;
+  `loadStrings` checks `ok` and fetches each language once. `index.html` holds a skeleton in `#controls`
+  (`aria-busy`); a failed boot is one `role=alert` message with "Try again" (re-runs the boot; strings missing →
+  a 3-language fallback in app.js, kept in step with `boot.error` by a test). `.result:empty` hides the dark
+  panel before the first render.
+- A12 (da79d20): `encodePlace` writes 3 decimals (about 110 × 55 m); 5-decimal links still decode as before.
+  `receiptview.js` `sharePayload(rc, { withPlaces, route, carName, … })` → `{ text, card }`; places only with
+  `withPlaces` ("Stavanger sentrum → Bergen: …"). The share dialog has a "Name the places in the text and image"
+  box (unticked each time it opens; hidden without a route) and a read-only "Text and link" box holding exactly
+  what copy and the share sheet send. 8 keys in en/nb/es (`boot.error`, `route.oneWay`, `rcpt.missing.back`,
+  `rcpt.missing.backPending`, `share.route`, `share.places`, `share.message`).
+- Docs: **D-148 proposed**; A-54 (and the missing A-53 index row); METHODS "The receipt" gap note; ledger A10–A12.
+- Checks: `tests/failures.test.js` (9 tests: failed and pending way back in en/nb/es, cards, one way, typed
+  fees; boot fallback = i18n; no archetype fetch in `init`; share payload without places by default in en/nb/es,
+  with places when asked, same totals; the dialog starts unticked; `share()` never reads the plate);
+  `route-ui.test.js` updated for 3 decimals plus an old-link case. `node --test`: 642 tests, 637 pass, 0 fail,
+  5 todo. Probes unchanged (T3 difference 0, T4 67.20/100.80, manual 437.84 / 4.38).
+  Browser (playwright-core, Valhalla from the Stavanger–Bergen fixture, tiles blocked): default nb load renders
+  the inputs in ~250 ms with no archetype or gap request even when those files are delayed 5 s; picking a make
+  fetches them and builds the car; a 2.5 s country file shows the skeleton and the translated intro first (es
+  390); an aborted country file shows the message and retry in nb/en/es at 320 px (no overflow) and the retry
+  recovers; aborted nb strings show the nb fallback; a `car=toyota-corolla&yr=2019` link opens with the model
+  and year chosen. Way back aborted: the warning with both buttons, "Partial sum · way back's tolls and ferries
+  missing", kr 1,338 and a card tag (en 1280); "Try again" sends one /route request (the way back) and the
+  total becomes kr 1,794; "One way only" removes `roundTrip` and the gap. Share (en 1280 light, nb 390 dark,
+  es 320): text without places, link `from=58.97,5.733,…`, ticking adds the route to text and card, the
+  clipboard equals the box, dialog axe clean, no overflow; mid-load the hero and card say "way back still
+  being planned".
+- Decisions: **D-148 proposed**, Daniel to confirm.
+- Risks: the link still carries the place labels (an address label names a street); T8's "Copy to group chat"
+  decides addresses. Rounding can move a point up to ~60 m: Valhalla snaps to the nearest road, and the
+  alternative match allows 0.5 km / 1 %, but a point on a quay or an island tip could snap differently (not
+  seen). The hero flashes "way back still being planned" for the 1–2 s the way back takes on every return plan.
+  A plate lookup whose archetype download fails says "not available right now" (the plate proxy was not
+  exercised in the browser). The boot retry reloads the page if a failure came after the inputs rendered (not
+  seen). Download file names still say `tripcost` (T9).
+- Next: T7 (Phone-first layout).
 
 **T7 Phone-first layout (design direction, part 1)**
 - From/To, car, people and a clear "enter km by hand" path come first; the brand stays visible under 480 px;

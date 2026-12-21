@@ -1776,3 +1776,23 @@ Format of an entry:
   and "271.6× a 0 kr fuel bill" in the share text when the energy was 0. One source of figures makes the
   outputs agree by construction; `tests/receipt.test.js` checks a 16-trip matrix in en, nb and es.
 
+
+### D-148 Failures say so, the page paints before its heavy data, and shares are private by default
+- Date: 2026-12-21
+- Status: proposed
+- Decision: (1) a return trip without its way back (the router failed, or it is still being planned)
+  is a partial sum in every output: the receipt counts the way back's km as the way out's but not its
+  tolls and ferries, and says "way back's tolls and ferries missing" or "way back still being planned"
+  (D-147's gap list); the warning offers "Try again" (re-plans with the way out from the router cache,
+  the trip kept) and "One way only" (turns the return off). (2) The first paint waits for the strings,
+  the reference car and the country only, fetched together; the archetype tables and the real-world gap
+  (~0.5 MB) load on first use (a car link, a make in the selector, a plate lookup); a skeleton shows
+  meanwhile; a failed load is one translated message with a retry, never server setup text. (3) Links
+  round places to 3 decimals (about 100 m; old links open as they were); the share text and card leave
+  the places out unless the user ticks "Name the places" (unticked every time the dialog opens); the
+  dialog shows the full text and link that copying and sharing send. Plates never appear (D-091).
+- Why: the audit (Tursum A10–A12): a failed way back showed the way out's fees beside doubled km as if
+  complete; a cold start waited for six JSON files, then the strings, and a failure printed
+  "Serve the folder over http"; links carried labels and 5-decimal coordinates, and the card named the
+  route. Checked in T6 with simulated failures (offline way back, slow and failed JSON, failed strings)
+  and `tests/failures.test.js`.

@@ -63,6 +63,8 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-50 regenerative braking stretches brake intervals halfway to 1/friction share | open (D-124) |
 | A-51 a round trip's way back uses the way out's season | accepted limitation (D-131) |
 | A-52 sailing costs only the ticket; the sea km are the router's ferry line | accepted limitation (D-145) |
+| A-53 a return trip's tolls run on one clock; a card's way back follows its own way out | open (D-146) |
+| A-54 a return trip without its way back counts the way out's km twice, its fees once | accepted limitation (D-148) |
 
 ---
 
@@ -770,3 +772,14 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   arrivals straddle midnight on a price change (rare; choosing the card reprices it).
 - **How to fix:** let the user set a stay at the destination; move the way back's ferries with its tolls
   (reprice the leg instead of shifting its passings).
+
+### A-54 A return trip without its way back counts the way out's km twice, its fees once
+- **Where:** `src/ui/routeview.js` → `fillValues` (`unknown.back`); `src/model/receipt.js` (`missing.back`) (D-148).
+- **Why assumed:** while the way back is being planned, or after the router failed to plan it, the
+  page has only the way out. Its km are the best estimate of the way back's; its tolls and ferries are
+  not (an hour-rule window, a different ferry or toll direction), so they are left out, never guessed.
+- **Limits:** the total is labelled "Partial sum" with the reason in the hero, cards, mini bar, share
+  text and card; the per-km rate uses the doubled km.
+- **Impact:** Stavanger–Bergen and back with the way back failed: kr 1,338 (partial) against kr 1,794
+  once the way back is priced (its kr 456 of tolls and ferries missing).
+- **How to fix:** "Try again" (the way back alone is fetched again) or "One way only".

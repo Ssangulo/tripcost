@@ -49,6 +49,9 @@ energy ratio  = total ÷ energy cost, only when the energy cost is above 0 and n
   every output then names the total "Partial sum" and says what is missing ("1 toll price missing").
   A route field the user typed over (D-054) replaces the route's figure, so that field's gaps (and, for
   the distance, the ferry km) no longer apply.
+- **A return trip without its way back** (failed, or still being planned; T6, D-148, A-54): the way
+  out's km count twice, its tolls and ferries once, and the gap reads "way back's tolls and ferries
+  missing" or "way back still being planned". Typing over both tolls and ferries drops it.
 - **Rates.** Each component row keeps its own per-km rate (energy, tyres, wear); the total row's rate
   is the total, fees included, over the km driven (not the running rate energy + tyres + wear, which
   left the fees out: audit A4).
