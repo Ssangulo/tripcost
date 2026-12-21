@@ -93,7 +93,7 @@ test('each guide: dated, a self-canonical, the nb/en pair with x-default, its ow
       const h = html(g, l);
       const t = guideOf(g, l);
       assert.match(h, new RegExp(`<html lang="${l}">`));
-      assert.ok(t.title.length <= 75, `${g.id} ${l}: title length ${t.title.length}`);
+      assert.ok(t.title.length <= 70, `${g.id} ${l}: title length ${t.title.length}`);
       assert.ok(t.description.length <= 180, `${g.id} ${l}: description length ${t.description.length}`);
       assert.match(t.title, /\| Tursum$/);
       const canon = [...h.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((m) => m[1]);

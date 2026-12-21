@@ -91,13 +91,13 @@ ${body}
 </table>`;
 }
 
-/** A plain comparison table: a header row and rows of cells (the first cell names the row). */
-function compareTable({ caption, head, rows }) {
+/** A plain comparison table: a header row and rows of cells (the first cell names the row); `sum`: the last row is a total. */
+function compareTable({ caption, head, rows, sum = false }) {
   return `<div class="g-scroll"><table class="g-compare">
   <caption>${caption}</caption>
   <thead><tr>${head.map((h, i) => `<th scope="col"${i ? ' class="num"' : ''}>${h}</th>`).join('')}</tr></thead>
   <tbody>
-${rows.map((r) => `    <tr><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td class="num">${c}</td>`).join('')}</tr>`).join('\n')}
+${rows.map((r, i) => `    <tr${sum && i === rows.length - 1 ? ' class="g-sum"' : ''}><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td class="num">${c}</td>`).join('')}</tr>`).join('\n')}
   </tbody>
 </table></div>`;
 }
@@ -171,7 +171,7 @@ ${cta(calcHref(S.link('nb')), 'Regn ut turen med din bil og dagens priser')}
 <section aria-labelledby="ferries">
   <h2 id="ferries">To ferjer på E39</h2>
   <p>E39 krysser to fjorder: ${S.noTag.ferries[0].name} og ${S.noTag.ferries[1].name}. Prisene er AutoPASS-prisene for personbil under 5 meter (takstgruppe AP1).${toll ? ` Billetten på ${toll.name} har ${kr(toll.tollShare)} bompenger bakt inn; den delen får ingen brikkerabatt.` : ''}</p>
-  ${compareTable({ caption: 'Ferjepriser, personbil', head: ['Samband', 'Uten brikke', 'Med brikke'], rows: [...ferryRows, ['Sum', kr(n.extras.ferries), kr(g.extras.ferries)]] })}
+  ${compareTable({ caption: 'Ferjepriser, personbil', head: ['Samband', 'Uten brikke', 'Med brikke'], rows: [...ferryRows, ['Sum', kr(n.extras.ferries), kr(g.extras.ferries)]], sum: true })}
   <p>Prisene gjaldt i disse periodene: ${S.ferryPeriods.map(ferryPeriod).join('; ')}.</p>
 </section>
 <section aria-labelledby="driven">
@@ -181,7 +181,7 @@ ${cta(calcHref(S.link('nb')), 'Regn ut turen med din bil og dagens priser')}
 <section aria-labelledby="tolls">
   <h2 id="tolls">Bompenger i Bergen, og timesregelen</h2>
   <p>Med avreise kl. ${clock('nb', F.dep.slice(11, 16))} kommer du inn i Bergen i ettermiddagsrushet. Rushtid er kl. ${rushText('–')} på hverdager, og da koster stasjonene som er merket for det, mer. I ${esc(table.name)} betaler du bare for den dyreste passeringen innenfor ${hourMin} minutter; de andre koster ingenting.</p>
-  ${compareTable({ caption: 'Bompasseringer, personbil', head: ['Bomstasjon', 'Uten brikke', 'Med brikke'], rows: [...tollRows, ['Sum', kr(n.extras.tolls), kr(g.extras.tolls)]] })}
+  ${compareTable({ caption: 'Bompasseringer, personbil', head: ['Bomstasjon', 'Uten brikke', 'Med brikke'], rows: [...tollRows, ['Sum', kr(n.extras.tolls), kr(g.extras.tolls)]], sum: true })}
   <p>Prisene i Bergen er takstene til ${esc(table.operator)} for ${esc(table.name)} fra ${longDate('nb', table.validFrom)}${table.validTo ? ` til ${longDate('nb', table.validTo)}` : ''}. En stasjon merket «anslag» har ingen egen pristabell hos oss; prisen er takstene Statens vegvesen har registrert.</p>
 </section>
 <section aria-labelledby="tag">
@@ -208,7 +208,7 @@ ${cta(calcHref(S.link('en')), 'Work out the trip with your car and today’s pri
 <section aria-labelledby="ferries">
   <h2 id="ferries">Two ferries on the E39</h2>
   <p>The E39 crosses two fjords: ${S.noTag.ferries[0].name} and ${S.noTag.ferries[1].name}. The prices are AutoPASS’s for a car under 5 metres (fare group AP1).${toll ? ` The ${toll.name} ticket has ${kr(toll.tollShare)} of road toll built in; that part gets no tag discount.` : ''}</p>
-  ${compareTable({ caption: 'Ferry prices, car', head: ['Crossing', 'No tag', 'With tag'], rows: [...ferryRows, ['Total', kr(n.extras.ferries), kr(g.extras.ferries)]] })}
+  ${compareTable({ caption: 'Ferry prices, car', head: ['Crossing', 'No tag', 'With tag'], rows: [...ferryRows, ['Total', kr(n.extras.ferries), kr(g.extras.ferries)]], sum: true })}
   <p>The prices applied in these periods: ${S.ferryPeriods.map(ferryPeriod).join('; ')}.</p>
 </section>
 <section aria-labelledby="driven">
@@ -218,7 +218,7 @@ ${cta(calcHref(S.link('en')), 'Work out the trip with your car and today’s pri
 <section aria-labelledby="tolls">
   <h2 id="tolls">Tolls in Bergen, and the hour rule</h2>
   <p>Leaving at ${F.dep.slice(11, 16)}, you reach Bergen in the afternoon rush. Rush hours are ${rushText('–')} on weekdays, when the toll points marked for it cost more. In ${esc(table.name)} you pay only for the dearest passing within ${hourMin} minutes; the others are free.</p>
-  ${compareTable({ caption: 'Toll passings, car', head: ['Toll point', 'No tag', 'With tag'], rows: [...tollRows, ['Total', kr(n.extras.tolls), kr(g.extras.tolls)]] })}
+  ${compareTable({ caption: 'Toll passings, car', head: ['Toll point', 'No tag', 'With tag'], rows: [...tollRows, ['Total', kr(n.extras.tolls), kr(g.extras.tolls)]], sum: true })}
   <p>Bergen’s prices are the rates of ${esc(table.operator)} for ${esc(table.name)} from ${longDate('en', table.validFrom)}${table.validTo ? ` to ${longDate('en', table.validTo)}` : ''}. A toll point marked “estimate” has no price table of ours; its price is the rate the Norwegian Public Roads Administration records.</p>
 </section>
 <section aria-labelledby="tag">
@@ -346,7 +346,7 @@ ${cta(calcHref(E.link('nb')), 'Regn ut turen med din elbil')}
   <h2 id="where">Hjemme eller på hurtiglader</h2>
   <p>Strøm hjemme koster i snitt ${kwhP(E.elHome.value)} etter strømstøtte og Norgespris (SSB, ${sourceDate('nb', E.elHome.date)}). Hurtiglading koster rundt ${kwhP(E.elFast.value)}, midtverdien av seks operatørers drop-in-priser (sett ${longDate('nb', E.elFast.date)}). Det er ${num(E.elFast.value / E.elHome.value, 1)} ganger så dyrt.</p>
   <p>Bilen starter fulladet hjemme. Et fullt batteri er ${num(E.car.batteryKwh, 1)} kWh fra stikkontakten, og du kjører ned til ${pct(E.chargeReserve, 'nb')} før du lader. Om sommeren rekker det ${km(s.homeKm)}, og bare de siste ${km(s.fastKm)} går på hurtiglader. Om vinteren rekker det ${km(w.homeKm)}, og ${km(w.fastKm)} går på hurtiglader.</p>
-  ${compareTable({ caption: `Oslo–Trondheim, ${car}, én vei`, head: ['', 'Sommer', 'Vinter'], rows: rows({ kwh: 'Forbruk, kWh/100 km', energy: 'Strøm til turen', homeKm: 'Kjørt på strøm hjemmefra', fastKm: 'Kjørt på hurtiglading', home: 'Strøm hjemme', fast: 'Hurtiglading', total: 'Strøm i alt' }) })}
+  ${compareTable({ caption: `Oslo–Trondheim, ${car}, én vei`, head: ['', 'Sommer', 'Vinter'], rows: rows({ kwh: 'Forbruk, kWh/100 km', energy: 'Strøm til turen', homeKm: 'Kjørt på strøm hjemmefra', fastKm: 'Kjørt på hurtiglading', home: 'Strøm hjemme', fast: 'Hurtiglading', total: 'Strøm i alt' }), sum: true })}
   <p>Hjemmestrømmen koster det samme sommer og vinter: det er det samme fulle batteriet. Hele økningen kommer fra hurtigladeren.</p>
 </section>
 <section aria-labelledby="moves">
@@ -359,7 +359,7 @@ ${methodNote('nb', `<p>Bilen er en ${car} fra ${E.car.year}, i versjonen som er 
         };
       }
       return {
-        title: 'What does an EV road trip cost in winter? Home vs fast charging | Tursum',
+        title: 'EV road trip cost in winter: home vs fast charging | Tursum',
         description: `Oslo to Trondheim by electric car: ${krRound(s.cost)} of electricity in summer, ${krRound(w.cost)} in winter. Why fast charging and the cold move the price, and which assumptions matter.`,
         h1: 'What does an electric car trip cost in winter?',
         lede: `A ${E.car.year} ${car} uses ${krRound(s.cost)} of electricity from Oslo to Trondheim in summer and ${krRound(w.cost)} in winter. The cold makes the car use more, but what costs most is that more of it comes from fast chargers.`,
@@ -373,7 +373,7 @@ ${cta(calcHref(E.link('en')), 'Work out the trip with your electric car')}
   <h2 id="where">At home or at a fast charger</h2>
   <p>Electricity at home costs ${kwhP(E.elHome.value)} on average after the government’s support (Statistics Norway, ${sourceDate('en', E.elHome.date)}). Fast charging costs about ${kwhP(E.elFast.value)}, the middle of six operators’ drop-in prices (seen ${longDate('en', E.elFast.date)}). That is ${num(E.elFast.value / E.elHome.value, 1)} times as much.</p>
   <p>The car leaves home full. A full battery is ${num(E.car.batteryKwh, 1)} kWh from the socket, and you drive down to ${pct(E.chargeReserve, 'en')} before charging. In summer that covers ${km(s.homeKm)}, and only the last ${km(s.fastKm)} run on fast charging. In winter it covers ${km(w.homeKm)}, and ${km(w.fastKm)} run on fast charging.</p>
-  ${compareTable({ caption: `Oslo to Trondheim, ${car}, one way`, head: ['', 'Summer', 'Winter'], rows: rows({ kwh: 'Use, kWh/100 km', energy: 'Electricity for the trip', homeKm: 'Driven on power from home', fastKm: 'Driven on fast charging', home: 'Electricity at home', fast: 'Fast charging', total: 'Electricity in all' }) })}
+  ${compareTable({ caption: `Oslo to Trondheim, ${car}, one way`, head: ['', 'Summer', 'Winter'], rows: rows({ kwh: 'Use, kWh/100 km', energy: 'Electricity for the trip', homeKm: 'Driven on power from home', fastKm: 'Driven on fast charging', home: 'Electricity at home', fast: 'Fast charging', total: 'Electricity in all' }), sum: true })}
   <p>The power from home costs the same in summer and winter: it is the same full battery. The whole rise comes from the fast charger.</p>
 </section>
 <section aria-labelledby="moves">

@@ -969,11 +969,15 @@ dialog.share .share-places { margin-top: var(--s-3); }
 
 /* ---------- Footer: the guides (Tursum T10, D-140) ---------- */
 /* Quiet links under the calculator, in the page's column; on phones it clears the mini bar. */
-.site-foot { max-width: 1200px; margin: 0 auto; padding: 0 var(--s-8) var(--s-12); }
+.site-foot {
+  max-width: 1200px; margin: 0 auto; padding: 0 var(--s-8) var(--s-12);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 452px); gap: var(--s-16); /* the layout's columns */
+}
 .site-foot nav { max-width: 640px; border-top: 1px solid var(--hairline); padding-top: var(--s-6); }
 .site-foot h2 { margin: 0 0 var(--s-2); color: var(--muted); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .site-foot ul { list-style: none; margin: 0; padding: 0; }
 .site-foot li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 @media (max-width: 960px) {
-  .site-foot { padding: 0 var(--s-4) calc(var(--s-16) + 56px + env(safe-area-inset-bottom)); }
+  .site-foot { display: block; padding: 0 var(--s-4) calc(var(--s-16) + 56px + env(safe-area-inset-bottom)); }
+  .site-foot nav { max-width: none; }
 }
