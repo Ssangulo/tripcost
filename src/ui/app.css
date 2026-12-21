@@ -349,8 +349,9 @@ details.adv > summary:hover { color: var(--ink); }
 }
 .thesis { margin: var(--s-3) 0 0; font-size: var(--fs-lg); color: var(--panel-ink); text-wrap: pretty; }
 .thesis .pump { color: var(--panel-muted); }
-/* A missing official figure (D-134): the receipt's dashed tag at panel scale, ink text, no colour */
-.pending {
+/* A missing official figure (D-134), and a partial sum's gaps (T5): the receipt's dashed tag at panel
+   scale, ink text, no colour */
+.pending, .partial {
   margin: var(--s-4) 0 0; padding: 10px 14px; border: 1px dashed rgb(255 255 255 / 0.32); border-radius: var(--r-md);
   font-size: var(--fs-sm); line-height: 1.45; color: var(--panel-ink); text-wrap: pretty;
 }
@@ -362,7 +363,7 @@ details.adv > summary:hover { color: var(--ink); }
   text-wrap: balance; max-width: 16em;
 }
 .result-empty .link-btn { margin-top: var(--s-4); color: var(--panel-ink); font-size: var(--fs-md); }
-.result.is-empty :is(.hero, .thesis, .pending, .bar, .receipt, .figures, .own, .fx, .share-btn) { display: none; }
+.result.is-empty :is(.hero, .partial, .thesis, .pending, .bar, .receipt, .figures, .own, .fx, .share-btn) { display: none; }
 
 /* Tall segmented bar (28px, 2px gaps, 4px corners, share printed inside) */
 .bar { display: flex; gap: 2px; height: 28px; margin: var(--s-6) 0 var(--s-1); position: relative; }
@@ -799,7 +800,7 @@ html:has(.map-wrap.full) { overflow: hidden; }
   color: var(--muted); border: 1px dashed var(--line-strong);
 }
 .route .rc-item .tag { margin-left: 0; }
-.route .tag[data-tag='unknown'] { color: var(--ink); border-color: var(--muted); }
+.route .tag:is([data-tag='unknown'], [data-tag='partial']) { color: var(--ink); border-color: var(--muted); }
 
 /* "From route" badge: a solid outline, a figure that is computed, not a default */
 .badge[data-kind='route'] { background: transparent; border: 1px solid var(--line-strong); color: var(--ink); }

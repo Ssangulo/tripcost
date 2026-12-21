@@ -70,14 +70,14 @@ const mapLabels = () => ({
 });
 
 /**
- * createRoute({ car, getCar, getValues, onFill, onChange }) -> { el, relabel, readQuery, writeQuery,
+ * createRoute({ car, getCar, getValues, getContext, onFill, onChange }) -> { el, relabel, readQuery, writeQuery,
  *   setRoundTrip, valuesChanged, carChanged, active, title }
  * getCar(): the car the figures are for (a looked-up car, D-099); defaults to `car`.
  * onFill(fill | null): fill = fillValues() of the current selection plus `departure` (Date, the
  *   way out's); null = route cleared.
  * onChange(): route state changed (the app rewrites the URL).
  */
-export function createRoute({ car, getCar = () => car, getValues, onFill = () => {}, onChange = () => {} }) {
+export function createRoute({ car, getCar = () => car, getValues, getContext = () => ({}), onFill = () => {}, onChange = () => {} }) {
   const geocoder = createGeocoder({
     // Places abroad (D-096): the allow-list is loaded with the first search; Photon names in the page language.
     region: () => fetch('data/countries/europe.json').then((r) => r.json()),
@@ -769,16 +769,19 @@ export function createRoute({ car, getCar = () => car, getValues, onFill = () =>
     const otherDir = s.dir === 'out' ? 'back' : 'out';
     const other = s.roundTrip ? s.plan[otherDir]?.[s.sel[otherDir]] ?? null : null;
     const v = values();
+    const context = getContext(); // what the app's receipt also knows (T5): a missing energy figure
     const departure = depOf(s.dir);
     alts.forEach((alt, i) => {
       const selected = i === s.sel[s.dir];
       // One toll clock across both legs (D-146): this card with the selected other leg.
       const pair = s.roundTrip && other ? pairFor(s.plan, s.dir === 'out' ? i : s.sel.out, s.dir === 'out' ? s.sel.back : i) : null;
-      const m = cardModel(alt, { otherAlt: s.dir === 'out' ? other : (s.plan.out[s.sel.out] ?? null), pair, values: v, roundTrip: s.roundTrip, via: s.via[s.dir][i] ?? [], selected });
+      const m = cardModel(alt, { otherAlt: s.dir === 'out' ? other : (s.plan.out[s.sel.out] ?? null), pair, values: v, roundTrip: s.roundTrip, via: s.via[s.dir][i] ?? [], selected, context });
       const card = h('div', { class: 'route-card', role: 'radio', 'aria-checked': String(selected), tabindex: selected ? '0' : '-1', 'data-i': i, 'data-refining': m.refining });
       const head = h('div', { class: 'rc-head' });
       head.append(h('span', { class: 'rc-name' }, t('route.card.name', { n: i + 1 })));
       if (m.via.length) head.append(h('span', { class: 'rc-via' }, t('route.card.via', { roads: m.via.map(roadLabel).join(', ') })));
+      // A card's total left an item out: it says so, as the receipt does (T5).
+      if (m.total != null && !m.complete) head.append(h('span', { class: 'tag rc-partial', 'data-tag': 'partial' }, t('result.partial')));
       if (m.total != null) head.append(h('span', { class: 'rc-total', title: t('route.card.total') }, money(m.total)));
       const meta = h('div', { class: 'rc-meta' });
       const kmText = m.sailedKm >= 0.05 // sailing is not driving (D-145): the road km, then the sea km

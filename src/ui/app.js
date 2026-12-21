@@ -1,7 +1,8 @@
-import { compute } from '../model/cost.js';
+import { receipt } from '../model/receipt.js';
 import { PARAMS, PARAM, defaultNodes, seasonNodes, wearNodes, serviceInputs, powertrainOf } from '../model/defaults.js';
 import { t, loadStrings, setLocale, money, moneyPerKm, num } from './format.js';
 import { openShare } from './share.js';
+import { shareText, cardData, thesisParts, totalText, perPersonText, totalLabel, rateText, missingParts, miniData } from './receiptview.js';
 import { slider, toggle, stepper, choice } from './controls.js';
 import { valuesFromQuery, writeValues, changedKeys, pickFromQuery, writePick, carOfQuery, NO_CAR } from './urlstate.js';
 import { createSelector } from './selector.js';
@@ -163,7 +164,7 @@ async function init() {
   await readCarLink();
   readValues();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
-  route = createRoute({ car, getCar: () => car, getValues: modelValues, onFill, onChange: writeUrl });
+  route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing() }), onFill, onChange: writeUrl });
   const q = new URLSearchParams(location.search);
   await setLang(state.lang);
   // A shared route link: clearing it later goes back to the defaults, not to the link's numbers.
@@ -888,6 +889,7 @@ function renderResultShell() {
       <button type="button" class="share-btn" id="share-btn"></button>
     </div>
     <p class="hero" id="hero"></p>
+    <p class="partial" id="partial" hidden></p>
     <p class="thesis" id="thesis"></p>
     <p class="pending" id="pending" hidden></p>
     <div class="result-empty" id="result-empty" hidden>
@@ -923,40 +925,25 @@ const SHARE_ICON = '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" 
 
 let last = null; // latest computed result, for sharing
 
-/** Build the share text + card from the latest result and open the share dialog. */
+/** Build the share text + card from the latest receipt and open the share dialog (T5: the receipt's figures). */
 function share() {
   if (!last) return;
-  const r = last;
-  const km = `${num(r.km)} km`;
-  const x = `${num(r.marginal / (r.fuelOnly || 1), 1)}×`;
-  let text = t(`share.text${ptSuffix()}`, { km, total: money(r.marginal), x, fuel: money(r.fuelOnly) });
-  if (r.people > 1) text += t('share.perPerson', { n: r.people, pp: money(r.perPerson.marginal) });
-  const dir = t(state.values.roundTrip ? 'result.return' : 'result.oneWay');
-  const meta = [`${km} ${dir}`];
-  // The user's own car, picked or looked up (never the plate, D-091; never the reference car, D-068).
-  if (car !== refCar && car !== noCar) meta.unshift([car.label, car.year].filter(Boolean).join(' '));
+  const rc = last;
+  const lead = [];
   const via = route?.title();
-  if (via) meta.unshift(via.length > 48 ? `${via.slice(0, 47)}…` : via);
-  if (r.people > 1) meta.push(t('card.each', { pp: money(r.perPerson.marginal), n: r.people }));
+  if (via) lead.push(via.length > 48 ? `${via.slice(0, 47)}…` : via);
+  // The user's own car, picked or looked up (never the plate, D-091; never the reference car, D-068).
+  if (car !== refCar && car !== noCar) lead.push([car.label, car.year].filter(Boolean).join(' '));
   const panelColour = { fuel: '#338ced', tyres: '#e76624', wear: '#00a888', extras: '#d28e05' };
-  const thesis = t(`result.thesis${ptSuffix()}`, { x: '\u0000', fuel: money(r.fuelOnly) }).split('\u0000');
   openShare({
-    title: `${t('app.name')}: ${money(r.marginal)}`,
-    text,
+    title: `${t('app.name')}: ${totalText(rc)}`,
+    text: shareText(rc, { pt: ptSuffix() }),
     url: shareUrl(),
-    filename: `tripcost-${Math.round(r.km)}km.png`,
-    card: {
-      brand: t('app.name'),
-      site: location.host + location.pathname.replace(/\/$/, ''),
-      heading: t('result.heading'),
-      total: money(r.marginal),
-      thesis: { strong: `${thesis[0]}${x}`.trim(), rest: thesis[1].trim() },
-      parts: COMPONENTS.map((c) => ({
-        label: compLabel(c), amount: money(r.trip[c]), share: r.marginal ? r.trip[c] / r.marginal : 0,
-        color: panelColour[c], dark: c === 'extras',
-      })),
-      meta: meta.join(', '),
-    },
+    filename: `tripcost-${Math.round(rc.km)}km.png`,
+    card: cardData(rc, {
+      pt: ptSuffix(), roundTrip: !!state.values.roundTrip, lead, label: compLabel, colours: panelColour, components: COMPONENTS,
+      brand: t('app.name'), site: location.host + location.pathname.replace(/\/$/, ''),
+    }),
     labels: {
       heading: t('share.title'), native: t('share.native'), copy: t('share.copy'), download: t('share.download'),
       close: t('share.close'), copied: t('share.copied'), copyFailed: t('share.copyFailed'), failed: t('share.failed'),
@@ -972,12 +959,30 @@ const compLabel = (c) => t(c === 'fuel' ? `comp.fuel${ptSuffix()}` : `comp.${c}`
 /** No car yet and no fuel consumption entered (D-135): the panel asks for a car instead of a total. */
 const noResult = () => car === noCar && state.values.consumptionL100 == null;
 
+/** A missing official figure that leaves energy out of the total (D-134): 'electric' | 'other' | false. */
+const energyMissing = () => {
+  const fig = pendingFigure();
+  return fig && fig.kind !== 'fuel' ? fig.kind : false;
+};
+
+/**
+ * What the receipt needs beyond the model inputs (T5): the route's unpriced items and sea km, the
+ * route fields typed over, and a missing energy figure.
+ */
+const receiptCtx = () => ({
+  unknown: routeFill?.unknown,
+  overrides: state.own,
+  sailedKm: routeFill ? sailedPerWay(routeFill) * (state.values.roundTrip ? 2 : 1) : 0,
+  energyMissing: energyMissing(),
+});
+
 function update() {
   const v = state.values;
   const mv = modelValues();
-  const r = compute(mv);
+  const rc = receipt(mv, receiptCtx());
+  const r = rc.model;
   const empty = noResult();
-  last = empty ? null : r;
+  last = empty ? null : rc;
   const pk = (x) => moneyPerKm(x);
   $('#result').classList.toggle('is-empty', empty);
   $('#result-empty').hidden = !empty;
@@ -998,15 +1003,18 @@ function update() {
 
   // Hero + thesis: what the pump shows vs what the trip costs
   if (empty) { cancelAnimationFrame(raf); clearTimeout(tween.done); shown = 0; $('#hero').textContent = ''; }
-  else tween($('#hero'), r.marginal);
+  else tween($('#hero'), rc.total);
+  // An incomplete total says so where it is shown (T5). A missing energy figure has its own line
+  // below, with the way to fix it (D-134), so this line names only the other gaps.
+  const partial = $('#partial');
+  const gaps = missingParts({ ...rc, missing: { ...rc.missing, energy: false } });
+  partial.hidden = empty || gaps.length === 0;
+  partial.textContent = partial.hidden ? '' : [t('result.partial'), ...gaps].join(' · ');
   const th = $('#thesis');
-  th.hidden = empty || !(r.fuelOnly > 0);
-  if (!th.hidden) {
-    th.innerHTML = '';
-    const [before, after] = t(`result.thesis${ptSuffix()}`, { x: '\u0000', fuel: '\u0001' }).split('\u0000');
-    const [mid, end] = after.split('\u0001');
-    th.append(before, h('strong', 'num', `${num(r.marginal / r.fuelOnly, 1)}×`), mid, h('span', 'pump num', money(r.fuelOnly)), end);
-  }
+  const parts = empty ? null : thesisParts(rc, ptSuffix()); // no ratio when the energy is 0 or missing (A5)
+  th.hidden = !parts;
+  th.innerHTML = '';
+  if (parts) th.append(parts.before, h('strong', 'num', parts.x), parts.mid, h('span', 'pump num', parts.fuel), parts.end);
 
   // A missing official figure, said where the total is (D-134): what it does to the sum, and the
   // way to fix it.
@@ -1027,23 +1035,23 @@ function update() {
     fig.append(d);
   };
   // Driven km; a route's sailing beside it (D-145), unless the user typed their own distance.
-  const sailed = routeFill && !state.own.has('distanceKm') ? sailedPerWay(routeFill) * (v.roundTrip ? 2 : 1) : 0;
+  const sailed = rc.sailedKm;
   const dir = t(v.roundTrip ? 'result.return' : 'result.oneWay');
   item(t('result.fig.distance'), `${num(r.km)} km`,
     sailed >= 0.05 ? `${dir} · ${t('route.km.ferry', { ferry: `${num(sailed)} km` })}` : dir);
-  if (r.people > 1) item(t('result.fig.perPerson'), money(r.perPerson.marginal), t('result.fig.people', { n: r.people }));
+  if (rc.people > 1) item(t('result.fig.perPerson'), perPersonText(rc), t('result.fig.people', { n: rc.people }));
 
-  renderBar(r);
-  renderReceipt(r);
+  renderBar(rc);
+  renderReceipt(rc);
 
   // Ownership: beside, never mixed in (D-008). A picked car has no sourced insurance or
   // depreciation, so the figure waits until the user enters both (D-077), and the km per year,
   // empty for every car but the reference car (D-135, D-137).
   const ownKnown = car === refCar || (v.annualKm > 0 && changedKeys([PARAM.insurancePerYear, PARAM.depreciationPerYear], nodes, v).length === 2);
   $('#own-amt').hidden = !ownKnown;
-  $('#own-amt').textContent = ownKnown ? money(r.total) : '';
+  $('#own-amt').textContent = ownKnown ? money(rc.totals.withOwnership) : '';
   $('#own-note').textContent = ownKnown
-    ? t('result.withOwnership.note', { own: money(r.ownership), km: `${num(v.annualKm)} km` })
+    ? t('result.withOwnership.note', { own: money(rc.totals.ownership), km: `${num(v.annualKm)} km` })
     : t('result.withOwnership.missing');
 
   // Time-only service (D-088): one read-only line in the ownership group, at the current rate.
@@ -1076,16 +1084,20 @@ function update() {
 
   // Mini bar (mobile)
   const mini = $('#mini');
-  mini.innerHTML = empty
-    ? `<div><div class="mini-sub">${t('result.total')}</div><div class="mini-amt">–</div></div>`
-    : `<div><div class="mini-sub">${t('result.total')}</div><div class="mini-amt">${money(r.marginal)}</div></div><div class="mini-sub num">${pk(r.perKm.marginal)}/km</div>`;
+  mini.innerHTML = '';
+  const md = miniData(rc);
+  const col = h('div');
+  col.append(h('div', 'mini-sub', empty ? t('result.total') : md.label), h('div', 'mini-amt', empty ? '–' : md.amount));
+  mini.append(col);
+  if (!empty && md.rate) mini.append(h('div', 'mini-sub num', md.rate));
 
   route?.valuesChanged();
 }
 
-function renderBar(r) {
+function renderBar(rc) {
+  const r = { trip: rc.parts };
   const bar = $('#bar');
-  const total = r.marginal || 1;
+  const total = rc.totals.withWear || 1;
   bar.innerHTML = '';
   bar.setAttribute('aria-label', `${t('result.breakdown')}: ${COMPONENTS.map((c) => `${compLabel(c)} ${money(r.trip[c])}`).join(', ')}`);
   const tip = h('div', 'tip');
@@ -1133,7 +1145,8 @@ function energyRows(r) {
   });
 }
 
-function renderReceipt(r) {
+function renderReceipt(rc) {
+  const r = rc.model;
   const ul = $('#receipt');
   ul.innerHTML = '';
   const placeholder = car !== noCar && wearNodes(car).status !== 'complete';
@@ -1162,7 +1175,7 @@ function renderReceipt(r) {
     // What the extras are made of (D-062); zero rows left out.
     if (c === 'extras' && r.trip.extras > 0) {
       for (const k of ['tolls', 'ferries', 'parking']) {
-        const v = state.values[k] || 0;
+        const v = rc.extras[k];
         if (v <= 0) continue;
         const sub = h('li', 'sub');
         sub.append(h('span'), h('span', 'name', t(`param.${k}`)), h('span', 'lead'), h('span', 'pk'), h('span', 'amt', money(v)));
@@ -1170,8 +1183,10 @@ function renderReceipt(r) {
       }
     }
   }
-  const tot = h('li', 'total');
-  tot.append(h('span'), h('span', 'name', t('result.total')), h('span', 'lead'), h('span', 'pk', `${moneyPerKm(r.perKm.marginal)}/km`), h('span', 'amt', money(r.marginal)));
+  // The total's per-km column is the all-in rate over the km driven, named so (A4); "Partial sum" when
+  // an item was left out (T5).
+  const tot = h('li', rc.complete ? 'total' : 'total is-partial');
+  tot.append(h('span'), h('span', 'name', totalLabel(rc)), h('span', 'lead'), h('span', 'pk', rateText(rc)), h('span', 'amt', totalText(rc)));
   ul.append(tot);
 }
 
