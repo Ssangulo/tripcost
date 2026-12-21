@@ -5,17 +5,17 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 to T10 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
-good data; sailing is not driving; one toll clock across both legs; one receipt for every output; failures,
-loading and private sharing; phone-first layout; the group receipt; the Tursum name and the three language
-pages; three guide pages with English versions; see their Results). T11 (Domain cutover) is half done: Claude's
-local part is committed, the plate proxy (with tursum.no allowed) is deployed and the GitHub description and
-topics are set; the counter is on (GoatCounter `tursum`); the live part waits for Daniel's DNS and GitHub steps (T11 Result, "Owner steps"). This file is
+Status (2026-12-21): T1 to T10 done and live at https://tursum.no/ (ferry prices from AutoPASS's JSON; a refresh that
+keeps the last good data; sailing is not driving; one toll clock across both legs; one receipt for every output;
+failures, loading and private sharing; phone-first layout; the group receipt; the Tursum name and the three language
+pages; three guide pages with English versions; see their Results). T11 (Domain cutover) is almost done: tursum.no,
+`/en/`, `/es/` and the guides serve over HTTPS, `www` and old github.io links redirect with path and query, the
+plate proxy and the counter work from tursum.no, the repo homepage is set (T11 Result, resumed). This file is
 the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel does T11's owner steps 1–6 in order (GitHub verified domain, Search Console, the DNS records
-at infohost, wait, push T1–T11, the Pages custom domain and HTTPS; GoatCounter is done), confirms D-136 and
-D-142 to D-154, reads the guides' Bokmål, runs `Refresh route data` by hand and closes issues #1–#3 (T2
-Result); then resume T11 for the live checks.
+Next: Daniel ticks Enforce HTTPS, pushes the 4 local commits (the Node pin turns Test green), submits
+`https://tursum.no/sitemap.xml` in Search Console; then a short T11 resume re-checks the HTTPS redirects and CI and
+closes T11. Still open from earlier: confirm D-136 and D-142 to D-154, read the guides' Bokmål, run `Refresh route
+data` by hand and close issues #1–#3 (T2 Result).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -131,10 +131,10 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 | A15 | Car and people above the map, manual km path, map-failure fallback, collapsed passings | fixed locally in T7 (D-149 proposed; the car as a row linking to the Car group, D-052) | T7 |
 | A16 | Per-person emphasis, driver label, mini-bar jump | fixed locally in T8 (D-150 proposed, carrying out D-139) | T8 |
 | A17 | Title and meta omit Norway; English h1 in HTML; empty lede before JS | fixed locally in T9 (D-151 proposed) | T9 |
-| A18 | Language paths, hreflang, canonical, sitemap | fixed locally in T9 (D-151 proposed); goes live with T11 | T9 |
+| A18 | Language paths, hreflang, canonical, sitemap | fixed in T9 (D-151 proposed); live at tursum.no since T11 (sitemap to submit) | T9, T11 |
 | A19 | Three guide pages | done locally in T10 (D-153 proposed): Stavanger–Bergen, splitting, an EV in winter, nb + en | T10 |
-| A20 | GitHub website, topics, description; README picker "future"; long source list | README and source list done in T9; description and topics set in T11; homepage when tursum.no serves | T9, T11 |
-| A21 | Measure in Search Console before expanding; 4-week pilot | open; counter checked and ready in T11, waits for a GoatCounter code; Search Console is an owner step | T11, T14 |
+| A20 | GitHub website, topics, description; README picker "future"; long source list | README and source list done in T9; description, topics and homepage `https://tursum.no/` set in T11 | T9, T11 |
+| A21 | Measure in Search Console before expanding; 4-week pilot | open; counter live in T11 (paths without query, checked); Search Console verified, sitemap to submit; evidence in T14 | T11, T14 |
 | A22 | "Official" is an input's kind, not the result's | checked in T5: no output names a kind (test) | T5 |
 | A23 | Name "Tripcost Norge"; English-first `/tripcost/nb/` | superseded by D-138 | n/a |
 | A24 | 5 TODO station-match tests | known, deferred (not launch-blocking) | n/a |
@@ -766,6 +766,42 @@ and the handoff below.
   the live checks under "Done when", including `/guide/stavanger-bergen/` and `/en/guide/…`, a plate lookup
   from tursum.no, OG previews, old `ssangulo.github.io/tripcost/?…` links (path and query kept);
   Daniel submits `https://tursum.no/sitemap.xml` in Search Console.
+
+**T11 Result, resumed (2026-12-21, ~22:00–22:15 UTC): live checks done; three owner items left.**
+- State found: Daniel did owner steps 1–6; GitHub's `Create CNAME` (b36b0f2, `tursum.no`) pulled (local commits
+  rebased on it). Pages API: `cname: tursum.no`, `protected_domain_state: verified`, certificate `approved` for
+  `tursum.no` and `www.tursum.no` (expires 2027-03-21), **`https_enforced: false`**. DNS: four A, four AAAA,
+  `www` CNAME → `ssangulo.github.io.`.
+- Done: README (line 5) and the router's live URL → `https://tursum.no/` (a55c92b); `gh repo edit --homepage
+  https://tursum.no/` (prompt's request; description and topics unchanged).
+- Live checks (curl and playwright-core on the live site):
+  - `https://tursum.no/`, `/en/`, `/es/`, `sitemap.xml`, `robots.txt`, `og.png`, `og-en.png`, `og-es.png` → 200 over HTTPS;
+    all six guide pages (`/guide/stavanger-bergen/`, `/en/guide/stavanger-bergen/`, `dele-utgifter-biltur`,
+    `split-car-trip-costs`, `elbil-vinter`, `ev-winter-trip`) → 200; the sitemap lists the 3 pages and 6 guides.
+  - `https://www.tursum.no/` → 301 `https://tursum.no/`; `http://www.tursum.no/en/` → 301 `http://tursum.no/en/`.
+  - **`http://tursum.no/` → 200 (no HTTPS redirect): Enforce HTTPS is off.** Daniel ticks it himself (asked, he chose to).
+  - Old links: `ssangulo.github.io/tripcost/?km=137&car=passat` → 301 `http://tursum.no/?km=137&car=passat`,
+    `/tripcost/en/?…` and `/tripcost/guide/…` likewise, path and query kept. For the first ~10 min after the CNAME
+    build the root and `/en/` still served the old page from GitHub's CDN (max-age 600, query ignored in the cache key);
+    then they redirected. In the browser `…/tripcost/?lang=en&distanceKm=300` lands on `tursum.no/en/` with 300 km,
+    `…/tripcost/es/?distanceKm=250&passengers=3` on `/es/` with 250 km and 3 people.
+  - Titles, canonical, `og:url`, `og:image` and `og:site_name` say Tursum at tursum.no on the three pages and the
+    guides (guides use the calculator's card, T10 risk 5).
+  - Plate lookup from the live page (`/en/`, plate `ZZ99999`): the proxy answers 404 with
+    `access-control-allow-origin: https://tursum.no`, the page shows "No car found with that plate" (so the
+    request is not blocked; a real plate's hit is Daniel's to try with his own car).
+  - Counter: the live `/en/?distanceKm=137&people=2` sent `count?p=/en/` and `count?p=plate&e=true` only,
+    no query (this check recorded one page view and one `plate` event in the `tursum` dashboard; the old-link check blocked the counter).
+- Not pushed: 3e0e141 (Node 20.17.0 pin), c825f30, a55c92b and this Result. The live **Test workflow fails** on `Create CNAME`
+  (money "913 kr" vs "kr 913" in the guide tests) until 3e0e141 is pushed.
+- Checks: `node --test` 671 tests, 666 pass, 0 fail, 5 todo.
+- Decisions: none new; D-154 still proposed.
+- Owner items left for T11 (Daniel): (a) Repo → Settings → Pages → tick **Enforce HTTPS**; (b) push the 4 local
+  commits (GitHub Desktop), then Test should go green; (c) Search Console → Sitemaps → submit
+  `https://tursum.no/sitemap.xml`. Optional: look up your own plate on tursum.no.
+- Next (resume T11 after (a)–(c), short): check `http://tursum.no/…` and old github.io links → 301 to
+  `https://tursum.no/…` with path and query; `https_enforced: true`; Test green on `main`; sitemap shows as
+  submitted (Daniel says so); then mark T11 done and hand off to T12.
 
 **T12 Ferry departures, part 1: show them**
 - From the route's ferry legs (quay ids/NSR from `crossings.json`), ask Entur's journey planner for the next
