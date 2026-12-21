@@ -4,8 +4,9 @@
 //   node scripts/build-ferries.mjs
 //
 // Inputs (fetched live):
-//   - https://autopassferje.no/priser : `var priceObject = [...]` (AutoPASS ferry prices; licence not
-//     stated, copied with source + date while permission is requested, D-033).
+//   - AutoPASS for ferje price search (https://www.autopassferje.no/priser/ setup block + its JSON API,
+//     scripts/lib/autopass.mjs; licence not stated, copied with source + date while permission is
+//     requested, D-033). Since 2026-12 the page no longer embeds `var priceObject` (TURSUM_PLAN T1).
 //   - NVDB type 770 Ferjesamband (sailing lines + relations to quays) and type 64 Ferjekai (quays), NLOD.
 //   - Entur geocoder (NSR stop places, NLOD): last-resort quay coordinates by name.
 // Outputs (deterministic: same inputs give byte-identical files):
@@ -24,6 +25,10 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { vegobjekter, egenskap, parseWkt, round, toJson, NLOD_ATTRIBUTION, NVDB_BASE } from './lib/nvdb.mjs';
+import { createPoliteFetch } from './lib/polite-fetch.mjs';
+import {
+  PRICE_PAGE_URL, CLASSES, parseSearchSetup, priceUrl, mergeDay, changeDays, sampleDays, runStart, runEnd, addDays,
+} from './lib/autopass.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_CROSSINGS = join(ROOT, 'data/ferries/crossings.json');
@@ -32,11 +37,9 @@ const OUT_REPORT = join(ROOT, 'docs/data-reports/ferries.md');
 const MANUAL = join(ROOT, 'data/ferries/manual.json');
 
 export const PRICE_URL = 'https://autopassferje.no/priser';
-const PRICE_FETCH_URL = 'https://autopassferje.no/priser/'; // the bare URL 301-redirects here
 const ENTUR_URL = 'https://api.entur.io/geocoder/v1/autocomplete';
-const BROWSER_UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
+const DATA_UA = 'tripcost-data-build (github.com/Ssangulo/tripcost)';
 const MIN_CROSSINGS = 780;
-const CLASSES = ['AP1', 'AP2', 'MC'];
 const MAX_QUAY_TO_LINE_KM = 20; // a name match farther than this from the route's sailing line …
 const MAX_QUAY_TO_OTHER_END_KM = 40; // … and from the crossing's other end is rejected
 const SIMPLIFY_M = 50;
@@ -59,24 +62,77 @@ async function cached(name, fetcher) {
   return fetcher();
 }
 
-/** Extract the `priceObject` JSON from the autopassferje.no/priser HTML (wp_localize_script). */
-export function extractPriceObject(html) {
-  const i = html.indexOf('var priceObject');
-  if (i < 0) throw new Error('priceObject not found in the price page');
-  const start = html.indexOf('=', i) + 1;
-  const end = html.indexOf('//# sourceURL=autopassprice-script-js-extra', start);
-  if (end < 0) throw new Error('end marker of priceObject not found');
-  let s = html.slice(start, end).trim();
-  if (s.endsWith(';')) s = s.slice(0, -1);
-  return JSON.parse(s);
+// AutoPASS: one request per date × class × fuel kind for every county at once (~250 KB each), at
+// most 2 a second. About 60–100 requests a run: the sampled days back to the window's start (AP1
+// only, to date each crossing's current price) and the window's last day (every class).
+const autopassHttp = createPoliteFetch({ minGapMs: 500, maxRequests: 400, ua: DATA_UA });
+
+const fetchSetup = () =>
+  cached('autopass-setup.json', async () => parseSearchSetup(await autopassHttp.fetchText(PRICE_PAGE_URL, { headers: { Accept: 'text/html' } })));
+
+function autopassAnswer(setup, day, vc, ze) {
+  return cached(`autopass-${day}-${vc}-${ze}.json`, async () =>
+    JSON.parse(await autopassHttp.fetchText(priceUrl(setup, { date: day, vc, ze }), { headers: { Accept: 'application/json' } })));
 }
 
-async function fetchPrices() {
-  return cached('priceObject.json', async () => {
-    const res = await fetch(PRICE_FETCH_URL, { headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html' } });
-    if (!res.ok) throw new Error(`price page: HTTP ${res.status}`);
-    return extractPriceObject(await res.text());
-  });
+/**
+ * Prices on `asOf` and their validity, from the JSON API (see scripts/lib/autopass.mjs).
+ * - Current prices: every class on `asOf` (the build date, kept inside the API's date window).
+ * - validFrom: AP1 (ordinary and zero emission) sampled on the 1st of each month back to the window's
+ *   first day, change days found by bisection; a crossing's validFrom is where its AP1 prices last
+ *   changed (the window's first day if they did not change inside it). Other classes are assumed to
+ *   change on the same days (a tariff change covers a route's whole price table).
+ * - validTo (exclusive): every class compared between `asOf` and the window's last day, change days by
+ *   bisection; no change → the day after the window. Prices after a change go to `nextPeriods`.
+ */
+async function fetchAutopass(date) {
+  const setup = await fetchSetup();
+  const asOf = date < setup.minDate ? setup.minDate : date > setup.maxDate ? setup.maxDate : date;
+  const ap1 = new Map(); // day -> Map (AP1 only)
+  const all = new Map(); // day -> Map (every class)
+  const loadAp1 = async (day) => {
+    if (!ap1.has(day)) ap1.set(day, mergeDay({ 'AP1:false': await autopassAnswer(setup, day, 'AP1', false), 'AP1:true': await autopassAnswer(setup, day, 'AP1', true) }));
+    return ap1.get(day);
+  };
+  const loadAll = async (day) => {
+    if (!all.has(day)) {
+      const answers = {};
+      for (const cls of CLASSES) for (const ze of [false, true]) answers[`${cls}:${ze}`] = await autopassAnswer(setup, day, cls, ze);
+      all.set(day, mergeDay(answers));
+    }
+    return all.get(day);
+  };
+  const sigOf = (m, cls) => JSON.stringify([...m].map(([k, r]) => [k, cls ? r.prices[cls] : r.prices]));
+  const sigAp1 = async (day) => sigOf(await loadAp1(day), 'AP1');
+  const sigAll = async (day) => sigOf(await loadAll(day), null);
+
+  const back = sampleDays(setup.minDate, asOf);
+  const backChanges = [];
+  for (let i = 1; i < back.length; i++) backChanges.push(...(await changeDays(sigAp1, back[i - 1], back[i])));
+  const fwdChanges = await changeDays(sigAll, asOf, setup.maxDate);
+  const backDays = [...ap1.keys()].filter((d) => d <= asOf).sort();
+  const fwdDays = [...all.keys()].filter((d) => d >= asOf).sort();
+
+  const current = await loadAll(asOf);
+  const end = addDays(setup.maxDate, 1);
+  const records = new Map();
+  for (const [k, r] of current) {
+    const v1 = (day) => JSON.stringify(ap1.get(day).get(k)?.prices.AP1);
+    const vAll = (day) => JSON.stringify(all.get(day).get(k)?.prices);
+    const validFrom = runStart(backDays, v1, asOf);
+    const validTo = runEnd(fwdDays, vAll, asOf) ?? end;
+    const nextPeriods = [];
+    for (let from = validTo; from !== end;) {
+      const to = runEnd(fwdDays, vAll, from) ?? end;
+      const later = all.get(from).get(k);
+      nextPeriods.push({ validFrom: from, validTo: to, prices: later ? later.prices : null });
+      from = to;
+    }
+    records.set(k, { ...r, validFrom, validTo, nextPeriods });
+  }
+  const futureOnly = [...all.get(setup.maxDate).keys()].filter((k) => !current.has(k));
+  console.log(`autopass: ${autopassHttp.count()} requests (0 = all from FERRY_CACHE)`);
+  return { setup, asOf, records, backChanges, fwdChanges, futureOnly, sampled: { ap1: ap1.size, all: all.size } };
 }
 
 const fetchNvdb = (type) =>
@@ -245,21 +301,11 @@ const r2 = (x) => (typeof x === 'number' && Number.isFinite(x) ? round(x, 2) : n
 // ---------------------------------------------------------------------------------------------
 // Prices
 
-const day = (s) => (s ? String(s).slice(0, 10) : null);
 
-/** Price variants keyed by our names → priceObject base field. */
-const VARIANTS = { full: 'full_pris', tag10: 'easygo', company40: 'stl_firma_avtale', private50: 'stl_privat_avtale' };
-
-function priceBlock(row) {
-  const pick = (suffix) => Object.fromEntries(Object.entries(VARIANTS).map(([k, f]) => [k, r2(row[f + suffix])]));
-  return {
-    ...pick(''),
-    zeroEmission: pick('_nullutslipp'),
-    // Toll share ALREADY INCLUDED in the prices above, per variant (it differs: e.g. zero-emission
-    // vehicles with a tag pay a lower toll share on Mortavika–Arsvågen).
-    tollShare: { ...pick('_bompenger'), zeroEmission: pick('_bompenger_nullutslipp') },
-  };
-}
+// Price blocks per class come from scripts/lib/autopass.mjs priceBlock: { full, tag10, company40,
+// private50, zeroEmission: {…}, tollShare: { …, zeroEmission: {…} } }. The toll share is ALREADY
+// INCLUDED in the prices, per variant (it differs: e.g. zero-emission vehicles with a tag pay a lower
+// toll share on Mortavika–Arsvågen).
 
 // ---------------------------------------------------------------------------------------------
 // Build
@@ -268,7 +314,13 @@ async function main() {
   const date = process.env.DATA_DATE || new Date().toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`DATA_DATE must be YYYY-MM-DD, got ${date}`);
 
-  const [priceObject, t770, t64] = await Promise.all([fetchPrices(), fetchNvdb(770), fetchNvdb(64)]);
+  const [autopass, t770, t64] = await Promise.all([fetchAutopass(date), fetchNvdb(770), fetchNvdb(64)]);
+  // group by route, in the shape the matching and the report use
+  const sambandMap = new Map();
+  for (const r of autopass.records.values()) {
+    if (!sambandMap.has(r.routeId)) sambandMap.set(r.routeId, { sambandsID: r.routeId, sambandsnavn: r.routeName, strekninger: [] });
+    sambandMap.get(r.routeId).strekninger.push(r);
+  }
 
   // --- NVDB quays and routes
   const quays = new Map(); // id -> quay
@@ -364,7 +416,6 @@ async function main() {
 
   // --- crossings
   const crossings = [];
-  const anomalies = { multiPeriod: [], validityMismatch: [] };
   const endpointMemo = new Map(); // routeId|name -> endpoint (a quay name repeats across a route's crossings)
   const memoMatch = async (name, route, routeId, otherPt) => {
     // memoised per route + name; an unmatched end is retried once the other end gives a position
@@ -376,59 +427,43 @@ async function main() {
     return res;
   };
 
-  const samband = [...priceObject].sort((a, b) => a.sambandsID - b.sambandsID);
+  const samband = [...sambandMap.values()].sort((a, b) => a.sambandsID - b.sambandsID);
   for (const s of samband) {
     const route = routes.get(s.sambandsID) || null;
     // source order is not meaningful; sort so tie-breaking in matching is order-independent
-    const strekninger = [...s.strekninger].sort((x, y) => (x.strekning < y.strekning ? -1 : x.strekning > y.strekning ? 1 : 0));
+    const strekninger = [...s.strekninger].sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0));
     for (const st of strekninger) {
-      const parts = st.strekning.split(' - ').map((x) => x.trim());
-      if (parts.length !== 2) throw new Error(`cannot split crossing name "${st.strekning}" (${s.sambandsID})`);
+      const parts = st.name.split(' - ').map((x) => x.trim());
+      if (parts.length !== 2) throw new Error(`cannot split crossing name "${st.name}" (${s.sambandsID})`);
       // first pass: route quays only; second pass uses the other end to break ties
       let a = await memoMatch(parts[0], route, s.sambandsID, null);
       const b = await memoMatch(parts[1], route, s.sambandsID, a.lat != null ? [a.lon, a.lat] : null);
       if (a.method === 'unmatched' && b.lat != null) a = await memoMatch(parts[0], route, s.sambandsID, [b.lon, b.lat]);
 
-      const byClass = {};
-      for (const row of st.priser) (byClass[row.takstklasse] ||= []).push(row);
-      const prices = {};
-      const periods = [];
-      for (const cls of CLASSES) {
-        const rows = (byClass[cls] || []).slice().sort((x, y) => String(x.gyldig_fra_dato).localeCompare(String(y.gyldig_fra_dato)));
-        if (rows.length > 1) {
-          anomalies.multiPeriod.push(`${s.sambandsID} ${st.strekning} ${cls}: ${rows.length} rows`);
-          periods.push(...rows.map((r) => ({ class: cls, validFrom: day(r.gyldig_fra_dato), validTo: day(r.gyldig_til_dato), prices: priceBlock(r) })));
-        }
-        // the row valid on DATA_DATE, else the latest one
-        const cur = rows.find((r) => day(r.gyldig_fra_dato) <= date && date < (day(r.gyldig_til_dato) || '9999')) || rows[rows.length - 1];
-        prices[cls] = cur ? priceBlock(cur) : null;
-      }
-      const ref = (byClass.AP1 || st.priser)[0] || {};
-      const validFrom = day(ref.gyldig_fra_dato), validTo = day(ref.gyldig_til_dato);
-      for (const row of st.priser) {
-        if (day(row.gyldig_fra_dato) !== validFrom || day(row.gyldig_til_dato) !== validTo) {
-          anomalies.validityMismatch.push(`${s.sambandsID} ${st.strekning} ${row.takstklasse}: ${day(row.gyldig_fra_dato)}…${day(row.gyldig_til_dato)}`);
-        }
-      }
-      const fulls = CLASSES.flatMap((c) => (prices[c] ? [prices[c].full, prices[c].zeroEmission.full] : []));
+      const { prices, validFrom, validTo, nextPeriods } = st;
+      const blocks = CLASSES.map((c) => prices[c]).filter(Boolean);
+      const fulls = blocks.flatMap((p) => [p.full, ...(p.zeroEmission ? [p.zeroEmission.full] : [])]);
+      const tolls = blocks.flatMap((p) => [p.tollShare, p.tollShare.zeroEmission].filter(Boolean).flatMap((t) => Object.values(t).filter((v) => typeof v === 'number')));
       const strip = ({ method, ...rest }) => rest;
       const c = {
         id: `${s.sambandsID}:${slug(parts[0])}-${slug(parts[1])}`,
         routeId: s.sambandsID,
         routeName: s.sambandsnavn,
-        county: s.fylke ?? null,
-        operator: s.operatør_navn ?? null,
-        zone: String(st.takstsone),
-        name: st.strekning,
+        county: st.county ?? null,
+        operator: st.operator ?? null,
+        zone: String(st.zone),
+        name: st.name,
         from: strip(a),
         to: strip(b),
-        free: fulls.length > 0 && fulls.every((v) => v === 0),
-        tollIncluded: Boolean(st.bompenger),
+        // free: every kept class is listed with 0 kr (ordinary and zero emission); a missing class or
+        // a null price is unknown, never free (D-033)
+        free: blocks.length === CLASSES.length && fulls.length > 0 && fulls.every((v) => v === 0),
+        tollIncluded: tolls.some((v) => v > 0),
         validFrom,
         validTo,
         prices,
       };
-      if (periods.length) c.periods = periods;
+      if (nextPeriods.length) c.nextPeriods = nextPeriods;
       c._match = [a.method, b.method];
       crossings.push(c);
     }
@@ -485,9 +520,11 @@ async function main() {
     source: {
       prices: {
         kind: 'official',
-        text: 'AutoPASS for ferje price list (autopassferje.no/priser, embedded priceObject). Each crossing is listed in one direction only; the same price is assumed both ways. Toll shares are already included in the prices.',
+        text: 'AutoPASS for ferje price search (autopassferje.no/priser and its JSON API /api/autopassferje/ferry-prices), one answer per date, vehicle class and fuel kind. Each crossing is listed in one direction only; the same price is assumed both ways. Toll shares are already included in the prices. Validity periods are found by comparing dates (validFrom: last AP1 change inside the API window; validTo, exclusive: first change after the build date, or the day after the window).',
         url: PRICE_URL,
         date,
+        asOf: autopass.asOf,
+        window: { from: autopass.setup.minDate, to: autopass.setup.maxDate },
         licence: 'not stated; permission requested (D-033)',
       },
       geometry: geomSource,
@@ -516,7 +553,7 @@ async function main() {
   const crossText = `${head},\n  "crossings": [\n${out.crossings.map((c) => `    ${JSON.stringify(c)}`).join(',\n')}\n  ]\n}\n`;
   JSON.parse(crossText); // sanity
 
-  const report = renderReport({ quayNames: new Map([...quays.values()].map((q) => [q.id, q.name])), out, crossings, routes, samband, anomalies, manual, manualChecks, geoBytes: Buffer.byteLength(geoText), crossBytes: Buffer.byteLength(crossText), features });
+  const report = renderReport({ quayNames: new Map([...quays.values()].map((q) => [q.id, q.name])), out, crossings, routes, samband, autopass, manual, manualChecks, geoBytes: Buffer.byteLength(geoText), crossBytes: Buffer.byteLength(crossText), features });
 
   mkdirSync(dirname(OUT_CROSSINGS), { recursive: true });
   mkdirSync(dirname(OUT_REPORT), { recursive: true });
@@ -530,7 +567,7 @@ async function main() {
 // ---------------------------------------------------------------------------------------------
 // Report
 
-function renderReport({ quayNames, out, crossings, routes, samband, anomalies, manual, manualChecks, geoBytes, crossBytes, features }) {
+function renderReport({ quayNames, out, crossings, routes, samband, autopass, manual, manualChecks, geoBytes, crossBytes, features }) {
   const L = [];
   const kb = (b) => `${(b / 1024).toFixed(0)} KB`;
   const pct = (a, b) => `${((100 * a) / b).toFixed(1)} %`;
@@ -540,14 +577,14 @@ function renderReport({ quayNames, out, crossings, routes, samband, anomalies, m
 
   L.push('# Ferry data report', '');
   L.push('Generated by `node scripts/build-ferries.mjs`. Do not edit by hand.', '');
-  L.push(`- Prices: ${out.source.prices.url} (checked ${out.source.prices.date}; licence ${out.source.prices.licence}).`);
+  L.push(`- Prices: ${out.source.prices.url} (checked ${out.source.prices.date}; prices as of ${autopass.asOf}; the API answers dates ${autopass.setup.minDate} to ${autopass.setup.maxDate}; ${autopass.sampled.ap1} dates compared for AP1, ${autopass.sampled.all} for every class; licence ${out.source.prices.licence}).`);
   L.push(`- Geometry: NVDB 770/64 (checked ${out.source.geometry.date}; NLOD). ${NLOD_ATTRIBUTION}.`);
   L.push(`- Files: \`data/ferries/crossings.json\` ${kb(crossBytes)}, \`data/ferries/routes.geojson\` ${kb(geoBytes)} (${features.length} routes, Douglas–Peucker ${SIMPLIFY_M} m, 5 dp).`);
   L.push('');
   L.push('## Assumptions', '');
   L.push('- Each crossing appears in the price list in one direction only ("A - B"). The same price is assumed for B → A.');
   L.push('- Prices already include the toll share (`bompenger`) where `tollIncluded` is true; `tollShare` says how much, per discount variant. Do not add the toll again.');
-  L.push('- `validTo` is copied as published (`gyldig_til_dato`); whether that day is inclusive is not stated.');
+  L.push('- The JSON API publishes no validity dates. `validTo` is EXCLUSIVE: the first day the price differs, or the day after the last date the API answers for. A trip after it keeps the price with a "price list ended" tag (D-042). `validFrom` is the first day of the current AP1 price inside the API window (the window\'s first day if it did not change); other classes are assumed to change with AP1. A price that changes and changes back between two sampled days is not seen.');
   L.push('- Only classes AP1 (car 0–6 m), AP2 (6–8 m) and MC are kept.');
   L.push('');
 
@@ -603,8 +640,11 @@ function renderReport({ quayNames, out, crossings, routes, samband, anomalies, m
   L.push(`**Zone 34 (${z34.length} crossings, routes ${[...new Set(z34.map((x) => x.routeId))].join(', ')}):** AP1 price(s) ${z34p.join(', ')} kr — one flat price for every pair of stops.`, '');
   const missing = crossings.filter((x) => CLASSES.some((k) => !x.prices[k]));
   L.push(`**Crossings missing a kept class (${missing.length}):** ${missing.map((x) => `${x.id} (${CLASSES.filter((k) => !x.prices[k]).join(', ')})`).join('; ') || 'none'}`, '');
-  L.push(`**Several price periods for one class:** ${anomalies.multiPeriod.length ? anomalies.multiPeriod.join('; ') : 'none'}`, '');
-  L.push(`**Classes with a different validity period than AP1:** ${anomalies.validityMismatch.length ? anomalies.validityMismatch.join('; ') : 'none'}`, '');
+  L.push(`**Price change days found inside the window, before ${autopass.asOf} (AP1):** ${autopass.backChanges.join(', ') || 'none'}`, '');
+  L.push(`**Price change days after ${autopass.asOf} up to ${autopass.setup.maxDate} (every class):** ${autopass.fwdChanges.join(', ') || 'none'}`, '');
+  const withNext = crossings.filter((x) => x.nextPeriods);
+  L.push(`**Crossings with a known next period (${withNext.length}):** ${withNext.map((x) => `${x.id} from ${x.nextPeriods[0].validFrom}`).join('; ') || 'none'}`, '');
+  L.push(`**Crossings listed only on ${autopass.setup.maxDate}, not on ${autopass.asOf} (not kept):** ${autopass.futureOnly.join('; ') || 'none'}`, '');
   const vf = new Map();
   for (const x of crossings) vf.set(`${x.validFrom} → ${x.validTo}`, (vf.get(`${x.validFrom} → ${x.validTo}`) || 0) + 1);
   L.push(`**Validity periods:** ${[...vf.entries()].sort().map(([k, n]) => `${k} (${n})`).join(', ')}`, '');
