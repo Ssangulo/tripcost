@@ -12,8 +12,8 @@ pages; three guide pages with English versions; see their Results). T11 (Domain 
 local part is committed, the plate proxy (with tursum.no allowed) is deployed and the GitHub description and
 topics are set; the counter is on (GoatCounter `tursum`); the live part waits for Daniel's DNS and GitHub steps (T11 Result, "Owner steps"). This file is
 the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel does T11's owner steps 1–6 in order (DNS at infohost, GitHub verified domain, push T1–T11 once
-the DNS resolves, the Pages custom domain and HTTPS, Search Console; GoatCounter is done), confirms D-136 and
+Next: Daniel does T11's owner steps 1–6 in order (GitHub verified domain, Search Console, the DNS records
+at infohost, wait, push T1–T11, the Pages custom domain and HTTPS; GoatCounter is done), confirms D-136 and
 D-142 to D-154, reads the guides' Bokmål, runs `Refresh route data` by hand and closes issues #1–#3 (T2
 Result); then resume T11 for the live checks.
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
@@ -734,22 +734,25 @@ and the handoff below.
 - Checks: `node --test` 671 tests, 666 pass, 0 fail, 5 todo; probes unchanged (67.20/100.80; manual
   437.84/4.38).
 - Decisions: **D-154 proposed** (above), Daniel to confirm.
-- Owner steps, in this order (Daniel):
-  1. At infohost (DNS for tursum.no): four A records on the apex `@` → `185.199.108.153`,
+- Owner steps, in this order (Daniel). Values checked against docs.github.com ("Managing a custom domain",
+  "Verifying your custom domain") and Google's Search Console help on 2026-12-21; GitHub asks for the
+  domain to be verified before the site's DNS points at it (so nobody else can claim it):
+  1. GitHub verified domain: profile picture → Settings → Pages (account settings, not the repo's) →
+     "Add a domain" → `tursum.no`; GitHub shows a TXT record (`_github-pages-challenge-Ssangulo`, a value
+     to copy); add it at infohost; wait, then "Continue verifying" → "Verify". Keep the record forever.
+  2. Search Console: search.google.com/search-console → Add property → **Domain** → `tursum.no`; it
+     shows a TXT value `google-site-verification=…` for the apex (`@`/blank) at infohost; Verify (can
+     take hours). Keep the record.
+  3. At infohost (DNS for tursum.no): four A records on the apex `@` → `185.199.108.153`,
      `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; four AAAA → `2606:50c0:8000::153`,
-     `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`; `www` CNAME → `ssangulo.github.io.`
-     (GitHub's documented Pages addresses: check them against docs.github.com "Managing a custom domain"
-     on the day).
-  2. GitHub verified domain: github.com → your Settings → Pages → "Add a domain" → `tursum.no`; it shows a
-     TXT record (`_github-pages-challenge-ssangulo`); add it at infohost, then "Verify".
-  3. Wait until `dig +short tursum.no` shows the four 185.199.x.153 addresses.
-  4. Push T1–T11 from GitHub Desktop.
-  5. Repo Ssangulo/tripcost → Settings → Pages → Custom domain `tursum.no` → Save (GitHub commits `CNAME`;
-     pull it in GitHub Desktop). When the DNS check is green and the certificate is issued, tick
-     "Enforce HTTPS".
-  6. Search Console: add a **Domain** property `tursum.no`; it gives a `google-site-verification` TXT
-     record for infohost; verify.
-  7. GoatCounter (the visitor counter, D-141): done, site code `tursum`.
+     `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`; `www` CNAME →
+     `ssangulo.github.io.` (no `/tripcost`). No other A/AAAA on `@`, no wildcard `*` record.
+  4. Wait until `dig +short tursum.no` shows the four 185.199.x.153 addresses (minutes, up to 24 h).
+  5. Push T1–T11 from GitHub Desktop.
+  6. Repo Ssangulo/tripcost → Settings → Pages → Custom domain `tursum.no` → Save (GitHub commits `CNAME`;
+     pull it in GitHub Desktop). When the DNS check is green and the certificate is issued (up to 24 h;
+     if it hangs for long: Remove, type it again, Save), tick "Enforce HTTPS".
+  GoatCounter (the visitor counter, D-141): done, site code `tursum`.
 - Next (resume T11 after owner steps 1–6): pull `CNAME`; README line 5 and the router's live URL → `https://tursum.no/`; `gh repo edit --homepage`;
   the live checks under "Done when", including `/guide/stavanger-bergen/` and `/en/guide/…`, a plate lookup
   from tursum.no, OG previews, old `ssangulo.github.io/tripcost/?…` links (path and query kept);
