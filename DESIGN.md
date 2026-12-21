@@ -49,6 +49,21 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
 - **Share** (T7): the panel's one light fill, a 40 px pill top right ("Share", glyph first), so it is
   the one action that reads at once; it stays at the top because the sticky panel's foot can sit
   below a laptop screen.
+- **Group receipt** (T8, D-139, D-150): with 2+ people the heading reads "Each person pays", a
+  two-way switch sits under it at panel scale (a full-width segmented control on a 8 % white track, the
+  chosen side in panel ink with dark text, 40 px tall, labels wrap balanced), then the per-person hero
+  and "4 people, including the driver" in panel-muted. The bar and receipt hold the basis's lines; the
+  total row reads "To share" and keeps its name on one line (the rate wraps); the other basis is one
+  muted sentence under the receipt. No thesis ratio for a group. Ownership folds under a quiet
+  "Ownership" summary with a chevron (44 px target), the same fold as the passings. In the share
+  dialog "Copy to group chat" comes first and is the primary button. The card leads with the
+  per-person amount, "Expenses only:" bold before "kr 785 to share between 4 people, including the
+  driver", the other basis in the meta line; the thesis and meta lines shrink (34→22 px, 24→17 px) to
+  fit rather than run off the card.
+- **Mini bar** (T8, A16): a button. Solo: the total and its rate; a group: "Per person", the amount
+  and the basis. A chevron at its end points where the panel is (down while it is below, up once it is
+  above); a tap scrolls to the panel and moves focus to it (smooth unless reduced motion). Off screen
+  it is `inert`.
 
 ## Route planner (R3)
 Markup + class contract: `docs/_archive/route-R0-R3.md` "Phase R3 plan". Styles: the "Route planner (R3)"
@@ -240,3 +255,10 @@ and 768 × 1024, first visit and old link alike (was 976 px at 390 on an old lin
   control). The share chip became the panel's one light pill, kept top right: the panel already reached
   y = 790 of an 800 px laptop screen, so a button at its foot would sit below it. axe found `--faint` text in the
   passings at 3.9:1 (no earlier axe run in the logs reported it); now muted.
+- T8 (2026-12-21, D-150, A16): the group receipt. The sketch put "Kun utlegg / Med slitasje" above the
+  amount; kept, in the panel's own segmented style rather than the settings menu's light one, since the
+  dark panel is the one bold element. Considered keeping the thesis ratio for groups: with a
+  per-person hero, "3.1× what you pay at the pump" compares the whole trip to the whole fuel bill and
+  read as a second, competing headline, so a group drops it (solo keeps it). At 320 px in Spanish the
+  total row broke "A / repartir"; its name is now on one line. The card's meta capitalised the basis
+  after a comma; mid-line it now starts in lower case.

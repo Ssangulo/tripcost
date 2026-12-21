@@ -65,6 +65,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-52 sailing costs only the ticket; the sea km are the router's ferry line | accepted limitation (D-145) |
 | A-53 a return trip's tolls run on one clock; a card's way back follows its own way out | open (D-146) |
 | A-54 a return trip without its way back counts the way out's km twice, its fees once | accepted limitation (D-148) |
+| A-55 a shared link spots a street address by its house number | accepted limitation (D-150) |
 
 ---
 
@@ -783,3 +784,19 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Impact:** Stavanger–Bergen and back with the way back failed: kr 1,338 (partial) against kr 1,794
   once the way back is priced (its kr 456 of tolls and ferries missing).
 - **How to fix:** "Try again" (the way back alone is fetched again) or "One way only".
+
+### A-55 A shared link spots a street address by its house number
+- **Where:** `src/ui/routeview.js` → `publicLabel`, used by `writeRouteQuery(…, { privatePlaces })` for the
+  share dialog's link while "Name the places" is unticked (D-150).
+- **Why assumed:** a place opened from a link carries only its label, not whether the geocoder called it
+  an address, so the label is read: a first part that ends ("Kongens gate 1", "Storgata 12-14",
+  "Nedre gate 5 B") or starts ("12 Rue de Rivoli") with a house number is a street address and is cut,
+  leaving the town ("Trondheim", "Paris, France"); a label of bare coordinates goes. The point stays at
+  3 decimals (about 110 × 55 m, D-148).
+- **Limits:** an address without a number (a farm name used as an address) or a place name that is
+  someone's home stays as typed; a name that ends in a number after a space is cut to its town.
+- **Impact:** the default link names the town instead of the street; the receiver's From field shows the
+  town (or the rounded point) and the route plans as before.
+- **How to fix:** keep the geocoder's `kind` on the place and drop the label of any `address` kind; a
+  link would still need the label rule.
+

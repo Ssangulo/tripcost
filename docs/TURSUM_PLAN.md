@@ -5,12 +5,12 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 to T7 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
+Status (2026-12-21): T1 to T8 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
 good data; sailing is not driving; one toll clock across both legs; one receipt for every output; failures,
-loading and private sharing; phone-first layout; see their Results). This file is the only live copy (the Plan Mode draft in
+loading and private sharing; phone-first layout; the group receipt; see their Results). This file is the only live copy (the Plan Mode draft in
 `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel pushes T1–T7, confirms D-136 and D-142 to D-149, runs `Refresh route data` by hand (workflow_dispatch) and
-closes issues #1–#3 with a comment (T2 Result); then T8 (The group receipt).
+Next: Daniel pushes T1–T8, confirms D-136 and D-142 to D-150, runs `Refresh route data` by hand (workflow_dispatch) and
+closes issues #1–#3 with a comment (T2 Result); then T9 (The Tursum name and the three language pages).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -120,11 +120,11 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 | A9 | Workflow: named steps, separate test CI, expiry job on last good data | open | T2 |
 | A10 | Return route fails → outbound fees, doubled km | fixed locally in T6 (D-148 proposed) | T6 |
 | A11 | Cold start waits for 6 JSON files, then the locale; setup text instead of a retry | fixed locally in T6 (D-148 proposed) | T6 |
-| A12 | Links carry labels and coordinates at 5 decimals | fixed locally in T6 (D-148 proposed); labels stay in links (T8) | T6 |
+| A12 | Links carry labels and coordinates at 5 decimals | fixed locally in T6 (D-148 proposed); in T8 the shared link cuts a street address to its town unless places are ticked (D-150 proposed, A-55) | T6, T8 |
 | A13 | First input far down on a phone (Fra at y≈976 px) | fixed locally in T7: y = 331 px (366 es) at 320/390/768 (D-149 proposed) | T7 |
 | A14 | Settings menu, brand visible under 480 px, one share action | fixed locally in T7 (D-149 proposed) | T7 |
 | A15 | Car and people above the map, manual km path, map-failure fallback, collapsed passings | fixed locally in T7 (D-149 proposed; the car as a row linking to the Car group, D-052) | T7 |
-| A16 | Per-person emphasis, driver label, mini-bar jump | open; D-139 | T8 |
+| A16 | Per-person emphasis, driver label, mini-bar jump | fixed locally in T8 (D-150 proposed, carrying out D-139) | T8 |
 | A17 | Title and meta omit Norway; English h1 in HTML; empty lede before JS | open | T9 |
 | A18 | Language paths, hreflang, canonical, sitemap | open; brief's URL scheme wins | T9 |
 | A19 | Three guide pages | open; D-140 | T10 |
@@ -502,6 +502,53 @@ and the handoff below.
 - T7 note: Share is the panel's one light pill (A14, D-149); "Copy to group chat" goes into that pill's
   dialog rather than a second button. The panel sits after Trip on phones, so the mini bar's jump may go down.
 
+**T8 Result (2026-12-21): done, local.**
+- Model and words (ac30153): `receipt()` takes the basis only with 2+ people (a solo trip always leads with
+  the with-wear total, D-008) and returns `components` (`COMPONENTS_OF`: expenses = energy + fees). `receiptview.js`
+  adds `isGroup`, `leadAmount`/`leadText` (per person for a group), `headingText`, `peopleText`, `otherLine`,
+  `basisName`, `receiptItems`; the share text for a group is the group-chat message ("Turen på 179 km: Drivstoff
+  kr 297, Bompenger kr 134, Ferje kr 354. Kun utlegg: kr 785, kr 196 hver på 4 personer, sjåføren medregnet.
+  Med dekk og slitasje: kr 228 hver. Pluss 31 km med ferje."); the card leads with the per-person amount, its
+  legend holds the basis's lines as shares of its total (the T5 risk). 13 keys in en/nb/es; `share.perPerson`
+  and `card.each` removed.
+- UI (1541df5): the panel's switch "Kun utlegg / Med dekk og slitasje" (expenses by default; `segmented`
+  radios), "Hver person betaler", the per-person hero and "4 personer, sjåføren medregnet", bar and receipt on
+  the basis, total row "Til deling" (name kept on one line), the other basis in one line, no thesis for a
+  group, ownership in a fold-out; solo unchanged. Route cards show the basis's total (`getContext().basis`).
+  People stepper hint "Sjåføren medregnet" (`aria-describedby`). Link key `basis=wear` (2+ people only). The
+  mini bar is a `<button>` (inert off screen): per person + basis for a group; a tap scrolls to the panel and
+  focuses it (`#result` `tabindex=-1`); its chevron points to the panel. Share dialog: `build()` returns the
+  link too; for a group "Kopier til gruppechatten" is first and primary; unticked places → the link's street
+  address becomes its town (`publicLabel`, A-55); the address bar keeps the full label. `card.js` shrinks the
+  thesis and meta lines to fit.
+- Docs: **D-150 proposed**; A-55; METHODS "The receipt" (group basis); DESIGN.md (group receipt, mini bar,
+  design log T8); ledger A12, A16.
+- Checks: `tests/receipt.test.js`: the matrix now runs solo, group-expenses and group-with-wear (24 trips × 3
+  languages: hero, mini bar, route card, share text, card total and legend agree; no ratio for a group; the
+  driver named); the sketch's case: Stavanger–Bergen one way, no tag, 4 people = kr 785 / kr 196 each and
+  kr 913 / kr 228 with wear, as the sketch says, and the share text exact in nb. `tests/group.test.js` (4:
+  `publicLabel` cases, the private link, the wiring, the words). `node --test`: 651 tests, 646 pass, 0 fail,
+  5 todo. Probes unchanged (Stavanger–Bergen difference 0; 67.20/100.80; manual 437.84 / 4.38).
+  Browser (playwright-core, Valhalla from the Stavanger–Bergen fixture, tiles blocked, a from-label
+  "Kongsgårdbakken 1, Stavanger"): nb 390 light: hero 196 kr, switch on Kun utlegg, Drivstoff 297 + Bompenger
+  134 + Ferje 354 = Til deling 785 kr (4,39 kr/kjørt km), "Med dekk og slitasje: 228 kr per person (913 kr i
+  alt).", card total 785 kr; the switch gives 228 kr, 913 kr on the card, `basis=wear` in the URL, back
+  removes it; the mini bar from the top shows "Per person 196 kr Kun utlegg", a tap brings the panel to y = 0
+  with focus on it and the bar goes down; below the panel its chevron points up. Share: "Kopier til
+  gruppechatten" first, primary and focused, the text above, the link `from=58.97,5.733,Stavanger`; ticking
+  places names "Kongsgårdbakken 1, Stavanger → Bergen" in text and link; the clipboard equals the box. es 320
+  dark and en 768 (3 people: kr 262 / kr 304) the same; en 1280 solo unchanged (kr 913, the 3.1× thesis, no
+  switch, "Copy link"). axe clean on the page (every `<details>` open) and the dialog in all four; no overflow.
+  Fixed during the check: "A / repartir" broke at 320 px; the card's meta capitalised the basis mid-line; the
+  card's Spanish with-wear thesis would have run off the card (now shrinks; checked with places ticked).
+- Decisions: **D-150 proposed** (carries out the confirmed D-139), Daniel to confirm.
+- Risks: the address rule reads labels (A-55): a numberless address or a home under a place name stays in the
+  link. The group text's line labels keep their capitals mid-sentence ("Drivstoff kr 297, Bompenger …"), as in
+  the sketch. A group with no car shows nothing (as solo, D-135). A link with `basis=wear` and 1 person ignores
+  the key. The card's four-item legend wraps to a second line in Spanish (as solo before T8). The plate lookup
+  was not exercised (no change there). Download file names and the card's brand still say Tripcost (T9).
+- Next: T9 (The Tursum name and the three language pages).
+
 **T9 The Tursum name and the three language pages**
 - The name Tursum in strings, the share card, `og.png` (via `scripts/og.html`) and download names. A generator
   (`scripts/pages.mjs`, checked for freshness by a test, like `sources.mjs`) writes `index.html` (nb),
@@ -514,6 +561,8 @@ and the handoff below.
   source table folded behind a link (adjust `sources.mjs`).
 - Done when: all three pages work at localhost root and under a simulated `/tripcost/` path; old links
   (car, `pc`, route, `lang`) open the same trip; HTML validates; tests green. Local.
+- T8 note: the template must keep `#mini` as `<button type="button" class="mini" id="mini" inert>` and
+  `#result` with `tabindex="-1"` (`tests/group.test.js` reads `index.html`); old links also carry `basis=wear`.
 
 **T10 Guide pages (D-140)**
 - Three Norwegian pages with English versions: "Hva koster det å kjøre fra Stavanger til Bergen?" (both ferries,

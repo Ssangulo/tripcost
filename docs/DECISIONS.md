@@ -1825,3 +1825,33 @@ Format of an entry:
   button was a faint chip; the passings list made the selected card long and wrapped names letter by
   letter; a failed map kept a 260 px empty box. Measured in T7: From starts at y = 331 px (366 in
   Spanish) at 320, 390 and 768 px, first visit and old link alike.
+
+### D-150 The group receipt: per person leads, a two-way switch, and a group-chat message without addresses
+- Date: 2026-12-21
+- Status: proposed
+- Decision: carries out D-139 (confirmed) in the page. (1) With 2 or more people the panel reads "Each
+  person pays", the amount per person, then "4 people, including the driver"; a two-way switch above
+  it, "Expenses only / With tyres and wear", defaults to expenses only (energy + tolls + ferries +
+  parking). The bar and the receipt list hold that basis's lines only (expenses: energy and the fees);
+  the total row is "To share" (still "Partial sum" when an item is missing) with its rate per km driven;
+  under it the other basis in one line ("With tyres and wear: kr 228 per person (kr 913 in all).").
+  No thesis ratio for a group. Ownership folds away under "Ownership" (it is the owner's cost, never
+  shared; D-008 holds). Solo trips are unchanged (D-008): the switch is hidden and the with-wear total
+  leads. Route cards show the basis's total. (2) The People stepper's hint says "Including the driver".
+  (3) Link key `basis=wear`, written only with 2+ people and the with-wear basis; no key = expenses.
+  (4) Share, still the one pill (D-149): for a group the text is the group-chat message (the lines on the
+  basis, the amount to share, each person's part with "including the driver", the other basis) and
+  "Copy to group chat" is the first, primary button; the card leads with the per-person amount. (5) The
+  shared link follows the "Name the places" box (T6): unticked, a street address keeps only its town and a
+  coordinate label goes (A-55); the page's own address bar keeps the full label. Plates never appear
+  (D-091). (6) The phone mini bar is a button: per person and the basis for a group, the total and its
+  rate solo; a tap scrolls to the panel and moves focus to it; its chevron points where the panel is.
+- Why: the brief and the audit (A16): a group wants to agree what each person pays before leaving,
+  whether the driver counts, and the difference between direct expenses and tyres and wear, and to send
+  that to a group chat without a plate or a home address. The sketch's Stavanger–Bergen for four (196 kr
+  each in expenses, 228 with wear) is the acceptance case: the live figures give the same (kr 785 / 4,
+  kr 913 / 4). The link carried the place labels after T6, so the default share named the street the
+  text left out.
+- Checked: `tests/receipt.test.js` (the matrix by basis: hero, mini bar, route card, share text, card
+  total and legend agree in en/nb/es; the sketch's case), `tests/group.test.js`, a browser check at
+  nb 390, es 320 dark, en 768 and en 1280 solo (axe clean, no overflow).
