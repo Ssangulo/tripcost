@@ -16,7 +16,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 20.17.0 # the server's Node: money formatting (ICU/CLDR) differs between 20.x releases ("kr 913" vs "913 kr"), and the guide pages are built text
 
       - name: Test
         run: node --test
