@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
-  FUELS, PRICE_KEYS, PROJECT_IDS, addDays, dayMs, loadTables, summarize, validateTable,
+  FUELS, PRICE_KEYS, PROJECT_IDS, addDays, dayMs, ferryExpiry, ferryLastDay, loadTables, summarize, validateTable,
 } from '../scripts/check-tables.mjs';
 
 const tables = loadTables();
@@ -139,6 +139,32 @@ test('check-tables summary: announced next period is not "expiring"; a gap is', 
   assert.deepEqual(summarize([one('2026-01-01', '2026-12-31')], '2026-11-01').expiringSoon, []);
   assert.deepEqual(summarize([one('2026-01-01', '2026-12-31')], '2027-01-02').noCurrentPeriod, [{ project: 'x' }]);
   assert.deepEqual(summarize([one('2027-01-01', null)], '2026-12-04').noCurrentPeriod, [{ project: 'x' }]);
+});
+
+test('ferry expiry: manual nextPeriods extend the prices; AutoPASS window end is explained only while it lasts', () => {
+  const read = (f) => JSON.parse(readFileSync(new URL(`../data/ferries/${f}`, import.meta.url), 'utf8'));
+  const manual = read('manual.json');
+  const moss = manual.crossings.find((c) => c.routeId === 1000);
+  assert.equal(ferryLastDay(moss), '2027-12-31'); // the 2027 list (inclusive) follows the 2026 one
+  assert.equal(ferryLastDay({ validTo: '2027-01-01' }), '2026-12-31'); // AutoPASS: validTo exclusive
+  assert.equal(ferryLastDay({ validTo: '2027-01-01', nextPeriods: [{ validFrom: '2027-01-01', validTo: '2027-07-01' }] }), '2027-06-30');
+  assert.equal(ferryLastDay({ validTo: null }), null);
+  const ap = {
+    source: { prices: { window: { from: '2025-12-21', to: '2026-12-31' } } },
+    crossings: [{ id: 'a', validTo: '2027-01-01' }, { id: 'b', validTo: '2027-01-01' }, { id: 'free', free: true, validTo: '2027-01-01' }],
+  };
+  const now = ferryExpiry(ap, manual, '2026-12-21');
+  assert.equal(now.length, 1); // Moss–Horten is covered by its 2027 list
+  assert.equal(now[0].count, 2); // free crossings have no price to go stale
+  assert.equal(now[0].validTo, '2026-12-31');
+  assert.match(now[0].reason, /price search answers dates only up to 2026-12-31/);
+  // After the window has passed, the same end is no longer explained: the refresh is stale.
+  assert.equal(ferryExpiry(ap, null, '2027-01-05')[0].reason, undefined);
+  // An end that is not the window's last day is never explained.
+  const odd = { ...ap, crossings: [{ id: 'c', validTo: '2026-12-15' }] };
+  assert.equal(ferryExpiry(odd, null, '2026-12-10')[0].reason, undefined);
+  // Moss–Horten's 2027 list ends 2027-12-31 with nothing after it: unexplained in December 2027.
+  assert.deepEqual(ferryExpiry(null, manual, '2027-12-10'), [{ project: 'ferry Moss - Horten', validTo: '2027-12-31' }]);
 });
 
 test('validateTable catches overlapping periods, negative prices and duplicate stations', () => {

@@ -1,8 +1,12 @@
-// Checks the hand-curated city toll tables in data/tolls/projects/*.json (D-032, D-038).
+// Checks the hand-curated city toll tables in data/tolls/projects/*.json (D-032, D-038), and when the
+// ferry prices end: hand-entered ones (data/ferries/manual.json, with their nextPeriods) and the AutoPASS
+// crossings (data/ferries/crossings.json; validTo exclusive), TURSUM_PLAN T2.
 // No network. Exits non-zero only on structural errors; an expiring table is a warning, not an error.
+// An expiry carries a `reason` when the data explains it (the AutoPASS price search answers no later
+// date yet); one without a reason needs a person to enter the next prices.
 //
 //   node scripts/check-tables.mjs                      human-readable summary
-//   node scripts/check-tables.mjs --json               {expiringSoon:[{project, validTo}], noCurrentPeriod:[{project}], errors:[...]}
+//   node scripts/check-tables.mjs --json               {expiringSoon:[{project, validTo, reason?, count?}], noCurrentPeriod:[{project}], errors:[...]}
 //   node scripts/check-tables.mjs --today=2026-12-20   pretend today is this date (UTC)
 //
 // "Expiring soon" means: the chain of contiguous periods that starts with today's period ends (validTo,
@@ -210,6 +214,45 @@ export function summarize(tables, today, warnDays = EXPIRY_WARNING_DAYS) {
   return { expiringSoon, noCurrentPeriod };
 }
 
+/** Last day (inclusive) a ferry record's prices are known, following its nextPeriods. */
+export function ferryLastDay(c) {
+  const last = c.nextPeriods?.length ? c.nextPeriods.at(-1) : c;
+  if (!last.validTo) return null;
+  const inclusive = (last.validToInclusive ?? c.validToInclusive) === true;
+  return inclusive ? last.validTo : addDays(last.validTo, -1);
+}
+
+/**
+ * Ferry prices that end within `warnDays` of `today`: one item per hand-entered crossing, and one per
+ * last day for the AutoPASS crossings (paid ones only: a free crossing has no price to go stale).
+ * @param autopass  crossings.json (or null)   @param manual  manual.json (or null)
+ */
+export function ferryExpiry(autopass, manual, today, warnDays = EXPIRY_WARNING_DAYS) {
+  const soon = (day) => day !== null && dayMs(day) - dayMs(today) <= warnDays * DAY_MS;
+  const out = [];
+  for (const c of manual?.crossings ?? []) {
+    const last = ferryLastDay(c);
+    if (soon(last)) out.push({ project: `ferry ${c.routeName}`, validTo: last });
+  }
+  const byDay = new Map();
+  for (const c of autopass?.crossings ?? []) {
+    if (c.free) continue;
+    const last = ferryLastDay(c);
+    if (soon(last)) byDay.set(last, (byDay.get(last) ?? 0) + 1);
+  }
+  const windowEnd = autopass?.source?.prices?.window?.to ?? null;
+  for (const [day, n] of [...byDay].sort()) {
+    const item = { project: `ferry AutoPASS (${n} paid crossings)`, validTo: day, count: n };
+    // Explained only while the window has not passed: a window end in the past means the refresh is stale.
+    if (day === windowEnd && dayMs(windowEnd) >= dayMs(today)) {
+      item.reason = `AutoPASS's price search answers dates only up to ${windowEnd}, so no later price is known yet; ` +
+        'the weekly refresh records the next prices once it offers later dates (D-142). Until then a later trip keeps this price, tagged "price list ended" (D-042).';
+    }
+    out.push(item);
+  }
+  return out;
+}
+
 function main(argv) {
   const json = argv.includes('--json');
   const todayArg = argv.find((a) => a.startsWith('--today='))?.slice(8);
@@ -235,17 +278,16 @@ function main(argv) {
   } catch (e) {
     errors.push(`summary failed: ${e.message}`);
   }
-  // Hand-entered ferry prices (data/ferries/manual.json) expire too.
-  try {
-    const manual = JSON.parse(readFileSync(new URL('../data/ferries/manual.json', import.meta.url), 'utf8'));
-    for (const c of manual.crossings || []) {
-      if (c.validTo && dayMs(c.validTo) - dayMs(today) <= EXPIRY_WARNING_DAYS * DAY_MS) {
-        summary.expiringSoon.push({ project: `ferry ${c.routeName}`, validTo: c.validTo });
-      }
+  // Ferry prices expire too: hand-entered (manual.json) and AutoPASS (crossings.json).
+  const readFerries = (file) => {
+    try {
+      return JSON.parse(readFileSync(new URL(`../data/ferries/${file}`, import.meta.url), 'utf8'));
+    } catch (e) {
+      if (e.code !== 'ENOENT') errors.push(`data/ferries/${file}: ${e.message}`);
+      return null;
     }
-  } catch (e) {
-    if (e.code !== 'ENOENT') errors.push(`data/ferries/manual.json: ${e.message}`);
-  }
+  };
+  summary.expiringSoon.push(...ferryExpiry(readFerries('crossings.json'), readFerries('manual.json'), today));
 
   if (json) {
     process.stdout.write(`${JSON.stringify({ today, ...summary, errors }, null, 2)}\n`);
@@ -258,7 +300,10 @@ function main(argv) {
       const state = until === undefined ? 'NO CURRENT PERIOD' : `current since ${p.validFrom}, prices known until ${until ?? 'further notice'}`;
       console.log(`  ${id.padEnd(13)} ${state}; ${p ? `${p.zones.length} zone(s), ${n} NVDB station ids` : ''}`);
     }
-    for (const x of summary.expiringSoon) console.log(`WARNING ${x.project}: prices end ${x.validTo} (within ${EXPIRY_WARNING_DAYS} days) and no next period is entered`);
+    for (const x of summary.expiringSoon) {
+      if (x.reason) console.log(`EXPLAINED ${x.project}: prices end ${x.validTo} (within ${EXPIRY_WARNING_DAYS} days). ${x.reason}`);
+      else console.log(`WARNING ${x.project}: prices end ${x.validTo} (within ${EXPIRY_WARNING_DAYS} days) and no next period is entered`);
+    }
     for (const x of summary.noCurrentPeriod) console.log(`WARNING ${x.project}: no period covers ${today}`);
   }
   if (errors.length) {
