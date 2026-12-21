@@ -11,7 +11,9 @@ failures, loading and private sharing; phone-first layout; the group receipt; th
 pages; three guide pages with English versions; the domain cutover with HTTPS, redirects, counter, sitemap submitted,
 and money written "913 kr" everywhere (D-155); see their Results). Test is green on `main`. This file is
 the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: T12 (Ferry departures, part 1). Still open from earlier: confirm D-136 and D-142 to D-155, read the guides'
+Between phases (2026-12-21, Daniel's request): solo trips now get the "Expenses only / With tyres and wear" switch,
+starting on with wear (D-156 confirmed, D-157 proposed; 769f87a, not pushed).
+Next: T12 (Ferry departures, part 1). Still open from earlier: confirm D-136 and D-142 to D-155 and D-157, read the guides'
 Bokmål, run `Refresh route data` by hand and close issues #1–#3 (T2 Result).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
