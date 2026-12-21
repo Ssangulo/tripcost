@@ -153,3 +153,10 @@ test('each page\'s link-preview image exists at 1200 × 630 (rendered from scrip
   }
   assert.doesNotMatch(read('scripts/og.html'), /Tripcost|ssangulo/);
 });
+
+test('the CNAME file, once GitHub Pages writes it (Tursum T11), names the apex tursum.no', () => {
+  let cname;
+  try { cname = readFileSync(new URL('CNAME', root), 'utf8'); } catch { return; } // not set yet: Pages' setting commits it
+  assert.equal(cname.trim(), 'tursum.no');
+  assert.equal(new URL(SITE).host, 'tursum.no');
+});
