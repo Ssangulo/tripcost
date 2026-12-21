@@ -35,7 +35,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
   `nice -n 19 taskset -c 88-95 <cmd>` (8 cores): tests, data builds, headless browser checks, scripts.
   Uncapped, `node --test` starts one worker per core it sees (up to 95); capped it sees 8 and the
   suite still takes ~4 s. More cores only if Daniel agrees; `http.server` sits idle, no cap needed.
-- Repo https://github.com/Ssangulo/tripcost (public), live https://ssangulo.github.io/tripcost/
+- Repo https://github.com/Ssangulo/tripcost (public), live https://tursum.no/ (old `ssangulo.github.io/tripcost/` links redirect there)
   (Pages redeploys ~1 min after a push to `main`). `gh` is logged in as Ssangulo.
 
 ## Where to go

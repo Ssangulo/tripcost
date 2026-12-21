@@ -2,8 +2,7 @@
 
 **[tursum.no](https://tursum.no/)** (Norsk) · [English](https://tursum.no/en/) · [Español](https://tursum.no/es/)
 
-Until the domain moves over, the live site is at https://ssangulo.github.io/tripcost/ (old links keep
-working after the move).
+Old links to `ssangulo.github.io/tripcost/` redirect to the same page at tursum.no.
 
 Tursum works out what a car trip really costs, and what each person in the car pays: fuel or charging,
 Norwegian tolls and ferries, parking, tyres and wear, with the cost of owning the car shown alongside,
