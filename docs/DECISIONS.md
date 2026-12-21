@@ -1740,3 +1740,20 @@ Format of an entry:
 - Why: the audit (Tursum A1) found sailing billed as driving: Bodø–Moskenes counted 101.5 km of
   fuel, tyres and wear for 7.1 km of road (867.40 kr instead of 642.89 kr); Stavanger–Bergen 985.79
   instead of 913.01 kr. The car's odometer does not move on a ferry. Assumptions in A-52.
+
+### D-146 One toll clock across both legs of a return trip (amends how D-035 prices tolls)
+- Date: 2026-12-21
+- Status: proposed
+- Decision: on a return trip with a route, the way out's and the way back's timestamped toll passings
+  are priced together, by one `priceTolls` call (`src/model/route/index.js` `pricePair`), so an
+  hour-rule window opened on the way out also covers the way back; each passing then goes back to its
+  leg (field `leg`). The way back is still fetched as its own route (D-035), and its ferries and
+  everything else are priced as before. `plan.js` prices every way out × way back pair (`plan.pairs`);
+  the receipt (`fillValues`) uses the selected pair, each route card is paired with the selected
+  alternative of the other direction, and the selected card's passing list and the map markers show the
+  pair's prices ("hour rule, 0 kr" on the way back). With "on arrival" (D-047, D-056) a card's way back
+  leaves when that card's way out arrives, so a card keeps its total when chosen. A one-way trip is unchanged.
+- Why: the operators' hour rule counts passings by time, whichever way the car drives. The audit (Tursum
+  A2) found Drammen–Oslo S and back with an AutoPASS tag priced at 100.80 kr, while E18 Maritim (11:34,
+  out) and E18 Bygdøylokket (11:50, back) are both in Osloringen indre ring: 67.20 kr. Trondheim–Oslo and
+  straight back saves one Osloringen price the same way. Assumptions in A-53.

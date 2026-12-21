@@ -5,11 +5,11 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1, T2 and T3 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
-good data; sailing is not driving; see their Results). This file is the only live copy (the Plan Mode draft in
+Status (2026-12-21): T1, T2, T3 and T4 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
+good data; sailing is not driving; one toll clock across both legs; see their Results). This file is the only live copy (the Plan Mode draft in
 `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel pushes T1–T3, confirms D-142 to D-145, runs `Refresh route data` by hand (workflow_dispatch) and
-closes issues #1–#3 with a comment (T2 Result); then T4 (One toll clock across both legs).
+Next: Daniel pushes T1–T4, confirms D-142 to D-146, runs `Refresh route data` by hand (workflow_dispatch) and
+closes issues #1–#3 with a comment (T2 Result); then T5 (One receipt for every output).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -109,7 +109,7 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 | # | Finding | Status (2026-12-21) | Phase |
 |---|---|---|---|
 | A1 | Sailing km billed as driving | fixed locally in T3 (D-145 proposed) | T3 |
-| A2 | Hour rule not shared across legs | open, reproduced | T4 |
+| A2 | Hour rule not shared across legs | fixed locally in T4 (D-146 proposed) | T4 |
 | A3 | Missing toll (Dal–Boksrud) vanishes from totals and share | open, reproduced | T5 |
 | A4 | "2.38 kr/km" next to a total that includes fees | open, reproduced | T5 |
 | A5 | Zero energy → "271.6 × a 0 kr fuel bill" | open | T5 |
@@ -297,8 +297,40 @@ and the handoff below.
 - Done when: tests cover an immediate return (67.20), a return outside the hour (100.80) and the edges of
   the limit; receipt and cards agree. Local.
 
+**T4 Result (2026-12-21): done, local.**
+- Model (74f558d): `priceRoute` also returns `tollPassings` (the matched passings before pricing);
+  `index.js` `pricePair(out, back, tables, opts, { backShiftMs })` prices both legs' passings in one
+  `priceTolls` call (each passing tagged `leg`; same-instant ties put the way out first) and splits them back
+  with `tolls.js` `tollSummary`. `plan.js` `pairAll` stores every way out × way back pair in `plan.pairs['i:j']`
+  after each pricing step (first prices, each trace, `reprice`); with "on arrival" (`priceOptsFor` now sets
+  `returnOnArrival`, part of `optsKey`) a pair's way back passings move to that pair's way out's arrival, so a
+  card keeps its total once chosen. `routeview.js`: `pairFor`, `pairedAlt`, `selectedLegs`; `fillValues` sums the
+  selected pair; `cardModel` takes `pair`; `mapView` takes `roundTrip`. One-way trips and the legs' own
+  `priced` are unchanged; a snapshot without `pairs` falls back to the legs alone.
+- UI (ee0d52b): `route.js` pairs each card with the selected other leg; the selected card's passing list and
+  the map markers show the pair's prices ("hour rule · 0 kr" on the way back).
+- Docs: **D-146 proposed** (amends how D-035 prices tolls; the router line for D-035 is unchanged until
+  confirmed), A-53, METHODS "Hour rule".
+- Checks: `tests/route-toll-clock.test.js` (6 tests): Drammen–Oslo S with a tag, immediate return 67.20 (legs
+  alone 100.80; Bygdøylokket `hour-rule`), return at 14:00 100.80, the way back's ring passing at 59:59 and
+  59:59.999 after E18 Maritim free, at 60:00 and 61:00 charged; Trondheim–Oslo–Trondheim for three selections:
+  both cards = the big total, card Tolls sums = the receipt's, counted list items = the receipt; the way back's
+  E6 Lodalen free under the way out's Alnabru window (one ring price, 42 kr, saved); map marker muted only with
+  `roundTrip`; "on arrival" card = the same pair after choosing it. `route-ui.test.js` updated to the pair
+  contract (3 tests). `node --test`: 619 pass, 0 fail, 5 todo. Probe (`tripcost-checks.mjs`): appTolls 67.2 on
+  arrival, 100.8 at 14:00, both = groupedTolls. Browser (playwright-core, Valhalla from the fixtures, tiles
+  blocked): en 1280 px Drammen–Oslo S with tag: way out card Tolls kr 67, way back card kr 0 with "E18
+  Bygdøylokket · hour rule · kr 0", both cards and the hero kr 270, hero tolls kr 67; nb return 14:00: kr 101 and
+  303 kr everywhere; es 320 px Trondheim–Oslo return: Lodalen/Alnabru "regla de la hora 0 kr", no overflow.
+- Decisions: **D-146 proposed**, Daniel to confirm.
+- Risks: the stay at the destination is zero with "on arrival" (A-53; a return time fixes it). A non-selected
+  card's way back moves only its toll passings, not its ferry dates (A-53, rare). T5's one receipt should take
+  the tolls from `fillValues`/`selectedLegs` (the pair), not from `alt.priced` of each leg.
+- Next: T5 (One receipt for every output).
+
 **T5 One receipt for every output**
-- One pure function (model side, e.g. `src/model/receipt.js`) returns totals, the expense basis (expenses
+- One pure function (model side, e.g. `src/model/receipt.js`) returns totals (route tolls from the selected
+  pair, T4: `fillValues`/`selectedLegs`, never each leg's own `priced`), the expense basis (expenses
   only / with tyres and wear / ownership beside), per person, rounding, unknown items, overrides and
   share-safe text. The hero, route cards, mini bar, clipboard text, PNG card and link use it. An incomplete
   total says so everywhere ("Delsum · 1 bompris mangler"). Label the running rate "Energy, tyres and wear per km"

@@ -752,3 +752,21 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   car (2.38 kr/km) and 0.3 kWh for a typical electric car. Idling in winter is not estimated.
 - **How to fix:** add a per-crossing allowance (km or kWh) with a source, or take the quay-to-quay
   distance from the crossing data and recompute the road km from the quays.
+
+### A-53 A return trip's tolls run on one clock; a card's way back follows its own way out
+- **Where:** `src/model/route/index.js` → `pricePair`; `src/route/plan.js` → `pairAll`;
+  `src/ui/routeview.js` → `selectedLegs`, `cardModel` (D-146).
+- **Why assumed:** the hour rule is the operator's: it groups paid passings by time within the group,
+  not by trip or direction. With "on arrival" the way back leaves the minute the way out arrives
+  (D-047), so a short trip's way back can fall inside the way out's window.
+- **Limits:** the stay at the destination is zero unless the user picks a return time; a real stop of a
+  few minutes can move a passing out of the window (the user's return time fixes that). For a card
+  other than the selected way out, only the way back's toll passings are moved to that card's arrival;
+  its ferries keep the selected way out's arrival (a ferry price only changes with the date).
+  Monthly caps (A-13) still not modelled.
+- **Impact:** a return trip through one hour-rule area can drop one or more passings: Drammen–Oslo S
+  and back with a tag 100.80 → 67.20 kr; Trondheim–Oslo and straight back one Osloringen price less.
+  A ferry on the way back of a non-selected card could be priced on the wrong day only when the two
+  arrivals straddle midnight on a price change (rare; choosing the card reprices it).
+- **How to fix:** let the user set a stay at the destination; move the way back's ferries with its tolls
+  (reprice the leg instead of shifting its passings).

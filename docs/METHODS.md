@@ -289,6 +289,9 @@ A missing gantry never removes a toll.
 **Hour rule.** Passings in the same hour-rule group within the group's duration (usually 60 min,
 counted from the first paid passing) are charged once: the first passing (`first`) or the most
 expensive one (`highest`), as the table or NVDB says. A passing after the window opens a new one.
+On a return trip the way out and the way back run on one clock (D-146, A-53): their passings are priced
+together, so a window opened on the way out also covers the way back, and each passing is then counted on
+its own leg. With "on arrival", each pair's way back leaves when that pair's way out arrives.
 
 Not modelled (A-13, A-18): monthly caps, Trondheim's Tverrforbindelsen and Moholt rules, vehicles
 over 3,500 kg.
