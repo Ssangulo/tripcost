@@ -1960,3 +1960,19 @@ Format of an entry:
   one moment Daniel has checked the DNS, and the 56 local commits can be pushed before or after it.
   Skipping local hosts keeps test runs and local checks out of the figures (D-141 counts real use).
 - Amends: TURSUM_PLAN T11's "Claude: the `CNAME` file".
+
+### D-155 Money text places the currency symbol itself: "913 kr" in Bokmål and Spanish, "kr 913" / "€913" in English
+- Date: 2026-12-21
+- Status: proposed
+- Decision: `src/ui/format.js` no longer lets `Intl.NumberFormat`'s currency style place the symbol. It
+  formats the number with the locale's own grouping, decimal sign and minus, then adds the narrow symbol
+  (`kr`, `€`) itself: after the number with a no-break space in Bokmål and Spanish ("913 kr", "1 913 kr",
+  "913 €"), before it in English ("kr 913" with a no-break space after a letter symbol, "€913" without).
+  Ranges carry one symbol ("1 054–1 787 kr", "kr 1,054–1,787"). The app, share text, card and the built
+  guide pages all go through it, so they agree whatever ICU data the runtime has.
+- Why: ICU changed Bokmål's currency pattern (CLDR's current form is "913 kr"). The server's Node (ICU 73)
+  wrote "kr 913", GitHub's Node and browsers "913 kr", so live visitors saw "913 kr" in the calculator and
+  "kr 913" on the guide pages and in their group message, and Test failed on GitHub. Pinning Node 20.17.0
+  (3e0e141) did not help: the ICU data, not the Node version, differs. Daniel chose "913 kr", the form
+  browsers already show. With the order fixed in code the Node pin is dropped (`node-version: 20`).
+- Tests: `tests/format.test.js` (exact strings in nb, en, es for NOK and EUR).

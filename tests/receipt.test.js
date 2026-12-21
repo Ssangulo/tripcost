@@ -257,7 +257,7 @@ test('the sketch\'s Stavanger–Bergen for 4 (one way, no tag): 196 kr each in e
   assert.equal(Math.round(ww.total), 913);
   assert.equal(Math.round(ww.perPerson.withWear), 228);
   assert.equal(ex.totals.expenses, ex.parts.fuel + ex.parts.extras, 'expenses = energy + tolls + ferries + parking');
-  const kr = (n) => money(n); // the page's own format ("kr 196" in nb)
+  const kr = (n) => money(n); // the page's own format ("196 kr" in nb, D-155)
   assert.equal(leadText(ex), kr(196));
   assert.equal(headingText(ex), 'Hver person betaler');
   assert.equal(peopleText(ex), '4 personer, sjåføren medregnet');

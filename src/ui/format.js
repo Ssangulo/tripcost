@@ -49,20 +49,32 @@ const nf = (opts) => {
   if (!cache.has(k)) cache.set(k, new Intl.NumberFormat(locale, opts));
   return cache.get(k);
 };
-const moneyFmt = (digits) =>
-  nf({ style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: digits, maximumFractionDigits: digits });
+// Where the currency symbol goes is fixed here, not left to the runtime's ICU data: ICU changed
+// Bokmål from "kr 913" to "913 kr" (CLDR's current form), so the server's Node, GitHub's Node and
+// the visitor's browser disagreed, and the app, share text, card and built guide pages must agree.
+// Bokmål and Spanish put the symbol after ("913 kr", "913 €"), English before ("kr 913", "€913").
+// The number itself (grouping, decimal sign, minus) stays the locale's own (D-155).
+const SYMBOLS = { NOK: 'kr', EUR: '€' };
+const symbolFirst = () => locale.split('-')[0] === 'en';
+const NBSP = '\u00a0';
+
+/** A formatted number with the display currency's symbol placed the page language's way. */
+function withSymbol(text) {
+  const sym = currencySymbol();
+  if (!symbolFirst()) return `${text}${NBSP}${sym}`;
+  const [, sign, rest] = /^([-−]?)(.*)$/su.exec(text);
+  return `${sign}${sym}${/\p{L}$/u.test(sym) ? NBSP : ''}${rest}`; // "kr 913" but "€913"
+}
 
 /** Money (given in the base currency) in the display currency, narrow symbol ("kr", "€"). */
-export const money = (vBase, digits = 0) => moneyFmt(digits).format(toDisplay(vBase));
+export const money = (vBase, digits = 0) => withSymbol(num(toDisplay(vBase), digits));
 
 /** Per-km amounts: 2 decimals in NOK (øre), 3 in EUR, as on Spanish fuel pumps. */
 export const moneyPerKm = (vBase) => money(vBase, toDisplay(1) < 0.5 ? 3 : 2);
 
-/** A money range written the locale's way: "kr 1,054–1,787" (en) / "1 054–1 787 kr" (nb). */
+/** A money range with one symbol: "kr 1,054–1,787" (en) / "1 054–1 787 kr" (nb). */
 export function moneyRange(loBase, hiBase) {
-  const f = moneyFmt(0);
-  const [lo, hi] = [toDisplay(loBase), toDisplay(hiBase)];
-  return typeof f.formatRange === 'function' ? f.formatRange(lo, hi) : `${f.format(lo)}–${f.format(hi)}`;
+  return withSymbol(`${num(toDisplay(loBase))}–${num(toDisplay(hiBase))}`);
 }
 
 export const num = (v, digits = 0) => nf({ minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
@@ -70,8 +82,9 @@ export const num = (v, digits = 0) => nf({ minimumFractionDigits: digits, maximu
 /** Plain number for an editable field: no grouping, locale decimal sign. */
 export const plain = (v, digits = 0) => nf({ minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false }).format(v);
 
-export const currencySymbol = () =>
-  moneyFmt(0).formatToParts(0).find((p) => p.type === 'currency')?.value ?? currency;
+export const currencySymbol = () => SYMBOLS[currency]
+  ?? new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol' })
+    .formatToParts(0).find((p) => p.type === 'currency')?.value ?? currency;
 
 /** Unit strings in the data use 'money' as a stand-in for the currency symbol. */
 export const unit = (u) => (u || '')
