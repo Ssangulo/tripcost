@@ -166,3 +166,22 @@ test('manual.json: every entry is sourced and does not duplicate an AutoPASS rou
     assert.ok(report.includes(m.id), `${m.id} missing from the report`);
   }
 });
+
+test('price validity: dated inside the API window, an explicit end, never open (TURSUM_PLAN T1)', () => {
+  const { asOf, window } = data.source.prices;
+  assert.match(asOf, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(window.from <= asOf && asOf <= window.to, `${asOf} outside ${window.from}…${window.to}`);
+  const dayAfter = new Date(`${window.to}T00:00:00Z`);
+  dayAfter.setUTCDate(dayAfter.getUTCDate() + 1);
+  const end = dayAfter.toISOString().slice(0, 10);
+  for (const c of crossings) {
+    assert.ok(c.validFrom >= window.from && c.validFrom <= asOf, `${c.id} validFrom ${c.validFrom}`);
+    // validTo is exclusive: the first day of a known next price, or the day after the window
+    if (c.nextPeriods) {
+      assert.equal(c.validTo, c.nextPeriods[0].validFrom, c.id);
+      assert.equal(c.nextPeriods.at(-1).validTo, end, c.id);
+    } else {
+      assert.equal(c.validTo, end, c.id);
+    }
+  }
+});

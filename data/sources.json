@@ -94,17 +94,32 @@
     },
     {
       "id": "autopass-ferje",
-      "title": "AutoPASS for ferje: prices",
+      "title": "AutoPASS for ferje: price search (JSON API)",
       "publisher": "AutoPASS for ferje (Statens vegvesen)",
       "url": "https://autopassferje.no/priser",
       "licence": "not stated; permission requested (D-033, A-16)",
       "licenceUrl": null,
       "attribution": "AutoPASS for ferje",
-      "retrieved": "2026-12-04",
+      "retrieved": "2026-12-21",
       "status": "used",
-      "usedFor": "ferry prices per crossing and vehicle class",
+      "usedFor": "ferry prices per crossing, vehicle class (AP1, AP2, MC), fuel kind and discount, from the price search's JSON API (/api/autopassferje/ferry-prices; one date per answer, no validity dates: periods found by comparing dates, TURSUM_PLAN T1)",
       "files": [
         "data/ferries/crossings.json"
+      ]
+    },
+    {
+      "id": "rutepris-ferjer",
+      "title": "Rutepris: scripts/lib/ferjer.js (AutoPASS price search reader), commit 669e0c6",
+      "publisher": "Rutepris (Mathias-EH/rutepris on GitHub)",
+      "url": "https://github.com/Mathias-EH/rutepris/blob/669e0c662caa1684fd77c33f53ef3ed82d667188/scripts/lib/ferjer.js",
+      "licence": "MIT (code); no code or data copied",
+      "licenceUrl": "https://github.com/Mathias-EH/rutepris/blob/669e0c662caa1684fd77c33f53ef3ed82d667188/LICENSE",
+      "attribution": "Rutepris (Mathias-EH)",
+      "retrieved": "2026-12-21",
+      "status": "used",
+      "usedFor": "method only: read the price search setup from the page and date prices by comparing answers for several dates; our implementation is scripts/lib/autopass.mjs",
+      "files": [
+        "scripts/lib/autopass.mjs"
       ]
     },
     {

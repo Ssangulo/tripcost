@@ -187,13 +187,15 @@ test('price periods use the Oslo calendar date (D-042)', () => {
   // Moss–Horten: validTo 2026-12-31 with validToInclusive → valid on 31 Dec, ended on 1 Jan.
   assert.deepEqual(price1(MOSS, { date: new Date('2026-12-31T20:00:00Z') }).c.flags, []);
   assert.deepEqual(price1(MOSS, { date: new Date('2027-01-01T08:00:00Z') }).c.flags, ['price-period-ended']);
-  // Before validFrom (Svelvik–Verket list starts 2026-11-01).
-  const sv = byId('1002:Verket-Svelvik');
-  const svLeg = leg('Svelvik–Verket', north(at(sv.to), 50), north(at(sv.from), -50));
-  const early = price1(svLeg, { date: new Date('2026-10-15T12:00:00Z') }).c;
-  assert.equal(early.crossingId, '1002:Verket-Svelvik');
+  // Before validFrom (Hareid–Sulesund: today's price since 2026-09-01; the JSON API dates a price by
+  // the day it last changed, TURSUM_PLAN T1).
+  const hs = byId('1068:Hareid-Sulesund');
+  assert.equal(hs.validFrom, '2026-09-01');
+  const hsLeg = leg('Sulesund–Hareid', north(at(hs.to), 50), north(at(hs.from), -50));
+  const early = price1(hsLeg, { date: new Date('2026-08-15T12:00:00Z') }).c;
+  assert.equal(early.crossingId, '1068:Hareid-Sulesund');
   assert.equal(early.orientation, 'reverse');
-  assert.equal(early.price, 51);
+  assert.equal(early.price, 110);
   assert.deepEqual(early.flags, ['price-period-not-started']);
   // Flags combine.
   assert.deepEqual(price1(MOSS, { date: new Date('2027-02-01T12:00:00Z'), discount: 'private50' }).c.flags,
