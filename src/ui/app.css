@@ -694,7 +694,7 @@ dialog.share[open] { animation: share-in 180ms var(--ease-out); }
 }
 .map-wrap[data-state='unavailable'] .map { display: none; }
 .map-wrap[data-state='unavailable'] .map-placeholder {
-  position: static; display: block; padding: 10px 14px; text-align: left; color: var(--muted);
+  position: static; display: block; padding: 10px 14px; text-align: left; text-wrap: pretty; color: var(--muted);
 }
 .map-placeholder {
   position: absolute; inset: 0; margin: 0; padding: var(--s-6); z-index: 1;
@@ -850,13 +850,13 @@ html:has(.map-wrap.full) { overflow: hidden; }
   font-size: var(--fs-sm);
 }
 .rc-item { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-2); row-gap: 2px; padding: 4px 0; min-width: 0; }
-.rc-time { order: 0; flex: none; width: 3.1em; color: var(--faint); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.rc-time { order: 0; flex: none; width: 3.1em; color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
 .rc-iname { order: 1; min-width: 0; max-width: calc(100% - 3.1em - var(--s-2)); color: var(--ink); overflow-wrap: break-word; } /* a tag or note drops to the next line before a name breaks (T7) */
 .rc-item .tag { order: 2; }
-.rc-note { order: 3; flex: none; font-size: var(--fs-xs); color: var(--faint); }
+.rc-note { order: 3; flex: none; font-size: var(--fs-xs); color: var(--muted); }
 .rc-item .lead { order: 4; flex: 1 1 12px; min-width: 12px; border-bottom: 1px dotted var(--line-strong); transform: translateY(-4px); }
-.rc-iprice { order: 5; flex: none; min-width: 5ch; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-.rc-item[data-counted='false'] .rc-iname, .rc-item[data-counted='false'] .rc-iprice { color: var(--faint); }
+.rc-iprice { order: 5; flex: none; min-width: 5ch; margin-left: auto; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rc-item[data-counted='false'] .rc-iname, .rc-item[data-counted='false'] .rc-iprice { color: var(--muted); } /* faded by colour at 4.5:1 or more (T7: --faint read 3.9:1) */
 .rc-item[data-counted='false'] .rc-iprice { font-weight: 500; }
 .rc-item[data-kind='warning'] .rc-iname { color: var(--muted); display: inline-flex; align-items: baseline; gap: 6px; }
 .rc-item[data-kind='warning'] .rc-iname::before {
