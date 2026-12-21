@@ -12,7 +12,7 @@ pages; three guide pages with English versions; see their Results). T11 (Domain 
 `/en/`, `/es/` and the guides serve over HTTPS, `www` and old github.io links redirect with path and query, the
 plate proxy and the counter work from tursum.no, the repo homepage is set (T11 Result, resumed). This file is
 the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Enforce HTTPS is on and T1–T11 are pushed. Daniel submits `https://tursum.no/sitemap.xml` in Search Console and
+Next: Enforce HTTPS is on, T1–T11 are pushed and the sitemap is submitted in Search Console (Daniel, 2026-12-21). Daniel
 picks the money wording ("913 kr", as browsers write it, or "kr 913"): Test is red until `format.js` places the symbol
 itself (T11 Result, resumed: Later). Then a short T11 resume makes that fix, sees Test green and closes T11. Still open from earlier: confirm D-136 and D-142 to D-154, read the guides' Bokmål, run `Refresh route
 data` by hand and close issues #1–#3 (T2 Result).
@@ -797,8 +797,7 @@ and the handoff below.
 - Checks: `node --test` 671 tests, 666 pass, 0 fail, 5 todo.
 - Decisions: none new; D-154 still proposed.
 - Owner items left for T11 (Daniel): (a) ~~Enforce HTTPS~~ done by Claude; (b) ~~push~~ done (Test stays red, see
-  below); (c) Search Console → Sitemaps → submit
-  `https://tursum.no/sitemap.xml`. Optional: look up your own plate on tursum.no.
+  below); (c) ~~sitemap~~ submitted by Daniel the same evening. Optional: look up your own plate on tursum.no.
 - Next (resume T11 after (a)–(c), short): check `http://tursum.no/…` and old github.io links → 301 to
   `https://tursum.no/…` with path and query; `https_enforced: true`; Test green on `main`; sitemap shows as
   submitted (Daniel says so); then mark T11 done and hand off to T12.
