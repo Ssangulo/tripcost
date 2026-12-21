@@ -19,6 +19,10 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
   conda-forge --override-channels xorg-xvfb-server xkbcomp xkeyboard-config`, run
   `xenv/bin/Xvfb :97 -screen 0 1400x1000x24 -nolisten tcp`, launch Chromium headed with
   `DISPLAY=:97` and `--use-angle=swiftshader --enable-unsafe-swiftshader` (V7, 2026-12-16).
+- Blocking outside services with `context.route`: anchor the pattern to the host
+  (`/^https:\/\/[^/]*photon\.komoot/`); a bare `photon` or `kartverket` also matches our own
+  `src/route/*.js` modules and the page never boots (T7). First visit = no query and a browser
+  `locale`; any `?lang=` link opens the reference car (`carOfQuery`).
 - Check en/nb/es, light/dark and a phone width. Phone shots: `isMobile: true, hasTouch: true` (headed
   Chromium otherwise draws a 15 px scrollbar that hides overflow); overflow = `scrollWidth >
   clientWidth`, also at 320 px in Spanish (the longest strings). The map loads only when scrolled
