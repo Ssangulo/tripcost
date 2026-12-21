@@ -2,7 +2,7 @@
 // Pure: the caller passes the loaded datasets. Formulas: docs/METHODS.md → "Route: tolls and ferries".
 import { matchStationsDetailed, priceTolls } from './tolls.js';
 import { matchFerries, priceFerries, vehicleClassFor } from './ferries.js';
-import { timeAt } from './normalize.js';
+import { timeAt, sailedM } from './normalize.js';
 
 /**
  * Toll maneuvers outside Norway (E4, D-098). Foreign tolls are not priced; the router's `toll` flag on
@@ -41,7 +41,10 @@ export function tollsAbroad(route, inNorway, norwegianTollsM = []) {
  * @param data    { stations: stations.json `stations`, tables: [project tables], crossings: [crossings.json + manual.json crossings],
  *                  inNorway?: (lonlat) -> boolean (src/route/data.js; without it no toll counts as abroad) }
  * @param opts    { departure: Date, fuel, tag: boolean, ferryDiscount: 'none'|'tag10'|…, lengthM, motorcycle? }
- * @returns { distanceKm, durationS, tolls, ferries, tollsResult, ferriesResult, tollsAbroad, gantries, unidentifiedTolls, complete }
+ * @returns { distanceKm, drivenKm, sailedKm, durationS, tolls, ferries, tollsResult, ferriesResult, tollsAbroad, gantries, unidentifiedTolls, complete }
+ *   distanceKm: the whole line (road + sea): the map, finding an alternative again, time.
+ *   drivenKm / sailedKm: the line split into road and sea (normalize.js sailedM; D-145, sailing is not
+ *   driving): drivenKm is what the per-km costs use (energy, tyres, wear, ownership).
  *   tollsAbroad: null, or { count, alongM, lonlat } when the route passes tolls outside Norway (D-098):
  *   their price is unknown, so `complete` is false and the card's toll total carries the tag (D-053).
  *   tolls/ferries are the amounts for compute(); `complete` is false when any price is unknown
@@ -71,8 +74,11 @@ export function priceRoute(route, data, opts) {
   const unknownTolls = tollsResult.passings.filter((p) => p.basis === 'unknown').length;
   const norwegianTollsM = [...tollsResult.passings.map((p) => p.alongM), ...(gantries ?? []).map((g) => g.alongM)];
   const abroad = tollsAbroad(route, data.inNorway, norwegianTollsM);
+  const sailed = sailedM(route);
   return {
     distanceKm: route.lengthM / 1000,
+    drivenKm: Math.max(0, route.lengthM - sailed) / 1000,
+    sailedKm: sailed / 1000,
     durationS: route.durationS,
     tolls: tollsResult.total,
     ferries: ferriesResult.total,

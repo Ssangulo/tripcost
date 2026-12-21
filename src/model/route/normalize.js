@@ -118,6 +118,21 @@ export function fromVegvesenV2(feature, durationS) {
   return { coords: dedup, cumM, cumS, ferries: [], lengthM: total, durationS, source: 'vegvesen-v2' };
 }
 
+/**
+ * Metres sailed: the line's segments inside a ferry span, each segment counted once even when two
+ * spans overlap or touch (T3, D-145). The route length minus this is the distance driven, which is what
+ * energy, tyres, wear and ownership per km use; the full line stays for the map, matching and time.
+ */
+export function sailedM(route) {
+  const segs = new Set();
+  for (const { fromIdx, toIdx } of route.ferries ?? []) {
+    for (let i = fromIdx; i < toIdx; i++) segs.add(i);
+  }
+  let m = 0;
+  for (const i of segs) m += route.cumM[i + 1] - route.cumM[i];
+  return m;
+}
+
 /** Seconds from departure at a distance along the route (linear between vertices). */
 export function timeAt(route, alongM) {
   const { cumM, cumS } = route;

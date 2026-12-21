@@ -58,7 +58,7 @@ const r = priceRoute(route, data, {
   departure, fuel: args.fuel || car.fuel, tag: !!args.tag, ferryDiscount: args.discount || 'none', lengthM: car.lengthM.value,
 });
 
-console.log(`${id} (route ${args.alt || 0} of ${trips.length}): ${r.distanceKm.toFixed(1)} km, ${(r.durationS / 3600).toFixed(2)} h, departs ${fmtTime(departure)}, ${args.fuel || car.fuel}${args.tag ? ', AutoPASS tag' : ''}`);
+console.log(`${id} (route ${args.alt || 0} of ${trips.length}): ${r.distanceKm.toFixed(1)} km (${r.drivenKm.toFixed(1)} on the road, ${r.sailedKm.toFixed(1)} by ferry), ${(r.durationS / 3600).toFixed(2)} h, departs ${fmtTime(departure)}, ${args.fuel || car.fuel}${args.tag ? ', AutoPASS tag' : ''}`);
 console.log('\nTolls');
 for (const p of r.tollsResult.passings) {
   const what = p.charged === false ? `0 (${p.reason})` : kr(p.price);

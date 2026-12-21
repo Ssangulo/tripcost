@@ -205,21 +205,42 @@ export const arrivalOf = (alt, departure) => new Date(departure.getTime() + alt.
 /**
  * The values the selected route sets. Return trip with a way back: distance = (out + back) / 2 so
  * compute().km = out + back exactly (D-055); tolls and ferries = out + back. Otherwise the way out alone.
+ * Distances are the km DRIVEN (route length − sailing, D-145), rounded after the subtraction;
+ * `sailed` holds each leg's km by ferry, for display only.
  */
 export function fillValues(plan, sel, roundTrip) {
   const out = plan.out[sel.out] ?? plan.out[0];
   const back = roundTrip ? plan.back?.[sel.back] ?? plan.back?.[0] ?? null : null;
-  const outKm = round1(out.priced.distanceKm);
+  const outKm = round1(drivenKmOf(out));
+  const outSailed = round1(sailedKmOf(out));
   if (!back) {
-    return { distanceKm: outKm, tolls: round2(out.priced.tolls), ferries: round2(out.priced.ferries), legs: { outKm, backKm: null } };
+    return {
+      distanceKm: outKm, tolls: round2(out.priced.tolls), ferries: round2(out.priced.ferries),
+      legs: { outKm, backKm: null }, sailed: { outKm: outSailed, backKm: null },
+    };
   }
-  const backKm = round1(back.priced.distanceKm);
+  const backKm = round1(drivenKmOf(back));
   return {
     distanceKm: (outKm + backKm) / 2,
     tolls: round2(out.priced.tolls + back.priced.tolls),
     ferries: round2(out.priced.ferries + back.priced.ferries),
     legs: { outKm, backKm },
+    sailed: { outKm: outSailed, backKm: round1(sailedKmOf(back)) },
   };
+}
+
+/** An alternative's km on the road and by ferry (a priced snapshot without the split: all road). */
+const drivenKmOf = (alt) => alt.priced.drivenKm ?? alt.priced.distanceKm;
+const sailedKmOf = (alt) => alt.priced.sailedKm ?? 0;
+
+/**
+ * Km by ferry per way, read like the filled distance: the way out, or the average of both legs
+ * with a way back (so × 2 for a return trip gives both legs, as compute() does with the distance). 0 without a fill.
+ */
+export function sailedPerWay(fill) {
+  const s = fill?.sailed;
+  if (!s) return 0;
+  return s.backKm == null ? s.outKm : (s.outKm + s.backKm) / 2;
 }
 
 // ---------------------------------------------------------------- items (D-050, D-046)
@@ -318,7 +339,8 @@ export function cardModel(alt, { otherAlt = null, values, roundTrip, via = [], s
     idx: alt.tripIdx,
     dir: alt.dir,
     via,
-    km: alt.priced.distanceKm,
+    km: drivenKmOf(alt),
+    sailedKm: sailedKmOf(alt),
     durationS: alt.priced.durationS,
     tolls: alt.priced.tolls,
     ferries: alt.priced.ferries,
