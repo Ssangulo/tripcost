@@ -7,7 +7,7 @@ import { valuesFromQuery, writeValues, changedKeys, pickFromQuery, writePick, ca
 import { createSelector } from './selector.js';
 import { findEntry, modelKey, yearsIn, pickerVersions, carFromVersion, blankCar } from '../model/car.js';
 import { createRoute } from './route.js';
-import { ROUTE_KEYS, readRouteQuery, osloWallToDate, legKmOf } from './routeview.js';
+import { ROUTE_KEYS, readRouteQuery, osloWallToDate, legKmOf, sailedPerWay } from './routeview.js';
 import { supportOf, canPrice, carFromPlate, decodePc } from '../model/plate.js';
 import { lookupPlate } from './plate.js';
 
@@ -369,8 +369,21 @@ function onFill(fill) {
 function paintRouteHints() {
   const legs = routeFill?.legs;
   const split = legs && legs.backKm != null && Math.abs(legs.outKm - legs.backKm) >= 0.5;
-  ctl.distanceKm?.setHint?.(split
-    ? t('route.hint.distance', { out: `${num(legs.outKm)} km`, back: `${num(legs.backKm)} km` }) : null);
+  // The distance is driven km; a route with ferries also says how far it sails (D-145).
+  const km = (x) => `${num(x)} km`;
+  const sailed = routeFill?.sailed;
+  const ferry = routeFill ? sailedPerWay(routeFill) : 0;
+  let hint = null;
+  if (split) {
+    const out = km(legs.outKm);
+    const back = km(legs.backKm);
+    hint = ferry >= 0.05
+      ? t('route.hint.distanceFerry', { out, back, ferryOut: km(sailed.outKm), ferryBack: km(sailed.backKm) })
+      : t('route.hint.distance', { out, back });
+  } else if (ferry >= 0.05) {
+    hint = t('route.km.split', { road: km(routeFill.distanceKm), ferry: km(ferry) });
+  }
+  ctl.distanceKm?.setHint?.(hint);
   ctl.roundTrip?.setHint?.(routeFill ? t('route.hint.roundTrip') : null);
 }
 
@@ -1013,7 +1026,11 @@ function update() {
     d.append(h('dt', null, label), dd);
     fig.append(d);
   };
-  item(t('result.fig.distance'), `${num(r.km)} km`, t(v.roundTrip ? 'result.return' : 'result.oneWay'));
+  // Driven km; a route's sailing beside it (D-145), unless the user typed their own distance.
+  const sailed = routeFill && !state.own.has('distanceKm') ? sailedPerWay(routeFill) * (v.roundTrip ? 2 : 1) : 0;
+  const dir = t(v.roundTrip ? 'result.return' : 'result.oneWay');
+  item(t('result.fig.distance'), `${num(r.km)} km`,
+    sailed >= 0.05 ? `${dir} · ${t('route.km.ferry', { ferry: `${num(sailed)} km` })}` : dir);
   if (r.people > 1) item(t('result.fig.perPerson'), money(r.perPerson.marginal), t('result.fig.people', { n: r.people }));
 
   renderBar(r);

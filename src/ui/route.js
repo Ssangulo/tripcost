@@ -779,7 +779,9 @@ export function createRoute({ car, getCar = () => car, getValues, onFill = () =>
       if (m.via.length) head.append(h('span', { class: 'rc-via' }, t('route.card.via', { roads: m.via.map(roadLabel).join(', ') })));
       if (m.total != null) head.append(h('span', { class: 'rc-total', title: t('route.card.total') }, money(m.total)));
       const meta = h('div', { class: 'rc-meta' });
-      meta.append(h('span', { class: 'rc-km' }, `${num(m.km)} km`), h('span', { class: 'rc-dur' }, duration(m.durationS)));
+      const kmText = m.sailedKm >= 0.05 // sailing is not driving (D-145): the road km, then the sea km
+        ? t('route.km.split', { road: `${num(m.km)} km`, ferry: `${num(m.sailedKm)} km` }) : `${num(m.km)} km`;
+      meta.append(h('span', { class: 'rc-km' }, kmText), h('span', { class: 'rc-dur' }, duration(m.durationS)));
       const sums = h('dl', { class: 'rc-sums' });
       const sum = (label, amount, tags) => {
         const d = h('div');
