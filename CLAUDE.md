@@ -51,7 +51,8 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 | An assumption and how to fix it | `docs/ASSUMPTIONS.md` (grep the A-number) |
 | UI, design | `DESIGN.md` + `src/ui/CLAUDE.md` |
 | Data values, sources | `data/CLAUDE.md` |
-| Link-preview image `og.png` | screenshot `scripts/og.html` at 1200×630 (see its header) |
+| Link-preview images `og.png`, `og-en.png`, `og-es.png` | screenshot `scripts/og.html?lang=…` at 1200×630 (see its header) |
+| The three language pages, sitemap, robots | generated: `node scripts/pages.mjs` from `scripts/page.template.html` + `src/i18n` (never edit `index.html` by hand) |
 
 ## Do NOT load (grep them instead, or skip)
 - `docs/SOURCES.md` and the README source table: generated from `data/` by `node scripts/sources.mjs`.

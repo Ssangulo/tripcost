@@ -9,6 +9,9 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
 - The reference car is never named in the UI or share card (D-068); `tests/carname.test.js` checks it.
 - Every string in `src/i18n/en.json`, `nb.json` and `es.json` (D-009); a test keeps the keys in sync.
 - URL state keys are part of the contract (D-081); old links must keep working.
+- The page's language is its path: `/` Bokmål, `/en/`, `/es/` (D-138, T9). The three pages are written by
+  `node scripts/pages.mjs` from `scripts/page.template.html` + `src/i18n`; never edit `index.html` by hand.
+  Fetch project files through `asset()` (`paths.js`), never a path relative to the page.
 
 ## Browser checks
 - Plain pages: playwright-core (not in the repo) driving `~/.cache/ms-playwright/chromium-1134`
@@ -23,6 +26,8 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
   (`/^https:\/\/[^/]*photon\.komoot/`); a bare `photon` or `kartverket` also matches our own
   `src/route/*.js` modules and the page never boots (T7). First visit = no query and a browser
   `locale`; any `?lang=` link opens the reference car (`carOfQuery`).
+- Pages: `/`, `/en/`, `/es/`; an old `?lang=en|es` link at `/` is sent to its page. The old project path:
+  serve a scratch folder holding a symlink `tripcost` → the repo and open `/tripcost/en/` (T9).
 - Check en/nb/es, light/dark and a phone width. Phone shots: `isMobile: true, hasTouch: true` (headed
   Chromium otherwise draws a 15 px scrollbar that hides overflow); overflow = `scrollWidth >
   clientWidth`, also at 320 px in Spanish (the longest strings). The map loads only when scrolled

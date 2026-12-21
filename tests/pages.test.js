@@ -139,3 +139,12 @@ test('the counter (D-141) is off, and would send only a path or a named event', 
   assert.equal(countUrl(ep, { event: 'Stavanger' }), null, 'only the named events');
   assert.deepEqual(new URL(countUrl(ep, { event: 'share' })).searchParams.get('e'), 'true');
 });
+
+test('each page\'s link-preview image exists at 1200 × 630 (rendered from scripts/og.html)', () => {
+  for (const l of LANGS) {
+    const png = readFileSync(new URL(OG_IMAGE[l], root));
+    assert.equal(png.toString('latin1', 1, 4), 'PNG', OG_IMAGE[l]);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], OG_IMAGE[l]);
+  }
+  assert.doesNotMatch(read('scripts/og.html'), /Tripcost|ssangulo/);
+});
