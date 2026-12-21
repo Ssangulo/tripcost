@@ -24,8 +24,8 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
   `DISPLAY=:97` and `--use-angle=swiftshader --enable-unsafe-swiftshader` (V7, 2026-12-16).
 - Blocking outside services with `context.route`: anchor the pattern to the host
   (`/^https:\/\/[^/]*photon\.komoot/`); a bare `photon` or `kartverket` also matches our own
-  `src/route/*.js` modules and the page never boots (T7). First visit = no query and a browser
-  `locale`; any `?lang=` link opens the reference car (`carOfQuery`).
+  `src/route/*.js` modules and the page never boots (T7). First visit = no query (the path sets the
+  language; a browser `locale` only shows the language hint); any `?lang=` link opens the reference car (`carOfQuery`).
 - Pages: `/`, `/en/`, `/es/`; an old `?lang=en|es` link at `/` is sent to its page. The old project path:
   serve a scratch folder holding a symlink `tripcost` → the repo and open `/tripcost/en/` (T9).
 - Check en/nb/es, light/dark and a phone width. Phone shots: `isMobile: true, hasTouch: true` (headed
