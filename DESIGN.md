@@ -38,8 +38,17 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
 - **Share card** (D-027): the same pump display, redrawn at 1200×630 on a canvas
   (`src/ui/card.js`), so the shared image looks like the product. The link-preview card (`og.png`)
   carries no numbers, because it is shown for every link.
-- **Currency** (D-026): NOK/EUR sits beside the language switch. Codes, not symbols, because "kr" is
-  also SEK/DKK. The panel states the rate and its date whenever EUR is shown.
+- **Currency** (D-026): NOK/EUR sits in the settings menu with the language. Codes, not symbols,
+  because "kr" is also SEK/DKK. The panel states the rate and its date whenever EUR is shown.
+- **Header** (T7, D-149): the road mark and the name at every width; on the right one quiet settings
+  button (sliders glyph, then the language code and currency, e.g. "NB | NOK", so it says what is set).
+  It opens a panel under it (page surface, 10 px radius, hairline ring and a soft shadow) with three
+  labelled segmented rows: language by its own name, Bokmål first; currency; theme as Auto / Light /
+  Dark with their glyphs. Escape, a click or focus outside close it; a pick keeps focus on the new
+  choice.
+- **Share** (T7): the panel's one light fill, a 40 px pill top right ("Share", glyph first), so it is
+  the one action that reads at once; it stays at the top because the sticky panel's foot can sit
+  below a laptop screen.
 
 ## Route planner (R3)
 Markup + class contract: `docs/_archive/route-R0-R3.md` "Phase R3 plan". Styles: the "Route planner (R3)"
@@ -59,13 +68,19 @@ section of `app.css`. The pump panel stays the one bold element; the route block
 - **Route cards** are radio cards: hairline border, selected = 2 px ink border on the white surface
   with a filled radio mark. Total in Barlow Semi Condensed 22 px tabular, top right; muted while
   times are refining. Tolls/Ferries sums carry the extras swatch (they feed that slice). The
-  selected card lists its items as a receipt: time, name, tag, dotted leader, price on the right.
+  selected route's items fold under the cards (T7), outside the radio cards: "Tolls and ferries on
+  Route n (k)", closed by default, staying open across a switch of route; open, a receipt: time,
+  name, tag, dotted leader, price on the right. Long names wrap at word ends, a tag or note drops a
+  line first, a wrapped price stays right. Times, notes and uncounted rows in muted (faint read
+  3.9:1). With no car a card shows its Tolls/Ferries sums and no total (D-136).
 - **Tags** (D-050): the receipt's dashed tag redrawn for the page; "price unknown" a step stronger
   (ink text), because that number is left out of the sum.
 - **Messages** use no colour: info = sunken fill; warn = dashed border + "!" ring; error = solid
   border + filled "!" disc.
 - **Map box.** 340 px (260 px under 960 px), 10 px radius. Before a route: the bare base with a faint
-  dot grid and one line of direction. Phones get an expand button; full screen is a fixed overlay
+  dot grid and one line of direction. No WebGL (T7): the box becomes one sunken line of muted text
+  ("The map can't be shown on this device. The routes below still work."), no height of its own; the
+  cards and the passings are the working list. Phones get an expand button; full screen is a fixed overlay
   that clears the safe areas and locks page scroll. MapLibre's attribution is one small quiet line
   (D-034), its controls redrawn on the marker surface.
 - **Receipt sub-rows** (D-062): Tolls / Ferries / Parking indented under extras, smaller and muted,
@@ -140,7 +155,7 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   result panel keeps its heading and puts one sentence where the total goes, "Choose your car to
   see what this trip costs." (display face, 30 px, balanced, max 16em), then the text button "Or
   enter your own numbers"; hero, bar, receipt, figures, ownership, rate line and Share are hidden.
-  The phone mini bar shows "–". An empty input shows an empty field with a "–" placeholder, its
+  The phone mini bar stays down until there is a result (T7; it used to show "–"). An empty input shows an empty field with a "–" placeholder, its
   badge "Not provided"; receipt rows the user left empty carry the dashed tag "not entered".
 - **A missing official figure** (D-134): the Car group's dashed note and the result panel both end
   with "Enter your figure", a text button (underlined ink, 600) that opens "Use my own numbers" at
@@ -175,8 +190,19 @@ slices and the phone mini bar included since V9).
 
 ## Layout
 Desktop: title and controls on the left (max 640px), result panel sticky on the right, starting at
-the top. Under 960px: title, then result, then controls; a compact total slides up from the bottom
-once the panel scrolls away.
+the top. Under 960px (T7, D-149): title, the Trip group, then the result, then the Car group, the
+fees and "Use my own numbers" (the groups are the grid's items; `order` places the panel). A compact
+total slides up from the bottom whenever the panel is out of view, above or below, and stays down
+before there is a result.
+
+**Trip group order** (T7): From/To; Distance (typed, hint "No route? Type the distance here"; a
+route fills it, badge "From route", the road/ferry split as its hint); Return trip; People; the car
+row; then departure and return times, AutoPASS, the map, the cards and the passings. The **car row**
+is a plain row between hairlines like the switch and stepper rows: "Car" muted over the car's name in
+ink 600 ("Reference car: diesel estate, 2006", "Toyota Corolla, 2019"; "None chosen yet" muted), and
+on the right an underlined text action with a chevron, "Choose car" or "Change", which focuses the
+Car group's plate field. Measured: From starts at y = 331 px (366 in Spanish) at 320 × 568, 390 × 844
+and 768 × 1024, first visit and old link alike (was 976 px at 390 on an old link).
 
 ## Design log (what was tried)
 - v1 (2026-12-04): Inter + slate, white result card with shadow, numbered groups 01–06, middle-dot
@@ -206,3 +232,11 @@ once the panel scrolls away.
   #8a8f98, 5.0:1), the grey "Advanced" summary (3.5:1 → muted), a labelled slice with no role, and the
   bar still sliding under reduced motion. Number fields show focus by their ink underline and sliders
   by the thumb ring (V8); both checked by keyboard.
+- T7 (2026-12-21, Tursum audit A13–A15): phone-first order. The audit measured "Fra" at y ≈ 976 px
+  under the example's receipt; with the result first, an old link's receipt fills a phone's first
+  screen whatever the intro does, so the panel moved after Trip. Considered moving the whole Car group above the map:
+  it would take the map out of Trip (D-052), so a car row in Trip links to the group instead. The
+  passings list V8 left inside the card now folds under the cards (outside the radio, so no nested
+  control). The share chip became the panel's one light pill, kept top right: the panel already reached
+  y = 790 of an 800 px laptop screen, so a button at its foot would sit below it. axe found `--faint` text in the
+  passings at 3.9:1 (no earlier axe run in the logs reported it); now muted.
