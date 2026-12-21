@@ -1855,3 +1855,50 @@ Format of an entry:
 - Checked: `tests/receipt.test.js` (the matrix by basis: hero, mini bar, route card, share text, card
   total and legend agree in en/nb/es; the sketch's case), `tests/group.test.js`, a browser check at
   nb 390, es 320 dark, en 768 and en 1280 solo (axe clean, no overflow).
+
+### D-151 Three language pages from one template; the path sets the language; old links keep their trip
+- Date: 2026-12-21
+- Status: proposed
+- Decision: carries out D-138 (confirmed) and prepares D-141 (confirmed). (1) `node scripts/pages.mjs`
+  writes `index.html` (Bokmål, at the root), `en/index.html` and `es/index.html` from
+  `scripts/page.template.html` and `src/i18n`, plus `sitemap.xml` and `robots.txt`; a test fails when
+  they are stale. Each page carries in its HTML a title with Norway, tolls and ferries in its language,
+  a description, the h1, the intro line, a no-script paragraph, a self-canonical to the clean
+  `https://tursum.no/…` address, reciprocal hreflang (nb, en, es) with x-default → `/en/`, and its own
+  Open Graph tags and preview image (`og.png`, `og-en.png`, `og-es.png`, from `scripts/og.html`).
+  (2) The page's path sets its language and wins over everything: the browser's language never
+  redirects; when the visitor's language (the one they last picked here, else the browser's) is not the
+  page's, the header shows that language's name as one small link to its page; a plain click switches in
+  place. The menu's language switch moves the address to `/`, `/en/` or `/es/` without a reload, and only
+  an explicit pick is remembered. (3) An old link with `?lang=en` or `?lang=es` at the root goes to
+  `/en/` or `/es/` with its query and hash kept, before the app runs; `lang=nb` stays at the root.
+  Links keep writing `lang` (it marks a link from before D-135 for `carOfQuery`). (4) The app finds
+  its data and strings from the project root (`import.meta.url`, `src/ui/paths.js`), so it works at
+  `/`, in `/en/` and `/es/`, and under the old `/tripcost/` path. (5) The name is Tursum in the strings,
+  the tab title (the page's title, following the language), the share card (site = the project root's
+  host and path, `tursum.no` after T11) and download names (`tursum-<km>km.png`). Internal identifiers
+  stay (`tripcost.*` storage keys, the `tripcost:theme` event, test names): the new origin starts with
+  empty storage, so renaming them would be churn. Client ids and user agents change in T11.
+  (6) The counter (`src/ui/count.js`) is ready and off (`COUNTER = null`) until T11: a page view sends
+  the path without its query and the referring site's origin only; the only events are `route`,
+  `plate`, `share` and `share-group`, never a place, plate, coordinate or price.
+- Why: the audit's A17 (the title omitted Norway, the HTML held an English heading and an empty intro)
+  and A18 (no language paths, hreflang, canonical or sitemap); the plan's language-URL rule (an explicit
+  path wins; `/` is never redirected by browser language; old `?lang=` links keep their trip). One
+  template keeps the three pages from drifting apart; the strings stay in `src/i18n` (D-009).
+- Checked: `tests/pages.test.js` (fresh files, tags per page, hreflang set, root-relative assets, the
+  `?lang=` redirect at the root and under `/tripcost/`, sitemap and robots, no page-relative fetch, the
+  counter sends no query or place), `tests/carname.test.js` over all three pages; html-validate clean;
+  a browser check: the three pages at the root and under a simulated `/tripcost/` path, old links
+  (reference car en/es/nb, a picked car, a `pc` plate car, a Stavanger–Bergen route for 4 with
+  `basis=wear`) give the same result as before T9, the menu switch and the hint, axe clean, no overflow.
+
+### D-152 The repository keeps the name `tripcost` for the launch
+- Date: 2026-12-21
+- Status: proposed
+- Decision: the GitHub repository stays `Ssangulo/tripcost` through the Tursum launch (T9–T11); its
+  description, website and topics change in T11. A rename is a separate owner decision after launch.
+- Why: GitHub Pages serves a project site at `/tripcost/`; after T11 GitHub redirects
+  `ssangulo.github.io/tripcost/…` to the custom domain, which keeps every shared link working. A rename
+  would end that redirect for Pages paths (GitHub keeps git and web redirects, not Pages paths), and
+  would break the workers.dev and docs links.

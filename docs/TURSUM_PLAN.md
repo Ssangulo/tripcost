@@ -5,12 +5,14 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 to T8 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
+Status (2026-12-21): T1 to T9 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
 good data; sailing is not driving; one toll clock across both legs; one receipt for every output; failures,
-loading and private sharing; phone-first layout; the group receipt; see their Results). This file is the only live copy (the Plan Mode draft in
+loading and private sharing; phone-first layout; the group receipt; the Tursum name and the three language
+pages; see their Results). This file is the only live copy (the Plan Mode draft in
 `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel pushes T1–T8, confirms D-136 and D-142 to D-150, runs `Refresh route data` by hand (workflow_dispatch) and
-closes issues #1–#3 with a comment (T2 Result); then T9 (The Tursum name and the three language pages).
+Next: Daniel pushes T1–T8 (T9 too, or holds it until the DNS is ready: T9 Result, Risks), confirms D-136 and
+D-142 to D-152, runs `Refresh route data` by hand (workflow_dispatch) and closes issues #1–#3 with a comment
+(T2 Result); then T10 (Guide pages).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
@@ -125,10 +127,10 @@ source badge (allowed by D-025), no inline method text. D-039 and D-038 (propose
 | A14 | Settings menu, brand visible under 480 px, one share action | fixed locally in T7 (D-149 proposed) | T7 |
 | A15 | Car and people above the map, manual km path, map-failure fallback, collapsed passings | fixed locally in T7 (D-149 proposed; the car as a row linking to the Car group, D-052) | T7 |
 | A16 | Per-person emphasis, driver label, mini-bar jump | fixed locally in T8 (D-150 proposed, carrying out D-139) | T8 |
-| A17 | Title and meta omit Norway; English h1 in HTML; empty lede before JS | open | T9 |
-| A18 | Language paths, hreflang, canonical, sitemap | open; brief's URL scheme wins | T9 |
+| A17 | Title and meta omit Norway; English h1 in HTML; empty lede before JS | fixed locally in T9 (D-151 proposed) | T9 |
+| A18 | Language paths, hreflang, canonical, sitemap | fixed locally in T9 (D-151 proposed); goes live with T11 | T9 |
 | A19 | Three guide pages | open; D-140 | T10 |
-| A20 | GitHub website, topics, description; README picker "future"; long source list | open | T9, T11 |
+| A20 | GitHub website, topics, description; README picker "future"; long source list | README and source list done in T9; GitHub settings open | T9, T11 |
 | A21 | Measure in Search Console before expanding; 4-week pilot | open | T11, T14 |
 | A22 | "Official" is an input's kind, not the result's | checked in T5: no output names a kind (test) | T5 |
 | A23 | Name "Tripcost Norge"; English-first `/tripcost/nb/` | superseded by D-138 | n/a |
@@ -564,6 +566,59 @@ and the handoff below.
 - T8 note: the template must keep `#mini` as `<button type="button" class="mini" id="mini" inert>` and
   `#result` with `tabindex="-1"` (`tests/group.test.js` reads `index.html`); old links also carry `basis=wear`.
 
+**T9 Result (2026-12-21): done, local.**
+- Pages (e14b3af): `scripts/pages.mjs` writes `index.html` (nb), `en/index.html`, `es/index.html`, `sitemap.xml`
+  and `robots.txt` from `scripts/page.template.html` + `src/i18n` (new keys `page.title`, `page.description`,
+  `page.noscript`; `app.name` = Tursum). Each page: `<html lang>`, title with Norway/tolls/ferries ("Bilturkalkulator
+  med bom, ferje og slitasje i Norge | Tursum", "Norway road trip cost calculator: tolls, ferries, fuel | Tursum",
+  "Coste de un viaje en coche por Noruega: peajes y ferris | Tursum"), description, h1, intro, no-script text,
+  self-canonical `https://tursum.no/`, `/en/`, `/es/`, hreflang nb/en/es + x-default → `/en/`, OG per language
+  (`og:locale`, alternates, image). robots leaves `src/`, `data/`, `vendor/` open (rendering needs them) and
+  names the sitemap. Only the root page has the `?lang=en|es` redirect (query and hash kept). The settings
+  button has its name in the HTML (html-validate). App: `src/ui/paths.js` (`ROOT` from `import.meta.url`,
+  `asset()`, `pagePath()`, `siteName()`); every data/strings fetch goes through it (`app.js`, `route.js`,
+  `format.js`, `src/route/data.js`). `pickLang` = the page's `<html lang>`; `setLang` stores only an explicit
+  pick; the address follows the language (`writeUrl`/`shareUrl` use `pagePath`); `document.title =
+  t('page.title')`; `#lang-hint`: the visitor's language (stored pick, else browser) when it is not the page's,
+  a real link (query kept, its own `lang`), a plain click switches in place. Card site = `siteName()`; download
+  `tursum-<km>km.png`. `src/ui/count.js`: the counter, off (`COUNTER = null`), wired at boot and for `route`,
+  `plate`, `share`/`share-group`. Links keep writing `lang` (`carOfQuery` reads it for pre-D-135 links).
+- Previews (c11f1ab): `scripts/og.html?lang=` draws the card from the strings; `og.png` (nb), `og-en.png`,
+  `og-es.png` (1200×630). Router and `src/ui/CLAUDE.md` point to the generator (e879291).
+- README (e684961): leads with Tursum, the live link (github.io until T11), the three languages, the
+  Stavanger–Bergen example for four (785 kr, 196 kr each; 913/228 with wear; T8's tested case) and a phone image
+  `docs/img/tursum-phone-nb.png`; the source table is now a count and a link to `docs/SOURCES.md#source-registry`
+  (`sources.mjs` `readmeBlock`); the layout table names the generator.
+- Checks: `tests/pages.test.js` (12: fresh files; per-page tags and lengths; canonical/hreflang/OG; root-relative
+  assets and T8's `#mini`/`#result` contract in all three; the `?lang=` redirect run on 5 URLs incl. `/tripcost/`
+  and `index.html`; sitemap/robots; no page-relative fetch, no `location.pathname` in app.js; paths.js; the name
+  and download name; the counter sends no query, place or unknown event; the preview images' size);
+  `tests/carname.test.js` reads all three pages and the template. `node --test`: 662 tests, 657 pass, 0 fail,
+  5 todo. Probes unchanged (Stavanger–Bergen difference 0; 67.20/100.80; manual 437.84/4.38). html-validate
+  (recommended) clean on the three pages; `sitemap.xml` parses. Browser (playwright-core; the pre-T9 tree served
+  at the root as the reference; this tree at the root and under a simulated `/tripcost/` via a symlink):
+  `/`, `/en/`, `/es/` at both bases boot with no error or 404, right language, title and h1; six old links
+  (reference car en, es and nb; a picked Golf; a `pc` Yaris hybrid; Stavanger–Bergen for 4 with `basis=wear`)
+  land on `/`, `/en/` or `/es/` (`/tripcost/…`) with the same result panel text as before T9; the menu switch
+  nb → es moves the address to `/es/?lang=es&…` (`/tripcost/es/`), title and `lang` follow, a reload stays;
+  the hint ("English" on `/` for an en browser, "Norsk" on `/en/` for nb) switches in place; the share link
+  is `…/tripcost/en/?lang=en&…`. axe clean and no overflow at es 320 dark (with hint), nb 390, en 768 dark,
+  nb 1280, es 320.
+- Decisions: **D-151 proposed** (the pages, the path sets the language, old links, root-relative loading, the
+  name, internal ids stay, the counter off), **D-152 proposed** (the repo stays `tripcost` for launch).
+- Risks: the pages' canonical, hreflang, `og:url` and `og:image` name `https://tursum.no/`, which does not
+  serve yet: pushed before T11's DNS, link previews from github.io show no image and search engines see a
+  canonical they cannot fetch. Daniel either holds the T9 push until the DNS is set, or pushes and does T11's
+  owner steps soon after. A visitor who used English at the old root now lands on Bokmål at `/` (an old
+  `?lang=en` link still goes to `/en/`; a bare visit shows the "English" hint). The counter's GoatCounter
+  parameters (`p`, `r`, `e`) are from memory: T11 checks them against GoatCounter's documentation before turning
+  it on. The language switch rewrites the address but not the `<head>` (canonical, description stay the
+  first page's until a reload; only crawlers read them, and they load each page fresh). The phone image is the
+  reference car (an old link); it is not named on the page (D-068) and the README already named it.
+- Next: T10 (Guide pages). Note for T10: extend `scripts/pages.mjs` (`renderAll`, the sitemap and hreflang
+  sets) rather than a second generator; the calculator page has no footer yet, so a link from it to the
+  guides needs a place (DESIGN.md).
+
 **T10 Guide pages (D-140)**
 - Three Norwegian pages with English versions: "Hva koster det å kjøre fra Stavanger til Bergen?" (both ferries,
   driven km, tariff date, what a tag changes), "Hvordan dele utgifter på biltur?" (the two per-person amounts,
@@ -576,6 +631,8 @@ and the handoff below.
 **T11 Domain cutover (live)**
 - Owner (Daniel): DNS at the registrar (apex A/AAAA to GitHub Pages, `www` CNAME); GitHub verified domain;
   set the custom domain in Pages; Enforce HTTPS; a Search Console domain property (DNS TXT); a GoatCounter account (D-141).
+- T9 note: set `COUNTER` in `src/ui/count.js` (after checking GoatCounter's `/count` parameters); `SITE` in
+  `scripts/pages.mjs` is already `https://tursum.no/`; the card's site name comes from the root's host by itself.
 - Claude: the `CNAME` file; `ALLOWED_ORIGINS` gains `https://tursum.no` and `https://www.tursum.no` (keep
   github.io during the move); Daniel runs `wrangler deploy` or approves Claude running it; client ids and user agents
   renamed; turn the counter on; GitHub description, homepage and topics (with Daniel's OK, `gh repo edit`).

@@ -262,3 +262,9 @@ and 768 × 1024, first visit and old link alike (was 976 px at 390 on an old lin
   read as a second, competing headline, so a group drops it (solo keeps it). At 320 px in Spanish the
   total row broke "A / repartir"; its name is now on one line. The card's meta capitalised the basis
   after a comma; mid-line it now starts in lower case.
+- T9 (2026-12-21, D-151, A17/A18): the language hint. Redirecting by browser language was ruled out
+  (the plan: an explicit path wins), so a visitor whose language is not the page's sees that language's
+  own name ("English", "Norsk", "Español") as one small muted underlined link left of the settings button,
+  40 px tall like the button; a plain click switches in place. Tried "English?" with a question mark:
+  Spanish needs "¿Español?" and the name alone already reads as an offer, so no mark. At 320 px in
+  Spanish with the hint the header stays one line (72 px), no overflow.
