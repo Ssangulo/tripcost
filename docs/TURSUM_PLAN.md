@@ -5,10 +5,12 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 done (ferry prices from AutoPASS's JSON; see its Result). This file is the only
-live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
-Next: Daniel pushes T1 and confirms D-142; then T2 (data refresh), which is urgent: Ferde has published
-2027 toll prices, Moss–Horten ends 2026-12-31, and the ferry prices need re-fetching once AutoPASS offers 2027 dates.
+Status (2026-12-21): T1 and T2 done locally (ferry prices from AutoPASS's JSON; a refresh that keeps the last
+good data; see their Results). This file is the only live copy (the Plan Mode draft in `~/.claude/plans/` is
+history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
+Next: Daniel pushes T1+T2, confirms D-142, D-143 and D-144, runs `Refresh route data` by hand
+(workflow_dispatch) and closes issues #1–#3 with a comment (T2 Result); then T3 (Sailing is not driving).
+AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
 ## Context
 
@@ -204,6 +206,55 @@ and the handoff below.
 - Done when: a local dry run with one source made to fail keeps its old file and passes the tests;
   `check-tables.mjs` reports no unexplained expiry. Live: a `workflow_dispatch` run after Daniel's push passes,
   and issues #1–#3 are closed with a comment.
+
+**T2 Result (2026-12-21): done locally; the live run and closing #1–#3 wait for Daniel's push.**
+- Refresh: `scripts/refresh.mjs` runs `tolls`, `ferries`, `sources` as named steps (`npm run data` = all three,
+  `data:tolls|ferries|sources` one each). A failed build, or output failing a basic check, gets its previous files
+  back, the step is reported and the next one runs (exit 1 at the end). `refresh-data.yml`: one step per source
+  (`continue-on-error`), one issue per failed source ("Data refresh: <step> failed", commented if already open),
+  then snapshots, tests, compare, commit/PR as before (README now added). Job `calendar`, separate, on the committed
+  data: `check-tables.mjs` into the run summary, an issue ("Price lists end soon: enter the next prices") only for
+  unexplained ends, and the monthly reminder (now naming the ferry list too). New `test.yml` on push and PR (61c2f31).
+- `checked` / `changed`: each built dataset's source block (`stations.json` `source`, `crossings.json`
+  `source.prices` and `source.geometry`) carries both (`scripts/lib/freshness.mjs`; `changed` compares prices,
+  periods or geometry, never build dates or the sliding AutoPASS window); `sources.mjs` copies them into the
+  `data/sources.json` entries with a `dataset` pointer and shows them in SOURCES.md, the README and the data
+  reports (3b573d4). Seeded from git: tolls changed 2026-12-04 (now 2026-12-21 with the 2027 versions), ferry
+  prices 2026-12-04, ferry geometry 2026-12-21.
+- `check-tables.mjs` also checks ferries: `manual.json` through its `nextPeriods`, AutoPASS crossings (validTo
+  exclusive, paid only, grouped by day). An end on the AutoPASS window's last day carries its reason while the
+  window lasts; after that it is a plain warning (d39ef18). Today: no unexplained end; "EXPLAINED ferry AutoPASS
+  (303 paid crossings): prices end 2026-12-31".
+- Model: a crossing's `nextPeriods` are now priced by the day of travel (they were written by the build but
+  ignored, so 2027 AutoPASS prices would never have been used); a next period with `prices: null` is
+  price unknown (1e48823). Toll rebuilds keep the previous file's ended NVDB versions (`scripts/lib/history.mjs`):
+  without it the rebuild dropped the versions of E6 Søberg/Hofstad/Garli that ended 2026-12-15, so a 2026-12-08
+  trip found no station, Trondheim–Oslo station sets failed and the Monday refresh would have stopped (e7373ea).
+- Prices checked 2026-12-21: Moss–Horten 2027 from Bastø Fosen's "Detaljert prisliste 2027" (PDF, created
+  2026-12-18): AP1 332 kr (tag 298.80, agreement 232.40, zero-emission 232), AP2 738 (369), MC 125 (63), valid to
+  2027-12-31, entered as `nextPeriods`. Ferde: Bergen's 2027 page matches our 2027 period on every row; Kristiansand
+  and Nord-Jæren show no 2027 prices and match; Ryfast (NVDB-priced, no table) rises 1 January (Ryfylketunnelen
+  119→178, Hundvåg/Buøy 24→36, the extra state subsidy ends), NVDB agrees. Vegamot (Trondheim): no announced
+  period, every price matches (Rutepris's layout change does not affect our hand-entered table). `checked` set to
+  2026-12-21 on those four tables (Oslo not re-checked).
+- Data: tolls rebuilt from NVDB 2026-12-21 (610 records: +124 versions from 2027-01-01 for Bergen, Oslo, Tromsø
+  and Ryfast, 0 current prices changed, 4 ended versions kept); compare-data calls this "large" (+25 % records),
+  so the workflow would have opened a PR; reviewed here instead. NVDB now types the unpriced Rv13 twins
+  1017518892/3 as ferry collection points: the Bergen–Sogndal fixture's notes and snapshot (unknown 1→0) updated.
+  Ferries not rebuilt (built in T1 today; the window still ends 2026-12-31).
+- Checks: dry run `FERRY_CACHE=<dir with a corrupt autopass-setup.json> npm run data`: ferries failed on a real code
+  path, its three files byte-identical afterwards, tolls and sources ran; then the snapshot step, `node --test`
+  605 pass, 0 fail, 5 todo; `check-tables.mjs` no unexplained end; compare-data "no change". (A real bug of mine
+  in the toll report was also caught that way: the step failed and kept its files.) Probes unchanged (Inputs table).
+- Decisions (proposed, Daniel to confirm): **D-143** refresh per source, last good data kept, checked/changed,
+  calendar job (amends D-038, D-039); **D-144** next periods used by the day of travel, ended toll versions kept
+  (extends D-042).
+- Risks: Ferde's Ryfast page says 142,20 kr with agreement in 2027, its announcement 142,40 (we compute 142.40 = 80 %).
+  Toll history grows by the ended versions each year (no pruning yet). The calendar issue title changed, so issue #1
+  is not reused: close it by hand.
+- Owner actions: push; run `Refresh route data` (workflow_dispatch) and check that both jobs pass (the refresh will
+  likely only re-stamp dates, or open a PR if NVDB moved); close #1 (prices entered for 2027 where published;
+  check now covers ferries), #2 and #3 (refresh fixed in T1+T2) with a comment linking that run.
 
 **T3 Sailing is not driving**
 - Driven km = route length − each unique sailing edge once (`normalize.js` spans), subtracted before rounding,
