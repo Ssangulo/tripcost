@@ -12,6 +12,9 @@ export async function loadStrings(lang) {
   strings = await res.json();
 }
 
+/** Strings already loaded (node tests read the JSON themselves). */
+export function useStrings(obj) { strings = obj; }
+
 /** loc: BCP 47 locale; cur: display currency; r: display units per base unit. */
 export function setLocale(loc, cur, r = 1) { locale = loc; currency = cur; rate = r; }
 

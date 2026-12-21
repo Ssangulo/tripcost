@@ -283,5 +283,17 @@
   "result.thesis.bev": "{x} lo que pagas por cargar ({fuel}).",
   "result.thesis.phev": "{x} lo que pagas en combustible y carga ({fuel}).",
   "share.text.bev": "Este viaje de {km} cuesta en realidad {total}: {x} lo que pagas por cargar ({fuel}).",
-  "share.text.phev": "Este viaje de {km} cuesta en realidad {total}: {x} lo que pagas en combustible y carga ({fuel})."
+  "share.text.phev": "Este viaje de {km} cuesta en realidad {total}: {x} lo que pagas en combustible y carga ({fuel}).",
+  "result.partial": "Suma parcial",
+  "result.perKmDriven": "{rate}/km recorrido",
+  "rcpt.missing.toll": "falta {n} precio de peaje",
+  "rcpt.missing.tolls": "faltan {n} precios de peaje",
+  "rcpt.missing.ferry": "falta {n} precio de ferri",
+  "rcpt.missing.ferries": "faltan {n} precios de ferri",
+  "rcpt.missing.abroad": "peajes fuera de Noruega no incluidos",
+  "rcpt.missing.electric": "electricidad no incluida",
+  "rcpt.missing.other": "batería no incluida",
+  "share.text.plain": "Este viaje de {km} cuesta en realidad {total}.",
+  "share.ferry": " Más {ferry} en ferri.",
+  "share.partial": " Suma parcial: {missing}."
 }

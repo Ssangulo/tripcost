@@ -4,7 +4,7 @@
 // Decisions: D-050/D-053 (tags), D-054 (fill), D-055 (return distance = average of the legs),
 // D-056 (per-direction selection, "on arrival" follows the chosen way out), D-057 (ferry agreement
 // fallback order), D-058 (Norwegian clock time), D-059 (URL state), D-046 (possible toll warnings).
-import { compute } from '../model/cost.js';
+import { receipt } from '../model/receipt.js';
 import { timeAt } from '../model/route/normalize.js';
 import { ROUTE_ERROR_CODES } from '../route/http.js';
 import { GEO_ERROR_CODES, isMatrikkel, SETTLEMENT_TYPES, NATURE_TYPES } from '../route/geocode.js';
@@ -241,7 +241,7 @@ export function fillValues(plan, sel, roundTrip) {
   if (!back) {
     return {
       distanceKm: outKm, tolls: round2(out.priced.tolls), ferries: round2(out.priced.ferries),
-      legs: { outKm, backKm: null }, sailed: { outKm: outSailed, backKm: null },
+      legs: { outKm, backKm: null }, sailed: { outKm: outSailed, backKm: null }, unknown: unknownOf(out),
     };
   }
   const backKm = round1(drivenKmOf(back));
@@ -251,7 +251,27 @@ export function fillValues(plan, sel, roundTrip) {
     ferries: round2(out.priced.ferries + back.priced.ferries),
     legs: { outKm, backKm },
     sailed: { outKm: outSailed, backKm: round1(sailedKmOf(back)) },
+    unknown: unknownOf(out, back),
   };
+}
+
+/**
+ * What the legs could not price, for the receipt (T5): { tolls, ferries, abroad }. Toll passings and
+ * ferry crossings with an unknown price are counted (an hour-rule passing costs 0, so it is known);
+ * `abroad` is set when a leg passes tolls outside Norway (D-098).
+ */
+export function unknownOf(...alts) {
+  const u = { tolls: 0, ferries: 0, abroad: false };
+  for (const alt of alts) {
+    if (!alt) continue;
+    for (const it of items(alt)) {
+      if (it.price != null) continue;
+      if (it.kind === 'toll') u.tolls++;
+      else if (it.kind === 'ferry') u.ferries++;
+      else if (it.kind === 'toll-abroad') u.abroad = true;
+    }
+  }
+  return u;
 }
 
 /** An alternative's km on the road and by ferry (a priced snapshot without the split: all road). */
@@ -348,14 +368,16 @@ export function sumTags(alt) {
 export const legKmOf = (legs) => (legs && legs.backKm != null ? [legs.outKm, legs.backKm] : null);
 
 /**
- * One route card. total = compute() of the app's values with this alternative and the selected one
+ * One route card. total = the receipt (compute()) of the app's values with this alternative and the selected one
  * of the other direction filled in, exactly as the app fills them (so the selected card equals the
  * big total when no route field is typed over).
- * opts: { otherAlt, pair, values, roundTrip, via, selected }; pair = pairFor(plan, …) of this
+ * opts: { otherAlt, pair, values, roundTrip, via, selected, context }; pair = pairFor(plan, …) of this
  * alternative and otherAlt: its tolls then count on one clock across both legs (D-146), in the
- * card's Tolls sum as in its total.
+ * card's Tolls sum as in its total. The total is the receipt's (T5, src/model/receipt.js): `context`
+ * carries what the app's receipt also gets ({ energyMissing, basis }); `complete` is false when the
+ * card's legs left a price out, or the energy is missing.
  */
-export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip, via = [], selected = false }) {
+export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip, via = [], selected = false, context = {} }) {
   if (roundTrip && otherAlt && pair) {
     alt = pairedAlt(alt, pair);
     otherAlt = pairedAlt(otherAlt, pair);
@@ -363,8 +385,11 @@ export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip
   const isOut = alt.dir !== 'back';
   const plan = { out: [isOut ? alt : otherAlt], back: isOut ? (otherAlt ? [otherAlt] : []) : [alt] };
   const fill = plan.out[0] ? fillValues(plan, { out: 0, back: 0 }, roundTrip) : null;
-  const total = fill
-    ? compute({ ...values, roundTrip, distanceKm: fill.distanceKm, tolls: fill.tolls, ferries: fill.ferries, legKm: legKmOf(fill.legs) }).marginal
+  const rc = fill
+    ? receipt(
+      { ...values, roundTrip, distanceKm: fill.distanceKm, tolls: fill.tolls, ferries: fill.ferries, legKm: legKmOf(fill.legs) },
+      { ...context, unknown: fill.unknown },
+    )
     : null;
   return {
     idx: alt.tripIdx,
@@ -377,7 +402,8 @@ export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip
     ferries: alt.priced.ferries,
     hasFerries: alt.priced.ferriesResult.crossings.length > 0,
     tags: sumTags(alt),
-    total,
+    total: rc ? rc.total : null,
+    complete: rc ? rc.complete : true,
     refining: alt.gantryCheck === 'pending',
     selected,
   };

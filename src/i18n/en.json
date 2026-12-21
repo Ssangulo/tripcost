@@ -283,5 +283,17 @@
   "result.thesis.bev": "{x} what you pay to charge ({fuel}).",
   "result.thesis.phev": "{x} what you pay for fuel and charging ({fuel}).",
   "share.text.bev": "This {km} trip really costs {total}: {x} what you pay to charge ({fuel}).",
-  "share.text.phev": "This {km} trip really costs {total}: {x} what you pay for fuel and charging ({fuel})."
+  "share.text.phev": "This {km} trip really costs {total}: {x} what you pay for fuel and charging ({fuel}).",
+  "result.partial": "Partial sum",
+  "result.perKmDriven": "{rate}/km driven",
+  "rcpt.missing.toll": "{n} toll price missing",
+  "rcpt.missing.tolls": "{n} toll prices missing",
+  "rcpt.missing.ferry": "{n} ferry price missing",
+  "rcpt.missing.ferries": "{n} ferry prices missing",
+  "rcpt.missing.abroad": "tolls outside Norway not included",
+  "rcpt.missing.electric": "electricity not counted",
+  "rcpt.missing.other": "battery not counted",
+  "share.text.plain": "This {km} trip really costs {total}.",
+  "share.ferry": " Plus {ferry} by ferry.",
+  "share.partial": " Partial sum: {missing}."
 }

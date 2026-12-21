@@ -283,5 +283,17 @@
   "result.thesis.bev": "{x} det du betaler for lading ({fuel}).",
   "result.thesis.phev": "{x} det du betaler for drivstoff og lading ({fuel}).",
   "share.text.bev": "Denne turen på {km} koster egentlig {total}: {x} det du betaler for lading ({fuel}).",
-  "share.text.phev": "Denne turen på {km} koster egentlig {total}: {x} det du betaler for drivstoff og lading ({fuel})."
+  "share.text.phev": "Denne turen på {km} koster egentlig {total}: {x} det du betaler for drivstoff og lading ({fuel}).",
+  "result.partial": "Delsum",
+  "result.perKmDriven": "{rate}/kjørt km",
+  "rcpt.missing.toll": "{n} bompris mangler",
+  "rcpt.missing.tolls": "{n} bompriser mangler",
+  "rcpt.missing.ferry": "{n} ferjepris mangler",
+  "rcpt.missing.ferries": "{n} ferjepriser mangler",
+  "rcpt.missing.abroad": "bompenger utenfor Norge ikke med",
+  "rcpt.missing.electric": "strøm ikke regnet med",
+  "rcpt.missing.other": "batteriet ikke regnet med",
+  "share.text.plain": "Denne turen på {km} koster egentlig {total}.",
+  "share.ferry": " Pluss {ferry} med ferje.",
+  "share.partial": " Delsum: {missing}."
 }
