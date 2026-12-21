@@ -311,7 +311,22 @@ last changed inside the API's date window (sampled on the 1st of each month, cha
 bisection; the window's first day if they did not change), and `validTo` (exclusive) is the first day
 any class differs after the build date, or the day after the window's last date. A price that changes
 and changes back between two sampled days is not seen. A trip after `validTo` keeps the price and is
-tagged "price list ended" (D-042).
+tagged "price list ended" (D-042). A crossing may carry `nextPeriods` (AutoPASS changes after the build
+date; a hand-entered next list such as Moss–Horten 2027 in `manual.json`): the model prices a trip
+with the last period that has started on the day of travel, and a next period without prices is
+"price unknown" (D-144).
+
+*Refreshing the data* (`scripts/refresh.mjs`, `.github/workflows/refresh-data.yml`, D-143): the weekly
+job runs tolls, ferries and sources as separate steps; a step that fails, or writes files that fail a
+basic check, gets its previous files back and an issue, and the other steps and the tests still run.
+Each built dataset records `checked` (the last successful fetch) and `changed` (the last build that
+found different prices, periods or geometry; build dates and the sliding AutoPASS window do not
+count), copied into `data/sources.json` and the data reports. NVDB is asked for the toll versions
+valid today and on next 1 January; a rebuild also keeps the previous file's versions that have
+ended (end date not after today, no overlap with a new version), so a trip dated before a price
+change keeps the old price (D-144). `scripts/check-tables.mjs` (its own job, on the committed data)
+reports every price list that ends within 30 days: city tables, hand-entered ferries and AutoPASS
+crossings; an end at the AutoPASS window's last day is explained while the window lasts.
 
 **From route to trip cost** (`src/ui/routeview.js`, R3):
 - The selected route fills distance, tolls and ferries (D-054). One way: that route's values.

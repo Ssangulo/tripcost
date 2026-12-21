@@ -1696,3 +1696,32 @@ Format of an entry:
   identical prices. Dating by the price instead of the published list row moved three crossings'
   `validFrom` earlier (Svelvik–Verket, Skånevik–Matre, Lavik–Oppedal: the list had re-issued the same
   prices; checked for every class) and 297 unchanged crossings to the window's first day (2025-12-21).
+
+### D-143 The data refresh runs one step per source and keeps the last good data (amends D-038, D-039)
+- Date: 2026-12-21
+- Status: proposed
+- Decision: `scripts/refresh.mjs` runs the steps `tolls`, `ferries` and `sources` (`npm run data` runs
+  all three); the weekly workflow runs each as its own step that may fail. A step whose build fails,
+  or whose output fails a basic check, gets its previous files back; the workflow opens (or comments
+  on) one issue per failed source, and the other sources, the snapshot refresh and the tests still
+  run; D-039's commit/PR rule then applies to what changed. Tests run on every push and pull request
+  (`test.yml`). The expiry check is its own job on the committed data and covers city tables,
+  hand-entered ferries (with their next periods) and AutoPASS crossings; it opens an issue only for an
+  end without a recorded reason (an end at the AutoPASS window's last day is explained while the window
+  lasts). Each built dataset records `checked` (last successful fetch) and `changed` (last build that
+  found different prices, periods or geometry), copied into `data/sources.json` by `scripts/sources.mjs`.
+- Why: in December 2026 one source's parser failure stopped the whole refresh twice (issues #2, #3),
+  so every dataset aged, and the build date alone could not tell a fresh check from a price change.
+
+### D-144 Known price periods are kept and used by the day of travel (extends D-042)
+- Date: 2026-12-21
+- Status: proposed
+- Decision: (1) A ferry crossing's `nextPeriods` are priced: the last period that has started on the
+  day of travel wins; a known change with unknown prices is "price unknown", never the old price or 0.
+  Moss–Horten's 2027 list (Bastø Fosen, created 2026-12-18) is entered as such a period. (2) A toll
+  rebuild keeps the previous file's NVDB versions that have ended (end date not after the build date,
+  no overlap with a new version); a record that vanishes while open-ended is dropped, since NVDB
+  removed it.
+- Why: the model ignored `nextPeriods`, so a 2027 trip would have paid 2026 ferry prices once AutoPASS
+  publishes 2027; and NVDB answers only current and next-year versions, so each rebuild dropped
+  versions that ended on 2026-12-15 (E6 Ulsberg–Melhus) and a trip on an earlier date found no station.
