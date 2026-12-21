@@ -6,6 +6,7 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { STEPS, runStep } from '../scripts/refresh.mjs';
+import { endedRecordsToKeep } from '../scripts/lib/history.mjs';
 
 const root = new URL('../', import.meta.url);
 
@@ -77,4 +78,19 @@ test('the refresh workflow runs each step on its own and keeps going when one fa
   for (const name of Object.keys(STEPS)) assert.match(wf, new RegExp(`node scripts/refresh\\.mjs ${name}\\b`), name);
   assert.doesNotMatch(wf, /npm run data\b/);
   assert.ok(existsSync(new URL('.github/workflows/test.yml', root)), 'test.yml');
+});
+
+test('toll history: ended versions are kept across rebuilds; open-ended, future or overlapping ones are not', () => {
+  const r = (id, validFrom, validTo, small) => ({ id, validFrom, validTo, prices: { small } });
+  const prev = [
+    r(1, '2025-10-16', '2026-12-15', 45), // ended before today, gone from NVDB's answer → kept
+    r(1, '2026-12-15', null, 47), // still in NVDB → not duplicated
+    r(2, '2024-01-01', null, 30), // open-ended and gone: NVDB removed the station → not kept
+    r(3, '2026-01-01', '2026-12-30', 20), // ends after today: NVDB's answer decides → not kept
+    r(4, '2026-01-01', '2026-12-10', 10), // ended, but NVDB now has a version over that time → not kept
+    r(5, '2026-01-01', '2026-12-21', 12), // ends today (validTo exclusive) → kept
+  ];
+  const now = [r(1, '2026-12-15', null, 47), r(3, '2026-01-01', null, 20), r(4, '2025-06-01', null, 11), r(5, '2026-12-21', null, 13)];
+  assert.deepEqual(endedRecordsToKeep(prev, now, '2026-12-21'), [prev[0], prev[5]]);
+  assert.deepEqual(endedRecordsToKeep(undefined, now, '2026-12-21'), []);
 });

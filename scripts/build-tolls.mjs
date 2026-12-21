@@ -28,6 +28,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { fingerprints, freshness, readJsonOrNull } from './lib/freshness.mjs';
+import { endedRecordsToKeep } from './lib/history.mjs';
 import {
   vegobjekter, egenskap, parseWkt, round, toJson, NLOD_ATTRIBUTION, veglenkesekvens, mapLimit,
 } from './lib/nvdb.mjs';
@@ -393,7 +394,7 @@ function report({ records, current, counts, cc, lanes, oslo, rh, fetched, rp, fr
     `| AutoPASS stations | ${types('autopass')} |`, `| Ferry charging points | ${types('ferry')} |`,
     `| Local/private roads | ${types('private')} |`, `| No type in NVDB | ${current.filter((r) => !r.type).length} |`,
     `| **Total** | **${current.length}** |`, '',
-    `Records in \`stations.json\`: ${records.length} (one per station and price period; ${counts.nextYearChanged} stations have a separate ${NEXT_JAN1} period).`, '');
+    `Records in \`stations.json\`: ${counts.records} (one per station and price period; ${counts.nextYearChanged} stations have a separate ${NEXT_JAN1} period; ${counts.history} ended versions kept from earlier builds, scripts/lib/history.mjs).`, '');
 
   const missing = (pred) => current.filter(pred).sort((a, b) => a.id - b.id);
   const listRows = (rows, extra = () => '') => rows.map((r) => `| ${r.id} | ${md(r.name)} | ${r.type ?? '—'} | ${md(r.project)}${extra(r)} |`);
@@ -451,7 +452,7 @@ function report({ records, current, counts, cc, lanes, oslo, rh, fetched, rp, fr
   const oneWay = records.filter((r) => r.direction.kind === 'with' || r.direction.kind === 'against');
   const resolved = oneWay.filter((r) => r.direction.chargedHeading != null);
   const unresolved = oneWay.filter((r) => r.direction.chargedHeading == null);
-  const offsets = resolved.map((r) => r._offset).sort((a, b) => a - b);
+  const offsets = resolved.map((r) => r._offset).filter(Number.isFinite).sort((a, b) => a - b);
   p('## Charged direction (D-037)', '',
     'For each one-way station the charged direction of travel is derived from the road network:',
     '',
@@ -471,7 +472,7 @@ function report({ records, current, counts, cc, lanes, oslo, rh, fetched, rp, fr
     `Distance between the interpolated link point and the station's own point: median ${offsets.length ? offsets[Math.floor(offsets.length / 2)].toFixed(1) : '—'} m, max ${offsets.length ? offsets[offsets.length - 1].toFixed(1) : '—'} m (stations over 50 m are left unresolved).`,
     '');
   p('### Unresolved one-way stations', '', 'These keep `chargedHeading: null`; the pricing engine treats them as charged in both directions (A-15).', '');
-  if (unresolved.length) p('| NVDB id | Name | Valid from | Reason |', '|---|---|---|---|', ...unresolved.map((r) => `| ${r.id} | ${md(r.name)} | ${r.validFrom} | ${md(r._unresolved)} |`), '');
+  if (unresolved.length) p('| NVDB id | Name | Valid from | Reason |', '|---|---|---|---|', ...unresolved.map((r) => `| ${r.id} | ${md(r.name)} | ${r.validFrom} | ${md(r._unresolved ?? 'ended version kept from an earlier build')} |`), '');
   else p('None.', '');
 
   p('### Evidence for the convention', '');
@@ -507,7 +508,7 @@ function report({ records, current, counts, cc, lanes, oslo, rh, fetched, rp, fr
   // Road axis (route matching)
   const ax = records.filter((r) => r.direction.axisHeading != null);
   const axNo = records.filter((r) => r.direction.axisHeading == null);
-  const axOff = ax.map((r) => r._offset).sort((a, b) => a - b);
+  const axOff = ax.map((r) => r._offset).filter(Number.isFinite).sort((a, b) => a - b);
   const q = (f) => (axOff.length ? axOff[Math.min(axOff.length - 1, Math.floor(f * axOff.length))].toFixed(1) : '—');
   const lvl = (l) => ax.filter((r) => r.link.level === l).length;
   const kinds = ['both', 'with', 'against', 'unknown'];
@@ -537,7 +538,7 @@ function report({ records, current, counts, cc, lanes, oslo, rh, fetched, rp, fr
     '');
   p('### Stations without a road axis', '');
   if (axNo.length) p('| NVDB id | Name | Valid from | Direction | Reason |', '|---|---|---|---|---|',
-    ...axNo.map((r) => `| ${r.id} | ${md(r.name)} | ${r.validFrom} | ${r.direction.kind} | ${md(r._axisUnresolved)} |`), '');
+    ...axNo.map((r) => `| ${r.id} | ${md(r.name)} | ${r.validFrom} | ${r.direction.kind} | ${md(r._axisUnresolved ?? 'ended version kept from an earlier build')} |`), '');
   else p('None.', '');
 
   // rutepris
@@ -624,8 +625,23 @@ async function main() {
     withHourRule: current.filter((r) => r.hourRule).length,
     nextYearChanged: idsWithNext.size,
   };
+  // Keep the previous build's ended versions (scripts/lib/history.mjs): NVDB answers only what is valid
+  // today and next 1 January, and a trip dated before a price change still needs the old price.
   const prev = readJsonOrNull(fileURLToPath(new URL('data/tolls/stations.json', root)));
-  const fresh = freshness(prev?.source, prev ? fingerprints.tolls(prev) : null, fingerprints.tolls({ stations: records }), TODAY);
+  const history = endedRecordsToKeep(prev?.stations, records, TODAY);
+  const all = [...records, ...history].sort((a, b) => a.id - b.id || String(a.validFrom).localeCompare(String(b.validFrom)));
+  // Counts over every record written, kept ended versions included.
+  const allOneWay = all.filter((r) => r.direction.kind === 'with' || r.direction.kind === 'against');
+  Object.assign(counts, {
+    records: all.length,
+    oneWay: allOneWay.length,
+    headingResolved: allOneWay.filter((r) => r.direction.chargedHeading != null).length,
+    headingUnresolved: allOneWay.filter((r) => r.direction.chargedHeading == null).length,
+    axisResolved: all.filter((r) => r.direction.axisHeading != null).length,
+    axisUnresolved: all.filter((r) => r.direction.axisHeading == null).length,
+    history: history.length,
+  });
+  const fresh = freshness(prev?.source, prev ? fingerprints.tolls(prev) : null, fingerprints.tolls({ stations: all }), TODAY);
   const out = {
     source: {
       kind: 'official',
@@ -638,16 +654,16 @@ async function main() {
       attribution: NLOD_ATTRIBUTION,
     },
     counts,
-    stations: records.map(({ _loc, _unresolved, _axisUnresolved, _linkHeading, _linkPoint, _offset, _chargedAlongLink, _nameOverride, ...r }) => r),
+    stations: all.map(({ _loc, _unresolved, _axisUnresolved, _linkHeading, _linkPoint, _offset, _chargedAlongLink, _nameOverride, ...r }) => r),
   };
   mkdirSync(new URL('data/tolls/', root), { recursive: true });
   mkdirSync(new URL('docs/data-reports/', root), { recursive: true });
   writeFileSync(new URL('data/tolls/stations.json', root), toJson(out));
   const seqs = seqCount;
   writeFileSync(new URL('docs/data-reports/tolls.md', root),
-    report({ records, current, counts, cc, lanes, oslo, rh, rp, fresh, fetched: { today: rawToday.length, next: rawNext.length, seqs } }));
+    report({ records: all, current, counts, cc, lanes, oslo, rh, rp, fresh, fetched: { today: rawToday.length, next: rawNext.length, seqs } }));
   const agree = cc.skipped ? 'skipped' : pct(cc.heading.filter((x) => x.diff <= 45).length, cc.heading.length);
-  console.log(`wrote data/tolls/stations.json (${records.length} records) and docs/data-reports/tolls.md; headings ${counts.headingResolved}/${counts.oneWay}; axes ${counts.axisResolved}/${records.length}; rutepris agreement ${agree}`);
+  console.log(`wrote data/tolls/stations.json (${all.length} records, ${history.length} ended versions kept) and docs/data-reports/tolls.md; headings ${counts.headingResolved}/${counts.oneWay}; axes ${counts.axisResolved}/${all.length}; rutepris agreement ${agree}`);
 }
 
 main().catch((err) => {
