@@ -62,6 +62,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-49 an electric car's tyre set lasts 33,300 km | open (D-125) |
 | A-50 regenerative braking stretches brake intervals halfway to 1/friction share | open (D-124) |
 | A-51 a round trip's way back uses the way out's season | accepted limitation (D-131) |
+| A-52 sailing costs only the ticket; the sea km are the router's ferry line | accepted limitation (D-145) |
 
 ---
 
@@ -736,3 +737,18 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   in electricity use (A-42's factors) for the electric km of that leg.
 - **How to fix:** give the model a kWh/100 km per leg (`legKm` already splits the battery per
   leg) and take the way back's season from its own departure.
+
+### A-52 Sailing costs only the ticket; the sea km are the router's ferry line
+- **Where:** `src/model/route/normalize.js` → `sailedM`; `src/model/route/index.js` → `priceRoute`
+  (`drivenKm`, `sailedKm`); `src/ui/routeview.js` → `fillValues` (D-145).
+- **Why assumed:** on board, the car does not move under its own power, so no fuel, tyre or wear km
+  and no ownership km. The sea km are the length of the router's ferry maneuvers (Valhalla's ferry
+  shape), the only line we have.
+- **Limits:** queueing and loading are not counted: the few hundred metres on and off the ferry and
+  any idling or heating in the queue or on deck (an electric car kept warm on board uses some kWh). A
+  ferry maneuver's shape may start or end a little before or after the ramp, so a few hundred metres
+  per crossing can move between road and sea.
+- **Impact:** small: under 1 km of driving per crossing, i.e. under about 2.5 kr for the reference
+  car (2.38 kr/km) and 0.3 kWh for a typical electric car. Idling in winter is not estimated.
+- **How to fix:** add a per-crossing allowance (km or kWh) with a source, or take the quay-to-quay
+  distance from the crossing data and recompute the road km from the quays.

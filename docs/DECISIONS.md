@@ -1725,3 +1725,18 @@ Format of an entry:
 - Why: the model ignored `nextPeriods`, so a 2027 trip would have paid 2026 ferry prices once AutoPASS
   publishes 2027; and NVDB answers only current and next-year versions, so each rebuild dropped
   versions that ended on 2026-12-15 (E6 Ulsberg–Melhus) and a trip on an earlier date found no station.
+
+### D-145 Sailing is not driving: per-km costs use the km driven (amends D-036, D-055)
+- Date: 2026-12-21
+- Status: proposed
+- Decision: a route fills `distanceKm` with the km **driven** = route length − its sailing, each
+  segment of the line inside a ferry span counted once (`normalize.js` `sailedM`), subtracted before
+  rounding to 0.1 km, per leg (so D-055's average and `legKm` for batteries use driven km too). Energy,
+  tyres, wear and ownership per km therefore skip the sea; ferry tickets stay in `ferries`. The full
+  route length stays for the map, matching a stored alternative (D-059 `alt`/`balt` keep route km, so
+  old links still match) and time. A typed distance is the user's and is not changed. The UI shows both:
+  route cards "178.7 km on the road · 30.6 km by ferry", the distance hint (a split return names each
+  leg's sailing), and the Distance figure's note ("one way · 30.6 km by ferry", hidden for a typed distance).
+- Why: the audit (Tursum A1) found sailing billed as driving: Bodø–Moskenes counted 101.5 km of
+  fuel, tyres and wear for 7.1 km of road (867.40 kr instead of 642.89 kr); Stavanger–Bergen 985.79
+  instead of 913.01 kr. The car's odometer does not move on a ferry. Assumptions in A-52.

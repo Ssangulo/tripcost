@@ -330,9 +330,16 @@ crossings; an end at the AutoPASS window's last day is explained while the windo
 
 **From route to trip cost** (`src/ui/routeview.js`, R3):
 - The selected route fills distance, tolls and ferries (D-054). One way: that route's values.
+- **Sailing is not driving** (D-145, A-52): the distance is the km driven,
+  `driven km = round₀.₁(route length − sailed length)`, where the sailed length sums every segment of
+  the line inside a ferry span once (`normalize.js` `sailedM`), subtracted before rounding, per leg.
+  So fuel or electricity, tyres, wear and ownership per km count road km only; the crossing costs its
+  ticket (`ferries`). The full route length stays for the map, for finding a stored alternative again
+  (A-27) and for time. A typed distance is used as typed.
 - Return trip (D-035, D-055): the way back is its own route. Tolls and ferries are the sums of both
-  directions; `distanceKm = (out km + back km) / 2` with the return switch on, so `compute()`'s trip
-  km is exactly out + back and `compute()` itself is unchanged.
+  directions; `distanceKm = (out km + back km) / 2` (driven km) with the return switch on, so
+  `compute()`'s trip km is exactly out + back and `compute()` itself is unchanged; `legKm` (each
+  leg's own battery, D-131) is the two legs' driven km.
 - The way back leaves on arrival of the chosen way-out route (departure + its travel time), or at
   a picked time (D-047, D-056). All times are Norwegian clock time (D-058).
 - Each route card's total = `compute()` with that route plus the selected route of the other
