@@ -53,16 +53,10 @@
           "tollSmall": 50,
           "knownDifferences": [
             {
-              "stationId": 1017518893,
-              "side": "ours-only",
-              "kind": "indistinguishable-duplicate",
-              "reason": "Data: 1017518892 and 1017518893 are two NVDB objects for one Rv13 charging point, 12 m apart on link 384103, with identical properties (no name, no price, no direction, project reference \"E9354 2023-02 2D 040.000\"). Both sides report exactly one passing there, at 0 kr / price unknown; we keep 1017518893 (0.3 m from its link point, the other 0.7 m), Vegvesen lists 1017518892. No property tells them apart, so the id is arbitrary."
-            },
-            {
               "stationId": 1017518892,
               "side": "vegvesen-only",
               "kind": "indistinguishable-duplicate",
-              "reason": "Twin of 1017518893, see there: collapsed into one passing on our side."
+              "reason": "Data: 1017518892 and 1017518893 are two unnamed, unpriced NVDB objects 12 m apart on Rv13 link 384103 (project reference \"E9354 2023-02 2D 040.000\"). Until 2026-12-04 NVDB typed them AutoPASS and we collapsed them into one passing at 0 kr (kept 1017518893); by the rebuild of 2026-12-21 NVDB types both as ferry collection points (\"Ferjeinnkrevingspunkt\", our type ferry), whose charge is inside the ferry price, so we no longer count either. This Vegvesen fixture (recorded 2026-12-04) still lists 1017518892 as a plain station. No price is lost: both were 0 kr / price unknown."
             }
           ],
           "suspectedMatcherBugs": [],
@@ -74,13 +68,7 @@
               "reason": "Småstrandgaten is one-way (with, chargedHeading 294.6°, axis 114.6°, NVDB lanes \"2\" i.e. against its link while Innkrevningsretning + metering give 294.6°: one of the 6 lane-check disagreements in docs/data-reports/tolls.md; rutepris agrees with 294.6°). Vegvesen's line drives Småstrandgaten itself (directions: \"Continue on Småstrandgaten\", 232–363 m) and passes the gantry 334 m along, 5.3 m from the station point and 3.9 m from its link point (level road), heading 293° (the charged direction by our heading; the neighbouring 919262159 \"Fv555 Strandkaien, mot vest\", 291.3°, agrees), but Vegvesen does not list it. Ferde's Bypakke Bergen page (checked 2026-12-04) only says \"Innkreving en retning\" and names no direction per station, so neither side is verified."
             }
           ],
-          "collapsedDuplicates": [
-            {
-              "kept": 1017518893,
-              "dropped": [1017518892],
-              "reason": "Two unnamed Rv13 objects 12 m apart on the same link (384103), same project reference, no name, price or direction. Kept by link distance (0.3 vs 0.7 m); Vegvesen lists the other one (see knownDifferences)."
-            }
-          ]
+          "collapsedDuplicates": []
         },
         {
           "tollSmall": 95,
@@ -122,10 +110,10 @@
       "routes": [
         {
           "tolls": 38,
-          "tollsUnknown": 1,
+          "tollsUnknown": 0,
           "ferries": 75,
           "ferriesUnknown": 0,
-          "stationIds": [919262158,1017518893]
+          "stationIds": [919262158]
         },
         {
           "tolls": 108,
