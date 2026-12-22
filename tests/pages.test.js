@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { renderAll, LANGS, SITE, pageUrl, pageFile, OG_IMAGE, guideUrl } from '../scripts/pages.mjs';
+import { logoSvg } from '../src/ui/logo.js';
 import { GUIDES, GUIDE_LANGS } from '../scripts/guides/content.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -85,19 +86,27 @@ test('an old ?lang= link at the root opens the same trip on its language page', 
   assert.equal(run('https://tursum.no/?distanceKm=300'), null);
 });
 
-test('search results: the site name on the root page only, and an icon Google can fetch (a PNG file, not inline SVG)', () => {
+test('search results: the site name on the root page only, and the logo and icon files Google can fetch (ICO and PNG, not inline SVG) on every page', () => {
   for (const l of LANGS) {
     const ld = [...read(pageFile(l)).matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     assert.deepEqual(ld.map((x) => [x['@type'], x.name, x.url]), l === 'nb' ? [['WebSite', 'Tursum', SITE]] : [], l);
   }
   for (const [path, html] of Object.entries(renderAll()).filter(([p]) => p.endsWith('.html'))) {
     const icons = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]* href="([^"]+)">/g)].map((m) => new URL(m[1], new URL(path, SITE)).href);
-    assert.deepEqual(icons, [`${SITE}favicon.png`, `${SITE}apple-touch-icon.png`], path);
+    assert.deepEqual(icons, [`${SITE}favicon.ico`, `${SITE}favicon.png`, `${SITE}apple-touch-icon.png`], path);
+    // The logo once, its name once as text, and nothing left of the old road mark (D-168).
+    assert.equal(html.split(logoSvg()).length, 2, `${path}: the logo once`);
+    assert.equal([...html.matchAll(/<a class="brand"[\s\S]*?<\/a>/g)].map((m) => m[0].replace(/<[^>]+>/g, '').trim()).join('|'), 'Tursum', `${path}: one name`);
+    assert.doesNotMatch(html, /M6 17|rel="icon"[^>]*href="data:/, `${path}: the old mark`);
   }
-  for (const [f, size] of [['favicon.png', 192], ['apple-touch-icon.png', 180]]) {
+  for (const [f, size] of [['favicon.png', 96], ['apple-touch-icon.png', 180]]) {
     const png = readFileSync(new URL(f, root));
     assert.deepEqual([png.toString('latin1', 1, 4), png.readUInt32BE(16), png.readUInt32BE(20)], ['PNG', size, size], f);
   }
+  // /favicon.ico, which browsers and crawlers also ask for unprompted: an ICO header, then one entry per size.
+  const ico = readFileSync(new URL('favicon.ico', root));
+  assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 3]);
+  assert.deepEqual([0, 1, 2].map((i) => [ico[6 + 16 * i], ico[7 + 16 * i]]), [[16, 16], [32, 32], [48, 48]]);
 });
 
 test('sitemap: the three pages and the guides with their language versions; robots names it and leaves the app open', () => {
