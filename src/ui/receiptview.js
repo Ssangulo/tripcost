@@ -153,9 +153,9 @@ export function sharePayload(rc, { withPlaces = false, route = null, carName = n
  * the driver", the other basis in the meta line. The legend holds the basis's components, as shares
  * of its total.
  * opts: { pt, roundTrip, lead: [strings before the distance, e.g. route title, car], label(c),
- *         colours: { fuel, tyres, wear, extras }, brand, site }
+ *         colours: { fuel, tyres, wear, extras }, site }
  */
-export function cardData(rc, { pt = '', roundTrip = false, lead = [], label, colours, brand, site }) {
+export function cardData(rc, { pt = '', roundTrip = false, lead = [], label, colours, site }) {
   const group = isGroup(rc);
   const th = group ? null : thesisParts(rc, pt);
   const meta = [...lead, distanceText(rc, roundTrip)];
@@ -171,7 +171,6 @@ export function cardData(rc, { pt = '', roundTrip = false, lead = [], label, col
     thesis = { strong: `${basisName('expenses')}.`, rest: t('card.other.solo', { basis: basisName('withWear'), total: money(rc.totals.withWear) }) };
   }
   return {
-    brand,
     site,
     heading: rc.complete ? headingText(rc) : statusLine(rc),
     total: leadText(rc),

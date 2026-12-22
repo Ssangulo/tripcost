@@ -1197,7 +1197,7 @@ function share() {
       ...sharePayload(rc, {
         withPlaces, route: route0, carName, pt: ptSuffix(), roundTrip: !!state.values.roundTrip,
         label: compLabel, colours: panelColour,
-        brand: t('app.name'), site: siteName(),
+        site: siteName(),
       }),
       url: shareUrl({ privatePlaces: !withPlaces }),
     }),

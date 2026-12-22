@@ -151,7 +151,7 @@ test('A12: the share text and card name no places by default, and do when asked,
   const { sharePayload } = await import('../src/ui/receiptview.js');
   const { rc } = appReceipt(plan, false);
   const route = 'Stavanger → Bergen';
-  const opts = { route, carName: 'Toyota Corolla 2019', label: (c) => c, colours: {}, components: ['fuel', 'tyres', 'wear', 'extras'], brand: 'Tripcost', site: 'x' };
+  const opts = { route, carName: 'Toyota Corolla 2019', label: (c) => c, colours: {}, components: ['fuel', 'tyres', 'wear', 'extras'], site: 'x' };
   for (const lang of ['en', 'nb', 'es']) {
     useLang(lang);
     const off = sharePayload(rc, opts);

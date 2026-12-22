@@ -16,7 +16,7 @@ await loadCardFonts();
 const c = document.getElementById('c');
 if (location.search.includes('trip')) {
   drawTripCard(c, {
-    brand: s['app.name'], site: SITE,
+    site: SITE,
     heading: 'This trip costs you', total: 'kr 1,477',
     thesis: { strong: '1.9×', rest: 'what you pay at the pump (kr 777).' },
     parts: [
@@ -28,7 +28,7 @@ if (location.search.includes('trip')) {
     meta: '500 km one way, kr 492 each for 3',
   });
 } else {
-  drawGenericCard(c, { brand: s['app.name'], site: SITE, title: s['app.title'], lede: s['app.lede'] });
+  drawGenericCard(c, { site: SITE, title: s['app.title'], lede: s['app.lede'] });
 }
 document.body.dataset.ready = '1';
 </script></body></html>

@@ -1,6 +1,8 @@
 // Share card: a 1200x630 image in the result panel's "pump display" style.
 // Everything passed in is already formatted text; this module only draws.
 
+import { LOGO } from './logo.js';
+
 export const CARD_W = 1200;
 export const CARD_H = 630;
 
@@ -21,21 +23,26 @@ function rr(ctx, x, y, w, h, r) {
   else ctx.rect(x, y, w, h);
 }
 
-function brand(ctx, text) {
-  // Mark: rounded square with the road glyph, as in the header.
+/** The logo (D-168), light on the dark card, its left edge on the margin. */
+function logo(ctx) {
+  const k = 44 / LOGO.height;
+  ctx.save();
+  ctx.translate(PAD, 38);
+  ctx.scale(k, k);
   ctx.fillStyle = C.ink;
-  rr(ctx, PAD, PAD - 30, 40, 40, 10);
+  rr(ctx, 0, 0, LOGO.tile.size, LOGO.tile.size, LOGO.tile.radius);
   ctx.fill();
-  ctx.strokeStyle = C.bg;
-  ctx.lineWidth = 3;
-  ctx.lineCap = 'round';
-  const x = PAD, y = PAD - 30, s = 40 / 24;
-  const line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x + x1 * s, y + y1 * s); ctx.lineTo(x + x2 * s, y + y2 * s); ctx.stroke(); };
-  line(6, 17, 10, 7); line(18, 17, 14, 7); line(12, 8, 12, 10); line(12, 12, 12, 14); line(12, 16, 12, 17);
+  ctx.fillStyle = C.bg;
+  ctx.fill(new Path2D(LOGO.mark));
   ctx.fillStyle = C.ink;
-  ctx.font = `600 32px ${SANS}`;
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillText(text, PAD + 54, PAD + 1);
+  ctx.translate(LOGO.name.x, LOGO.name.y);
+  for (const [x, d] of LOGO.letters) {
+    ctx.save();
+    ctx.translate(x, 0);
+    ctx.fill(new Path2D(d));
+    ctx.restore();
+  }
+  ctx.restore();
 }
 
 /** Load the faces the card uses; canvas does not trigger webfont loads by itself. */
@@ -50,7 +57,7 @@ export async function loadCardFonts() {
 }
 
 /**
- * d = { brand, site, heading, total, thesis: {strong, rest}, parts: [{label, amount, share, color}], meta }
+ * d = { site, heading, total, thesis: {strong, rest}, parts: [{label, amount, share, color}], meta }
  */
 /**
  * The largest size (whole px, down to `min`) at which `measure(size)` fits in `maxW`; a group's thesis
@@ -69,7 +76,7 @@ export function drawTripCard(canvas, d) {
   ctx.fillStyle = C.bg;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-  brand(ctx, d.brand);
+  logo(ctx);
 
   // Heading + hero figure
   ctx.font = `500 30px ${SANS}`;
@@ -157,7 +164,7 @@ export function drawGenericCard(canvas, d) {
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = C.bg;
   ctx.fillRect(0, 0, CARD_W, CARD_H);
-  brand(ctx, d.brand);
+  logo(ctx);
   ctx.fillStyle = C.ink;
   ctx.font = `600 104px ${DISPLAY}`;
   const words = d.title.split(' ');

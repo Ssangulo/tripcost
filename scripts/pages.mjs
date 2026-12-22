@@ -26,6 +26,8 @@ const DIR = { nb: '', en: 'en/', es: 'es/' };
 const OG_LOCALE = { nb: 'nb_NO', en: 'en_GB', es: 'es_ES' };
 /** The link-preview image per language, rendered from scripts/og.html (see its header). */
 export const OG_IMAGE = { nb: 'og.png', en: 'og-en.png', es: 'og-es.png' };
+/** What that image says, in its language. */
+const ogImageAlt = (s) => `${s['app.name']}: ${s['app.title']} ${s['app.lede']}`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const pageUrl = (lang) => `${SITE}${DIR[lang]}`;
@@ -103,7 +105,7 @@ export function renderPage(lang, template = read('scripts/page.template.html')) 
     ogLocale: OG_LOCALE[lang],
     ogAlternates,
     ogImage: `${SITE}${OG_IMAGE[lang]}`,
-    ogImageAlt: esc(`${s['app.name']}: ${s['app.title']} ${s['app.lede']}`),
+    ogImageAlt: esc(ogImageAlt(s)),
     h1: esc(s['app.title']),
     lede: esc(s['app.lede']),
     noscript: esc(s['page.noscript']),
@@ -158,6 +160,7 @@ export function renderGuide(g, lang, template = read('scripts/guide.template.htm
     alternates: guideAlternates(g).map(([l, u]) => `  <link rel="alternate" hreflang="${l}" href="${u}">`).join('\n'),
     ogLocale: OG_LOCALE[lang],
     ogImage: `${SITE}${OG_IMAGE[lang]}`,
+    ogImageAlt: esc(ogImageAlt(JSON.parse(read(`src/i18n/${lang}.json`)))),
     jsonld,
     home: '../../',
     otherHref: `${toRoot}${guidePath(g, other)}`,

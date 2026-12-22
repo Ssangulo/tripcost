@@ -188,7 +188,7 @@ for (const lang of ['en', 'nb', 'es']) {
       }
       // Share text and PNG card.
       const text = shareText(rc, { pt: '' });
-      const cd = cardData(rc, { label: (k) => k, colours: COLOURS, brand: 'B', site: 'S', lead: [] });
+      const cd = cardData(rc, { label: (k) => k, colours: COLOURS, site: 'S', lead: [] });
       assert.equal(cd.total, lead, name);
       assert.ok(text.includes(total), `${name}: share text has the total: ${text}`);
       // The legend holds the basis's components (a group's expenses: energy and fees), as shares of its total.

@@ -107,6 +107,7 @@ test('each guide: dated, a self-canonical, the nb/en pair with x-default, its ow
       assert.deepEqual(alt, { nb: guideUrl(g, 'nb'), en: guideUrl(g, 'en'), 'x-default': guideUrl(g, 'en') });
       assert.ok(h.includes(`<meta property="og:url" content="${guideUrl(g, l)}">`));
       assert.ok(h.includes(`<meta property="og:type" content="article">`));
+      assert.match(h, /<meta property="og:image:alt" content="Tursum: [^"]+">/);
       assert.ok(h.includes(`<h1>${t.h1}</h1>`) || h.includes(`<h1>${t.h1.replace(/&/g, '&amp;')}</h1>`), `${g.id} ${l}: h1`);
       assert.match(h, /<p class="g-dated">[^<]*2026[^<]*<\/p>/, 'dated');
       assert.ok(h.includes(`href="${METHODS_URL}"`), 'links to docs/METHODS.md');
