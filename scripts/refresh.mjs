@@ -2,7 +2,7 @@
 // Each step runs its build; if the build fails, or writes files that do not pass a basic check, the
 // step's files are put back as they were (the last good data) and the next step still runs.
 //
-//   node scripts/refresh.mjs                       tolls, ferries, sources (npm run data)
+//   node scripts/refresh.mjs                       tolls, ferries, fuel, eur, sources (npm run data)
 //   node scripts/refresh.mjs ferries               one step (the workflow runs each as its own step)
 //   node scripts/refresh.mjs ferries --status=f    also write {step, ok, error, files} to f (JSON)
 // Exit code: 0 when every step succeeded, 1 when any step failed (its old files are kept), 2 on bad usage.
@@ -46,6 +46,30 @@ export const STEPS = {
       dated(d.source?.prices, 'crossings.json source.prices');
       dated(d.source?.geometry, 'crossings.json source.geometry');
       must(Array.isArray(readJson(root, 'data/ferries/routes.geojson').features), 'routes.geojson: no features');
+    },
+  },
+  // Fuel and EUR write the same file, one step each, so one failing source never undoes the other (D-160).
+  // The limits on the values are in the build; a refused value exits 1 like any failure.
+  fuel: {
+    source: 'SSB table 09654 (diesel and petrol 95 pump prices)',
+    cmd: ['node', 'scripts/build-prices.mjs', 'fuel'],
+    files: ['data/countries/no.json'],
+    check(root) {
+      const f = readJson(root, 'data/countries/no.json').fuelPrice;
+      for (const k of ['diesel', 'petrol95']) {
+        must(f?.[k]?.value > 0, `no.json: no ${k} price`);
+        dated(f[k].source, `no.json ${k} source`);
+      }
+    },
+  },
+  eur: {
+    source: 'Norges Bank EUR/NOK rate',
+    cmd: ['node', 'scripts/build-prices.mjs', 'eur'],
+    files: ['data/countries/no.json'],
+    check(root) {
+      const r = readJson(root, 'data/countries/no.json').exchangeRates?.EUR;
+      must(r?.value > 0, 'no.json: no EUR rate');
+      dated(r.source, 'no.json EUR source');
     },
   },
   sources: {

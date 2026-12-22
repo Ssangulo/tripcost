@@ -14,7 +14,7 @@ never mixed in. Every default value has a documented source. Norwegian Bokmål f
 179 km on the road plus 31 km on two ferries. What the group pays out on the way, with the reference car
 and no AutoPASS tag: fuel 297 kr, tolls 134 kr and ferries 354 kr, so **785 kr to share, 196 kr each**,
 the driver included. Counting tyres and wear too, it is 913 kr, 228 kr each. (Leaving 8 December 2026 at
-11:00, with the prices in `data/` in December 2026; `tests/receipt.test.js` checks these figures.) The group can copy one
+11:00, at the October 2026 pump price; `tests/receipt.test.js` checks these figures.) The group can copy one
 message with both amounts to its chat.
 
 Any car, whatever it runs on: petrol, diesel, hybrid, plug-in hybrid or electric. Find it by its

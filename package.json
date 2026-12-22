@@ -5,6 +5,7 @@
     "test": "node --test",
     "data:tolls": "node scripts/refresh.mjs tolls",
     "data:ferries": "node scripts/refresh.mjs ferries",
+    "data:prices": "node scripts/refresh.mjs fuel eur",
     "data:sources": "node scripts/refresh.mjs sources",
     "data": "node scripts/refresh.mjs"
   }

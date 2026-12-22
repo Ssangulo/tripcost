@@ -19,6 +19,10 @@ export const fingerprints = {
     (c.nextPeriods ?? []).map((n) => [n.validFrom, n.prices ?? null])])),
   /** data/ferries/crossings.json quays + routes.geojson lines. */
   ferryGeometry: (d, geo) => JSON.stringify([(d?.crossings ?? []).map((c) => [c.id, c.from ?? null, c.to ?? null]), geo?.features ?? []]),
+  /** data/countries/<id>.json fuelPrice: each fuel's price and its month. */
+  fuelPrice: (f) => JSON.stringify(['diesel', 'petrol95'].map((k) => [f?.[k]?.value ?? null, f?.[k]?.source?.date ?? null])),
+  /** data/countries/<id>.json exchangeRates.<currency>: the rate and its day. */
+  rate: (r) => JSON.stringify([r?.value ?? null, r?.source?.date ?? null]),
 };
 
 /**

@@ -1,5 +1,5 @@
 {
-  "_comment": "Source registry (D-078): every dataset, service and page the calculator's data comes from, plus sources looked at and set aside, with the reason. Data values point here with source.ref. Rendered into docs/SOURCES.md and the README by `node scripts/sources.mjs`; tests/registry.test.js keeps both in step. status: used | planned | not used. 'retrieved' = when the licence/page was last checked. Built datasets: `dataset` = \"file#source block\"; `checked` (last successful fetch) and `changed` (last build that found different prices or geometry) are copied from that block by scripts/sources.mjs, never edited here.",
+  "_comment": "Source registry (D-078): every dataset, service and page the calculator's data comes from, plus sources looked at and set aside, with the reason. Data values point here with source.ref. Rendered into docs/SOURCES.md and the README by `node scripts/sources.mjs`; tests/registry.test.js keeps both in step. status: used | planned | not used. 'retrieved' = when the licence/page was last checked. Built datasets: `dataset` = \"file#source block\"; `checked` (last successful fetch) and `changed` (last build that found different prices, rates or geometry) are copied from that block by scripts/sources.mjs, never edited here.",
   "sources": [
     {
       "id": "ssb-09654",
@@ -10,26 +10,32 @@
       "licenceUrl": "https://www.ssb.no/en/diverse/lisens",
       "attribution": "Statistics Norway (SSB)",
       "retrieved": "2026-12-04",
+      "dataset": "data/countries/no.json#fuelPrice.diesel.source",
       "status": "used",
       "usedFor": "default fuel price (diesel, petrol 95)",
       "files": [
         "data/countries/no.json"
-      ]
+      ],
+      "checked": "2026-12-22",
+      "changed": "2026-12-22"
     },
     {
       "id": "norges-bank-exr",
       "title": "Exchange rates, EUR/NOK (daily, spot)",
       "publisher": "Norges Bank",
-      "url": "https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=5&locale=en",
-      "licence": "not checked yet (an official published rate, cited with date)",
+      "url": "https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=1&locale=en",
+      "licence": "no reuse licence found on the API; data.norge.no lists it as \"Open license\", unnamed (an official published rate, cited with date)",
       "licenceUrl": null,
       "attribution": "Norges Bank",
-      "retrieved": "2026-12-03",
+      "retrieved": "2026-12-22",
+      "dataset": "data/countries/no.json#exchangeRates.EUR.source",
       "status": "used",
       "usedFor": "NOK/EUR display rate (D-026)",
       "files": [
         "data/countries/no.json"
-      ]
+      ],
+      "checked": "2026-12-22",
+      "changed": "2026-12-22"
     },
     {
       "id": "vegvesen-studded-season",

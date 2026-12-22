@@ -65,8 +65,8 @@ test('a good build keeps its new files', () => {
   }
 });
 
-test('the real steps: tolls, ferries, sources; their files exist and pass their own checks as committed', () => {
-  assert.deepEqual(Object.keys(STEPS), ['tolls', 'ferries', 'sources']);
+test('the real steps: tolls, ferries, fuel, eur, sources; their files exist and pass their own checks as committed', () => {
+  assert.deepEqual(Object.keys(STEPS), ['tolls', 'ferries', 'fuel', 'eur', 'sources'], 'sources last: it reads what the others wrote');
   for (const [name, s] of Object.entries(STEPS)) {
     for (const f of s.files) assert.ok(existsSync(new URL(f, root)), `${name}: ${f}`);
     assert.doesNotThrow(() => s.check(new URL('.', root).pathname), name);
@@ -75,7 +75,9 @@ test('the real steps: tolls, ferries, sources; their files exist and pass their 
 
 test('the refresh workflow runs each step on its own and keeps going when one fails', () => {
   const wf = readFileSync(new URL('.github/workflows/refresh-data.yml', root), 'utf8');
-  for (const name of Object.keys(STEPS)) assert.match(wf, new RegExp(`node scripts/refresh\\.mjs ${name}\\b`), name);
+  for (const name of ['tolls', 'ferries', 'sources']) assert.match(wf, new RegExp(`node scripts/refresh\\.mjs ${name}\\b`), name);
+  // Fuel and EUR run in their own workflow (D-160), so a toll failure or a waiting review never holds them back.
+  assert.doesNotMatch(wf, /refresh\.mjs (fuel|eur)\b/);
   assert.doesNotMatch(wf, /npm run data\b/);
   assert.ok(existsSync(new URL('.github/workflows/test.yml', root)), 'test.yml');
 });

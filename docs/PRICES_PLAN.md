@@ -3,8 +3,8 @@
 Planned 2026-12-22. Decision: D-160 (confirmed 2026-12-22). Backlog: B-01 and B-09. Two phases, one session each
 (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-22): planned, nothing built.
-Next: Phase 1.
+Status (2026-12-22): Phase 1 done (script, tests, November prices and the 21 Dec rate; not yet pushed).
+Next: Phase 2.
 
 ## Goal
 Once a week the site picks up the newest official diesel and petrol 95 price and the NOK/EUR rate by itself,
@@ -75,13 +75,25 @@ Read: this file, `data/CLAUDE.md`, `scripts/refresh.mjs`, `scripts/lib/freshness
 Done when: `node --test` is green; with a different fuel price put in by hand and the pages rebuilt it is still green;
 a second run changes no value; the browser shows the new price and the EUR rate with its date.
 
+Done 2026-12-22, with these choices:
+- One refresh step per source, `fuel` and `eur` (not one `prices` step), both writing `no.json`: each keeps its own
+  last good values and gets its own status file, so the existing issue code works as it is. By hand: `npm run data:prices`.
+- `--accept-move` lifts only the limit on the move, never the allowed range, and only in `build-prices.mjs` itself.
+- `checked` moves on every run, so the files differ every week even when no value moved: phase 2 must decide on
+  the values or `changed`, not on `git diff` alone.
+- The guides say "Page last updated" (it was "Text"), since a price update now moves that date.
+- Checked at other prices, pages rebuilt: diesel/petrol/EUR 8/45/7 and 45/8/20, all tests green.
+
 ## Phase 2: weekly workflow and live check
 Read: this file, `.github/workflows/refresh-data.yml`.
-1. **`refresh-prices.yml`:** prices → sources → guide pages → `node --test` → commit to `main` if something changed →
+1. **`refresh-prices.yml`:** `refresh.mjs fuel`, `refresh.mjs eur` → sources → guide pages → `node --test` → commit to `main` if something changed →
    ask Pages to rebuild. Reuse the issue code (one open issue per failed source, later failures as comments). Red tests or
    a refused push: nothing is published and an issue opens. Commit text: `Refresh prices: diesel 26.46, petrol 23.40, EUR 10.6535`.
 2. `compare-data.mjs` stays as it is (tolls and ferries); the price limits live in `build-prices.mjs`.
-3. Docs: B-01 and B-09 closed, METHODS if it mentions a fixed rate, and "planned" out of the Currency line in
+   `tests/refresh.test.js`: add that this workflow runs both steps, each on its own.
+   The EUR line in the result (`result.fx` in `src/i18n`, en/nb/es) ends "Not updated automatically yet.": drop that
+   sentence when the workflow goes live.
+3. Docs: A-08 and A-11 ("phase 2"), B-01 and B-09 closed, METHODS if it mentions a fixed rate, and "planned" out of the Currency line in
    `CLAUDE.md` ("Decided by Daniel").
 4. **Daniel pushes, then runs "Refresh prices" by hand** in GitHub Actions. Check the run, the commit, and the price and rate on
    https://tursum.no/. No refresh workflow has yet made a commit in this repo, so this is the first real test of the

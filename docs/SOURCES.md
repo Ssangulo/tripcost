@@ -13,7 +13,7 @@ archetype value; **assumption** and **placeholder** = estimates with low–high 
 | Input | Default (bounds) | Kind | Source |
 |---|---|---|---|
 | Consumption | 6.1 L/100 km (5.7–6.5) | assumption | [A-28] Daniel's summer (5.7) and winter (6.5) figures weighted by the length of the winter season, taken as the legal studded-tyre season outside Nordland, Troms and Finnmark: 1 November to the first Sunday after Easter Monday. Over the ten seasons 2016/17 to 2025/26 that is 46.2 % of the year on average, giving 6.07 L/100 km, rounded to 6.1. Assumes winter consumption lasts exactly that season and km are spread evenly over the year. Fix: docs/ASSUMPTIONS.md. [www.vegvesen.no](https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/dekk-og-kjetting/vinterdekk/) |
-| Fuel price | 27.26 NOK/L | official | SSB table 09654: average pump price incl. taxes, taxable diesel ('avgiftspliktig diesel'), October 2026. Published 19 Nov 2026; next update 21 Dec 2026. [A-08] National monthly average; local and day-to-day prices differ. [www.ssb.no](https://www.ssb.no/statbank/table/09654) |
+| Fuel price | 26.46 NOK/L | official | SSB table 09654: average pump price incl. taxes, taxable diesel ('avgiftspliktig diesel'), November 2026. Published 21 Dec 2026. [A-08] National monthly average; local and day-to-day prices differ. [www.ssb.no](https://www.ssb.no/statbank/table/09654) |
 | Price per set | 6,000 NOK | owner | Daniel: budget tyres, about 6,000 NOK per set of four (confirmed per set). |
 | Kilometres per set | 40,000 km (25,000–55,000) | assumption | [A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md. |
 | Workshop hourly rate | 1,300 NOK/h (900–1,800) | estimate | [A-30] Estimate: a general Norwegian workshop rate of 1,300 NOK/h incl. VAT (Daniel's rule, D-090). Bounds from two published price guides, both incl. VAT: most workshops charge 900–1,500 NOK/h (verkstedtjenester.no, 28 Sep 2026); a workshop hour typically costs 1,000–1,800 NOK/h in 2026 (fleeti.no). Brand workshops and large cities sit at the top. Fix: docs/ASSUMPTIONS.md. [www.verkstedtjenester.no](https://www.verkstedtjenester.no/blogg/bilreparasjon-pris) |
@@ -53,7 +53,7 @@ Status: **complete**. km items count in the trip cost; time items in ownership (
 
 | Currency | Rate | Kind | Source |
 |---|---|---|---|
-| EUR | 1 EUR = 10.677 NOK | official | Norges Bank daily exchange rate (spot, ECB concertation 14:15 CET), 3 Dec 2026: 1 EUR = 10.677 NOK. [A-11] Fixed in the data; not updated automatically yet. [data.norges-bank.no](https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=5&locale=en) |
+| EUR | 1 EUR = 10.6535 NOK | official | Norges Bank daily exchange rate (spot, ECB concertation 14:15 CET), 21 Dec 2026: 1 EUR = 10.6535 NOK. [A-11] [data.norges-bank.no](https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=1&locale=en) |
 
 ## Electric driving, country NO (`data/countries/no.json` → `energy`)
 
@@ -104,8 +104,8 @@ All sources, including those looked at and set aside (`data/sources.json`, D-078
 
 | Source | Publisher | Licence | Status | Used for | Checked |
 |---|---|---|---|---|---|
-| [Table 09654: Prices on engine fuel (monthly average pump prices)](https://www.ssb.no/statbank/table/09654) | Statistics Norway (SSB) | [CC BY 4.0](https://www.ssb.no/en/diverse/lisens) | used | default fuel price (diesel, petrol 95) | 2026-12-04 |
-| [Exchange rates, EUR/NOK (daily, spot)](https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=5&locale=en) | Norges Bank | not checked yet (an official published rate, cited with date) | used | NOK/EUR display rate (D-026) | 2026-12-03 |
+| [Table 09654: Prices on engine fuel (monthly average pump prices)](https://www.ssb.no/statbank/table/09654) | Statistics Norway (SSB) | [CC BY 4.0](https://www.ssb.no/en/diverse/lisens) | used | default fuel price (diesel, petrol 95) | 2026-12-22 (changed 2026-12-22) |
+| [Exchange rates, EUR/NOK (daily, spot)](https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=1&locale=en) | Norges Bank | no reuse licence found on the API; data.norge.no lists it as "Open license", unnamed (an official published rate, cited with date) | used | NOK/EUR display rate (D-026) | 2026-12-22 (changed 2026-12-22) |
 | [Krav til dekk: når kan du bruke piggdekk?](https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/dekk-og-kjetting/vinterdekk/) | Statens vegvesen | a published rule (dates), cited | used | length of the winter season that weights the reference car's consumption (A-28) | 2026-12-05 |
 | [Volkswagen Passat Variant 1.9 TDI 105hp (2005-2010) specifications](https://cars-data.com/en/volkswagen/passat/b6-2005-wagon/variant-1-9-tdi-105hp-trendline--36888/specs) | cars-data.com | one figure cited (body length); site terms not checked | used | reference car length, for the ferry vehicle class (A-20) | 2026-12-04 |
 | [NVDB object type 45 Bomstasjon (toll stations)](https://nvdbapiles.atlas.vegvesen.no/vegobjekter/api/v4/vegobjekter/45) | Statens vegvesen | [NLOD 2.0](https://data.norge.no/nlod/no/2.0) | used | toll stations: position, prices, rush hours, hour rule, charged direction (D-032) | 2026-12-21 (changed 2026-12-21) |

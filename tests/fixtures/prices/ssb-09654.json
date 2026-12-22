@@ -1,0 +1,147 @@
+{
+ "version": "2.0",
+ "class": "dataset",
+ "label": "09654: Prices on engine fuel (NOK per litres), by petroleum products and month",
+ "source": "Statistics Norway",
+ "updated": "2026-12-21T07:00:00Z",
+ "link": {
+  "related": [
+   {
+    "extension": {
+     "relation": "statistics-homepage",
+     "category": null,
+     "metaid": "KORTNAVN:petroleumsalg"
+    },
+    "href": "https://www.ssb.no/en/petroleumsalg",
+    "label": "Statistics page",
+    "type": "text/html"
+   },
+   {
+    "extension": {
+     "relation": "about-statistics",
+     "category": null,
+     "metaid": "KORTNAVN:petroleumsalg"
+    },
+    "href": "https://www.ssb.no/en/petroleumsalg#om-statistikken",
+    "label": "Definitions and explanations",
+    "type": "text/html"
+   }
+  ]
+ },
+ "role": {
+  "time": [
+   "Tid"
+  ],
+  "metric": [
+   "ContentsCode"
+  ]
+ },
+ "id": [
+  "PetroleumProd",
+  "ContentsCode",
+  "Tid"
+ ],
+ "size": [
+  2,
+  1,
+  1
+ ],
+ "dimension": {
+  "PetroleumProd": {
+   "label": "petroleum products",
+   "category": {
+    "index": {
+     "031": 0,
+     "035": 1
+    },
+    "label": {
+     "031": "Motor gasoline, leadfree 95 octan",
+     "035": "Dutiable diesel"
+    }
+   },
+   "extension": {
+    "elimination": false,
+    "show": "value"
+   }
+  },
+  "ContentsCode": {
+   "label": "contents",
+   "category": {
+    "index": {
+     "Priser": 0
+    },
+    "label": {
+     "Priser": "Prices (NOK per litres)"
+    },
+    "unit": {
+     "Priser": {
+      "base": "NOK per litres",
+      "decimals": 2
+     }
+    }
+   },
+   "extension": {
+    "elimination": false,
+    "refperiod": {
+     "Priser": "01.01.-31.12."
+    },
+    "show": "value",
+    "measuringType": {
+     "Priser": "Average"
+    },
+    "priceType": {
+     "Priser": "NotApplicable"
+    },
+    "adjustment": {
+     "Priser": "None"
+    },
+    "alternativeText": {
+     "Priser": "Prices (NOK per litres)"
+    }
+   }
+  },
+  "Tid": {
+   "label": "month",
+   "category": {
+    "index": {
+     "2026M11": 0
+    },
+    "label": {
+     "2026M11": "2026M11"
+    }
+   },
+   "extension": {
+    "elimination": false,
+    "show": "code"
+   }
+  }
+ },
+ "extension": {
+  "px": {
+   "infofile": "None",
+   "tableid": "09654",
+   "decimals": 2,
+   "official-statistics": true,
+   "aggregallowed": false,
+   "copyright": false,
+   "language": "en",
+   "contents": "09654: Prices on engine fuel (NOK per litres),",
+   "descriptiondefault": false,
+   "heading": [
+    "ContentsCode",
+    "Tid"
+   ],
+   "stub": [
+    "PetroleumProd"
+   ],
+   "matrix": "09654",
+   "subject-code": "ei",
+   "subject-area": "Energy and manufacturing"
+  },
+  "discontinued": null
+ },
+ "value": [
+  23.4,
+  26.46
+ ]
+}

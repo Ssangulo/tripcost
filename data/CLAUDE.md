@@ -10,7 +10,11 @@ One job: every number the calculator uses lives here, each with its source (D-01
 - After any change here run `node scripts/sources.mjs`: it regenerates `docs/SOURCES.md` and the
   README source block (a test fails otherwise). Then `node --test`.
 - Toll and ferry datasets are built, not hand-edited: `npm run data` (`scripts/refresh.mjs`: steps
-  tolls, ferries, sources; a failed step keeps its last good files; D-143). Hand-curated city tables live in `tolls/projects/` with source and valid-from date; `ferries/manual.json` holds hand-entered ferry data.
+  tolls, ferries, fuel, eur, sources; a failed step keeps its last good files; D-143). Hand-curated city tables live in `tolls/projects/` with source and valid-from date; `ferries/manual.json` holds hand-entered ferry data.
+- `fuelPrice` and `exchangeRates.EUR` in `countries/no.json` are built too: `npm run data:prices`
+  (`scripts/build-prices.mjs`: SSB, Norges Bank, with limits; D-160), then `refresh.mjs sources` and `pages.mjs`.
+  A real move over the limit: `node scripts/build-prices.mjs fuel --accept-move`. Tests that pin kroner
+  use `tests/helpers/frozen-prices.js`, never the live prices.
 - Reference car: `cars/passat_b6_bkc.json` → `wear.items` (component table, D-080).
 - Catalogue (`catalogue/index.json`, `catalogue/makes/`) is built from RDW open data, not
   hand-edited: `node scripts/build-catalogue.mjs download|join|build` (cache `~/scratch/rdw/<date>/`,

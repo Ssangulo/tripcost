@@ -21,7 +21,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-08 national average fuel price | accepted limitation |
 | A-09 one consumption figure per season | superseded 2026-12-05 by A-28 (no season switch, D-067) |
 | A-10 tyre ageing not modelled | open, Phase 2 |
-| A-11 fixed EUR exchange rate | open, see BACKLOG B-01 |
+| A-11 EUR exchange rate of one day | accepted limitation (D-160) |
 | A-12 NVDB toll prices outside the city tables | accepted limitation, route planner (D-032) |
 | A-13 monthly toll caps not applied | accepted limitation, route planner |
 | A-14 ferries outside AutoPASS missing | open, route planner |
@@ -136,10 +136,12 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   uses it (D-080) and the placeholder disappears; until then the UI tags wear as a placeholder.
 
 ### A-08 Fuel price is a national monthly average
-- **Where:** `data/countries/no.json` → `fuelPrice.diesel` (SSB table 09654, October 2026)
+- **Where:** `data/countries/no.json` → `fuelPrice.diesel` and `fuelPrice.petrol95` (SSB table 09654; the month is in `source.date`)
 - **Why:** the best official, citable figure; local and day-to-day prices differ by a few NOK.
 - **Impact:** the user can always set the pump price; the default only needs to be close.
-- **How to fix:** update monthly from SSB (next release 21 Dec 2026). Phase 2: fetch automatically.
+- **How to update:** `npm run data:prices`, then `node scripts/refresh.mjs sources` and `node scripts/pages.mjs`
+  (`scripts/build-prices.mjs`, limits in `LIMITS`, D-160). SSB publishes a month about three weeks after it
+  ends. A weekly GitHub Action that does this is phase 2 of `docs/PRICES_PLAN.md`.
 
 ### A-09 One consumption figure per season
 - **Status:** superseded 2026-12-05. The season switch is gone (D-067); the single year-round figure
@@ -156,17 +158,16 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Impact:** if sets are retired on age, the real cost/km is higher than price ÷ km.
 - **How to fix (Phase 2):** tyre cost per km = price ÷ min(life km, max age × km per year on that set).
 
-### A-11 EUR exchange rate fixed at 1 EUR = 10.677 NOK (Norges Bank, 3 Dec 2026)
-- **Where:** `data/countries/no.json` → `exchangeRates.EUR`
-- **Why assumed:** Daniel asked for a NOK/EUR switch using the current rate, fixed for now (2026-12-04).
+### A-11 EUR exchange rate: Norges Bank's rate of one day
+- **Where:** `data/countries/no.json` → `exchangeRates.EUR` (the day is in `source.date`)
+- **Why assumed:** Daniel asked for a NOK/EUR switch using the current rate (2026-12-04).
   The rate is Norges Bank's official daily rate (spot, ECB concertation 14:15 CET), fetched from its
   open API. The page states the rate and its date whenever EUR is shown.
 - **Impact:** every amount shown in EUR drifts with the exchange rate. EUR/NOK moves about
   ±1–3% in a typical month, and every euro figure is off by the same percentage. NOK figures are
   unaffected: all calculations run in NOK.
-- **How to fix:** see `docs/BACKLOG.md` → B-01 (daily automatic update). Until then, update by hand:
-  `curl "https://data.norges-bank.no/api/data/EXR/B.EUR.NOK.SP?format=csv&lastNObservations=1&locale=en"`,
-  put the last value and its date in `exchangeRates.EUR`, then run `node scripts/sources.mjs`.
+- **How to update:** as A-08: `npm run data:prices` fetches both. Weekly by itself from phase 2 of
+  `docs/PRICES_PLAN.md` (D-160).
 
 ### A-12 Toll prices outside the five city tables come from NVDB as they are
 - **Where:** `data/tolls/stations.json` (built from NVDB object type 45 by `scripts/build-tolls.mjs`).

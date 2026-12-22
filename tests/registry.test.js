@@ -49,7 +49,7 @@ test('built datasets: checked/changed in the registry match the dataset files (r
   const file = read('data/sources.json');
   assert.deepEqual(file, syncedRegistry(file));
   const withDataset = reg.filter((s) => s.dataset);
-  assert.deepEqual(withDataset.map((s) => s.id).sort(), ['autopass-ferje', 'nvdb-45', 'nvdb-770-64']);
+  assert.deepEqual(withDataset.map((s) => s.id).sort(), ['autopass-ferje', 'norges-bank-exr', 'nvdb-45', 'nvdb-770-64', 'ssb-09654']);
   for (const s of withDataset) {
     assert.match(s.checked, /^\d{4}-\d{2}-\d{2}$/, s.id);
     assert.match(s.changed, /^\d{4}-\d{2}-\d{2}$/, s.id);
