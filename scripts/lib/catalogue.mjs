@@ -134,6 +134,15 @@ export function figure(recs, nedcKey, wltpKey, d = 1) {
   return { value: round(median(xs), d), basis: useW ? 'wltp' : 'nedc', n: xs.length };
 }
 
+/**
+ * Dutch list price as new (EUR, median to the nearest 50), only when at least half of the cars carry
+ * one: before 2010 the register has it for a minority, mostly dear cars, which would mislead (A-57).
+ */
+export function listPrice(recs) {
+  const xs = recs.map((r) => r.eur).filter((x) => x != null);
+  return xs.length && xs.length * 2 >= recs.length ? Math.round(median(xs) / 50) * 50 : null;
+}
+
 /** One version's figures from its cars. */
 export function summarise(recs) {
   const r0 = recs[0];
@@ -157,6 +166,7 @@ export function summarise(recs) {
     cm: round(median(recs.map((r) => r.cm).filter((x) => x != null)), 0),
     em: mode(recs.map((r) => r.em)),
     ym: mode(recs.map((r) => r.ym)),
+    eur: listPrice(recs),
   };
   return out;
 }

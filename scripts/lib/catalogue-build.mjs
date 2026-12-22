@@ -13,7 +13,7 @@ export const LIMITS = {
 };
 export const POWERTRAINS = ['ice', 'hev', 'phev', 'bev'];
 export const VERSION_COLS = ['v', 'pt', 'fuel', 'kW', 'kWe', 'cc', 'body', 'n', 'L100', 'L100Basis', 'wL100', 'wL100Basis',
-  'wh', 'whBasis', 'range', 'rangeBasis', 'kg', 'cm', 'em', 'ym'];
+  'wh', 'whBasis', 'range', 'rangeBasis', 'kg', 'cm', 'em', 'ym', 'eur'];
 
 /** Version id inside a model-year: "ice-diesel-77kW-1900-estate", "bev-158kW-saloon-491km". */
 export const versionId = (key, rangeKm) => {
@@ -22,7 +22,7 @@ export const versionId = (key, rangeKm) => {
 };
 
 const SLIM = ['pt', 'fuel', 'kW', 'kWe', 'cc', 'b', 'kg', 'cm', 'L100n', 'L100w', 'wLn', 'wLw', 'Whn', 'Whw', 'whPn', 'whPw',
-  'rngn', 'rngw', 'rngPn', 'rngPw', 'em', 'ym'];
+  'rngn', 'rngw', 'rngPn', 'rngPw', 'em', 'ym', 'eur'];
 const slim = (r) => { const o = {}; for (const k of SLIM) if (r[k] != null) o[k] = r[k]; return o; };
 const inc = (m, k, n = 1) => m.set(k, (m.get(k) ?? 0) + n);
 
@@ -107,7 +107,7 @@ export async function buildCatalogue(records, aliases, { retrieved, limits = LIM
     for (let i = 2; list.some((r) => r[0] === vid); i++) vid = `${versionId(key, v.pt === 'bev' ? v.range?.value : null)}-${i}`;
     list.push([vid, v.pt, v.fuel, v.kW, v.kWe, v.cc, v.body, v.n,
       v.L100?.value ?? null, v.L100?.basis ?? null, v.wL100?.value ?? null, v.wL100?.basis ?? null,
-      v.wh?.value ?? null, v.wh?.basis ?? null, v.range?.value ?? null, v.range?.basis ?? null, v.kg, v.cm, v.em, v.ym]);
+      v.wh?.value ?? null, v.wh?.basis ?? null, v.range?.value ?? null, v.range?.basis ?? null, v.kg, v.cm, v.em, v.ym, v.eur]);
     cover.push({ make, model: model.name, year: +year, v });
   }
 
