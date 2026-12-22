@@ -2150,3 +2150,17 @@ Format of an entry:
   hint. It counts in "{n} changed" and in "Reset all", and a link that carries it opens the box (D-081). The captions
   under "Tolls, ferries & parking" and "Use my own numbers" are removed: the titles say enough.
 - Why: it is a setting of the wear figures, used by few; the Car group gets shorter.
+
+### D-168 The logo: a T with a winding road, and the name as artwork
+- Date: 2026-12-22
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22, in chat (chose the kit "Tursum-A-Switchback", then approved the plan).
+- Decision: the kit's logo replaces the old road mark in every header (30 px high, 24 px up to 640 px wide), on the
+  trip card and on the three link previews. Its paths live once, in `src/ui/logo.js`, unchanged from the kit. The site
+  icon is `favicon.ico` (16, 32, 48 px) and `favicon.png` (96 px), with `apple-touch-icon.png`, all the kit's own files,
+  the same on every page. No SVG icon and no web manifest.
+- Why: one mark everywhere. Google's list of icon formats has no SVG, it does not say which icon it takes when several are
+  declared, and it asks for a stable address
+  (https://developers.google.com/search/docs/appearance/favicon-in-search); the ICO already holds the small sizes.
+- The kit stays outside the repo, which GitHub Pages publishes whole: `/home/daniel/scratch/tursum-inputs/brand/`.
+- Tests: `tests/pages.test.js`, `tests/layout.test.js`.

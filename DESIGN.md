@@ -36,18 +36,20 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
   sources in the generated `docs/SOURCES.md`, assumptions in `docs/ASSUMPTIONS.md` (D-025).
 
 - **Share card** (D-027): the same pump display, redrawn at 1200×630 on a canvas
-  (`src/ui/card.js`), so the shared image looks like the product. The link-preview card (`og.png`)
+  (`src/ui/card.js`), so the shared image looks like the product, the logo 44 px high at the top. The link-preview card (`og.png`)
   carries no numbers, because it is shown for every link.
 - **Currency** (D-026): NOK/EUR sits in the settings menu with the language. Codes, not symbols,
   because "kr" is also SEK/DKK. The panel states the rate and its date whenever EUR is shown.
-- **Header** (T7, D-149): the road mark and the name at every width; on the right one quiet settings
+- **Header** (T7, D-149): the whole logo at every width; on the right one quiet settings
   button (sliders glyph, then the language code and currency, e.g. "NB | NOK", so it says what is set).
   It opens a panel under it (page surface, 10 px radius, hairline ring and a soft shadow) with three
   labelled segmented rows: language by its own name, Bokmål first; currency; theme as Auto / Light /
   Dark with their glyphs. Escape, a click or focus outside close it; a pick keeps focus on the new
   choice.
-- **Name and mark:** a link to the GitHub repo, same tab, underlined on hover only; on guide pages it goes to the
-  calculator. Back brings the trip back.
+- **Logo** (D-168): a T with a winding road cut into it, and the name drawn as artwork, never set in Barlow. One source,
+  `src/ui/logo.js`; always whole and in its own 378:100 shape, 30 px high, 24 px up to 640 px wide. Ink on the page, light on
+  the dark cards; never a data colour. A link to the GitHub repo, same tab, the ink fading slightly on hover; on guide
+  pages it goes to the calculator. Back brings the trip back. The link's name is hidden text, the artwork is silent.
 - **Start over** (D-161): a labelled button left of the settings (circular arrow, then "Start over"), same
   40 px sunken shape but in ink, so it is found at once. No confirm step: Back brings the trip back. On
   phones the words stay while they fit; the glyph alone when the language link shows or under 380 px.
@@ -189,7 +191,7 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   official; `owner` now reads "Owner's figure" (the reference car's owner, not the visitor).
 
 - **Guide pages** (T10, D-140, D-153): a quiet reading page in the calculator's voice
-  (`src/ui/guide.css`, tokens only). The header is the road mark and the name, a link home, and the other
+  (`src/ui/guide.css`, tokens only). The header is the logo, a link home, and the other
   language's version as a muted link on the right. One column of 680 px: a small uppercase "Guide"
   kicker, the h1 in Barlow Semi Condensed, a lede at 22 px, then the date line in muted. The one bold
   element is the same dark pump-display panel, small (max 452 px, hero 56–76 px): a label, the amount,
