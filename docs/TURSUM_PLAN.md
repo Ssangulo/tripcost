@@ -5,8 +5,8 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-22): T12 and T13 done, not pushed (next ferry departures and the wait, from Entur, under the route
-cards, D-158 confirmed; the wait now moves the later tolls, arrival and way back, D-159 proposed). T1 to T11 done and live at https://tursum.no/ (ferry prices from AutoPASS's JSON; a refresh that
+Status (2026-12-22): T12 and T13 done and pushed (next ferry departures and the wait, from Entur, under the route
+cards, D-158 confirmed; the wait now moves the later tolls, arrival and way back, D-159 confirmed). T1 to T11 done and live at https://tursum.no/ (ferry prices from AutoPASS's JSON; a refresh that
 keeps the last good data; sailing is not driving; one toll clock across both legs; one receipt for every output;
 failures, loading and private sharing; phone-first layout; the group receipt; the Tursum name and the three language
 pages; three guide pages with English versions; the domain cutover with HTTPS, redirects, counter, sitemap submitted,
@@ -14,8 +14,7 @@ and money written "913 kr" everywhere (D-155); see their Results). Test is green
 the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
 Between phases (2026-12-21, Daniel's request): solo trips now get the "Expenses only / With tyres and wear" switch,
 starting on with wear (D-156 confirmed, D-157 proposed; 769f87a, not pushed).
-Next: T14 (Evidence and closeout), 2–4 weeks after T11, so from about 2027-01-04. Open now: push T12 and T13 and look
-at a ferry route on tursum.no (T12, T13 Results); confirm D-136, D-142 to D-155, D-157 and D-159, read the guides'
+Next: T14 (Evidence and closeout), 2–4 weeks after T11, so from about 2027-01-04. Open now: confirm D-136, D-142 to D-155 and D-157, read the guides'
 Bokmål, run `Refresh route data` by hand and close issues #1–#3 (T2 Result).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
@@ -879,7 +878,7 @@ Result (2026-12-22): done, not pushed.
   one dark run, no overflow; return on arrival, failed lookup and retry, second ferry without a timetable, tolls typed over;
   one run with real Entur answers gave the same figures. axe: one finding, `aria-prohibited-attr` on the map's From/To
   pins, code this phase did not touch; not fixed. **Not checked:** the deployed site, which needs Daniel's push.
-- **Decisions.** D-159 proposed, for Daniel to confirm; A-56 updated.
+- **Decisions.** D-159 confirmed by Daniel 2026-12-22; A-56 updated.
 - **Risks.** The total can change a second or two after the route appears, when the timetable answers, and a link opened
   later uses the timetable of that moment. Unselected cards leave their waits out until opened ("+ ferry wait"). No
   boarding margin or queue (A-56).

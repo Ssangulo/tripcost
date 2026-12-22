@@ -2035,7 +2035,8 @@ Format of an entry:
 
 ### D-159 The ferry wait moves the timeline: tolls after it, the next ferry, arrival and a return on arrival
 - Date: 2026-12-22
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22, in chat, as written.
 - Decision: (1) When the timetable is known, the car takes the first departure at or after its arrival at the
   quay. The wait and the timetable's own crossing time replace the router's crossing, and everything after that
   ferry moves: toll times (rush prices, hour rule), the next ferry's quay time, the arrival and a way back that
