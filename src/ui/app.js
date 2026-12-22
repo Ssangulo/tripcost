@@ -636,7 +636,8 @@ function groupSection(g) {
   const rate = h('span', 'group-rate');
   groupRate[g.id] = rate;
   head.append(title, h('span', 'spacer'), rate);
-  sec.append(head, h('p', 'group-desc', t(`group.${g.id}.desc`)));
+  sec.append(head);
+  if (g.id !== 'extras') sec.append(h('p', 'group-desc', t(`group.${g.id}.desc`))); // its title says it all (D-167)
 
   const body = h('div', 'group-body');
   const pt = powertrainOf(car);
@@ -648,7 +649,7 @@ function groupSection(g) {
     const rates = h('div');
     rates.id = 'wear-rates';
     rates.append(makeControl('workshopRate').el, makeControl('diyRate').el);
-    body.append(rates);
+    body.append(makeControl('diy').el, rates); // the switch picks which rate shows (D-167)
     body.append(makeControl('wearPartsPerKm').el);
     const line = h('div', 'calc-line');
     line.id = 'wear-line';
@@ -706,7 +707,7 @@ function ownBox() {
   reset.type = 'button';
   reset.id = 'own-reset';
   reset.addEventListener('click', resetBox);
-  tools.append(h('p', 'ownbox-intro', t('own.intro')), reset);
+  tools.append(reset);
   // A group with no input in the box for this powertrain (fuel for an electric car, electricity
   // for a petrol car) is left out.
   const pt = powertrainOf(car);
@@ -729,7 +730,7 @@ function resetBox() {
 /**
  * Car group: the plate field, the make/model selector folded under it (D-128), which car the
  * figures are for, the plain electric choices (D-130), the prices (always visible, D-095, D-129),
- * destination charging (with a return trip), the DIY switch.
+ * destination charging (with a return trip).
  */
 let carSec = null; // the Car group stays attached across re-renders (the selector keeps focus and type-ahead)
 let carLang = null;
@@ -776,7 +777,6 @@ function fillCar() {
     body.append(makeControl('destCharge').el);
     ctl.destCharge.el.hidden = !state.values.roundTrip;
   }
-  body.append(makeControl('diy').el);
 }
 
 /* The selector and its fold-out live across re-renders (like the route block), so a pick keeps

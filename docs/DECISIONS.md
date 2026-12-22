@@ -2141,3 +2141,12 @@ Format of an entry:
 - Why: the field held the reference car's 8,000 and the total waited for a changed value, so someone who really pays
   8,000 never saw it.
 - Tests: `tests/car.test.js`.
+
+### D-167 "I do the work myself" moves into "Use my own numbers"; two captions go
+- Date: 2026-12-22
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22, in chat (the request itself).
+- Decision: the switch sits first under "Wear & maintenance" in the box, above the hourly rate it changes, without its
+  hint. It counts in "{n} changed" and in "Reset all", and a link that carries it opens the box (D-081). The captions
+  under "Tolls, ferries & parking" and "Use my own numbers" are removed: the titles say enough.
+- Why: it is a setting of the wear figures, used by few; the Car group gets shorter.

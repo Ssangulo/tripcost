@@ -384,8 +384,7 @@ details.adv > summary:hover { color: var(--ink); }
 .ownbox .group { padding: var(--s-5) 0 var(--s-4); }
 .ownbox .group-title { font-size: var(--fs-lg); gap: 9px; }
 .ownbox .group-title .swatch { width: 9px; height: 9px; }
-.ownbox-tools { display: flex; align-items: center; gap: var(--s-4); padding: 0 0 var(--s-3); }
-.ownbox-intro { margin: 0; flex: 1; color: var(--muted); font-size: var(--fs-sm); max-width: 52ch; }
+.ownbox-tools { display: flex; justify-content: flex-end; padding: 0 0 var(--s-3); }
 .ownbox-tools .ownbox-reset { flex: none; padding: 8px 14px; font-size: var(--fs-sm); }
 .ownbox-tools .ownbox-reset:disabled { opacity: 0.45; cursor: default; background: var(--sunken); }
 @media (max-width: 560px) {

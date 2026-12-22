@@ -143,7 +143,7 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   in ink 600: "Figures for a reference car: **diesel estate, 2006**" (built from i18n +
   `car.descriptor`, never `car.name`, D-068), or "Your car: **Tesla Model 3, 2023, electric**". A
   dashed note (the estimate vocabulary) says when a car's own figure is missing. The DIY switch
-  lives here: it is about the owner, not a number.
+  sits in the own-numbers box, first under Wear & maintenance, above the rate it changes (D-167).
 - **Electric choices** (D-130): Season (Summer | Winter) and, for a plug-in, "How often do you plug
   in?" (Daily | Sometimes | Rarely) are the header's segmented control at 36 px, label above, hint
   below, two-up on desktop. "I can charge at the destination" is a switch shown only with a return
@@ -157,7 +157,7 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   summary carries the result bar's legend in miniature: the fuel, tyres and wear swatches with
   their rate per km, so the box says what it holds and the colours keep meaning "feeds that
   slice". Open, the legend hides (the groups' own headers carry the rates). The "{n} changed"
-  chip uses the ink "Changed" badge look; "Reset all" sits beside a one-line intro and is disabled
+  chip uses the ink "Changed" badge look; "Reset all" sits alone at the right, no intro (D-167), and is disabled
   at zero. A link carrying own numbers opens the box (D-081).
   For an electric car or a plug-in the box holds an "Electricity" group in the fuel colour (it feeds
   the same slice); charge levels read as whole per cent.
