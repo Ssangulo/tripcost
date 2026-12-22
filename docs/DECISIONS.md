@@ -2007,3 +2007,25 @@ Format of an entry:
   and lets a link without it follow the people count.
 - Tests: `tests/receipt.test.js` (matrix: solo on both bases in en/nb/es; Stavanger–Bergen solo
   785/913 kr), `tests/group.test.js` (default and link key).
+
+### D-158 Ferry departures: Entur's next car ferries under the route cards, shown but not counted yet
+- Date: 2026-12-22
+- Status: proposed
+- Decision: (1) Under the route cards a "Ferry departures" block gives, for each ferry of the selected route,
+  the estimated time at the quay, the next 3 departures (Entur's journey planner, live, from the browser)
+  and the wait. Prices, travel time, receipt, share text and links do not change; the block says so (the
+  wait moves the timeline in T13). (2) Only one direct car-ferry leg between exactly the two quays counts: the
+  query filters by submode and the answer is checked again. (3) States: finding; departures; none within
+  24 h; no timetable (no such connection, quay without a stop id, crossing outside the price list);
+  failed, with "Try again". A failure never reads as "no departures". (4) Uncertainty in words: a wait of
+  5 min or less also names the wait for the next one; notes for an old answer that could not be
+  refreshed, a time already passed, travel more than 14 days ahead, and an earlier ferry whose wait is not
+  counted (A-56). (5) One lookup per ferry of the selected route, after the route's times are final; kept
+  5 min. Entur gets two quay ids and a time, never the places. (6) Entur (NLOD) is credited in the README
+  and `docs/SOURCES.md`, like NVDB, not in the UI (D-025).
+- Why: the plan's T12. In a sample of 125 ferry routes (2026-12-22) 104 had a direct car sailing; others came
+  back as passenger boats, walks to another quay or changes of boat, which a car cannot use. With the
+  submode filter Onøy–Selvær's car ferry appears, hidden before behind passenger boats. Rutepris
+  (MIT, read, no code reused) takes the first water leg of any kind and drops waits over 6 h; Bodø–Moskenes
+  has real waits longer than that, so ours are shown, with the weekday when it is another day.
+- Tests: `tests/route-departures.test.js` (recorded answers in `tests/fixtures/entur/`).

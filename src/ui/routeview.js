@@ -8,7 +8,7 @@ import { receipt } from '../model/receipt.js';
 import { timeAt } from '../model/route/normalize.js';
 import { ROUTE_ERROR_CODES } from '../route/http.js';
 import { GEO_ERROR_CODES, isMatrikkel, SETTLEMENT_TYPES, NATURE_TYPES } from '../route/geocode.js';
-import { t, money, clock } from './format.js';
+import { t, money, clock, weekdayClock, duration } from './format.js';
 
 export { isMatrikkel };
 
@@ -385,6 +385,44 @@ export function items(alt, { departure = null } = {}) {
     list.push({ kind: 'warning', name: null, time: at(g.alongM), price: null, counted: false, tags: [], note: null, lonlat: g.lonlat, alongM: g.alongM });
   }
   return list.sort((a, b) => a.alongM - b.alongM);
+}
+
+/**
+ * The ferries of one priced alternative as departure lookups (Tursum T12), in route order:
+ * [{ name, from, to, arrival, afterFerry }]. from/to: the quays' stop ids in the direction sailed, null when the
+ * crossing or its ids are unknown; arrival: when the car reaches the quay by the route's own times.
+ * afterFerry: an earlier ferry's wait would move that arrival (a ferry before it on this route, or on the way
+ * out of a return that leaves on arrival: `earlierFerry`); the wait itself is not counted yet (T13).
+ */
+export function ferryStops(alt, departure, { earlierFerry = false } = {}) {
+  return alt.priced.ferriesResult.crossings.map((c, i) => {
+    const leg = alt.route.ferries[i];
+    return {
+      name: ferryName(c),
+      from: c.quays?.from ?? null,
+      to: c.quays?.to ?? null,
+      arrival: new Date(departure.getTime() + timeAt(alt.route, alt.route.cumM[leg.fromIdx]) * 1000),
+      afterFerry: earlierFerry || i > 0,
+    };
+  });
+}
+
+/**
+ * The lines of one crossing in the departures block. view: departureView(), or { state: 'loading'|'error' }.
+ * -> { at, times: [text], wait, notes: [text] }: `wait` is also the line for a state without departures.
+ */
+export function ferryLines(stop, view) {
+  const day = (d) => dateToOsloWall(d).slice(0, 10);
+  const lines = { at: t('ferry.at', { time: clock(stop.arrival) }), times: [], wait: '', notes: [] };
+  if (view.state !== 'ok') return { ...lines, wait: t(`ferry.${view.state}`) };
+  const wait = duration(view.waitMin * 60);
+  return {
+    ...lines,
+    // A departure on another day than the arrival at the quay carries its weekday.
+    times: view.departures.map(({ time }) => (day(time) === day(stop.arrival) ? clock(time) : weekdayClock(time))),
+    wait: view.missedWaitMin == null ? t('ferry.wait', { wait }) : t('ferry.waitTight', { wait, next: duration(view.missedWaitMin * 60) }),
+    notes: view.notes.map((n) => t(`ferry.note.${n}`)),
+  };
 }
 
 /** Tags of a card's Tolls / Ferries sums: 'unknown' when an item was left out of that sum (D-053). */

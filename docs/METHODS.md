@@ -389,6 +389,17 @@ crossings; an end at the AutoPASS window's last day is explained while the windo
 - An unknown toll or ferry price is left out of its sum, and the sum carries the "price unknown"
   tag (D-050, D-053).
 
+## Ferry departures (Tursum T12, D-158, `src/model/route/departures.js`)
+
+```
+arrival at the quay = departure + the route's time to the start of the ferry leg
+shown               = the first 3 direct car-ferry departures at or after that minute
+wait                = first departure − arrival at the quay (whole minutes)
+```
+
+Live from Entur (`src/route/departures.js`), searched 24 h ahead. The wait is not yet in the travel time,
+the toll times or any price (T13). Limits: A-56.
+
 ## Assumptions and limitations
 
 All of them, with their impact and how to replace each, are in `docs/ASSUMPTIONS.md`.

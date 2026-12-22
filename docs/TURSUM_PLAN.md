@@ -5,7 +5,8 @@ Planned 2026-12-21 in Plan Mode, from Daniel's brief `Tursum-Plan-Mode.md`, the 
 and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (added in T1).
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-21): T1 to T11 done and live at https://tursum.no/ (ferry prices from AutoPASS's JSON; a refresh that
+Status (2026-12-22): T12 done, not pushed (next ferry departures and the wait, from Entur, under the route cards; no
+price changes; D-158 proposed). T1 to T11 done and live at https://tursum.no/ (ferry prices from AutoPASS's JSON; a refresh that
 keeps the last good data; sailing is not driving; one toll clock across both legs; one receipt for every output;
 failures, loading and private sharing; phone-first layout; the group receipt; the Tursum name and the three language
 pages; three guide pages with English versions; the domain cutover with HTTPS, redirects, counter, sitemap submitted,
@@ -13,7 +14,8 @@ and money written "913 kr" everywhere (D-155); see their Results). Test is green
 the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Inputs in `/home/daniel/scratch/tursum-inputs/`.
 Between phases (2026-12-21, Daniel's request): solo trips now get the "Expenses only / With tyres and wear" switch,
 starting on with wear (D-156 confirmed, D-157 proposed; 769f87a, not pushed).
-Next: T12 (Ferry departures, part 1). Still open from earlier: confirm D-136 and D-142 to D-155 and D-157, read the guides'
+Next: T13 (Ferry departures, part 2). Still open from earlier: push and look at the departures on tursum.no (T12
+Result); confirm D-136, D-142 to D-155, D-157 and D-158, read the guides'
 Bokmål, run `Refresh route data` by hand and close issues #1–#3 (T2 Result).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
@@ -840,6 +842,24 @@ and the handoff below.
   clear states for no timetable, a stale timetable or uncertainty. No effect on prices yet. Read Rutepris's
   `beregning.md`/`begrensninger.md` first.
 - Done when: recorded Entur fixtures drive tests; the UI states work; Live: a real lookup from tursum.no (CORS, client name).
+
+Result (2026-12-22): done, not pushed.
+- **What changed.** "Ferry departures" under the route cards: for each ferry of the selected route the estimated
+  time at the quay, the next 3 car ferries and the wait. `src/route/departures.js` (lookup),
+  `src/model/route/departures.js` (reads it), `ferryStops`/`ferryLines` in `src/ui/routeview.js`, `paintFerries` in
+  `src/ui/route.js`; `priceFerries` crossings carry `quays` (stop ids in the direction sailed).
+- **States.** Finding, departures, none within 24 h, no timetable, failed with "Try again"; notes for a stale answer, a
+  time passed, over 14 days ahead, and an earlier ferry's wait not counted.
+- **Checked.** `tests/route-departures.test.js` on recorded answers, full suite green. Browser: en/nb/es, 320, 390
+  and 1280 px, one dark run, way-back tab, retry; no overflow, axe clean on the block. Real lookups from a page
+  served locally under the origin `https://tursum.no` worked (CORS and client name). **Not yet checked:** the
+  deployed site, which needs Daniel's push.
+- **Decisions.** D-158 proposed; A-56.
+- **For T13.** Each departure already carries `arrive`, so the real crossing time can replace the router's. Take
+  out `ferry.notCounted` and the `after-ferry` note once the wait is counted. Lookups run after the trace, for the selected
+  route only; prices of the other cards need a rule (their waits are unknown until looked up).
+- **Risks.** Entur only knows the published timetable (Moss–Horten on 2027-08-10 has none yet: "no timetable"); 44 of 796 crossings lack a stop id
+  at one end or both; a full ferry or queue is not known.
 
 **T13 Ferry departures, part 2: the wait shifts the timeline**
 - The wait moves later arrival times: time-dependent tolls after the ferry, connections, arrival and a

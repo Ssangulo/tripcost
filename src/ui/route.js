@@ -17,11 +17,13 @@ import { createValhalla } from '../route/valhalla.js';
 import { createOsrm } from '../route/osrm.js';
 import { createQueue } from '../route/http.js';
 import { loadRouteDataOnce } from '../route/data.js';
+import { createDepartures } from '../route/departures.js';
+import { departureView } from '../model/route/departures.js';
 import { asset } from './paths.js';
 import { planTrip, reprice } from '../route/plan.js';
 import {
   AGREEMENTS, ROUTE_KEYS, defaultDeparture, osloWallToDate, pickAlt,
-  readRouteQuery, writeRouteQuery, priceOptsFor, optsKey, arrivalOf, fillValues, items, cardModel, pairFor, pairedAlt,
+  readRouteQuery, writeRouteQuery, priceOptsFor, optsKey, arrivalOf, fillValues, items, ferryStops, ferryLines, cardModel, pairFor, pairedAlt,
   viaNames, roadLabel, mapView, errorKey, placeKind, placeFromResult,
 } from './routeview.js';
 
@@ -90,6 +92,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
   const queue = createQueue();
   const valhalla = createValhalla({ queue });
   const osrm = createOsrm({ queue });
+  const departures = createDepartures(); // Entur's timetable, on its own small queue (T12)
 
   let storedAgreement = load(STORE.agreement);
   const s = {
@@ -167,6 +170,9 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
   const status = h('p', { class: 'route-status', 'aria-live': 'polite' });
   const cards = h('div', { class: 'route-cards', role: 'radiogroup', hidden: true });
 
+  // The selected route's next ferry departures (T12): times and the wait, never a price.
+  const ferryBox = h('section', { class: 'route-ferries', tabindex: '-1', hidden: true });
+
   // The selected route's passings, folded under the cards (T7, A15): outside the radio cards, so a
   // card stays one control with nothing interactive inside it (V8).
   const passings = document.createElement('details');
@@ -180,7 +186,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
   // trip's own inputs (distance, people, car), so those are on a phone's first screen.
   el.append(placesEl, msg);
   const detailEl = h('div', { class: 'route route-detail' });
-  detailEl.append(when, opts, mapWrap, dirs, status, cards, passings);
+  detailEl.append(when, opts, mapWrap, dirs, status, cards, ferryBox, passings);
 
   /* ---------------- combobox (ARIA 1.2) ---------------- */
   function makeCombo(end) {
@@ -750,7 +756,54 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
     paintStatus();
     cards.hidden = !alts.length;
     paintCards();
+    paintFerries();
   }
+
+  /**
+   * The departures block. Looked up for the selected route only, once its times are final (the trace has
+   * answered), so moving through the cards costs one small request per ferry and not one per step.
+   */
+  function paintFerries() {
+    const alt = s.plan?.[s.dir]?.[s.sel[s.dir]];
+    const departure = alt ? depOf(s.dir) : null;
+    const onArrival = s.dir === 'back' && ret() === 'arrive';
+    const out = s.plan?.out[s.sel.out];
+    const stops = departure ? ferryStops(alt, departure, { earlierFerry: onArrival && !!out?.route.ferries?.length }) : [];
+    ferryBox.hidden = !stops.length;
+    ferryBox.innerHTML = '';
+    if (!stops.length) return;
+    const pending = alt.gantryCheck === 'pending' || (onArrival && out?.gantryCheck === 'pending');
+    ferryBox.setAttribute('aria-label', t('ferry.title'));
+    ferryBox.append(h('p', { class: 'rf-title' }, t('ferry.title')));
+    for (const stop of stops) {
+      const got = !stop.from ? null : pending ? { loading: true } : departures.get(stop, paintFerries);
+      const view = !got ? { state: 'no-timetable' }
+        : got.answer ? departureView(got.answer, { arrival: stop.arrival, now: new Date(), afterFerry: stop.afterFerry, stale: got.stale })
+        : { state: got.loading ? 'loading' : 'error' };
+      const text = ferryLines(stop, view);
+      const row = h('div', { class: 'rf-row', 'data-state': view.state });
+      const head = h('p', { class: 'rf-head' });
+      head.append(h('span', { class: 'rf-name' }, stop.name ?? t('param.ferries')), ' ', h('span', { class: 'rf-at' }, text.at));
+      row.append(head);
+      if (text.times.length) {
+        const ul = h('ul', { class: 'rf-times', 'aria-label': t('ferry.next') });
+        for (const x of text.times) ul.append(h('li', {}, x));
+        row.append(ul);
+      }
+      const line = h('p', { class: 'rf-wait' }, text.wait);
+      if (view.state === 'error') {
+        const again = h('button', { class: 'btn', type: 'button' }, t('route.retry'));
+        again.addEventListener('click', () => { departures.retry(stop, paintFerries); paintFerries(); ferryBox.focus(); });
+        line.append(' ', again);
+      }
+      row.append(line);
+      for (const n of text.notes) row.append(h('p', { class: 'rf-note' }, n));
+      ferryBox.append(row);
+    }
+    if (ferryBox.querySelector('[data-state="ok"]')) ferryBox.append(h('p', { class: 'rf-note' }, t('ferry.notCounted')));
+  }
+  // A page left open and looked at again: old answers are asked for once more.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !ferryBox.hidden) paintFerries(); });
 
   /** The status line: a long trip's progress (D-097), finding, refining, or nothing. */
   function paintStatus() {

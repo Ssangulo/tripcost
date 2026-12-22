@@ -876,6 +876,19 @@ html:has(.map-wrap.full) { overflow: hidden; }
 .rc-sums dt::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: var(--c-extras); align-self: center; }
 .rc-sums dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
 
+/* Next ferry departures of the selected route (T12): plain text on the page surface, not a control */
+.route-ferries { font-size: var(--fs-sm); color: var(--ink); }
+.route-ferries p { margin: 0; }
+.route-ferries:focus { outline: none; }
+.rf-title { font-weight: 600; }
+.rf-row { padding: var(--s-2) 0; }
+.rf-row + .rf-row { border-top: 1px solid var(--hairline); }
+.rf-at, .rf-wait, .rf-note { color: var(--muted); }
+.rf-at { font-variant-numeric: tabular-nums; }
+.rf-times { list-style: none; display: flex; flex-wrap: wrap; gap: 2px var(--s-4); margin: 2px 0; padding: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rf-times li + li { font-weight: 500; color: var(--muted); }
+.rf-note { font-size: var(--fs-xs); }
+
 /* Itemised list of the selected route: the receipt, on the page surface, folded under the cards (T7) */
 .rc-passings { margin-top: calc(var(--s-2) * -1); }
 .rc-passings > summary {

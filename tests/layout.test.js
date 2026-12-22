@@ -66,7 +66,7 @@ test('A13: under 960 px the Trip group comes before the result, the result befor
 test('A15: the car row and the route detail follow the trip inputs; passings fold; no WebGL is one line', () => {
   assert.match(app, /if \(g\.id === 'trip'\) body\.append\(carRow\(\)\);\s*\n\s*if \(g\.id === 'trip' && route\) body\.append\(route\.detailEl\);/);
   const route = read('src/ui/route.js');
-  assert.match(route, /detailEl\.append\(when, opts, mapWrap, dirs, status, cards, passings\)/);
+  assert.match(route, /detailEl\.append\(when, opts, mapWrap, dirs, status, cards, ferryBox, passings\)/);
   assert.match(route, /passings\.className = 'rc-passings'/);
   assert.match(css, /\.map-wrap\[data-state='unavailable'\] \{\s*height: auto !important;/);
 });

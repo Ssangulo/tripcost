@@ -800,3 +800,12 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **How to fix:** keep the geocoder's `kind` on the place and drop the label of any `address` kind; a
   link would still need the label rule.
 
+### A-56 The car reaches the quay when the router says; 5 minutes is a tight margin, 14 days is far ahead
+- **Where:** `src/ui/routeview.js` → `ferryStops`; `src/model/route/departures.js` → `TIGHT_MIN`, `FAR_DAYS` (D-158).
+- **Why assumed:** the arrival at the quay is the departure plus the router's driving time, without
+  traffic, breaks or the queue on the quay, and Entur does not say whether a ferry is full. The two limits
+  are judgement, not sourced: they only decide when a note is shown.
+- **Limits:** a full ferry or a queue makes the wait longer. After an earlier ferry the arrival leaves out
+  that ferry's wait (said in the block) until T13. A timetable change under 14 days ahead gets no note.
+- **Impact:** none on any price or travel time.
+- **How to fix:** T13 carries the wait forward; queue data has no open source we know of.
