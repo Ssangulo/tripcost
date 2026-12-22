@@ -2,7 +2,7 @@
 // - D-136: with no car the route cards show no total (as the result panel), but keep the toll and
 //   ferry sums; with a car (or own numbers) the card total is the receipt's.
 // - The page contract the browser check measured: one settings menu holds language, currency and
-//   theme; the name stays beside the mark on narrow phones; under 960 px the Trip group comes before
+//   theme; the whole logo stays on narrow phones; under 960 px the Trip group comes before
 //   the result; the passings fold under the cards; a page without WebGL gets a one-line notice.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -50,7 +50,9 @@ test('A14: language, currency and theme sit in one settings menu', () => {
   assert.ok(panel, 'the settings panel closes the header');
   for (const id of ['lang', 'cur', 'theme']) assert.match(panel[1], new RegExp(`id="${id}"`), `#${id} is in the menu`);
   assert.match(html, /id="settings-btn"[^>]*aria-expanded="false"[^>]*aria-controls="settings"/);
-  assert.doesNotMatch(css, /\.brand span\s*\{\s*display:\s*none/, 'the name stays beside the mark under 480 px');
+  assert.match(html, /id="brand"[^>]*>\s*<svg class="logo" width="378" height="100"/, 'the whole logo, mark and name, at every width (D-168)');
+  assert.match(css, /\.brand \.logo \{[^}]*width: auto; height: 30px;/, 'the logo keeps its own shape');
+  assert.doesNotMatch(css, /\.brand[^{]*\{[^}]*display:\s*none/, 'never hidden on narrow phones');
 });
 
 test('the name links to the repo, and the trip is in the address before it leaves', () => {
