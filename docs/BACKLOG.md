@@ -108,3 +108,16 @@ the phone-first layout, the group receipt, language pages, guide pages, the doma
 ferry departures. Inputs (audit, brief, sketch, probes): `/home/daniel/scratch/tursum-inputs/`, not committed.
 - Later, only if T14 justifies it: L1 compare two cars on one trip; L2 fastest/cheapest routes.
 - Known, not launch-blocking: 5 TODO station-match tests (audit A24).
+
+## B-12 Being found in Google (Daniel's wish, 2026-12-22)
+**State 2026-12-22:** the domain went live 2026-12-21 and the sitemap was submitted that evening. Nothing blocks
+crawling: pages 200, canonical, hreflang, robots and sitemap checked. A web search for "Tursum" did not show the
+site yet (not Google itself: Search Console is the place to check).
+**Done:** the site name as `WebSite` data on the root page; the icon as PNG files (`scripts/icons.py`), because
+Google does not take an inline SVG.
+**Ideas, none decided:**
+- Request indexing of the main pages in Search Console; links from other sites (owner steps).
+- More route guides (Oslo–Bergen, Oslo–Trondheim, Kristiansand–Stavanger, …), built like Stavanger–Bergen from recorded routes.
+- A few lines of plain text on the calculator page, and "Norge"/"bilturen" in its heading, which now names neither.
+- Spanish guides (the Spanish page links to the English ones).
+**Measure:** Search Console impressions and clicks by page, in T14.

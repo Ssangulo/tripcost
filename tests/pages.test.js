@@ -85,6 +85,21 @@ test('an old ?lang= link at the root opens the same trip on its language page', 
   assert.equal(run('https://tursum.no/?distanceKm=300'), null);
 });
 
+test('search results: the site name on the root page only, and an icon Google can fetch (a PNG file, not inline SVG)', () => {
+  for (const l of LANGS) {
+    const ld = [...read(pageFile(l)).matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    assert.deepEqual(ld.map((x) => [x['@type'], x.name, x.url]), l === 'nb' ? [['WebSite', 'Tursum', SITE]] : [], l);
+  }
+  for (const [path, html] of Object.entries(renderAll()).filter(([p]) => p.endsWith('.html'))) {
+    const icons = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]* href="([^"]+)">/g)].map((m) => new URL(m[1], new URL(path, SITE)).href);
+    assert.deepEqual(icons, [`${SITE}favicon.png`, `${SITE}apple-touch-icon.png`], path);
+  }
+  for (const [f, size] of [['favicon.png', 192], ['apple-touch-icon.png', 180]]) {
+    const png = readFileSync(new URL(f, root));
+    assert.deepEqual([png.toString('latin1', 1, 4), png.readUInt32BE(16), png.readUInt32BE(20)], ['PNG', size, size], f);
+  }
+});
+
 test('sitemap: the three pages and the guides with their language versions; robots names it and leaves the app open', () => {
   const xml = read('sitemap.xml');
   const guideUrls = GUIDES.flatMap((g) => GUIDE_LANGS.map((l) => guideUrl(g, l)));
