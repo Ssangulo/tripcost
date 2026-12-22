@@ -173,10 +173,12 @@ const shareUrl = (opts) => `${location.origin}${pagePath(state.lang)}?${stateQue
 let urlTimer;
 function writeUrl() {
   clearTimeout(urlTimer);
-  urlTimer = setTimeout(() => {
-    history.replaceState(null, '', `${pagePath(state.lang)}?${stateQuery()}`);
-    renderLangHint(); // its link carries the trip too
-  }, 250);
+  urlTimer = setTimeout(commitUrl, 250);
+}
+function commitUrl() {
+  clearTimeout(urlTimer);
+  history.replaceState(null, '', `${pagePath(state.lang)}?${stateQuery()}`);
+  renderLangHint(); // its link carries the trip too
 }
 
 /** A JSON file of the page's own data; a missing file is an error, not an HTML page parsed as JSON. */
@@ -223,6 +225,8 @@ async function init() {
   route = createRoute({ car, getCar: () => car, getValues: modelValues, getContext: () => ({ energyMissing: energyMissing(), noCar: noResult(), basis: basisOf() }), onFill, onChange: writeUrl, onOneWay });
   const q = new URLSearchParams(location.search);
   wireSettings();
+  // Start over (D-161) leaves for the clean page; the trip is in the address first, so Back brings it back.
+  $('#start-over').addEventListener('click', commitUrl);
   await setLang(state.lang);
   $('#controls').removeAttribute('aria-busy');
   countPage(); // off until T11 (count.js); the path only, never the query
@@ -412,6 +416,10 @@ function renderHeader() {
   };
   menuSeg($('#theme'), ['auto', 'light', 'dark'].map((th) => ({ value: th, label: t(`theme.${th}`), icon: THEME_ICONS[th] })), state.theme, pickTheme);
   paintTheme();
+
+  const over = $('#start-over');
+  over.href = pagePath(state.lang); // no query: a first visit, no route and no car (D-135)
+  over.title = t('startOver.title');
 
   // The button says what is set (language and currency), so the menu needs opening only to change it.
   const btn = $('#settings-btn');

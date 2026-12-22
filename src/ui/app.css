@@ -31,6 +31,15 @@ button { font: inherit; color: inherit; }
 }
 .lang-hint:hover { color: var(--ink); }
 
+/* Start over (D-161): a labelled button beside the settings, in ink so it is found at once. */
+.start-over {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 40px; min-height: 40px; padding: 0 12px;
+  border-radius: 9px; background: var(--sunken); color: var(--ink); text-decoration: none; white-space: nowrap;
+  font-size: var(--fs-sm); font-weight: 500; transition: background var(--dur) var(--ease);
+}
+.start-over:hover { background: var(--hover); }
+.start-over svg { width: 17px; height: 17px; flex: none; }
+
 /* Settings menu (Tursum T7, A14): one quiet button that says what is set; the panel drops under it. */
 .settings { position: relative; }
 .settings-btn {
@@ -584,9 +593,22 @@ dialog.share[open] { animation: share-in 180ms var(--ease-out); }
 .btn-primary:hover { background: light-dark(#2e3338, #d4d6da); }
 .share-status { margin: var(--s-3) 0 0; min-height: 1.4em; font-size: var(--fs-sm); color: var(--muted); }
 
-/* Narrow phones: the name stays beside the mark (T7, A14); the settings button is all that sits beside it. */
+/* Narrow phones: the name stays beside the mark (T7, A14); start over and the settings sit beside it. */
 @media (max-width: 480px) {
   .top { gap: var(--s-2); }
+  .start-over { padding: 0 10px; }
+}
+/* Start over keeps its words while they fit; the glyph alone (its name kept for screen readers) when the
+   language link needs the room, or under 380 px. */
+@media (max-width: 480px) {
+  .lang-hint:not([hidden]) ~ .start-over .start-over-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 379px) {
+  .start-over-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* The narrowest phones with the language link: the settings button shows the language only. */
+@media (max-width: 359px) {
+  .lang-hint:not([hidden]) ~ .settings .settings-now + .settings-now { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* =====================================================================

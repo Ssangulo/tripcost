@@ -46,6 +46,10 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
   labelled segmented rows: language by its own name, Bokmål first; currency; theme as Auto / Light /
   Dark with their glyphs. Escape, a click or focus outside close it; a pick keeps focus on the new
   choice.
+- **Start over** (D-161): a labelled button left of the settings (circular arrow, then "Start over"), same
+  40 px sunken shape but in ink, so it is found at once. No confirm step: Back brings the trip back. On
+  phones the words stay while they fit; the glyph alone when the language link shows or under 380 px.
+  Under 360 px with that link the settings button drops the currency, so the header stays on one line.
 - **Share** (T7): the panel's one light fill, a 40 px pill top right ("Share", glyph first), so it is
   the one action that reads at once; it stays at the top because the sticky panel's foot can sit
   below a laptop screen.

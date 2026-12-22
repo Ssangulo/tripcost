@@ -97,6 +97,7 @@ export function renderPage(lang, template = read('scripts/page.template.html')) 
     lede: esc(s['app.lede']),
     noscript: esc(s['page.noscript']),
     settings: esc(s['settings.label']), // the menu button's name before the app fills it in
+    startOver: esc(s['startOver.label']),
     footer: guidesFooter(lang, s),
   };
   return template.replace(/\{\{(\w+)\}\}/g, (m, k) => {

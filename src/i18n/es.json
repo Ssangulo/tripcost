@@ -8,6 +8,8 @@
   "boot.error": "No se pudo cargar la calculadora. Comprueba la conexión.",
   "lang.label": "Idioma",
   "settings.label": "Ajustes",
+  "startOver.label": "Reiniciar",
+  "startOver.title": "Borrar el viaje y el coche",
   "lang.name.nb": "Norsk",
   "lang.name.en": "English",
   "lang.name.es": "Español",

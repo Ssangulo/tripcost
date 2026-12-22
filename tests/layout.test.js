@@ -53,6 +53,16 @@ test('A14: language, currency and theme sit in one settings menu', () => {
   assert.doesNotMatch(css, /\.brand span\s*\{\s*display:\s*none/, 'the name stays beside the mark under 480 px');
 });
 
+test('D-161: start over is a link to the clean page, and the trip is in the address before it leaves', () => {
+  for (const [file, lang] of [['index.html', 'nb'], ['en/index.html', 'en'], ['es/index.html', 'es']]) {
+    const label = JSON.parse(read(`src/i18n/${lang}.json`))['startOver.label'];
+    const a = /<a class="start-over" id="start-over" href="\.\/">[\s\S]*?<\/a>/.exec(read(file));
+    assert.ok(a, `${file}: a plain link, no query, so no route and no car (D-135)`);
+    assert.ok(a[0].includes(`>${label}</span>`), `${file}: labelled in its language before the app loads`);
+  }
+  assert.match(app, /\$\('#start-over'\)\.addEventListener\('click', commitUrl\)/);
+});
+
 test('A13: under 960 px the Trip group comes before the result, the result before the other groups', () => {
   const phone = css.slice(css.indexOf('@media (max-width: 960px) {\n  /* Phone-first order'));
   const block = phone.slice(0, phone.indexOf('\n}\n'));

@@ -8,6 +8,8 @@
   "boot.error": "Kalkulatoren kunne ikke lastes. Sjekk tilkoblingen.",
   "lang.label": "Språk",
   "settings.label": "Innstillinger",
+  "startOver.label": "Start på nytt",
+  "startOver.title": "Tøm turen og bilen",
   "lang.name.nb": "Norsk",
   "lang.name.en": "English",
   "lang.name.es": "Español",

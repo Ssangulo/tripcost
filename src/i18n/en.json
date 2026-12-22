@@ -8,6 +8,8 @@
   "boot.error": "The calculator could not load. Check your connection.",
   "lang.label": "Language",
   "settings.label": "Settings",
+  "startOver.label": "Start over",
+  "startOver.title": "Clear the trip and the car",
   "lang.name.nb": "Norsk",
   "lang.name.en": "English",
   "lang.name.es": "Español",

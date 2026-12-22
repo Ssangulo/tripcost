@@ -2065,3 +2065,14 @@ Format of an entry:
   frozen October 2026 prices.
 - Why: Daniel asked for a weekly update (2026-12-22). No usable weekly pump-price source for Norway was found: the open
   crowd-sourced one had no price newer than May 2026. Findings, limits and phases: `docs/PRICES_PLAN.md`.
+
+### D-161 "Start over" in the header: back to a first visit
+- Date: 2026-12-22
+- Status: proposed
+- Decision: a labelled button in the header, left of the settings, on every calculator page. It is a link to the
+  page's own address without a query, so it opens as a first visit (D-135): no route, no car, no own numbers.
+  Language, currency, theme and the remembered AutoPASS choices (D-051) stay: they are settings, not the trip.
+  No confirm question: the trip is written to the address first, so the browser's Back button restores it.
+- Why: Daniel asked for an obvious button to go back to the start (2026-12-22). "Reset all" only covers "Use my own
+  numbers", and the route's × only the route. Loading the clean page cannot leave a half-cleared state behind.
+- Tests: `tests/layout.test.js`.
