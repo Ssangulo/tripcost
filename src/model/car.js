@@ -136,12 +136,13 @@ const basisName = (b) => String(b ?? '').toUpperCase();
 
 /**
  * A picked or looked-up car's ownership figures (D-077, D-137, D-163): its own depreciation estimate
- * (`depreciation`, a node from depreciation.js; empty without one); the other yearly costs are the
- * reference car's and never shown in the result until the user enters insurance and km per year, which
- * starts empty (the reference car's is its owner's own driving, not this car's).
+ * (`depreciation`, a node from depreciation.js; empty without one). Insurance (D-166) and km per year
+ * start empty: the reference car's are its owner's own, not this car's. The other fixed costs are the
+ * reference car's, and nothing shows in the result until the user enters insurance and km per year.
  */
 export const pickedOwnership = (ref, depreciation = null) => ({
   ...ref.ownership,
+  insurancePerYear: { value: null, source: { kind: 'missing', text: 'Your insurance premium: left empty until you enter it (D-166).' } },
   depreciationPerYear: depreciation ?? { value: null, source: { kind: 'missing', text: 'No depreciation estimate for this car (no year, or the curves did not load): left empty until the user enters it (D-163).' } },
   annualKm: { value: null, source: { kind: 'missing', text: 'Your km per year: left empty until you enter it (D-137).' } },
 });

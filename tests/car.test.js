@@ -92,10 +92,11 @@ test('fuel car: official + 15 %, length, wear placeholder tagged', () => {
   assert.equal(c.consumptionPending, false);
   const nodes = defaultNodes(c, JSON.parse(readFileSync(new URL('../data/countries/no.json', import.meta.url), 'utf8')));
   assert.equal(nodes.consumptionL100.value, 6.8);
-  // Ownership (D-077, D-137): the reference car's km per year is its owner's, so it starts empty.
+  // Ownership (D-137, D-166): the reference car's km per year and insurance are its owner's, so both start empty.
   assert.equal(nodes.annualKm.value, null);
   assert.equal(nodes.annualKm.source.kind, 'missing');
-  assert.equal(c.ownership.insurancePerYear, ref.ownership.insurancePerYear);
+  assert.equal(nodes.insurancePerYear.value, null);
+  assert.equal(nodes.insurancePerYear.source.kind, 'missing');
 });
 
 test('electric car: kWh/100 km per season and battery from the V2 helpers', () => {

@@ -389,6 +389,7 @@
   "src.chargeReserve": "Supone que paras a cargar cuando queda un {v}. El club automovilístico noruego NAF aconseja llegar al cargador con entre un {low} y un {high}.",
   "src.phevShare": "Los propietarios noruegos de híbridos enchufables conducen con electricidad de la red alrededor del {v} del tiempo, según una encuesta del instituto noruego de economía del transporte (TØI). Otros estudios europeos dan menos, hasta un {low}.",
   "src.insurancePerYear": "La prima anual del coche de referencia. Las primas varían mucho, así que escribe la tuya.",
+  "src.insurancePerYear.missing": "Escribe lo que pagas de seguro del coche al año.",
   "src.depreciationPerYear": "Una cifra baja, propia de un coche viejo que se conserva muchos años. Los coches más nuevos pierden mucho más valor, así que escribe la tuya.",
   "src.depreciationPerYear.missing": "No hay estimación para este coche. Escribe cuánto valor pierde al año.",
   "src.depreciation.price": "Lo que suele perder de valor este año un coche así. Se calcula a partir de su precio de nuevo, los precios actuales de segunda mano en Noruega y lo rápido que han perdido valor coches parecidos desde 2014, con unos 15.000 km al año. Un margen probable va de {low} a {high}.",

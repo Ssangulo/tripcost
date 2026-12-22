@@ -2121,7 +2121,8 @@ Format of an entry:
 
 ### D-165 How depreciation is worked out
 - Date: 2026-12-22
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22, in chat ("confirm D-165").
 - Decision: value now = the version's Dutch list price × Norwegian kroner per euro at its age and powertrain; the loss
   this year = that value × the average loss at that age over all guide pairs 2014–2025. Without a list price (most cars
   before 2010, or a plate with no match) the typical value of the powertrain and mass band. A car from this year loses
@@ -2130,3 +2131,13 @@ Format of an entry:
 - Why: one factor per age absorbs the tax differences between the countries, and averaging eleven years keeps the
   2021–22 price rise from deciding the loss. A single car is typically 11–17 % from the estimated value with a list
   price, 21–33 % without.
+
+### D-166 Insurance starts empty for every car but the reference car (amends D-077)
+- Date: 2026-12-22
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22, in chat ("make the insurance field start empty").
+- Decision: a picked or looked-up car's insurance is empty (kind `missing`), like its km per year (D-137), and the
+  ownership total shows once both are entered. The reference car, still opened by old links, keeps its 8,000 (A-03).
+- Why: the field held the reference car's 8,000 and the total waited for a changed value, so someone who really pays
+  8,000 never saw it.
+- Tests: `tests/car.test.js`.

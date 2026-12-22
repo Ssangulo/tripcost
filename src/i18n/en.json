@@ -389,6 +389,7 @@
   "src.chargeReserve": "Assumes you stop to charge with {v} left. The motoring association NAF advises reaching the charger with {low} to {high}.",
   "src.phevShare": "Norwegian plug-in hybrid owners drive on grid electricity about {v} of the time, according to a survey by the Institute of Transport Economics (TØI). Other European studies find less, down to {low}.",
   "src.insurancePerYear": "The yearly premium for the reference car. Premiums vary a lot, so enter your own.",
+  "src.insurancePerYear.missing": "Enter what you pay for car insurance in a year.",
   "src.depreciationPerYear": "A low figure that suits an old car kept for many years. Newer cars lose far more value, so enter your own.",
   "src.depreciationPerYear.missing": "No estimate for this car. Enter how much value it loses in a year.",
   "src.depreciation.price": "What a car like this typically loses in value this year. Worked out from its price as new, today's Norwegian used-car prices and how fast similar cars have lost value since 2014, at about 15,000 km a year. A likely range is {low} to {high}.",

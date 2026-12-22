@@ -1322,9 +1322,9 @@ function update() {
   other.textContent = otherLine(rc);
 
   // Ownership: beside, never mixed in (D-008). A picked car's depreciation is estimated (D-163); the
-  // figure waits until the user enters insurance (D-077) and km per year (D-135, D-137).
+  // figure waits until the user enters insurance (D-166) and km per year (D-135, D-137), both empty at first.
   const loss = v.depreciationPerYear;
-  const ownKnown = car === refCar || (v.annualKm > 0 && loss != null && changedKeys([PARAM.insurancePerYear], nodes, v).length === 1);
+  const ownKnown = car === refCar || (v.annualKm > 0 && loss != null && v.insurancePerYear != null);
   $('#own-amt').hidden = !ownKnown;
   $('#own-amt').textContent = ownKnown ? money(rc.totals.withOwnership) : '';
   $('#own-note').textContent = ownKnown
