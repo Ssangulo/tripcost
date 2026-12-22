@@ -3,8 +3,9 @@
 Planned 2026-12-22. Decision: D-160 (confirmed 2026-12-22). Backlog: B-01 and B-09. Two phases, one session each
 (D-093); `/clear` between them; never start the next phase by yourself.
 
-Status (2026-12-22): Phase 1 done (script, tests, November prices and the 21 Dec rate; not yet pushed).
-Next: Phase 2.
+Status (2026-12-22): Phases 1 and 2 built and tested locally; not yet pushed, so nothing has run on GitHub.
+Next: Phase 2 steps 4 and 5: Daniel pushes and runs "Refresh prices" by hand, then the failure test on a branch, then
+the first Monday run (2026-12-28).
 
 ## Goal
 Once a week the site picks up the newest official diesel and petrol 95 price and the NOK/EUR rate by itself,
@@ -101,6 +102,21 @@ Read: this file, `.github/workflows/refresh-data.yml`.
 5. Failure test on a branch with a wrong URL: an issue opens and the price stays.
 
 Done when: the hand-started run has published to the live page, the failure test behaved, and the first Monday run is green.
+
+Built 2026-12-22 (steps 1–3), with these choices:
+- `scripts/compare-prices.mjs` decides whether to commit: only when a price, its month or the rate's day moved, not
+  when only `checked` did. It also writes the commit text.
+- Sources, pages and tests run only when there is something to commit. The commit takes every tracked file they rewrote.
+- An issue says why a source was refused (the build's own line). A separate issue, "Price refresh failed", covers red
+  tests, a refused push and a failed Pages request.
+- Run locally step by step against a clone with its own remote, a stand-in for `gh`, and the real SSB and Norges Bank:
+  normal run, nothing new, wrong SSB URL, both sources refused, red tests, push refused, Pages request failed. All behaved.
+- Not testable locally: the workflow token's right to push and to start a Pages build, and the schedule.
+- For step 4: on a day when the values are already the newest, the run is green but commits nothing. To test the push,
+  run it after about 16:00 Oslo time on a business day, when the rate is new.
+- For step 5, on a branch: change `09654` in `SSB_URL` (`scripts/build-prices.mjs`) to a wrong number, push the branch, and
+  pick it under "Run workflow". It commits only to that branch and never asks Pages to rebuild. Afterwards delete the
+  branch and close the issue "Data refresh: fuel failed".
 
 ## What changes for Daniel
 - The bot commits to `main` most Mondays (the rate nearly always moves): fetch/pull in GitHub Desktop and on the

@@ -101,7 +101,7 @@
   "result.fig.people": "{n} personer",
   "currency.label": "Valuta",
   "currency.rate": "1 {cur} = {rate} {base} ({source}, {date})",
-  "result.fx": "Omregnet med 1 {cur} = {rate} {base}, {source} sin kurs {date}. Oppdateres ikke automatisk ennå.",
+  "result.fx": "Omregnet med 1 {cur} = {rate} {base}, {source} sin kurs {date}.",
   "share.button": "Del",
   "share.title": "Del turen",
   "share.native": "Del",

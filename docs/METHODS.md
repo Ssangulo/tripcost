@@ -368,6 +368,9 @@ ended (end date not after today, no overlap with a new version), so a trip dated
 change keeps the old price (D-144). `scripts/check-tables.mjs` (its own job, on the committed data)
 reports every price list that ends within 30 days: city tables, hand-entered ferries and AutoPASS
 crossings; an end at the AutoPASS window's last day is explained while the window lasts.
+The fuel prices and the NOK/EUR rate have their own weekly job (`.github/workflows/refresh-prices.yml`,
+D-160): each value is checked against fixed limits (`scripts/build-prices.mjs`) and committed only when a
+price or its period moved and the tests pass.
 
 **From route to trip cost** (`src/ui/routeview.js`, R3):
 - The selected route fills distance, tolls and ferries (D-054). One way: that route's values.

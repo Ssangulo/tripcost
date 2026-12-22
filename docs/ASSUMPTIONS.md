@@ -139,9 +139,10 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Where:** `data/countries/no.json` → `fuelPrice.diesel` and `fuelPrice.petrol95` (SSB table 09654; the month is in `source.date`)
 - **Why:** the best official, citable figure; local and day-to-day prices differ by a few NOK.
 - **Impact:** the user can always set the pump price; the default only needs to be close.
-- **How to update:** `npm run data:prices`, then `node scripts/refresh.mjs sources` and `node scripts/pages.mjs`
-  (`scripts/build-prices.mjs`, limits in `LIMITS`, D-160). SSB publishes a month about three weeks after it
-  ends. A weekly GitHub Action that does this is phase 2 of `docs/PRICES_PLAN.md`.
+- **How it updates:** by itself, every Monday afternoon (`.github/workflows/refresh-prices.yml`, D-160); SSB publishes
+  a month about three weeks after it ends, so the price moves once a month. A failure or a value outside `LIMITS`
+  (`scripts/build-prices.mjs`) keeps the last price and opens an issue. By hand: `npm run data:prices`, then
+  `node scripts/refresh.mjs sources` and `node scripts/pages.mjs`.
 
 ### A-09 One consumption figure per season
 - **Status:** superseded 2026-12-05. The season switch is gone (D-067); the single year-round figure
@@ -166,8 +167,8 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Impact:** every amount shown in EUR drifts with the exchange rate. EUR/NOK moves about
   ±1–3% in a typical month, and every euro figure is off by the same percentage. NOK figures are
   unaffected: all calculations run in NOK.
-- **How to update:** as A-08: `npm run data:prices` fetches both. Weekly by itself from phase 2 of
-  `docs/PRICES_PLAN.md` (D-160).
+- **How it updates:** by itself every Monday, or by hand, as A-08 (D-160). So the rate is at most about a week old
+  while the refresh works.
 
 ### A-12 Toll prices outside the five city tables come from NVDB as they are
 - **Where:** `data/tolls/stations.json` (built from NVDB object type 45 by `scripts/build-tolls.mjs`).

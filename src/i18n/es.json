@@ -101,7 +101,7 @@
   "result.fig.people": "{n} personas",
   "currency.label": "Moneda",
   "currency.rate": "1 {cur} = {rate} {base} ({source}, {date})",
-  "result.fx": "Convertido a 1 {cur} = {rate} {base}, tipo de {source} del {date}. Aún no se actualiza automáticamente.",
+  "result.fx": "Convertido a 1 {cur} = {rate} {base}, tipo de {source} del {date}.",
   "share.button": "Compartir",
   "share.title": "Comparte este viaje",
   "share.native": "Compartir",

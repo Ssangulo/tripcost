@@ -62,7 +62,8 @@ Tests (Node 20+): `node --test`. Rebuild the route datasets: `npm run data`.
 ## Route data (tolls and ferries)
 
 The route planner (`docs/ROUTE_PLAN.md`) uses datasets built by scripts, refreshed
-weekly by `.github/workflows/refresh-data.yml`:
+weekly by `.github/workflows/refresh-data.yml` (the fuel prices from SSB and the NOK/EUR rate from
+Norges Bank have their own weekly job, `refresh-prices.yml`):
 
 | path | what | source | licence |
 |---|---|---|---|

@@ -43,7 +43,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 |---|---|
 | What's next, status | `docs/TURSUM_PLAN.md` (launch, phases T1–T14), `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
 | Tursum launch (name, domain, audit fixes, ferries, group receipt), phases T1–T14 | `docs/TURSUM_PLAN.md`: Context, Decisions, Inputs and your phase only; backlog B-11 |
-| Automatic fuel prices and NOK/EUR rate, phases 1–2 | `docs/PRICES_PLAN.md`; backlog B-01, B-09 |
+| Automatic fuel prices and NOK/EUR rate (built; live check in its Next) | `docs/PRICES_PLAN.md` |
 | Electric cars, hybrids, make/model selector (V0–V9, done) | `docs/BACKLOG.md` B-10; finished plan `docs/_archive/ev-V0-V9.md` (read only the section needed) |
 | Route planner (tolls, ferries, map), phase R4 | `docs/ROUTE_PLAN.md`; code `src/route/`, `src/model/route/` |
 | Routes across Europe, base map by default, visible fuel price (E1–E5, done) | `docs/BACKLOG.md` B-08; finished plan `docs/_archive/europe-E1-E5.md` (read only the section needed) |
@@ -81,7 +81,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Car defaults:** Daniel's own figures where he has them; anything else is a labelled, sourced estimate. [D-010]
 - **No method/sources text in the UI:** formulas, sources and assumptions live in `docs/`; example inputs (distance) show no source. [D-025] Separate guide pages may explain the method in plain words, dated, linking to `docs/METHODS.md`. [D-140]
 - **Badge explanations:** pressing a badge shows a short, translated text for the user (what, where from, likely range); never internal notes, A-/D-numbers, file names or a person's name. [D-162]
-- **Currency:** NOK/EUR display switch at a dated official rate; the model always computes in NOK. [D-026] Weekly automatic update of the rate and the fuel prices (SSB, monthly figures) planned: `docs/PRICES_PLAN.md`. [D-160]
+- **Currency:** NOK/EUR display switch at a dated official rate; the model always computes in NOK. [D-026] The rate and the fuel prices (SSB, monthly figures) update themselves weekly (`refresh-prices.yml`). [D-160]
 - **Share card:** Share button → card image + text + link (native share / copy / download). [D-027]
 - **Car names:** the UI and share card may show the car the user picked; the reference car is never named ("Reference car (diesel estate, 2006)"). [D-068]
 - **Hosting:** public GitHub repo `tripcost`, served by GitHub Pages from `main`. [D-023]
