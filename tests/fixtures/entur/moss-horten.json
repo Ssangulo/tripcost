@@ -1,0 +1,162 @@
+{
+ "recorded": "2026-12-22",
+ "stop": {
+  "from": "NSR:StopPlace:58092",
+  "to": "NSR:StopPlace:18699",
+  "arrival": "2026-12-29T10:00:00.000Z"
+ },
+ "status": 200,
+ "body": {
+  "data": {
+   "trip": {
+    "routingErrors": [],
+    "tripPatterns": [
+     {
+      "legs": [
+       {
+        "mode": "water",
+        "transportSubmode": "localCarFerry",
+        "expectedStartTime": "2026-12-29T11:10:00+01:00",
+        "expectedEndTime": "2026-12-29T11:45:00+01:00",
+        "fromPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:58092"
+          }
+         }
+        },
+        "toPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:18699"
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "legs": [
+       {
+        "mode": "water",
+        "transportSubmode": "localCarFerry",
+        "expectedStartTime": "2026-12-29T11:30:00+01:00",
+        "expectedEndTime": "2026-12-29T12:05:00+01:00",
+        "fromPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:58092"
+          }
+         }
+        },
+        "toPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:18699"
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "legs": [
+       {
+        "mode": "water",
+        "transportSubmode": "localCarFerry",
+        "expectedStartTime": "2026-12-29T11:45:00+01:00",
+        "expectedEndTime": "2026-12-29T12:20:00+01:00",
+        "fromPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:58092"
+          }
+         }
+        },
+        "toPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:18699"
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "legs": [
+       {
+        "mode": "water",
+        "transportSubmode": "localCarFerry",
+        "expectedStartTime": "2026-12-29T12:05:00+01:00",
+        "expectedEndTime": "2026-12-29T12:40:00+01:00",
+        "fromPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:58092"
+          }
+         }
+        },
+        "toPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:18699"
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "legs": [
+       {
+        "mode": "water",
+        "transportSubmode": "localCarFerry",
+        "expectedStartTime": "2026-12-29T12:20:00+01:00",
+        "expectedEndTime": "2026-12-29T12:55:00+01:00",
+        "fromPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:58092"
+          }
+         }
+        },
+        "toPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:18699"
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "legs": [
+       {
+        "mode": "water",
+        "transportSubmode": "localCarFerry",
+        "expectedStartTime": "2026-12-29T12:40:00+01:00",
+        "expectedEndTime": "2026-12-29T13:15:00+01:00",
+        "fromPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:58092"
+          }
+         }
+        },
+        "toPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:18699"
+          }
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

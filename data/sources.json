@@ -252,6 +252,21 @@
       ]
     },
     {
+      "id": "entur-journey-planner",
+      "title": "Entur journey planner (GraphQL API v3): ferry departures",
+      "publisher": "Entur",
+      "url": "https://api.entur.io/journey-planner/v3/graphql",
+      "licence": "NLOD 2.0; open, no key, every client names itself (ET-Client-Name)",
+      "licenceUrl": "https://data.norge.no/nlod/no/2.0",
+      "attribution": "Inneholder data under norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Entur",
+      "retrieved": "2026-12-22",
+      "status": "used",
+      "usedFor": "next car-ferry departures after the estimated arrival at the quay (live, D-158); never a price",
+      "files": [
+        "src/route/departures.js"
+      ]
+    },
+    {
       "id": "natural-earth",
       "title": "Natural Earth 1:10m Cultural Vectors, Admin 0 – Countries",
       "publisher": "Natural Earth (naturalearthdata.com)",

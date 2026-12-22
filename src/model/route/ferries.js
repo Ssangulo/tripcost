@@ -167,14 +167,17 @@ function priceOne(m, { day, vehicleClass, zeroEmission, keys }) {
   if (!m.crossing) {
     return {
       legName: leg.name ?? null, crossingId: null, name: null, routeName: null, status: 'unknown',
-      price: null, basis: 'unknown', free: null, tollIncluded: null, tollShare: null, orientation: null,
+      price: null, basis: 'unknown', free: null, tollIncluded: null, tollShare: null, orientation: null, quays: null,
       distancesM: null, alternatives: [], start: leg.start ?? null, end: leg.end ?? null, flags: ['no-matching-crossing'],
     };
   }
   const c = m.crossing;
+  const ends = m.orientation === 'reverse' ? [c.to, c.from] : [c.from, c.to];
   const base = {
     legName: leg.name ?? null, crossingId: c.id, name: c.name, routeName: c.routeName ?? null,
     basis: basisOf(c), free: !!c.free, tollIncluded: !!c.tollIncluded, orientation: m.orientation,
+    // The quays' national stop ids in the direction sailed, for the departures (T12); null when unknown.
+    quays: ends.every((q) => q?.nsr) ? { from: ends[0].nsr, to: ends[1].nsr } : null,
     distancesM: m.distancesM, alternatives: m.alternatives || [], start: leg.start ?? null, end: leg.end ?? null,
   };
   if (c.free) return { ...base, status: 'priced', price: 0, tollShare: 0, flags: [] };

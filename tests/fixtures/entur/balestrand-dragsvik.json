@@ -1,0 +1,42 @@
+{
+ "recorded": "2026-12-22",
+ "stop": {
+  "from": "NSR:StopPlace:34828",
+  "to": "NSR:StopPlace:57912",
+  "arrival": "2026-12-29T10:00:00.000Z"
+ },
+ "status": 200,
+ "body": {
+  "data": {
+   "trip": {
+    "routingErrors": [],
+    "tripPatterns": [
+     {
+      "legs": [
+       {
+        "mode": "water",
+        "transportSubmode": "localCarFerry",
+        "expectedStartTime": "2026-12-30T07:20:00+01:00",
+        "expectedEndTime": "2026-12-30T07:40:00+01:00",
+        "fromPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:34828"
+          }
+         }
+        },
+        "toPlace": {
+         "quay": {
+          "stopPlace": {
+           "id": "NSR:StopPlace:57912"
+          }
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

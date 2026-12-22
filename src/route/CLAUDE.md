@@ -16,6 +16,9 @@ Plan and status: `docs/ROUTE_PLAN.md`; routes across Europe: `docs/_archive/euro
 - Tolls: NVDB stations + our sourced city tables (D-032); tolls outside Norway are one
   "price unknown" line (D-098). Stale OSM gantries go on `tolls.js` `IGNORED_GANTRIES` with a
   source. Ferries: the AutoPASS price list; no data = "price unknown", never 0 (D-033).
+- Ferry departures (D-158, T12): `departures.js` asks Entur live (two quay ids and a time, client name
+  `tursum-calculator`); `src/model/route/departures.js` reads the answer (one direct car-ferry leg only). They
+  change no price; a failed lookup is never "no departures". Fixtures: `scripts/record-entur.mjs`.
 - Tests never touch the network. Fixtures in `tests/fixtures/` are re-recorded by hand with
   `scripts/record-*.mjs` (1 request per 1.5 s).
 - Check a route's prices by eye:

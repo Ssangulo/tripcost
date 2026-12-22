@@ -1,0 +1,21 @@
+{
+ "recorded": "2026-12-22",
+ "stop": {
+  "from": "NSR:StopPlace:58092",
+  "to": "NSR:StopPlace:18699",
+  "arrival": "2027-08-10T10:00:00.000Z"
+ },
+ "status": 200,
+ "body": {
+  "data": {
+   "trip": {
+    "routingErrors": [
+     {
+      "code": "noTransitConnection"
+     }
+    ],
+    "tripPatterns": []
+   }
+  }
+ }
+}
