@@ -17,12 +17,13 @@ import {
   leadText, headingText, basisName, otherLine, peopleText,
 } from '../src/ui/receiptview.js';
 import { loadTraced } from './helpers/trace-fixture.js';
+import { FROZEN_COUNTRY } from './helpers/frozen-prices.js';
 
 const ROOT = new URL('../', import.meta.url);
 const readJson = (p) => JSON.parse(readFileSync(new URL(p, ROOT), 'utf8'));
 const DATA = await loadRouteData({ readJson });
 const CAR = readJson('data/cars/passat_b6_bkc.json');
-const COUNTRY = readJson('data/countries/no.json');
+const COUNTRY = FROZEN_COUNTRY; // pinned kroner: October 2026 prices
 const STRINGS = Object.fromEntries(['en', 'nb', 'es'].map((l) => [l, readJson(`src/i18n/${l}.json`)]));
 const DEP = '2026-12-08T11:00';
 const COMPONENTS = ['fuel', 'tyres', 'wear', 'extras'];

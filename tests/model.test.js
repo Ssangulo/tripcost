@@ -6,6 +6,7 @@ import {
 } from '../src/model/cost.js';
 import { defaultsFrom, serviceInputs } from '../src/model/defaults.js';
 import { carFiles } from '../scripts/sources.mjs';
+import { FROZEN_COUNTRY } from './helpers/frozen-prices.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 const car = read('data/cars/passat_b6_bkc.json');
@@ -101,8 +102,9 @@ test('data: every number in the car and country files carries a source', () => {
 });
 
 test('reference car: the default 500 km trip is unchanged to the øre by the powertrain model (V1)', () => {
-  // Golden values from compute() before EV_PLAN V1 (commit d3c7f85), the page's own inputs.
-  const p = { ...defaultsFrom(car, country), ...serviceInputs(car), distanceKm: 500 };
+  // Golden values from compute() before EV_PLAN V1 (commit d3c7f85), the page's own inputs,
+  // at the October 2026 pump price.
+  const p = { ...defaultsFrom(car, FROZEN_COUNTRY), ...serviceInputs(car), distanceKm: 500 };
   const one = compute(p);
   assert.equal(one.marginal.toFixed(2), '1189.19');
   assert.equal(one.total.toFixed(2), '1666.68');

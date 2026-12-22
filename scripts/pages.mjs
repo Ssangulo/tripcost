@@ -110,8 +110,8 @@ export function renderPage(lang, template = read('scripts/page.template.html')) 
 const guideAlternates = (g) => [...GUIDE_LANGS.map((l) => [l, guideUrl(g, l)]), ['x-default', guideUrl(g, 'en')]];
 
 const GUIDE_WORDS = {
-  nb: { kicker: 'Guide', more: 'Mer fra Tursum', calc: 'Kalkulatoren: hva koster bilturen?', other: 'English', dated: (dep, up) => `Tallene gjelder en avreise ${dep}. Teksten er sist oppdatert ${up}.` },
-  en: { kicker: 'Guide', more: 'More from Tursum', calc: 'The calculator: what does the trip cost?', other: 'Norsk', dated: (dep, up) => `The figures are for a departure on ${dep}. Text last updated ${up}.` },
+  nb: { kicker: 'Guide', more: 'Mer fra Tursum', calc: 'Kalkulatoren: hva koster bilturen?', other: 'English', dated: (dep, up) => `Tallene gjelder en avreise ${dep}. Siden er sist oppdatert ${up}.` },
+  en: { kicker: 'Guide', more: 'More from Tursum', calc: 'The calculator: what does the trip cost?', other: 'Norsk', dated: (dep, up) => `The figures are for a departure on ${dep}. Page last updated ${up}.` },
 };
 /** "8. desember 2026 kl. 11.00" / "8 December 2026 at 11:00". */
 const depText = (lang) => (lang === 'nb'

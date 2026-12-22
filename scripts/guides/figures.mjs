@@ -65,13 +65,21 @@ function calcQuery(lang, { pick = null, from, to }) {
   return q;
 }
 
-let cached = null;
-/** Every guide figure: { dep, stavangerBergen, group, ev }. Computed once per process. */
-export async function guideFigures() {
-  if (cached) return cached;
+/** The prices the published guides use. */
+const LIVE_COUNTRY = readJson('data/countries/no.json');
+const cached = new Map(); // country object -> promise of its figures
+/**
+ * Every guide figure: { dep, stavangerBergen, group, ev }. Computed once per process and country.
+ * @param country  the country file to price with; tests pass one with frozen prices (tests/helpers/frozen-prices.js)
+ */
+export function guideFigures(country = LIVE_COUNTRY) {
+  if (!cached.has(country)) cached.set(country, computeFigures(country));
+  return cached.get(country);
+}
+
+async function computeFigures(country) {
   const data = await loadRouteData({ readJson });
   const ref = readJson('data/cars/passat_b6_bkc.json');
-  const country = readJson('data/countries/no.json');
   const refValues = { ...defaultsFrom(ref, country, { date: GUIDE_DEP.slice(0, 10) }), ...serviceInputs(ref), powertrain: powertrainOf(ref) };
   const refNodes = defaultNodes(ref, country, { date: GUIDE_DEP.slice(0, 10) });
 
@@ -172,6 +180,5 @@ export async function guideFigures() {
     chargeStart: w.chargeStart.value, chargeStartLow: w.chargeStart.low, chargeReserve: w.chargeReserve.value,
     link: (lang) => calcQuery(lang, { pick: { id: EV_PICK.id, year: EV_PICK.year, v: version.v }, from: PLACES.oslo, to: PLACES.trondheim }),
   };
-  cached = { dep: GUIDE_DEP, stavangerBergen, group, ev: evFig };
-  return cached;
+  return { dep: GUIDE_DEP, stavangerBergen, group, ev: evFig };
 }

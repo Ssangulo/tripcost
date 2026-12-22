@@ -12,17 +12,19 @@ import { money } from '../src/ui/format.js';
 import { shareText } from '../src/ui/receiptview.js';
 import { readRouteQuery } from '../src/ui/routeview.js';
 import { findEntry } from '../src/model/car.js';
+import { FROZEN_COUNTRY } from './helpers/frozen-prices.js';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
-const F = await guideFigures();
+const F = await guideFigures(); // what the pages on disk show: today's prices
+const FROZEN_F = await guideFigures(FROZEN_COUNTRY); // the pinned figures: October 2026 prices
 const html = (g, l) => read(guideFile(g, l));
 const byId = Object.fromEntries(GUIDES.map((g) => [g.id, g]));
 const text = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/[ \t\n]+/g, ' ');
 
 test('the figures are the model test\'s: Stavanger–Bergen 913 kr (858 with a tag), 785 / 196 / 228 for four', () => {
   assert.equal(GUIDE_DEP, '2026-12-08T11:00', 'the same departure as tests/receipt.test.js');
-  const S = F.stavangerBergen;
+  const S = FROZEN_F.stavangerBergen;
   assert.equal(S.drivenKm, 178.7);
   assert.equal(S.sailedKm, 30.6);
   assert.equal(Math.round(S.noTag.rc.total), 913);
@@ -34,7 +36,7 @@ test('the figures are the model test\'s: Stavanger–Bergen 913 kr (858 with a t
   assert.deepEqual(S.noTag.ferries.map((f) => f.name), ['Mortavika–Arsvågen', 'Sandvikvåg–Halhjem'], 'both ferries');
   assert.equal(S.ferryPeriods.length, 2);
   for (const p of S.ferryPeriods) assert.ok(p.validFrom <= GUIDE_DEP.slice(0, 10) && GUIDE_DEP.slice(0, 10) < p.validTo, `${p.name}: priced inside its period`);
-  const G = F.group;
+  const G = FROZEN_F.group;
   assert.equal(Math.round(G.expenses.total), 785);
   assert.equal(Math.round(G.expenses.perPerson.expenses), 196);
   assert.equal(Math.round(G.withWear.total), 913);
@@ -53,19 +55,21 @@ test('the electric car trip: winter costs more only through fast charging; the s
   assert.ok(w.allHome < w.cost && w.cost < w.allFast);
   assert.ok(w.cost - w.fastCost + w.fastLow < w.cost && w.cost < w.cost - w.fastCost + w.fastHigh);
   assert.ok(w.start80 > w.cost, 'leaving with less charge means more fast charging');
-  assert.ok(E.diesel > w.cost);
+  assert.ok(FROZEN_F.ev.diesel > FROZEN_F.ev.seasons.winter.cost);
   assert.ok(findEntry(JSON.parse(read('data/catalogue/index.json')), 'tesla-model-y'), 'the car link opens a catalogue model');
 });
 
 test('each guide shows the model\'s figures as the calculator writes them', () => {
+  const { noTag, tag, asDriven } = F.stavangerBergen;
+  const G = F.group;
   for (const l of GUIDE_LANGS) {
     useLang(l);
     const sb = text(html(byId['stavanger-bergen'], l));
-    for (const n of [913, 297, 354, 134, 858, 986]) assert.ok(sb.includes(money(n)), `${l} Stavanger–Bergen: ${money(n)}`);
+    for (const n of [noTag.rc.total, noTag.rc.parts.fuel, 354, 134, tag.rc.total, asDriven]) assert.ok(sb.includes(money(n)), `${l} Stavanger–Bergen: ${money(n)}`);
     for (const n of ['178', '30']) assert.ok(sb.includes(n), `${l}: km`);
     assert.ok(sb.includes(money(107.2, 2)), `${l}: the tag's toll total`);
     const sp = text(html(byId.split, l));
-    for (const n of [785, 196, 228, 913, 262]) assert.ok(sp.includes(money(n)), `${l} split: ${money(n)}`);
+    for (const n of [G.expenses.total, G.expenses.perPerson.expenses, G.withWear.perPerson.withWear, G.withWear.total, G.withoutDriver.perPerson.expenses]) assert.ok(sp.includes(money(n)), `${l} split: ${money(n)}`);
     const ev = text(html(byId['ev-winter'], l));
     const { summer, winter } = F.ev.seasons;
     for (const n of [summer.cost, winter.cost, winter.allFast, F.ev.diesel]) assert.ok(ev.includes(money(n)), `${l} EV: ${money(n)}`);
@@ -83,7 +87,7 @@ test('the group message on the page is the calculator\'s own share text, with a 
     assert.doesNotMatch(msg, /gate|vei \d|street/i, 'no address');
   }
   useLang('nb');
-  assert.equal(shareText(F.group.expenses, { pt: '' }), `Turen på 179 km: Drivstoff ${money(297.153082)}, Bompenger ${money(134)}, Ferje ${money(354)}. `
+  assert.equal(shareText(FROZEN_F.group.expenses, { pt: '' }), `Turen på 179 km: Drivstoff ${money(297.153082)}, Bompenger ${money(134)}, Ferje ${money(354)}. `
     + `Kun utlegg: ${money(785)}, ${money(196)} hver på 4 personer, sjåføren medregnet. Med dekk og slitasje: ${money(228)} hver. Pluss 31 km med ferje.`);
 });
 

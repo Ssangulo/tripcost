@@ -13,8 +13,11 @@ const COUNTRY = readJson('data/countries/no.json');
 
 /** The guides' languages: Norwegian pages with English versions (T10). Spanish links to the English ones. */
 export const GUIDE_LANGS = ['nb', 'en'];
-/** The day the guides' words were last changed by hand (the figures carry their own dates). */
-export const UPDATED = '2026-12-21';
+/** The day the guides' words were last changed by hand. */
+export const WORDS_UPDATED = '2026-12-21';
+/** The day the guide pages last changed: their words, or the fuel price behind their figures (D-160). */
+export const guidesUpdated = (country = COUNTRY) => [WORDS_UPDATED, country.fuelPrice.diesel.source.changed ?? ''].sort().at(-1);
+export const UPDATED = guidesUpdated();
 const REPO = 'https://github.com/Ssangulo/tripcost/blob/main/';
 export const METHODS_URL = `${REPO}docs/METHODS.md`;
 export const ASSUMPTIONS_URL = `${REPO}docs/ASSUMPTIONS.md`;
