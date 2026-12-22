@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import {
   COUNTRY_FILE, LIMITS, NORGES_BANK_URL, SOURCES, SSB_URL, checkPeriod, checkValue, parseNorgesBank, parseSsb, updateSource,
 } from '../scripts/build-prices.mjs';
+import { comparePrices } from '../scripts/compare-prices.mjs';
 import { guidesUpdated, WORDS_UPDATED } from '../scripts/guides/content.mjs';
 import { FROZEN_COUNTRY } from './helpers/frozen-prices.js';
 
@@ -177,6 +178,18 @@ test('the two sources are independent: one down, the file keeps its values and t
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('a refresh is worth a commit when a price or its period moved, not when only `checked` did', () => {
+  const old = before();
+  const same = structuredClone(old);
+  for (const n of [same.fuelPrice.diesel, same.fuelPrice.petrol95, same.exchangeRates.EUR]) n.source.checked = '2099-01-01';
+  assert.deepEqual(comparePrices(old, same), { changed: false, summary: 'diesel 27.26, petrol 25.67, EUR 10.677' });
+  assert.deepEqual(comparePrices(old, eur(fuel(old, SSB), NB)), { changed: true, summary: 'diesel 26.46, petrol 23.40, EUR 10.6535' });
+  assert.equal(comparePrices(old, eur(old, NB)).changed, true, 'the rate alone');
+  const newMonth = structuredClone(old);
+  newMonth.fuelPrice.diesel.source.date = '2026-11';
+  assert.equal(comparePrices(old, newMonth).changed, true, 'a new month at the same price');
 });
 
 test('the guides are dated by their words or the fuel price, whichever changed last', () => {

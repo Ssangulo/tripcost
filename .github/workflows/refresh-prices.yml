@@ -1,0 +1,129 @@
+# Weekly refresh of the fuel prices (SSB) and the NOK/EUR rate (Norges Bank) (D-160, docs/PRICES_PLAN.md).
+# Its own workflow, so a toll failure or a large toll change waiting for review never holds back a price.
+# - one source fails or is refused by the limits (scripts/build-prices.mjs)
+#                                 -> its last good values stay, an issue is opened, the other one goes on
+# - no price moved                -> nothing is committed
+# - prices moved, tests green     -> committed to the branch it runs on (main), and Pages rebuilds
+# - tests red or the push refused -> nothing is published, an issue is opened
+# An issue that is already open gets a comment instead of a new issue.
+# Failure test: run it by hand on a branch with a wrong URL; it commits to that branch only.
+name: Refresh prices
+
+on:
+  schedule:
+    # Mondays 16:37 or 17:37 in Oslo: after Norges Bank's afternoon rate and SSB's morning release.
+    - cron: '37 15 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+# The same group as refresh-data.yml: the two never push at once.
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash # with pipefail, so `| tee` does not hide a failure
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Keep the current prices for comparison
+        run: cp data/countries/no.json "$RUNNER_TEMP/old.json"
+
+      # Each source is its own step; a failure keeps that source's last good values (scripts/refresh.mjs).
+      - name: Fuel prices (SSB)
+        id: fuel
+        continue-on-error: true
+        run: node scripts/refresh.mjs fuel --status="$RUNNER_TEMP/step-fuel.json" 2>&1 | tee "$RUNNER_TEMP/fuel.log"
+
+      - name: EUR rate (Norges Bank)
+        id: eur
+        continue-on-error: true
+        run: node scripts/refresh.mjs eur --status="$RUNNER_TEMP/step-eur.json" 2>&1 | tee "$RUNNER_TEMP/eur.log"
+
+      - name: Report failed sources in an issue
+        if: steps.fuel.outcome == 'failure' || steps.eur.outcome == 'failure'
+        run: |
+          for step in fuel eur; do
+            f="$RUNNER_TEMP/step-$step.json"
+            if [ -f "$f" ]; then
+              [ "$(node -p 'require(process.argv[1]).ok' "$f")" = "true" ] && continue
+              err=$(node -p 'require(process.argv[1]).error' "$f")
+            else
+              err="the step stopped before it could report"
+            fi
+            # The build's own line says why, e.g. a move over the limit.
+            why=$(grep -m 1 'not updated' "$RUNNER_TEMP/$step.log" || true)
+            title="Data refresh: $step failed"
+            body="The $step step of the weekly price refresh failed on $(date -u +%F): $err. ${why:+Reason: $why. }Its last good values stay on the page; the other source runs on its own. Run: $RUN_URL"
+            n=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+            if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          done
+
+      - name: Compare with the previous prices
+        id: compare
+        run: node scripts/compare-prices.mjs "$RUNNER_TEMP/old.json" data/countries/no.json | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+
+      # The registry, docs/SOURCES.md and the README carry the prices' dates; the guide pages their figures.
+      - name: Sources and guide pages
+        id: pages
+        if: steps.compare.outputs.changed == 'true'
+        run: |
+          node scripts/refresh.mjs sources
+          node scripts/pages.mjs
+
+      - name: Test
+        id: test
+        if: steps.compare.outputs.changed == 'true'
+        run: node --test
+
+      - name: Commit
+        id: push
+        if: steps.compare.outputs.changed == 'true'
+        env:
+          SUMMARY: ${{ steps.compare.outputs.summary }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u # every tracked file the steps above rewrote
+          git commit -m "Refresh prices: $SUMMARY"
+          git push
+
+      # Pushes made with the workflow token may not start a Pages build by themselves.
+      - name: Ask Pages to rebuild
+        id: rebuild
+        if: steps.compare.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: Open an issue if nothing was published
+        if: failure()
+        env:
+          TEST: ${{ steps.test.outcome }}
+          PUSH: ${{ steps.push.outcome }}
+          REBUILD: ${{ steps.rebuild.outcome }}
+        run: |
+          if [ "$REBUILD" = "failure" ]; then what="The new prices are committed, but the request to rebuild the site failed: check that https://tursum.no/ shows them."
+          elif [ "$PUSH" = "failure" ]; then what="The commit or the push was refused. Nothing was published."
+          elif [ "$TEST" = "failure" ]; then what="The tests failed with the new prices. Nothing was published."
+          else what="It stopped before the tests. Nothing was published."
+          fi
+          title="Price refresh failed"
+          body="The weekly price refresh failed on $(date -u +%F). $what Run: $RUN_URL"
+          n=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

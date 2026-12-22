@@ -82,6 +82,21 @@ test('the refresh workflow runs each step on its own and keeps going when one fa
   assert.ok(existsSync(new URL('.github/workflows/test.yml', root)), 'test.yml');
 });
 
+test('the price workflow runs fuel and eur each on its own, and tests before it commits (D-160)', () => {
+  const wf = readFileSync(new URL('.github/workflows/refresh-prices.yml', root), 'utf8');
+  const steps = wf.split(/\n(?= {6}- )/);
+  for (const name of ['fuel', 'eur']) {
+    const own = steps.filter((s) => new RegExp(`node scripts/refresh\\.mjs ${name}\\b`).test(s));
+    assert.equal(own.length, 1, name);
+    assert.match(own[0], /continue-on-error: true/, `${name}: a failure does not stop the other source`);
+  }
+  assert.doesNotMatch(wf, /refresh\.mjs (tolls|ferries|fuel eur)\b/);
+  const order = ['refresh.mjs sources', 'scripts/pages.mjs', 'run: node --test', 'git push', 'pages/builds'].map((s) => wf.indexOf(s));
+  assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), `order: ${order}`);
+  const group = (s) => s.match(/^concurrency:\n {2}group: (\S+)/m)?.[1];
+  assert.equal(group(wf), group(readFileSync(new URL('.github/workflows/refresh-data.yml', root), 'utf8')), 'never two pushes at once');
+});
+
 test('toll history: ended versions are kept across rebuilds; open-ended, future or overlapping ones are not', () => {
   const r = (id, validFrom, validTo, small) => ({ id, validFrom, validTo, prices: { small } });
   const prev = [
