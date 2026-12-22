@@ -842,7 +842,7 @@ and the handoff below.
   `beregning.md`/`begrensninger.md` first.
 - Done when: recorded Entur fixtures drive tests; the UI states work; Live: a real lookup from tursum.no (CORS, client name).
 
-Result (2026-12-22): done, not pushed.
+Result (2026-12-22): done, pushed the same day.
 - **What changed.** "Ferry departures" under the route cards: for each ferry of the selected route the estimated
   time at the quay, the next 3 car ferries and the wait. `src/route/departures.js` (lookup),
   `src/model/route/departures.js` (reads it), `ferryStops`/`ferryLines` in `src/ui/routeview.js`, `paintFerries` in
@@ -851,8 +851,7 @@ Result (2026-12-22): done, not pushed.
   time passed, over 14 days ahead, and an earlier ferry's wait not counted.
 - **Checked.** `tests/route-departures.test.js` on recorded answers, full suite green. Browser: en/nb/es, 320, 390
   and 1280 px, one dark run, way-back tab, retry; no overflow, axe clean on the block. Real lookups from a page
-  served locally under the origin `https://tursum.no` worked (CORS and client name). **Not yet checked:** the
-  deployed site, which needs Daniel's push.
+  served locally under the origin `https://tursum.no` worked (CORS and client name). On the deployed site: see T13's Result.
 - **Decisions.** D-158 confirmed by Daniel 2026-12-22, with a tiny "Entur" footnote under the departures; A-56.
 - **For T13.** Each departure already carries `arrive`, so the real crossing time can replace the router's. Take
   out `ferry.notCounted` and the `after-ferry` note once the wait is counted. Lookups run after the trace, for the selected
@@ -865,7 +864,7 @@ Result (2026-12-22): done, not pushed.
   return that leaves on arrival (D-047). Say clearly when the wait is an estimate.
 - Done when: tests show a rush-hour toll change caused by a wait; the receipt explains it. Local.
 
-Result (2026-12-22): done, not pushed.
+Result (2026-12-22): done, pushed the same day.
 - **What changed.** Known waits move every later time: tolls, the next ferry, the arrival, a way back on arrival; a
   ferry is priced on the day it sails. `withWaits` in `src/model/route/departures.js`, applied by `reprice` in
   `src/route/plan.js`; `askFerries` in `src/ui/route.js` asks for both directions' selected routes in turn;
@@ -877,7 +876,8 @@ Result (2026-12-22): done, not pushed.
   10:24, 102 → 134 kr, from two newly recorded Entur answers. Browser (recorded routes): en/nb/es, 320, 390 and 1280 px,
   one dark run, no overflow; return on arrival, failed lookup and retry, second ferry without a timetable, tolls typed over;
   one run with real Entur answers gave the same figures. axe: one finding, `aria-prohibited-attr` on the map's From/To
-  pins, code this phase did not touch; not fixed. **Not checked:** the deployed site, which needs Daniel's push.
+  pins, code this phase did not touch; not fixed. **Live** (after the push, 5bc484d; Test green): Stavanger–Bergen
+  left at 10:24 on tursum.no/en/ got both ferries from Entur (200, no CORS error) and "4 h 3 min incl. about 3 min ferry wait".
 - **Decisions.** D-159 confirmed by Daniel 2026-12-22; A-56 updated.
 - **Risks.** The total can change a second or two after the route appears, when the timetable answers, and a link opened
   later uses the timetable of that moment. Unselected cards leave their waits out until opened ("+ ferry wait"). No
