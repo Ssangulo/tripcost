@@ -66,6 +66,8 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 | A-53 a return trip's tolls run on one clock; a card's way back follows its own way out | open (D-146) |
 | A-54 a return trip without its way back counts the way out's km twice, its fees once | accepted limitation (D-148) |
 | A-55 a shared link spots a street address by its house number | accepted limitation (D-150) |
+| A-57 a car's value from its Dutch list price and age | open (D-165) |
+| A-58 yearly loss in value: the 2014–2025 average, at about 15,000 km a year | open (D-165) |
 
 ---
 
@@ -471,7 +473,7 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   reference car's figure, kind placeholder, tagged "estimate pending"; the result panel says so
   ("Fuel uses a stand-in figure …", D-134) with "Enter your figure". (2) If the archetype tables
   cannot load, wear falls back to the reference car's placeholder, tagged. Ownership stays hidden
-  until the user enters insurance and depreciation (D-077).
+  until the user enters insurance and km per year (D-077, D-137, D-163).
 - **Match rule:** a reply with make VOLKSWAGEN, a model containing PASSAT, engine code BKC and body
   code AC (estate) is the reference model, so it keeps the reference car's complete component table
   (W4) and tyres, untagged (D-102). Its consumption is still official + 15 % (A-34).
@@ -814,3 +816,22 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
   hour-rule window a missed ferry can change the tolls (Stavanger–Bergen left at 10:24: 134 kr with the waits, 102
   without). It also moves the next ferry, the arrival and a way back on arrival. No effect on km or energy.
 - **How to fix:** queue data has no open source we know of; a boarding margin would need a source.
+
+### A-57 A car's value today follows from its Dutch list price and its age
+- **Where:** `data/depreciation.json` → `nokPerEur`, `typical`, `valueError`, `typicalError`.
+- **Why assumed:** no open source gives a Norwegian used price per car. One factor per powertrain and age turns the Dutch
+  list price (RDW) into a Norwegian value; it is measured on the November 2025 guide and used as it is until the next.
+- **Limits:** condition, equipment and brand reputation are not seen. Cars from before 2010 mostly lack a list price and
+  take the typical value of their mass band, which is rougher. A looked-up car's match can be a sister version.
+- **Impact:** ownership side only. The value of a typical car is 11–17 % off with a list price, 21–33 % without.
+- **How to fix:** a yearly rebuild with the new November guide; a licensed price source per model.
+
+### A-58 A car loses what similar cars lost on average in 2014–2025, at about 15,000 km a year
+- **Where:** `data/depreciation.json` → `keep`, `keepLow`, `keepHigh`.
+- **Why assumed:** the loss differs a lot between years (used prices rose in 2021–22, electric cars fell after), so the
+  average of eleven years stands for the coming one; the 10th and 90th percentile years are in the range.
+- **Limits:** the guide's mileage is fixed, so a car driven much more or less loses more or less than shown. Plug-in
+  hybrids are measured to age 6, electric cars to 8, hybrids to 10; older ones borrow a curve. One model can differ from
+  its group: of eight cars checked by hand, five lost an amount inside the range in the guide's last year.
+- **Impact:** ownership side only; the likely range is shown in the badge.
+- **How to fix:** loss per brand or model once more years exist; a mileage term when km per year is entered.

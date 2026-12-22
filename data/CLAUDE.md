@@ -17,6 +17,8 @@ One job: every number the calculator uses lives here, each with its source (D-01
   (`scripts/build-prices.mjs`: SSB, Norges Bank, with limits; D-160), then `refresh.mjs sources` and `pages.mjs`.
   Weekly by itself: `.github/workflows/refresh-prices.yml`. A real move over the limit: `node scripts/build-prices.mjs fuel --accept-move`. Tests that pin kroner
   use `tests/helpers/frozen-prices.js`, never the live prices.
+- `depreciation.json` is built (`scripts/build-depreciation.mjs download|build`, cache `~/scratch/bol/`): statistics only,
+  never a price or model name from the used-car guide (D-164). Rebuild after a catalogue rebuild or a new November guide.
 - Reference car: `cars/passat_b6_bkc.json` → `wear.items` (component table, D-080).
 - Catalogue (`catalogue/index.json`, `catalogue/makes/`) is built from RDW open data, not
   hand-edited: `node scripts/build-catalogue.mjs download|join|build` (cache `~/scratch/rdw/<date>/`,

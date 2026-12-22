@@ -95,8 +95,9 @@ CAR_PLAN W3 and W5. Proxy with the EV fields deployed 2026-12-15.
   chosen season equal to the date's default is not written to the link.
 - Later (from V8): the selected route's item list can be long (Trondheim–Oslo: 14 rows) and pushes
   the Car group down on desktop; collapsing it needs the list outside the radio card.
-- Idea: depreciation defaults from RDW list prices (`catalogusprijs`); summer/winter for petrol and
-  diesel with tyre types (B-03).
+- Done 2026-12-22: depreciation estimated from RDW list prices and the used-car guides (D-163 to D-165). Each
+  November: add the new guide to `scripts/build-depreciation.mjs`, run `download` and `build`, read the report.
+- Idea: summer/winter for petrol and diesel with tyre types (B-03).
 
 ## B-11 Tursum launch (D-138 to D-141; phases T1–T14, started 2026-12-21)
 Plan: `docs/TURSUM_PLAN.md` (Status/Next at the top; read Context, Decisions, Inputs and one phase).

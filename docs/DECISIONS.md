@@ -2093,3 +2093,40 @@ Format of an entry:
   "Fix: docs/ASSUMPTIONS.md". That is unprofessional and of no use to a visitor.
 - Amends: D-025 (the badge text is the one place in the app that explains a figure).
 - Tests: `tests/notes.test.js`.
+
+### D-163 A picked or looked-up car gets an estimated depreciation (amends D-077)
+- Date: 2026-12-22
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22: asked for an automatic depreciation figure from the chosen car and its year; chose
+  "After insurance + km" for when the ownership total shows.
+- Decision: depreciation fills itself in as an estimate with a likely range; the user can type over it. The result
+  panel says what the car loses in value a year and asks for insurance and km per year; "Including ownership" shows
+  once both are entered. Km per year still starts empty (D-137). It never enters the trip cost (D-008, D-108). The
+  reference car keeps its owner's figure (A-05); a first visit stays empty (D-135).
+- Why: for most cars this is the largest cost of owning one, and few people know their own figure.
+- Tests: `tests/depreciation.test.js`.
+
+### D-164 The used-car price guide is read for statistics only; its prices never enter the repo
+- Date: 2026-12-22
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22: chose "Derived curves only", told that no open licence was found and that OFV's
+  new-car list forbids copying.
+- Decision: the November used-car guides (2014–2025) and OFV's new-car lists, public PDFs at Skatteetaten, are read
+  offline (`scripts/build-depreciation.mjs`, cache `~/scratch/bol/`). Only our own statistics over many cars are
+  published (`data/depreciation.json`): no price, table or model name from them. The price of one car comes from RDW's
+  open data.
+- Why: they are the only Norwegian source that follows the same car from year to year. This lowers the licence risk;
+  it is not a legal clearance.
+- Tests: `tests/depreciation-build.test.js`.
+
+### D-165 How depreciation is worked out
+- Date: 2026-12-22
+- Status: proposed
+- Decision: value now = the version's Dutch list price × Norwegian kroner per euro at its age and powertrain; the loss
+  this year = that value × the average loss at that age over all guide pairs 2014–2025. Without a list price (most cars
+  before 2010, or a plate with no match) the typical value of the powertrain and mass band. A car from this year loses
+  the step from its new price. Likely range = two in three cars, combined with the spread between years. Ages with few
+  data borrow petrol's loss (hybrids) or keep the last one (electric). Formulas: METHODS.md; limits: A-57, A-58.
+- Why: one factor per age absorbs the tax differences between the countries, and averaging eleven years keeps the
+  2021–22 price rise from deciding the loss. A single car is typically 11–17 % from the estimated value with a list
+  price, 21–33 % without.

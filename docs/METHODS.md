@@ -29,6 +29,22 @@ time-only service per year = Σ time items (parts or hours) ÷ (interval months 
 with ownership = trip cost + km × ownership/km
 ```
 
+### Depreciation of a picked or looked-up car (D-163 to D-165, `src/model/depreciation.js`)
+
+```
+age              = this year − year first registered
+value now        = Dutch list price as new (EUR) × nokPerEur[powertrain][age]
+                   no list price: typical value[powertrain][mass band][age]
+loss this year   = value now × (1 / keep[powertrain][age] − 1)
+keep[age]        = share of the value left over the year that ends at that age; keep[0] from the new price
+range            = loss × e^±√(value error² + ln(loss in a good or bad year ÷ average loss)²)
+```
+
+Curves: `data/depreciation.json`, built by `scripts/build-depreciation.mjs` from the November used-car guides
+2014–2025 (statistics only, D-164); figures and accuracy in `docs/data-reports/depreciation.md`. The value level is
+the newest guide's (A-57); the loss is the average over eleven pairs of guides, the same car a year apart, at the
+guide's mileage of about 15,000 km a year (A-58). A looked-up car takes the list price of the same car in the catalogue.
+
 ## The receipt: one set of figures for every output (Tursum T5, D-147, `src/model/receipt.js`)
 
 The hero, the receipt list, the mini bar, each route card, the share text and the PNG card all read
@@ -204,7 +220,7 @@ and fast-charges from 15 % (A-40); a PHEV "sometimes" leaves with 55 % (A-41).
 
 Electricity is priced where it is charged, leftover charge is not counted, and a PHEV never
 fast-charges (A-37). Battery ageing is never part of the trip cost: it belongs to depreciation, on
-the ownership side, which the user enters (D-077, D-108). Northern Norway's longer studded-tyre
+the ownership side (D-108, D-163). Northern Norway's longer studded-tyre
 season is not modelled (A-28).
 
 ## Range, D-012 / D-018

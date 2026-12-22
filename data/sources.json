@@ -313,13 +313,58 @@
       "attribution": "RDW open data",
       "retrieved": "2026-12-14",
       "status": "used",
-      "usedFor": "make/model/year/version catalogue for every powertrain: official consumption (NEDC/WLTP L/100 km, Wh/km, PHEV weighted), electric range, power, engine size, kerb mass, length (EV_PLAN V3; D-112). Only aggregates per version enter the repo; no plate; archetype tables (EV_PLAN V5)",
+      "usedFor": "make/model/year/version catalogue for every powertrain: official consumption (NEDC/WLTP L/100 km, Wh/km, PHEV weighted), electric range, power, engine size, kerb mass, length, list price as new (EV_PLAN V3; D-112). Only aggregates per version enter the repo; no plate; archetype tables (EV_PLAN V5)",
       "files": [
         "data/catalogue/index.json",
         "data/catalogue/makes/",
         "docs/data-reports/catalogue.md",
-        "data/archetypes/classes.json"
+        "data/archetypes/classes.json",
+        "data/depreciation.json"
       ]
+    },
+    {
+      "id": "bol-used-car-guide",
+      "title": "BOL: used-car price guide, November editions 2014–2025 (Bilpriser, historiske bruktbilpriser)",
+      "publisher": "Skatteetaten (the Norwegian Tax Administration) hosts the PDFs; the guide's own publisher is not named on the page",
+      "url": "https://www.skatteetaten.no/satser/historiske-bruktbilpriser/",
+      "licence": "no open licence found; only our own statistics over many cars are used, no price or table is copied (D-164)",
+      "licenceUrl": null,
+      "attribution": "Skatteetaten, historiske bruktbilpriser",
+      "retrieved": "2026-12-22",
+      "status": "used",
+      "usedFor": "yearly loss in value by age and powertrain, and the Norwegian value level (D-163 to D-165)",
+      "files": [
+        "data/depreciation.json",
+        "docs/data-reports/depreciation.md"
+      ]
+    },
+    {
+      "id": "ofv-new-car-prices",
+      "title": "OFV Bilpriser: new-car list prices, 2016–2025 (Bilpriser, listepris som ny)",
+      "publisher": "Opplysningsrådet for veitrafikken (OFV), hosted by Skatteetaten",
+      "url": "https://www.skatteetaten.no/satser/bilpriser-listepris-som-ny/",
+      "licence": "© OFV, copying forbidden; only one derived share per powertrain is used (D-164)",
+      "licenceUrl": null,
+      "attribution": "OFV, via Skatteetaten",
+      "retrieved": "2026-12-22",
+      "status": "used",
+      "usedFor": "the first year's loss in value: the new price against the first used price",
+      "files": [
+        "data/depreciation.json"
+      ]
+    },
+    {
+      "id": "schloter-2022",
+      "title": "Schloter (2022): Empirical analysis of the depreciation of electric vehicles compared to gasoline vehicles, Transport Policy 126",
+      "publisher": "Elsevier",
+      "url": "https://doi.org/10.1016/j.tranpol.2022.07.021",
+      "licence": "facts cited by hand from the abstract, no copying",
+      "licenceUrl": null,
+      "attribution": "Schloter 2022",
+      "retrieved": "2026-12-22",
+      "status": "not used",
+      "usedFor": "cross-check only: 10.4 % a year for petrol and 13.9 % for electric cars, close to our curves",
+      "files": []
     },
     {
       "id": "eea-co2-cars",
