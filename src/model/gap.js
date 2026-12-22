@@ -70,6 +70,7 @@ export function electricKwh100(officialKwh100, { basis = 'wltp' } = {}, gap) {
         kind: 'estimate',
         text: `[A-42] Official ${officialKwh100} kWh/100 km (${basis.toUpperCase()}, from the mains) × ${f.value} for ${season}`
           + `${basis === 'nedc' ? ` × ${x.value} for an NEDC figure` : ''} (D-118). Fix: docs/ASSUMPTIONS.md.`,
+        note: { key: `kwh100.${season}${basis === 'nedc' ? '.nedc' : ''}`, vars: { official: officialKwh100, factor: f.value, nedc: x.value } },
       },
     };
   };

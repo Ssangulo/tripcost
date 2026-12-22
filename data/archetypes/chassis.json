@@ -730,7 +730,7 @@
           "unit": "km",
           "source": {
             "kind": "assumption",
-            "text": "[A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
+            "text": "[A-01] Not measured: how long a set lasts on this car is unknown. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
             "date": "2026-12-04"
           }
         }
@@ -1489,7 +1489,7 @@
           "unit": "km",
           "source": {
             "kind": "assumption",
-            "text": "[A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
+            "text": "[A-01] Not measured: how long a set lasts on this car is unknown. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
             "date": "2026-12-04"
           }
         }
@@ -2302,7 +2302,7 @@
           "unit": "km",
           "source": {
             "kind": "assumption",
-            "text": "[A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
+            "text": "[A-01] Not measured: how long a set lasts on this car is unknown. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
             "date": "2026-12-04"
           }
         }
@@ -3025,7 +3025,7 @@
           "unit": "km",
           "source": {
             "kind": "assumption",
-            "text": "[A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
+            "text": "[A-01] Not measured: how long a set lasts on this car is unknown. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
             "date": "2026-12-04"
           }
         }

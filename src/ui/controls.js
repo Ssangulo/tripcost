@@ -2,6 +2,7 @@
 // (Baymard: always pair a slider with a typed value). Type any value; the track covers the usual range.
 
 import { t, plain, num, unit, parse, decimalsOf, toDisplay, fromDisplay, converted } from './format.js';
+import { noteText } from './notes.js';
 
 const RESET_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.5"/><path d="M3 2.5V5h2.5"/></svg>';
 const MINUS = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 8h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -30,14 +31,14 @@ const fromT = (p, x) => {
 const snap = (p, v) => Number((Math.round(v / p.step) * p.step).toFixed(decimalsOf(p.step)));
 
 let srcSeq = 0;
-/** Source text for a data node, hidden until its badge is pressed. */
-function sourceText(node) {
+/** What a data node's figure is and where it comes from (notes.js), hidden until its badge is pressed. */
+function sourceText(key, node, show) {
   const p = h('p', { class: 'src-text', id: `src-${++srcSeq}`, hidden: true });
-  p.textContent = node.source.text.replace(/\s*\[A-\d{2}\]\s*/g, ' ').trim();
-  if (node.source.url) {
+  p.textContent = noteText(key, node, show);
+  if (p.textContent && node.source.url) {
     p.append(' ');
     const a = h('a', { href: node.source.url, target: '_blank', rel: 'noopener' });
-    a.textContent = new URL(node.source.url).hostname;
+    a.textContent = new URL(node.source.url).hostname.replace(/^www\./, '');
     p.append(a);
   }
   return p;
@@ -98,7 +99,8 @@ export function slider(param, node, value, onChange, opts = {}) {
   if (!opts.field) el.append(track);
   const hint = hintEl(param.key);
   el.append(hint.el);
-  let src = sourceText(node);
+  const withUnit = (v) => `${num(show(v), digits)}\u00a0${unitText}`;
+  let src = sourceText(param.key, node, withUnit);
   el.append(src);
   badge.setAttribute('aria-controls', src.id);
   badge.addEventListener('click', () => {
@@ -186,7 +188,7 @@ export function slider(param, node, value, onChange, opts = {}) {
     set(v) { cur = v; paint(); },
     setNode(n) {
       def = n;
-      const s = sourceText(n);
+      const s = sourceText(param.key, n, withUnit);
       s.id = src.id;
       s.hidden = src.hidden;
       src.replaceWith(s);

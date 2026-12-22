@@ -47,7 +47,7 @@
       "unit": "L/100 km",
       "source": {
         "kind": "owner",
-        "text": "Daniel's measured average, summer.",
+        "text": "Owner's measured average, summer.",
         "date": "2026-12-04"
       }
     },
@@ -56,7 +56,7 @@
       "unit": "L/100 km",
       "source": {
         "kind": "owner",
-        "text": "Daniel: winter use goes up to about 6.5.",
+        "text": "Owner: winter use goes up to about 6.5.",
         "date": "2026-12-04"
       }
     }
@@ -68,7 +68,7 @@
     "unit": "L/100 km",
     "source": {
       "kind": "assumption",
-      "text": "[A-28] Daniel's summer (5.7) and winter (6.5) figures weighted by the length of the winter season, taken as the legal studded-tyre season outside Nordland, Troms and Finnmark: 1 November to the first Sunday after Easter Monday. Over the ten seasons 2016/17 to 2025/26 that is 46.2 % of the year on average, giving 6.07 L/100 km, rounded to 6.1. Assumes winter consumption lasts exactly that season and km are spread evenly over the year. Fix: docs/ASSUMPTIONS.md.",
+      "text": "[A-28] The owner's summer (5.7) and winter (6.5) figures weighted by the length of the winter season, taken as the legal studded-tyre season outside Nordland, Troms and Finnmark: 1 November to the first Sunday after Easter Monday. Over the ten seasons 2016/17 to 2025/26 that is 46.2 % of the year on average, giving 6.07 L/100 km, rounded to 6.1. Assumes winter consumption lasts exactly that season and km are spread evenly over the year. Fix: docs/ASSUMPTIONS.md.",
       "url": "https://www.vegvesen.no/kjoretoy/eie-og-vedlikeholde/dekk-og-kjetting/vinterdekk/",
       "date": "2026-12-05",
       "ref": "vegvesen-studded-season"
@@ -80,7 +80,7 @@
       "unit": "NOK",
       "source": {
         "kind": "owner",
-        "text": "Daniel: budget tyres, about 6,000 NOK per set of four (confirmed per set).",
+        "text": "Owner: budget tyres, about 6,000 NOK per set of four (confirmed per set).",
         "date": "2026-12-04"
       }
     },
@@ -91,7 +91,7 @@
       "unit": "km",
       "source": {
         "kind": "assumption",
-        "text": "[A-01] Unknown: Daniel does not know how long a set lasts. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
+        "text": "[A-01] Not measured: how long a set lasts on this car is unknown. 40,000 km assumed for every set, bounds 25,000 to 55,000. Same life for summer and winter sets [A-02]. Fix: docs/ASSUMPTIONS.md.",
         "date": "2026-12-04"
       }
     }
@@ -1294,7 +1294,7 @@
       {
         "id": "coolant",
         "what": "Coolant change (G12+ factory fill)",
-        "reason": "VW sets no change interval for the B6's G12+ coolant: Haynes' Passat Mk6 1.9 TDI BKC plan has only a cooling-system check (leaks, level, antifreeze strength) every 60,000 km / 48 months and no renewal; a Passat B6 service-information page states the factory fill is 'for life' (G12 plus to 2007). So it is not a scheduled item. The owner's 5-year interval (row 8) is his own conservative choice. If Daniel wants it counted anyway, it would be a time item (ownership); capacity ~8 L per the same page (not verified against VW).",
+        "reason": "VW sets no change interval for the B6's G12+ coolant: Haynes' Passat Mk6 1.9 TDI BKC plan has only a cooling-system check (leaks, level, antifreeze strength) every 60,000 km / 48 months and no renewal; a Passat B6 service-information page states the factory fill is 'for life' (G12 plus to 2007). So it is not a scheduled item. The owner's 5-year interval (row 8) is a conservative choice. If it were counted anyway, it would be a time item (ownership); capacity ~8 L per the same page (not verified against VW).",
         "source": {
           "kind": "published",
           "text": "Haynes Passat Mk6 maintenance plan, 1.9 TDI BKC (no coolant renewal task); Passat B6 service information page (coolant 'for life').",
@@ -1366,7 +1366,7 @@
       "unit": "NOK/yr",
       "source": {
         "kind": "owner",
-        "text": "Daniel's yearly premium. [A-03] Assumed to include trafikkforsikringsavgift (collected with the premium); not yet confirmed.",
+        "text": "The owner's yearly premium. [A-03] Assumed to include trafikkforsikringsavgift (collected with the premium); not yet confirmed.",
         "date": "2026-12-04"
       }
     },
@@ -1377,7 +1377,7 @@
       "unit": "NOK/yr",
       "source": {
         "kind": "assumption",
-        "text": "[A-05] Daniel: bought for 34,000 NOK, keeping it long term, assume very little depreciation. 1,000 NOK/yr is a placeholder in that spirit. Fix: docs/ASSUMPTIONS.md.",
+        "text": "[A-05] Owner: bought for 34,000 NOK, keeping it long term, assume very little depreciation. 1,000 NOK/yr is a placeholder in that spirit. Fix: docs/ASSUMPTIONS.md.",
         "date": "2026-12-04"
       }
     },
@@ -1388,7 +1388,7 @@
       "unit": "NOK/yr",
       "source": {
         "kind": "assumption",
-        "text": "[A-06] Daniel's rough estimate: about 1,500 NOK/yr for EU-kontroll (every 2nd year), parking, washing and yearly rust spraying. Not itemised. Fix: docs/ASSUMPTIONS.md.",
+        "text": "[A-06] The owner's rough estimate: about 1,500 NOK/yr for EU-kontroll (every 2nd year), parking, washing and yearly rust spraying. Not itemised. Fix: docs/ASSUMPTIONS.md.",
         "date": "2026-12-04"
       }
     },

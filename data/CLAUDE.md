@@ -6,6 +6,8 @@ One job: every number the calculator uses lives here, each with its source (D-01
 - Every value carries a `source`, and its kind is one of owner, official, published, estimate,
   typical, assumption, placeholder, missing (D-079). A computed value takes its weakest input's
   kind; estimate/typical carry low/high.
+- `source.text` is internal (it feeds `docs/SOURCES.md`); the page shows the `src.*` strings instead (D-162).
+  Write "the owner", never a name.
 - Every dataset or page used is listed in `sources.json` (licence, date, use).
 - After any change here run `node scripts/sources.mjs`: it regenerates `docs/SOURCES.md` and the
   README source block (a test fails otherwise). Then `node --test`.

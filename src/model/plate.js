@@ -143,13 +143,14 @@ export function carFromPlate(trim, ref, gap, arch = null) {
   const year = trim.firstRegisteredYear ?? null;
   const g = gap.realWorldGap;
   const match = isReferenceModel(trim);
-  const gapNode = (official, what) => ({
+  const gapNode = (official, what, note) => ({
     value: round1(official * (1 + g.value)), low: round1(official * (1 + g.low)), high: round1(official * (1 + g.high)),
     unit: 'L/100 km',
     source: {
       kind: g.source.kind, // official × assumption: the weaker kind (D-079)
       text: `[A-34] ${what} + ${Math.round(g.value * 100)} % (D-116). Fix: docs/ASSUMPTIONS.md.`,
       ref: VEGVESEN,
+      note: { ...note, vars: { ...note.vars, pct: Math.round(g.value * 100) } },
     },
   });
   const dn = dnFor(gap, { stage: stageOf(trim), date: year ? `${year}-07-01` : null });
@@ -161,17 +162,17 @@ export function carFromPlate(trim, ref, gap, arch = null) {
     const empty = w && range ? emptyBatteryL100(w.value, range.value, { basis: w.basis, dn }, gap) : null;
     if (empty != null) {
       consumption = gapNode(empty, `[A-43] Empty-battery ${round1(empty)} L/100 km from the official weighted ${w.value} L/100 km `
-        + `(${BASIS(w.basis)}, Statens vegvesen, plate lookup) and ${range.value} km electric range`);
+        + `(${BASIS(w.basis)}, Statens vegvesen, plate lookup) and ${range.value} km electric range`, { key: 'consumption.phev', vars: { weighted: w.value, range: range.value } });
     }
   } else if (pt !== 'bev') {
     const official = officialL100(trim, fuel);
-    if (official != null) consumption = gapNode(official, `Official ${official} L/100 km (Statens vegvesen, plate lookup)`);
+    if (official != null) consumption = gapNode(official, `Official ${official} L/100 km (Statens vegvesen, plate lookup)`, { key: 'consumption.official', vars: { official } });
   }
   const consumptionPending = pt !== 'bev' && consumption == null;
   if (consumptionPending) {
     consumption = {
       ...ref.consumption,
-      source: { kind: 'placeholder', text: '[A-35] No official consumption in the register for this car: the reference car\'s figure, not this car\'s. Fix: docs/ASSUMPTIONS.md.' },
+      source: { kind: 'placeholder', note: { key: 'consumption.unknown' }, text: '[A-35] No official consumption in the register for this car: the reference car\'s figure, not this car\'s. Fix: docs/ASSUMPTIONS.md.' },
     };
   }
 
@@ -194,6 +195,7 @@ export function carFromPlate(trim, ref, gap, arch = null) {
           text: `Official ${range.value} km electric range (${BASIS(range.basis)}) × ${official} kWh/100 km (${BASIS(wh.basis)}, from the mains`
             + `${pt === 'phev' ? `, battery only from the weighted ${raw} [A-44]` : ''}; Statens vegvesen, plate lookup) (D-115, D-118).`,
           ref: VEGVESEN,
+          note: { key: 'batteryKwh', vars: { range: range.value, official } },
         },
       } : null,
     };

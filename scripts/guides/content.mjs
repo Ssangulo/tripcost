@@ -20,7 +20,6 @@ export const guidesUpdated = (country = COUNTRY) => [WORDS_UPDATED, country.fuel
 export const UPDATED = guidesUpdated();
 const REPO = 'https://github.com/Ssangulo/tripcost/blob/main/';
 export const METHODS_URL = `${REPO}docs/METHODS.md`;
-export const ASSUMPTIONS_URL = `${REPO}docs/ASSUMPTIONS.md`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -114,12 +113,12 @@ const methodNote = (lang, extra) => (lang === 'nb'
   ? `<section class="g-method" aria-labelledby="method">
   <h2 id="method">Slik er tallene regnet</h2>
   ${extra}
-  <p>Formlene står i <a href="${METHODS_URL}">metodebeskrivelsen</a>, og hver antakelse, med hva som skal til for å rette den, i <a href="${ASSUMPTIONS_URL}">listen over antakelser</a>. Alt er åpen kildekode.</p>
+  <p>Formlene står i <a href="${METHODS_URL}">metodebeskrivelsen</a>. Alt er åpen kildekode.</p>
 </section>`
   : `<section class="g-method" aria-labelledby="method">
   <h2 id="method">How the figures were worked out</h2>
   ${extra}
-  <p>The formulas are in the <a href="${METHODS_URL}">method notes</a>, and every assumption, with what it would take to fix it, in the <a href="${ASSUMPTIONS_URL}">list of assumptions</a>. It is all open source.</p>
+  <p>The formulas are in the <a href="${METHODS_URL}">method notes</a>. It is all open source.</p>
 </section>`);
 
 // ---------------------------------------------------------------- the three guides

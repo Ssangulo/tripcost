@@ -7,7 +7,7 @@
     "unit": "fraction of the official figure",
     "source": {
       "kind": "assumption",
-      "text": "[A-34] Daniel's rule (D-116, 2026-12-14, amends D-101's +10 %): official consumption + 15 % for every looked-up or picked petrol, diesel and hybrid car (and a plug-in hybrid's empty-battery figure), whatever the test method; the user can enter their own figure. Fleet data: +18–24 % (EU on-board meters, ec-obfcm; ICCT 2026), +11–12 % (owner-reported, ICCT 2026). Bounds: +5 % (the reference car's measured gap) to +24 % (2021 petrol cars, ec-obfcm). Fix: docs/ASSUMPTIONS.md.",
+      "text": "[A-34] Project rule (D-116, 2026-12-14, amends D-101's +10 %): official consumption + 15 % for every looked-up or picked petrol, diesel and hybrid car (and a plug-in hybrid's empty-battery figure), whatever the test method; the user can enter their own figure. Fleet data: +18–24 % (EU on-board meters, ec-obfcm; ICCT 2026), +11–12 % (owner-reported, ICCT 2026). Bounds: +5 % (the reference car's measured gap) to +24 % (2021 petrol cars, ec-obfcm). Fix: docs/ASSUMPTIONS.md.",
       "date": "2026-12-14",
       "ref": "ec-obfcm"
     }

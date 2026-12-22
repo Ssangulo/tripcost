@@ -2078,3 +2078,18 @@ Format of an entry:
 - Why: Daniel asked for an obvious button to go back to the start (2026-12-22). "Reset all" only covers "Use my own
   numbers", and the route's × only the route. Loading the clean page cannot leave a half-cleared state behind.
 - Tests: `tests/layout.test.js`.
+
+### D-162 Badge explanations are written for the user; internal notes never reach the page
+- Date: 2026-12-22
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22, in chat (the request itself).
+- Decision: pressing a badge ("Assumption", "Estimate", …) shows a short text in the page language: what the figure
+  is, where it comes from, its likely range and, where there is one, a link to the source. The words are `src.*`
+  strings in `src/i18n`, picked by `src/ui/notes.js`; figures and dates are filled in from the data node, never
+  typed into the string. A node's `source.text` stays the project's own record (A- and D-numbers, method) for
+  `docs/SOURCES.md` and the tests, and is never shown. No person is named in the pages, `data/`, `docs/SOURCES.md` or
+  `docs/METHODS.md`: write "the owner". The guide pages no longer link to `docs/ASSUMPTIONS.md`.
+- Why: the page printed `source.text` as it was, in English on every page, with names, decision numbers and
+  "Fix: docs/ASSUMPTIONS.md". That is unprofessional and of no use to a visitor.
+- Amends: D-025 (the badge text is the one place in the app that explains a figure).
+- Tests: `tests/notes.test.js`.

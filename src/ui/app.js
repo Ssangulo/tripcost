@@ -923,7 +923,7 @@ function paintCar() {
 
 /* ---------------- plate lookup (D-091, D-099) ---------------- */
 
-// The flag Daniel asked for (D-091): drawn, not an emoji, so it looks the same everywhere.
+// The flag (D-091): drawn, not an emoji, so it looks the same everywhere.
 const NO_FLAG = '<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><rect width="22" height="16" fill="#ba0c2f"/><path d="M0 8h22M8 0v16" stroke="#fff" stroke-width="4"/><path d="M0 8h22M8 0v16" stroke="#00205b" stroke-width="2"/></svg>';
 
 /** The plate field: flag, plate, look-up button, × to clear the car, one status line. */

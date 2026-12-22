@@ -218,7 +218,7 @@ spread around the new value. The page does not show this range (D-065); the mode
 
 | kind | meaning |
 |---|---|
-| owner | Daniel's own figure |
+| owner | a figure from the reference car's owner |
 | official | a public statistic (e.g. SSB) with link and date |
 | published | a figure from a dated public page (retailer price, manufacturer schedule), with URL |
 | estimate | derived from sourced figures by a method on this page; has low/high |

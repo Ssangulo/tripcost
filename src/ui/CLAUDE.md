@@ -7,6 +7,8 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
 - No method/sources text in the UI (D-025); the exceptions are the map attribution line (D-034),
   the "Vehicle data: Statens vegvesen" line under a looked-up car (D-100) and the tiny "Entur"
   footnote under ferry departures (D-158).
+- A badge's explanation comes from `notes.js` + the `src.*` strings (D-162), never from a node's `source.text`,
+  which is the project's own record. A new input or source kind needs its string in all three languages.
 - The reference car is never named in the UI or share card (D-068); `tests/carname.test.js` checks it.
 - Every string in `src/i18n/en.json`, `nb.json` and `es.json` (D-009); a test keeps the keys in sync.
 - URL state keys are part of the contract (D-081); old links must keep working.

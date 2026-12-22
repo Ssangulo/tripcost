@@ -109,6 +109,9 @@ const dtf = (opts) => {
   return cache.get(k);
 };
 
+/** "2026-10" or "2026-10-05" → "October 2026" / "oktober 2026" / "octubre de 2026". */
+export const monthYear = (date) => dtf({ month: 'long', year: 'numeric' }).format(new Date(`${date.slice(0, 7)}-15T12:00:00Z`));
+
 /** "07:30" (24 h, Oslo time). */
 export const clock = (date) => dtf({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date);
 

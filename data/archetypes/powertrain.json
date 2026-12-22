@@ -1102,7 +1102,7 @@
                 "unit": "NOK",
                 "source": {
                   "kind": "typical",
-                  "text": "[A-48] Typical for the band: VW Tiguan II (AD1) 1.4 TSI 150 hk (EA211 CZDA/CZEA)'s figure stands for every car in it (bounds at least ±25 %). Found: LuK RepSet Pro (thansen 999600062373: 240 mm, with central release, manual 6-speed), NOK 4,549 at thansen.no for Tiguan (AD1) 1.4 TSI 150 hk, + a dual-mass flywheel at NOK 7,299 (the M band's manual-gearbox Sachs DMF, thansen.no Golf VII 1.5 TSI: Thansen lists only DSG flywheels for this Tiguan, 6,999 and 9,499) = 11,848. DMF fitment (re-check 2026-12-16): LuK DMF 415 0702 10, 'manual transmission', is listed for the same 1.4 TSI 150 hk CZDA engine in the Tiguan 1 (5N) and the Sharan (7N) and for the Tiguan 2 (AD1) 1.4 TSI 125 hk (CZCA, CZDB) at zweimassenschwungrad.com; no Norwegian price for it was found (the UK shop's £198 is not used). Daniel chose this stand-in price in the V9 session. Low/high = ±25 %.",
+                  "text": "[A-48] Typical for the band: VW Tiguan II (AD1) 1.4 TSI 150 hk (EA211 CZDA/CZEA)'s figure stands for every car in it (bounds at least ±25 %). Found: LuK RepSet Pro (thansen 999600062373: 240 mm, with central release, manual 6-speed), NOK 4,549 at thansen.no for Tiguan (AD1) 1.4 TSI 150 hk, + a dual-mass flywheel at NOK 7,299 (the M band's manual-gearbox Sachs DMF, thansen.no Golf VII 1.5 TSI: Thansen lists only DSG flywheels for this Tiguan, 6,999 and 9,499) = 11,848. DMF fitment (re-check 2026-12-16): LuK DMF 415 0702 10, 'manual transmission', is listed for the same 1.4 TSI 150 hk CZDA engine in the Tiguan 1 (5N) and the Sharan (7N) and for the Tiguan 2 (AD1) 1.4 TSI 125 hk (CZCA, CZDB) at zweimassenschwungrad.com; no Norwegian price for it was found (the UK shop's £198 is not used). This stand-in price was chosen in the V9 session. Low/high = ±25 %.",
                   "url": "https://www.thansen.no/bil/vw-tiguan-1-4-tsi-150hk/clutch/t119768/g1300-3310/pn1245418",
                   "date": "2026-12-16",
                   "ref": "thansen-no"
@@ -1151,7 +1151,7 @@
                   "tier": "mid"
                 }
               ],
-              "notes": "DMF counted since V9 (2026-12-16, Daniel's choice): the CZDA engine with a manual gearbox takes LuK DMF 415 0702 10 in the Tiguan 1 and Sharan, and the Tiguan 2 at 125 hk lists it too; the price is a stand-in (M band's manual DMF) because no Norwegian price for the Tiguan 2 manual DMF was found. Fitment: https://www.zweimassenschwungrad.com/en/5882/4061/zf-sachs-performance-race-sport-kupplung-sportkupplung-clutch-parts-act-exedy-f1/luk-sachs-dual-mass-flywheel-dmf/flywheel-dual-mass-flywheel-vw-sharan-7n-1-4-tsi-vw-tiguan-5n-1-4-tsi-luk-dmf-415070210-415-0702-10-detail"
+              "notes": "DMF counted since V9 (2026-12-16): the CZDA engine with a manual gearbox takes LuK DMF 415 0702 10 in the Tiguan 1 and Sharan, and the Tiguan 2 at 125 hk lists it too; the price is a stand-in (M band's manual DMF) because no Norwegian price for the Tiguan 2 manual DMF was found. Fitment: https://www.zweimassenschwungrad.com/en/5882/4061/zf-sachs-performance-race-sport-kupplung-sportkupplung-clutch-parts-act-exedy-f1/luk-sachs-dual-mass-flywheel-dmf/flywheel-dual-mass-flywheel-vw-sharan-7n-1-4-tsi-vw-tiguan-5n-1-4-tsi-luk-dmf-415070210-415-0702-10-detail"
             }
           ]
         },
@@ -4631,7 +4631,7 @@
         {
           "id": "ecvt-fluid",
           "what": "Toyota hybrid transaxle (eCVT) fluid",
-          "reason": "Not scheduled in Europe: the Haynes Toyota Europe tables list no transmission-fluid change. Toyota New Zealand replaces 'ECVT fluid' at service C (90,000 km / 6 years); Toyota Japan's RAV4 HEV manual gives 3.9 L Toyota Auto Fluid WS and says to consult a dealer. Thansen lists TCMatic change kits (NOK 1,999 Yaris/RAV4; 1,999-2,899 Corolla). Could be added as an optional item if Daniel wants the NZ schedule."
+          "reason": "Not scheduled in Europe: the Haynes Toyota Europe tables list no transmission-fluid change. Toyota New Zealand replaces 'ECVT fluid' at service C (90,000 km / 6 years); Toyota Japan's RAV4 HEV manual gives 3.9 L Toyota Auto Fluid WS and says to consult a dealer. Thansen lists TCMatic change kits (NOK 1,999 Yaris/RAV4; 1,999-2,899 Corolla). Could be added as an optional item to follow the NZ schedule."
         },
         {
           "id": "serpentine-belt",

@@ -159,10 +159,10 @@ export function carFromVersion(v, meta, ref, gap, arch = null) {
   const g = gap.realWorldGap;
   const pct = Math.round(g.value * 100);
   const nCars = `median of ${v.n} registered cars`;
-  const gapNode = (official, what) => ({
+  const gapNode = (official, what, note) => ({
     value: round1(official * (1 + g.value)), low: round1(official * (1 + g.low)), high: round1(official * (1 + g.high)),
     unit: 'L/100 km',
-    source: { kind: g.source.kind, text: `[A-34] ${what} + ${pct} % (D-116). Fix: docs/ASSUMPTIONS.md.`, ref: RDW },
+    source: { kind: g.source.kind, text: `[A-34] ${what} + ${pct} % (D-116). Fix: docs/ASSUMPTIONS.md.`, ref: RDW, note: { ...note, vars: { ...note.vars, pct } } },
   });
   const dn = dnFor(gap, { date: v.ym ? `${v.ym}-15` : `${meta.year}-07-01` });
   let consumption = null;
@@ -170,14 +170,14 @@ export function carFromVersion(v, meta, ref, gap, arch = null) {
     const empty = emptyBatteryL100(v.wL100, v.range, { basis: v.wL100Basis, dn }, gap);
     if (empty != null) {
       consumption = gapNode(empty, `[A-43] Empty-battery ${round1(empty)} L/100 km from the official weighted ${v.wL100} L/100 km `
-        + `(${basisName(v.wL100Basis)}, RDW, ${nCars}) and ${v.range} km electric range`);
+        + `(${basisName(v.wL100Basis)}, RDW, ${nCars}) and ${v.range} km electric range`, { key: 'consumption.phev', vars: { weighted: v.wL100, range: v.range } });
     }
   } else if (v.pt !== 'bev' && v.L100 != null) {
-    consumption = gapNode(v.L100, `Official ${v.L100} L/100 km (${basisName(v.L100Basis)}, RDW, ${nCars})`);
+    consumption = gapNode(v.L100, `Official ${v.L100} L/100 km (${basisName(v.L100Basis)}, RDW, ${nCars})`, { key: 'consumption.official', vars: { official: v.L100 } });
   }
   const consumptionPending = v.pt !== 'bev' && consumption == null;
   if (consumptionPending) {
-    consumption = { ...ref.consumption, source: { kind: 'placeholder', text: '[A-35] No official consumption in the register for this car: the reference car\'s figure, not this car\'s. Fix: docs/ASSUMPTIONS.md.' } };
+    consumption = { ...ref.consumption, source: { kind: 'placeholder', note: { key: 'consumption.unknown' }, text: '[A-35] No official consumption in the register for this car: the reference car\'s figure, not this car\'s. Fix: docs/ASSUMPTIONS.md.' } };
   }
 
   let electric = null;
@@ -192,7 +192,7 @@ export function carFromVersion(v, meta, ref, gap, arch = null) {
       kwh100,
       batteryKwh: bat != null ? {
         value: bat, unit: 'kWh',
-        source: { kind: 'official', text: `Official ${v.range} km electric range × ${official} kWh/100 km (${basisName(v.rangeBasis)}, from the mains${v.pt === 'phev' ? `, battery only from the weighted ${raw} [A-44]` : ''}; RDW, ${nCars}) (D-115, D-118).`, ref: RDW },
+        source: { kind: 'official', text: `Official ${v.range} km electric range × ${official} kWh/100 km (${basisName(v.rangeBasis)}, from the mains${v.pt === 'phev' ? `, battery only from the weighted ${raw} [A-44]` : ''}; RDW, ${nCars}) (D-115, D-118).`, ref: RDW, note: { key: 'batteryKwh', vars: { range: v.range, official } } },
       } : null,
     };
   }
