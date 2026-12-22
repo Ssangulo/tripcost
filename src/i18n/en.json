@@ -251,6 +251,7 @@
   "own.changed": "{n} changed",
   "own.resetAll": "Reset all",
   "result.withOwnership.missing": "Enter your insurance, depreciation and kilometres per year under \"Use my own numbers\" to see this.",
+  "result.withOwnership.loses": "This car loses about {loss} in value a year. Enter your insurance and kilometres per year under \"Use my own numbers\" to see the full cost.",
   "kind.published": "Published",
   "kind.estimate": "Estimate",
   "kind.typical": "Typical",
@@ -389,6 +390,9 @@
   "src.phevShare": "Norwegian plug-in hybrid owners drive on grid electricity about {v} of the time, according to a survey by the Institute of Transport Economics (TØI). Other European studies find less, down to {low}.",
   "src.insurancePerYear": "The yearly premium for the reference car. Premiums vary a lot, so enter your own.",
   "src.depreciationPerYear": "A low figure that suits an old car kept for many years. Newer cars lose far more value, so enter your own.",
+  "src.depreciationPerYear.missing": "No estimate for this car. Enter how much value it loses in a year.",
+  "src.depreciation.price": "What a car like this typically loses in value this year. Worked out from its price as new, today's Norwegian used-car prices and how fast similar cars have lost value since 2014, at about 15,000 km a year. A likely range is {low} to {high}.",
+  "src.depreciation.typical": "What a car of this size and age typically loses in value this year. Its price as new was not found, so this is a rougher figure. It is based on Norwegian used-car prices since 2014, at about 15,000 km a year. A likely range is {low} to {high}.",
   "src.otherPerYear": "A rough yearly figure for the reference car. A likely range is {low} to {high}.",
   "src.annualKm": "About how far the reference car is driven in a year. Enter your own.",
   "src.annualKm.missing": "Enter how far you drive in a year."

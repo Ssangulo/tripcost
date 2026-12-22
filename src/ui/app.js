@@ -13,6 +13,7 @@ import { findEntry, modelKey, yearsIn, pickerVersions, carFromVersion, blankCar 
 import { createRoute } from './route.js';
 import { ROUTE_KEYS, readRouteQuery, osloWallToDate, legKmOf, sailedPerWay, waitLine } from './routeview.js';
 import { supportOf, canPrice, carFromPlate, decodePc } from '../model/plate.js';
+import { makeFileFor } from '../model/depreciation.js';
 import { lookupPlate } from './plate.js';
 import { asset, PAGE_LANGS, pagePath, siteName } from './paths.js';
 import { countPage, countEvent } from './count.js';
@@ -23,6 +24,7 @@ const MAKE_URL = (file) => asset(`data/catalogue/makes/${file}`); // one file pe
 const GAP_URL = asset('data/catalogue/gap.json'); // a looked-up car's real-world gap (D-101)
 // Archetype wear and tyre tables for cars without their own table (EV_PLAN V5, D-122 to D-124).
 const ARCH_URLS = ['classes', 'chassis', 'powertrain'].map((f) => asset(`data/archetypes/${f}.json`));
+const DEP_URL = asset('data/depreciation.json'); // what a car loses in value per year (D-163)
 const BOX_GROUPS = ['fuel', 'energy', 'tyres', 'wear', 'ownership']; // inside "Use my own numbers" (D-066)
 // Always visible under the car, though their group is in the box: the prices (D-095, D-129) and the
 // plain electric choices (D-130).
@@ -56,7 +58,8 @@ const state = {
 };
 // refCar: the reference car, only for links made before D-135. noCar: no car chosen yet, every car
 // figure empty (D-135). car: the car the figures are for (noCar, refCar, state.plate or a picked version).
-let refCar, noCar, car, country, nodes, gap, arch;
+// dep: the depreciation curves with this year's date (D-163).
+let refCar, noCar, car, country, nodes, gap, arch, dep;
 const ctl = {}; // key -> control API
 
 // Route planner (R3). `route` owns From/To, the plan and the map; the app owns the values.
@@ -115,11 +118,11 @@ function pickCurrency() {
  * does a plate link that can no longer be read, as before); otherwise no car yet. A picked car is
  * read by readCarLink. `picker=1` is ignored (D-128).
  */
-function readUrl() {
+async function readUrl() {
   const q = new URLSearchParams(location.search);
   const kind = carOfQuery(q);
   const pc = kind === 'plate' ? decodePc(q.get('pc')) : null;
-  state.plate = pc && canPrice(supportOf(pc)) ? carFromPlate(pc, refCar, gap, arch) : null;
+  state.plate = pc && canPrice(supportOf(pc)) ? await plateCar(pc) : null;
   car = state.plate ?? (kind === 'reference' || kind === 'plate' ? refCar : noCar);
 }
 
@@ -189,12 +192,16 @@ const getJson = (u) => fetch(u).then((r) => {
 
 let carData = null;
 /**
- * The archetype tables and the real-world gap (~0.5 MB): only a picked or looked-up car needs them,
+ * The archetype tables, the real-world gap and the depreciation curves (~0.5 MB): only a picked or looked-up car needs them,
  * so they stay off the first paint (Tursum T6, audit A11) and load on first use: a link with such a
  * car, the selector, a plate lookup. A failed load can be tried again.
  */
-const loadCarData = () => (carData ??= Promise.all([GAP_URL, ...ARCH_URLS].map(getJson))
-  .then(([g, classes, chassis, powertrain]) => { gap = g; arch = { classes, chassis, powertrain }; })
+const loadCarData = () => (carData ??= Promise.all([GAP_URL, DEP_URL, ...ARCH_URLS].map(getJson))
+  .then(([g, curves, classes, chassis, powertrain]) => {
+    gap = g;
+    arch = { classes, chassis, powertrain };
+    dep = { curves, classes, thisYear: new Date().getFullYear() };
+  })
   .catch((err) => { carData = null; throw err; }));
 
 /** The intro's text as soon as the strings are in, before the data (T6). */
@@ -218,7 +225,7 @@ async function init() {
   noCar = blankCar(refCar);
   car = noCar;
   state.currency = pickCurrency();
-  readUrl();
+  await readUrl();
   await readCarLink();
   readValues();
   try { state.theme = localStorage.getItem('tripcost.theme') || 'auto'; } catch {}
@@ -332,7 +339,20 @@ const loadMake = (file) => {
 
 /** A picked version → the car the figures are for (D-113, D-116, D-118; archetype wear, V5). */
 const versionCar = (entry, year, version) =>
-  carFromVersion(version, { make: entry.make, model: entry.model, year, id: version.v }, refCar, gap, arch);
+  carFromVersion(version, { make: entry.make, model: entry.model, year, id: version.v }, refCar, gap, arch, dep);
+
+const PRICE_WAIT = 4000; // ms: a slow catalogue must not hold up a looked-up car
+/**
+ * A looked-up car, or a shared one (D-102). The register has no price as new, so its make's catalogue
+ * file supplies it for the depreciation (D-163); without the file the estimate is the size class's.
+ */
+async function plateCar(trim) {
+  const makeData = await Promise.race([
+    loadCatalogue().then((index) => { const f = makeFileFor(trim.make, index); return f ? loadMake(f) : null; }).catch(() => null),
+    new Promise((r) => { setTimeout(r, PRICE_WAIT, null); }),
+  ]);
+  return carFromPlate(trim, refCar, gap, arch, { ...dep, makeData });
+}
 
 /**
  * A shared link's `car`/`yr`/`v` (D-128): resolved against the catalogue. A missing model gives no
@@ -1006,8 +1026,10 @@ async function doLookup() {
   // A car the page cannot price (an unread hybrid type, other fuels; D-070): say so, and the
   // figures go back to no car (D-135).
   const ok = canPrice(support);
+  const next = ok ? await plateCar(res.trim) : null;
+  if (ctrl !== plateAbort) return;
   state.plateNote = ok ? null : support;
-  setPlate(ok ? carFromPlate(res.trim, refCar, gap, arch) : null);
+  setPlate(next);
   $('#plate-in')?.focus({ preventScroll: true });
 }
 
@@ -1299,15 +1321,16 @@ function update() {
   other.hidden = false;
   other.textContent = otherLine(rc);
 
-  // Ownership: beside, never mixed in (D-008). A picked car has no sourced insurance or
-  // depreciation, so the figure waits until the user enters both (D-077), and the km per year,
-  // empty for every car but the reference car (D-135, D-137).
-  const ownKnown = car === refCar || (v.annualKm > 0 && changedKeys([PARAM.insurancePerYear, PARAM.depreciationPerYear], nodes, v).length === 2);
+  // Ownership: beside, never mixed in (D-008). A picked car's depreciation is estimated (D-163); the
+  // figure waits until the user enters insurance (D-077) and km per year (D-135, D-137).
+  const loss = v.depreciationPerYear;
+  const ownKnown = car === refCar || (v.annualKm > 0 && loss != null && changedKeys([PARAM.insurancePerYear], nodes, v).length === 1);
   $('#own-amt').hidden = !ownKnown;
   $('#own-amt').textContent = ownKnown ? money(rc.totals.withOwnership) : '';
   $('#own-note').textContent = ownKnown
     ? t('result.withOwnership.note', { own: money(rc.totals.ownership), km: `${num(v.annualKm)} km` })
-    : t('result.withOwnership.missing');
+    : loss > 0 ? t('result.withOwnership.loses', { loss: money(Math.round(loss / 1000) * 1000 || loss) })
+      : t('result.withOwnership.missing');
   // A group's ownership folds away (D-139): it is the owner's cost, never part of what is shared.
   const fold = $('#own-fold');
   const ownEl = $('#own');

@@ -15,6 +15,8 @@ const ref = json('data/cars/passat_b6_bkc.json');
 const no = json('data/countries/no.json');
 const gap = json('data/catalogue/gap.json');
 const arch = Object.fromEntries(['classes', 'chassis', 'powertrain'].map((k) => [k, json(`data/archetypes/${k}.json`)]));
+const classes = arch.classes;
+const dep = { curves: json('data/depreciation.json'), classes, thisYear: 2026 };
 const LANGS = { en: 'en-GB', nb: 'nb-NO', es: 'es-ES' };
 const strings = Object.fromEntries(Object.keys(LANGS).map((l) => [l, json(`src/i18n/${l}.json`)]));
 
@@ -35,6 +37,8 @@ const cars = {
   reference: ref,
   none: blankCar(ref),
   noTables: carFromVersion(V.petrol, meta, ref, gap),
+  priced: carFromVersion({ ...V.petrol, eur: 25000 }, meta, ref, gap, arch, dep),
+  unpriced: carFromVersion(V.petrol, meta, ref, gap, arch, dep),
   ...Object.fromEntries(Object.entries(V).map(([k, v]) => [k, carFromVersion(v, meta, ref, gap, arch)])),
   ...Object.fromEntries(['passat-bkc', 'bev-nedc', 'bev-wltp', 'hev', 'phev'].map((f) => [`plate ${f}`, carFromPlate(json(`tests/fixtures/plate/${f}.json`), ref, gap, arch)])),
 };

@@ -5,6 +5,7 @@
 import { electricKwh100, batteryKwh, emptyBatteryL100, depletingKwh100, dnFor } from './gap.js';
 import { archetypeFields } from './archetype.js';
 import { pickedOwnership } from './car.js';
+import { depreciationNode, listPriceOf } from './depreciation.js';
 
 /** Vegvesen fuel codes seen so far (Tesla answers 5); other codes are not supported yet. */
 export const FUEL_CODE = { 1: 'petrol', 2: 'diesel', 5: 'electric' };
@@ -134,9 +135,11 @@ const BASIS = (b) => String(b ?? '').toUpperCase();
  * its whole table), `gap` is data/catalogue/gap.json, `arch` the archetype tables
  * (data/archetypes/*.json, EV_PLAN V5): wear and tyres for the car's powertrain and kerb mass.
  * Flags: wearPending (wear is the placeholder, tagged), consumptionPending (no official fuel
- * figure), electricPending (no official kWh or range).
+ * figure), electricPending (no official kWh or range). `dep` = { curves, classes, thisYear, makeData }:
+ * depreciation (D-163); the register has no price, so the make's catalogue file (`makeData`, or null)
+ * supplies the list price of the same car.
  */
-export function carFromPlate(trim, ref, gap, arch = null) {
+export function carFromPlate(trim, ref, gap, arch = null, dep = null) {
   const support = supportOf(trim);
   const pt = ['ice', 'hev', 'phev', 'bev'].includes(support) ? support : 'ice';
   const fuel = pt === 'bev' ? null : (fuelOf(trim) ?? 'petrol');
@@ -205,6 +208,11 @@ export function carFromPlate(trim, ref, gap, arch = null) {
   // The reference model keeps the reference car's table and tyres (D-102, D-123); others their archetype.
   const worn = match ? { wear: ref.wear, tyres: ref.tyres, wearPending: false, archetype: null }
     : archetypeFields({ powertrain: pt, fuel, kg: trim.kerbMassKg }, arch, ref);
+  const spec = {
+    powertrain: pt, fuel, year, kg: trim.kerbMassKg ?? null, model: trim.model, cc: trim.engine?.cc ?? null,
+    kW: (trim.engine?.fuels ?? []).find((f) => String(f.fuel?.code) === (fuel ? CODE_OF[fuel] : '5'))?.kW ?? null,
+  };
+  spec.eur = listPriceOf(spec, dep?.makeData);
   return {
     id: 'plate',
     label: carLabel(trim),
@@ -221,7 +229,7 @@ export function carFromPlate(trim, ref, gap, arch = null) {
     context: {},
     tyres: worn.tyres,
     wear: worn.wear,
-    ownership: pickedOwnership(ref),
+    ownership: pickedOwnership(ref, depreciationNode(spec, dep)),
     referenceModel: match,
     wearPending: worn.wearPending,
     archetype: worn.archetype,

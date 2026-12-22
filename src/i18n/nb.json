@@ -251,6 +251,7 @@
   "own.changed": "{n} endret",
   "own.resetAll": "Tilbakestill alle",
   "result.withOwnership.missing": "Legg inn forsikring, verditap og kilometer per år under «Bruk egne tall» for å se dette.",
+  "result.withOwnership.loses": "Denne bilen taper seg omtrent {loss} i verdi i året. Legg inn forsikring og kilometer per år under «Bruk egne tall» for å se hele kostnaden.",
   "kind.published": "Publisert",
   "kind.estimate": "Estimat",
   "kind.typical": "Typisk",
@@ -389,6 +390,9 @@
   "src.phevShare": "Norske eiere av ladbare hybrider kjører på strøm fra nettet omtrent {v} av tiden, ifølge en undersøkelse fra Transportøkonomisk institutt (TØI). Andre europeiske studier finner mindre, ned til {low}.",
   "src.insurancePerYear": "Årspremien for referansebilen. Premiene varierer mye, så skriv inn din egen.",
   "src.depreciationPerYear": "Et lavt tall som passer for en gammel bil som beholdes i mange år. Nyere biler taper seg langt mer i verdi, så skriv inn ditt eget.",
+  "src.depreciationPerYear.missing": "Vi har ikke noe anslag for denne bilen. Skriv inn hvor mye den taper seg i verdi i året.",
+  "src.depreciation.price": "Så mye taper en slik bil seg vanligvis i verdi i år. Regnet ut fra prisen som ny, dagens norske bruktbilpriser og hvor fort lignende biler har falt i verdi siden 2014, med omtrent 15 000 km i året. Et sannsynlig spenn er {low} til {high}.",
+  "src.depreciation.typical": "Så mye taper en bil av denne størrelsen og alderen seg vanligvis i verdi i år. Vi fant ikke prisen som ny, så tallet er grovere. Det bygger på norske bruktbilpriser siden 2014, med omtrent 15 000 km i året. Et sannsynlig spenn er {low} til {high}.",
   "src.otherPerYear": "Et grovt anslag per år for referansebilen. Et sannsynlig spenn er {low} til {high}.",
   "src.annualKm": "Omtrent hvor langt referansebilen kjøres i året. Skriv inn ditt eget tall.",
   "src.annualKm.missing": "Skriv inn hvor langt du kjører i året."

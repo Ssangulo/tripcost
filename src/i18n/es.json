@@ -251,6 +251,7 @@
   "own.changed": "{n} cambiados",
   "own.resetAll": "Restablecer todo",
   "result.withOwnership.missing": "Introduce tu seguro, tu depreciación y los kilómetros al año en «Usar mis propios datos» para ver esto.",
+  "result.withOwnership.loses": "Este coche pierde unos {loss} de valor al año. Introduce tu seguro y los kilómetros al año en «Usar mis propios datos» para ver el coste completo.",
   "kind.published": "Publicado",
   "kind.estimate": "Estimación",
   "kind.typical": "Típico",
@@ -389,6 +390,9 @@
   "src.phevShare": "Los propietarios noruegos de híbridos enchufables conducen con electricidad de la red alrededor del {v} del tiempo, según una encuesta del instituto noruego de economía del transporte (TØI). Otros estudios europeos dan menos, hasta un {low}.",
   "src.insurancePerYear": "La prima anual del coche de referencia. Las primas varían mucho, así que escribe la tuya.",
   "src.depreciationPerYear": "Una cifra baja, propia de un coche viejo que se conserva muchos años. Los coches más nuevos pierden mucho más valor, así que escribe la tuya.",
+  "src.depreciationPerYear.missing": "No hay estimación para este coche. Escribe cuánto valor pierde al año.",
+  "src.depreciation.price": "Lo que suele perder de valor este año un coche así. Se calcula a partir de su precio de nuevo, los precios actuales de segunda mano en Noruega y lo rápido que han perdido valor coches parecidos desde 2014, con unos 15.000 km al año. Un margen probable va de {low} a {high}.",
+  "src.depreciation.typical": "Lo que suele perder de valor este año un coche de este tamaño y edad. No se encontró su precio de nuevo, así que la cifra es más aproximada. Se basa en los precios de segunda mano en Noruega desde 2014, con unos 15.000 km al año. Un margen probable va de {low} a {high}.",
   "src.otherPerYear": "Una cifra anual aproximada para el coche de referencia. Un intervalo probable es de {low} a {high}.",
   "src.annualKm": "Lo que recorre al año, más o menos, el coche de referencia. Escribe tu propia cifra.",
   "src.annualKm.missing": "Escribe cuántos kilómetros haces al año."

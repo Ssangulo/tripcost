@@ -111,7 +111,7 @@ export const PARAMS = [
   // Ownership
   { key: 'insurancePerYear', powertrains: ALL, group: 'ownership', unit: 'money/yr', min: 0, max: 30000, step: 100,
     def: (car) => car.ownership.insurancePerYear },
-  { key: 'depreciationPerYear', powertrains: ALL, group: 'ownership', unit: 'money/yr', min: 0, max: 30000, step: 100,
+  { key: 'depreciationPerYear', powertrains: ALL, group: 'ownership', unit: 'money/yr', min: 0, max: 300000, step: 100,
     scale: 'sqrt', def: (car) => car.ownership.depreciationPerYear },
   { key: 'otherPerYear', powertrains: ALL, group: 'ownership', unit: 'money/yr', min: 0, max: 20000, step: 100,
     scale: 'sqrt', def: (car) => car.ownership.otherPerYear },

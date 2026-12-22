@@ -3,6 +3,7 @@
 //   { source: {ref, retrieved, …}, columns: ['id','make','model','fuels','yearFrom','yearTo','makeFile'], rows: [[…], …] }
 import { electricKwh100, batteryKwh, emptyBatteryL100, depletingKwh100, dnFor } from './gap.js';
 import { archetypeFields } from './archetype.js';
+import { depreciationNode } from './depreciation.js';
 
 /** Lower case, no accents, single spaces: "Škoda  Octavia" → "skoda octavia". */
 export const fold = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -134,12 +135,14 @@ const RDW = 'rdw-open-data';
 const basisName = (b) => String(b ?? '').toUpperCase();
 
 /**
- * A picked or looked-up car's ownership figures (D-077, D-137): the reference car's nodes, never shown
- * in the result until the user enters insurance and depreciation, and an empty km per year (the
- * reference car's is its owner's own driving, not this car's).
+ * A picked or looked-up car's ownership figures (D-077, D-137, D-163): its own depreciation estimate
+ * (`depreciation`, a node from depreciation.js; empty without one); the other yearly costs are the
+ * reference car's and never shown in the result until the user enters insurance and km per year, which
+ * starts empty (the reference car's is its owner's own driving, not this car's).
  */
-export const pickedOwnership = (ref) => ({
+export const pickedOwnership = (ref, depreciation = null) => ({
   ...ref.ownership,
+  depreciationPerYear: depreciation ?? { value: null, source: { kind: 'missing', text: 'No depreciation estimate for this car (no year, or the curves did not load): left empty until the user enters it (D-163).' } },
   annualKm: { value: null, source: { kind: 'missing', text: 'Your km per year: left empty until you enter it (D-137).' } },
 });
 
@@ -153,9 +156,10 @@ export const pickedOwnership = (ref) => ({
  * edition by first-registration date) + gap. A missing figure stays missing (D-115):
  * consumptionPending / electricPending, never invented. Wear and tyres (EV_PLAN V5): the archetype
  * table for its powertrain and kerb mass when `arch` (data/archetypes/*.json) is given and the
- * table is complete; otherwise the reference car's placeholder, tagged (wearPending).
+ * table is complete; otherwise the reference car's placeholder, tagged (wearPending). Depreciation
+ * (D-163) when `dep` = { curves, classes, thisYear } is given.
  */
-export function carFromVersion(v, meta, ref, gap, arch = null) {
+export function carFromVersion(v, meta, ref, gap, arch = null, dep = null) {
   const g = gap.realWorldGap;
   const pct = Math.round(g.value * 100);
   const nCars = `median of ${v.n} registered cars`;
@@ -217,7 +221,7 @@ export function carFromVersion(v, meta, ref, gap, arch = null) {
     context: {},
     tyres: worn.tyres,
     wear: worn.wear,
-    ownership: pickedOwnership(ref),
+    ownership: pickedOwnership(ref, depreciationNode({ powertrain, fuel, kg: v.kg, year: meta.year, eur: v.eur ?? null }, dep)),
     referenceModel: false,
     wearPending: worn.wearPending,
     archetype: worn.archetype,
