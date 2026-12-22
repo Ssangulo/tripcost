@@ -21,6 +21,9 @@ export const CASES = [
   // The two ferries of Stavanger–Bergen, left at 11:00 on 29 December 2026.
   ['mortavika-arsvagen', id(58652), id(57913), '2026-12-29T10:50:00Z'],
   ['sandvikvag-halhjem', id(30297), id(29088), '2026-12-29T12:30:00Z'],
+  // The same two, left at 10:24: their waits push Bergen's toll ring into the rush hour (T13).
+  ['mortavika-arsvagen-1102', id(58652), id(57913), '2026-12-29T10:02:00Z'],
+  ['sandvikvag-halhjem-1324', id(30297), id(29088), '2026-12-29T12:24:00Z'],
   // Few sailings a day; the next one is on another day.
   ['bodo-moskenes', id(49735), id(47301), '2026-12-29T18:00:00Z'],
   // Not in the AutoPASS list (manual.json).

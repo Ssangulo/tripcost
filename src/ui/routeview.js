@@ -7,6 +7,7 @@
 import { receipt } from '../model/receipt.js';
 import { timeAt } from '../model/route/normalize.js';
 import { ROUTE_ERROR_CODES } from '../route/http.js';
+import { reprice } from '../route/plan.js';
 import { GEO_ERROR_CODES, isMatrikkel, SETTLEMENT_TYPES, NATURE_TYPES } from '../route/geocode.js';
 import { t, money, clock, weekdayClock, duration } from './format.js';
 
@@ -306,6 +307,27 @@ export function unknownOf(...alts) {
   return u;
 }
 
+/**
+ * What the ferry waits do to the selected route's tolls (Tursum T13, D-159), for the receipt: the tolls as
+ * counted, less the same legs priced by the router's times alone (a way back on arrival then leaves earlier too).
+ * -> { waitMin, tolls } (tolls > 0: the waits cost that much more), or null when nothing changes.
+ * opts: the PriceOpts the plan was priced with.
+ */
+export function waitEffect(plan, sel, roundTrip, data, opts) {
+  const { out, back } = selectedLegs(plan, sel, roundTrip);
+  const waits = [...(out?.route.waits ?? []), ...(back?.route.waits ?? [])].filter(Boolean);
+  if (!waits.length) return null;
+  const mini = { out: [out], back: back ? [back] : [] };
+  const without = reprice(mini, data, opts, { outIdx: 0 });
+  const tolls = round2(fillValues(plan, sel, roundTrip).tolls - fillValues(without, { out: 0, back: 0 }, roundTrip).tolls);
+  return tolls ? { waitMin: waits.reduce((s, w) => s + w.waitMin, 0), tolls } : null;
+}
+
+/** waitEffect in words, for the receipt; '' without an effect. */
+export const waitLine = (w) => (w
+  ? t(w.tolls > 0 ? 'rcpt.wait.more' : 'rcpt.wait.less', { wait: duration(w.waitMin * 60), amount: money(Math.abs(w.tolls)) })
+  : '');
+
 /** An alternative's km on the road and by ferry (a priced snapshot without the split: all road). */
 const drivenKmOf = (alt) => alt.priced.drivenKm ?? alt.priced.distanceKm;
 const sailedKmOf = (alt) => alt.priced.sailedKm ?? 0;
@@ -335,7 +357,8 @@ export function ferryName(c) {
  * alternative, sorted along the route.
  * Item = { kind, name, time, price, counted, tags, note, lonlat, alongM }.
  * - toll: hour-rule passings are kept (price 0, counted false, note 'hour-rule');
- * - ferry: free -> note 'free'; unknown price -> null, counted false, tag 'unknown' (never 0);
+ * - ferry: free -> note 'free'; unknown price -> null, counted false, tag 'unknown' (never 0); `waitMin`: the
+ *   wait counted in the times after it (T13), null when not known; its time is the arrival at the quay;
  * - toll-abroad: one line when the route passes tolls outside Norway (D-098): price null, counted
  *   false, tag 'unknown'; no map marker (it stands for every foreign toll on the way);
  * - warning: one per gantry with status 'unmatched'; never a price.
@@ -369,11 +392,13 @@ export function items(alt, { departure = null } = {}) {
   pr.ferriesResult.crossings.forEach((c, i) => {
     const leg = route.ferries?.[i];
     const alongM = leg ? route.cumM[leg.fromIdx] : 0;
+    const quayS = leg ? route.cumS[leg.fromIdx] : 0;
     const tags = [];
     if (c.price == null) tags.push('unknown');
     if (c.flags?.includes('price-period-ended')) tags.push('ended');
     list.push({
-      kind: 'ferry', name: ferryName(c), time: at(alongM),
+      kind: 'ferry', name: ferryName(c), time: departure ? new Date(departure.getTime() + quayS * 1000) : null,
+      waitMin: route.waits?.[i]?.waitMin ?? null,
       price: c.price ?? null, counted: c.price != null, tags,
       note: c.free ? 'free' : null,
       lonlat: c.start ?? leg?.start ?? null,
@@ -390,9 +415,9 @@ export function items(alt, { departure = null } = {}) {
 /**
  * The ferries of one priced alternative as departure lookups (Tursum T12), in route order:
  * [{ name, from, to, arrival, afterFerry }]. from/to: the quays' stop ids in the direction sailed, null when the
- * crossing or its ids are unknown; arrival: when the car reaches the quay by the route's own times.
- * afterFerry: an earlier ferry's wait would move that arrival (a ferry before it on this route, or on the way
- * out of a return that leaves on arrival: `earlierFerry`); the wait itself is not counted yet (T13).
+ * crossing or its ids are unknown; arrival: when the car reaches the quay, with the waits the route's clock
+ * holds (T13). afterFerry: an earlier ferry's wait is not known, so it is missing from that arrival (a ferry
+ * before it on this route, or on the way out of a return that leaves on arrival: `earlierFerry`).
  */
 export function ferryStops(alt, departure, { earlierFerry = false } = {}) {
   return alt.priced.ferriesResult.crossings.map((c, i) => {
@@ -401,10 +426,16 @@ export function ferryStops(alt, departure, { earlierFerry = false } = {}) {
       name: ferryName(c),
       from: c.quays?.from ?? null,
       to: c.quays?.to ?? null,
-      arrival: new Date(departure.getTime() + timeAt(alt.route, alt.route.cumM[leg.fromIdx]) * 1000),
-      afterFerry: earlierFerry || i > 0,
+      arrival: new Date(departure.getTime() + alt.route.cumS[leg.fromIdx] * 1000),
+      afterFerry: earlierFerry || !waitsOf(alt, i).known,
     };
   });
+}
+
+/** The waits of an alternative's first `n` ferries (default: all): { min: their sum, known: none is missing }. */
+export function waitsOf(alt, n = alt.route.ferries?.length ?? 0) {
+  const w = Array.from({ length: n }, (_, i) => alt.route.waits?.[i] ?? null);
+  return { min: w.reduce((s, x) => s + (x?.waitMin ?? 0), 0), known: !w.includes(null) };
 }
 
 /**
@@ -468,6 +499,7 @@ export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip
     km: drivenKmOf(alt),
     sailedKm: sailedKmOf(alt),
     durationS: alt.priced.durationS,
+    wait: waitsOf(alt),
     tolls: alt.priced.tolls,
     ferries: alt.priced.ferries,
     hasFerries: alt.priced.ferriesResult.crossings.length > 0,
@@ -479,6 +511,16 @@ export function cardModel(alt, { otherAlt = null, pair = null, values, roundTrip
     refining: alt.gantryCheck === 'pending',
     selected,
   };
+}
+
+/**
+ * A card's travel time: "4 h 33 min incl. 22 min ferry wait"; "4 h 11 min + ferry wait" while a wait is not
+ * known (a route not looked up yet, or no timetable), so two cards are never compared as if both had it.
+ */
+export function cardTime(m) {
+  const time = duration(m.durationS);
+  if (!m.wait.known) return t('route.dur.plusWait', { time });
+  return m.wait.min > 0 ? t('route.dur.inclWait', { time, wait: duration(m.wait.min * 60) }) : time;
 }
 
 /** "E 6" -> "E6"; other names unchanged. */

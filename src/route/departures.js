@@ -32,7 +32,7 @@ export function departuresRequest({ from, to, arrival }) {
   };
 }
 
-/** createDepartures({ fetchImpl, now, sleep }) -> { get(stop, onChange), retry(stop, onChange) } */
+/** createDepartures({ fetchImpl, now, sleep }) -> { get(stop, onChange), peek(stop), retry(stop, onChange) } */
 export function createDepartures({ fetchImpl = (...a) => globalThis.fetch(...a), now = Date.now, sleep } = {}) {
   const queue = createQueue({ minGapMs: 250, fetchImpl, now, ...(sleep ? { sleep } : {}) });
   const entries = new Map(); // key -> { answer|null, error|null, stale, checkedAt, loading }
@@ -71,6 +71,9 @@ export function createDepartures({ fetchImpl = (...a) => globalThis.fetch(...a),
     return { answer: e.answer, error: e.error, stale: e.stale, loading: e.loading };
   }
 
+  /** The answer already held for this stop, or null. Never starts a lookup. */
+  const peek = (stop) => entries.get(keyOf(stop))?.answer ?? null;
+
   /** Ask again now (the "Try again" button). */
   function retry(stop, onChange) {
     const e = entries.get(keyOf(stop));
@@ -81,5 +84,5 @@ export function createDepartures({ fetchImpl = (...a) => globalThis.fetch(...a),
     return get(stop, onChange);
   }
 
-  return { get, retry };
+  return { get, peek, retry };
 }

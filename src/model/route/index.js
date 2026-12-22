@@ -2,7 +2,7 @@
 // Pure: the caller passes the loaded datasets. Formulas: docs/METHODS.md → "Route: tolls and ferries".
 import { matchStationsDetailed, priceTolls, tollSummary } from './tolls.js';
 import { matchFerries, priceFerries, vehicleClassFor } from './ferries.js';
-import { timeAt, sailedM } from './normalize.js';
+import { sailedM } from './normalize.js';
 
 /**
  * Toll maneuvers outside Norway (E4, D-098). Foreign tolls are not priced; the router's `toll` flag on
@@ -59,12 +59,13 @@ export function priceRoute(route, data, opts) {
   const { passings, gantries } = matchStationsDetailed(route, data.stations, { departure: opts.departure });
   const tollsResult = priceTolls(passings, data.tables, { fuel: opts.fuel, tag: opts.tag });
   const vehicleClass = opts.vehicleClass ?? vehicleClassFor(opts.lengthM, { motorcycle: opts.motorcycle });
-  // Each ferry is priced on the date the car reaches it (a trip can cross midnight or 1 January).
+  // Each ferry is priced on the date it sails (a trip can cross midnight or 1 January): when the car
+  // reaches the quay, plus the wait when it is known (route.waits, T13).
   const matches = matchFerries(route, data.crossings);
   const ferryOpts = { vehicleClass, fuel: opts.fuel, discount: opts.ferryDiscount ?? 'none' };
-  const perLeg = matches.map((m) => {
-    const alongM = m.leg?.fromIdx != null ? route.cumM[m.leg.fromIdx] : 0;
-    const date = new Date(opts.departure.getTime() + timeAt(route, alongM) * 1000);
+  const perLeg = matches.map((m, i) => {
+    const quayS = m.leg?.fromIdx != null ? route.cumS[m.leg.fromIdx] : 0;
+    const date = new Date(opts.departure.getTime() + (quayS + (route.waits?.[i]?.waitS ?? 0)) * 1000);
     return priceFerries([m], { ...ferryOpts, date });
   });
   const ferriesResult = {

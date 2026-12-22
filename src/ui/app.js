@@ -11,7 +11,7 @@ import { valuesFromQuery, writeValues, changedKeys, pickFromQuery, writePick, ca
 import { createSelector } from './selector.js';
 import { findEntry, modelKey, yearsIn, pickerVersions, carFromVersion, blankCar } from '../model/car.js';
 import { createRoute } from './route.js';
-import { ROUTE_KEYS, readRouteQuery, osloWallToDate, legKmOf, sailedPerWay } from './routeview.js';
+import { ROUTE_KEYS, readRouteQuery, osloWallToDate, legKmOf, sailedPerWay, waitLine } from './routeview.js';
 import { supportOf, canPrice, carFromPlate, decodePc } from '../model/plate.js';
 import { lookupPlate } from './plate.js';
 import { asset, PAGE_LANGS, pagePath, siteName } from './paths.js';
@@ -1439,6 +1439,9 @@ function renderReceipt(rc) {
         const sub = h('li', 'sub');
         sub.append(h('span'), h('span', 'name', t(`param.${k}`)), h('span', 'lead'), h('span', 'pk'), h('span', 'amt', money(v)));
         ul.append(sub);
+        // The ferry waits moved the tolls (T13, D-159): how much, and that the wait is an estimate.
+        const why = k === 'tolls' && !state.own.has('tolls') ? waitLine(routeFill?.wait) : '';
+        if (why) ul.append(h('li', 'why', why));
       }
     }
   }

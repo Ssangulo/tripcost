@@ -18,12 +18,12 @@ import { createOsrm } from '../route/osrm.js';
 import { createQueue } from '../route/http.js';
 import { loadRouteDataOnce } from '../route/data.js';
 import { createDepartures } from '../route/departures.js';
-import { departureView } from '../model/route/departures.js';
+import { departureView, departuresFrom } from '../model/route/departures.js';
 import { asset } from './paths.js';
 import { planTrip, reprice } from '../route/plan.js';
 import {
   AGREEMENTS, ROUTE_KEYS, defaultDeparture, osloWallToDate, pickAlt,
-  readRouteQuery, writeRouteQuery, priceOptsFor, optsKey, arrivalOf, fillValues, items, ferryStops, ferryLines, cardModel, pairFor, pairedAlt,
+  readRouteQuery, writeRouteQuery, priceOptsFor, optsKey, arrivalOf, fillValues, items, ferryStops, ferryLines, waitsOf, waitEffect, cardTime, cardModel, pairFor, pairedAlt,
   viaNames, roadLabel, mapView, errorKey, placeKind, placeFromResult,
 } from './routeview.js';
 
@@ -109,6 +109,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
     filled: false,
     via: { out: [], back: [] },
     passOpen: false,
+    waitRev: 0, // moves when a timetable answer settles, so the plan is priced again (T13)
   };
   let data = null;
   let mapApi = null;
@@ -563,13 +564,25 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
   /** Price a plan for the current options (no network, D-063) and show it. */
   function setPlan(snap) {
     const o = currentOpts(snap);
-    const key = optsKey(o);
-    s.plan = snap.__key === key ? snap : Object.assign(reprice(snap, data, o), { __key: key });
+    // On arrival the way back follows the selected way out with its waits, which reprice works out (T13).
+    const key = `${optsKey(o.returnOnArrival ? { ...o, returnDeparture: null } : o)}|${o.returnOnArrival ? s.sel.out : ''}|${s.waitRev}`;
+    s.plan = snap.__key === key ? snap : Object.assign(reprice(snap, data, o, { sailingFor, outIdx: s.sel.out }), { __key: key });
     s.via = { out: viaNames(s.plan.out), back: viaNames(s.plan.back) };
     if (s.dir === 'back' && !s.plan.back.length && !s.loading) s.dir = 'out';
     render();
     showMap();
     fill();
+  }
+
+  /** The ferry a car reaching the quay at `arrival` takes, if its timetable was looked up (no request here). */
+  function sailingFor({ from, to }, arrival) {
+    return departuresFrom(departures.peek({ from, to, arrival }), arrival)[0] ?? null;
+  }
+
+  /** A timetable answer settled: its wait moves everything after that ferry (T13, D-159). */
+  function waitsChanged() {
+    s.waitRev++;
+    if (s.plan && data) setPlan(s.plan);
   }
 
   /** Options changed (tag, agreement, times, selection of the way out): reprice what we have. */
@@ -583,7 +596,10 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
     if (!s.plan || !s.plan.out.length) return;
     s.filled = true;
     // The way out's departure sets the season of electric driving for the whole trip (D-106, D-131).
-    onFill({ ...fillValues(s.plan, s.sel, s.roundTrip), departure: osloWallToDate(s.dep) });
+    onFill({
+      ...fillValues(s.plan, s.sel, s.roundTrip), departure: osloWallToDate(s.dep),
+      wait: waitEffect(s.plan, s.sel, s.roundTrip, data, currentOpts()),
+    });
     onChange();
   }
   function unfill() {
@@ -760,23 +776,39 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
   }
 
   /**
-   * The departures block. Looked up for the selected route only, once its times are final (the trace has
-   * answered), so moving through the cards costs one small request per ferry and not one per step.
+   * Ask for the selected way out's and way back's departures (both: the way back's times and tolls count
+   * whichever tab shows). In the order they are met, one at a time, because each wait moves the next ferry's
+   * time; and only once the route's times are final (the trace has answered).
+   * -> { out, back }: [{ stop, got }] per ferry; got: null = no quay to ask for, else what departures.get gives.
    */
+  function askFerries() {
+    const found = { out: [], back: [] };
+    let open = false; // an earlier time is still unknown: nothing after it can be asked yet
+    for (const dir of s.roundTrip ? ['out', 'back'] : ['out']) {
+      const alt = s.plan?.[dir]?.[s.sel[dir]];
+      const departure = alt ? depOf(dir) : null;
+      if (!departure) continue;
+      const onArrival = dir === 'back' && ret() === 'arrive';
+      if (!onArrival) open = false; // it leaves at its own time, whatever the way out does
+      if (alt.gantryCheck === 'pending') open = true;
+      for (const stop of ferryStops(alt, departure, { earlierFerry: onArrival && !waitsOf(s.plan.out[s.sel.out]).known })) {
+        const got = !stop.from ? null : open ? { loading: true } : departures.get(stop, waitsChanged);
+        if (got?.loading && !got.answer) open = true;
+        found[dir].push({ stop, got });
+      }
+    }
+    return found;
+  }
+
+  /** The departures block: the ferries of the selected route in the direction shown. */
   function paintFerries() {
-    const alt = s.plan?.[s.dir]?.[s.sel[s.dir]];
-    const departure = alt ? depOf(s.dir) : null;
-    const onArrival = s.dir === 'back' && ret() === 'arrive';
-    const out = s.plan?.out[s.sel.out];
-    const stops = departure ? ferryStops(alt, departure, { earlierFerry: onArrival && !!out?.route.ferries?.length }) : [];
-    ferryBox.hidden = !stops.length;
+    const rows = askFerries()[s.dir];
+    ferryBox.hidden = !rows.length;
     ferryBox.innerHTML = '';
-    if (!stops.length) return;
-    const pending = alt.gantryCheck === 'pending' || (onArrival && out?.gantryCheck === 'pending');
+    if (!rows.length) return;
     ferryBox.setAttribute('aria-label', t('ferry.title'));
     ferryBox.append(h('p', { class: 'rf-title' }, t('ferry.title')));
-    for (const stop of stops) {
-      const got = !stop.from ? null : pending ? { loading: true } : departures.get(stop, paintFerries);
+    for (const { stop, got } of rows) {
       const view = !got ? { state: 'no-timetable' }
         : got.answer ? departureView(got.answer, { arrival: stop.arrival, now: new Date(), afterFerry: stop.afterFerry, stale: got.stale })
         : { state: got.loading ? 'loading' : 'error' };
@@ -793,7 +825,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
       const line = h('p', { class: 'rf-wait' }, text.wait);
       if (view.state === 'error') {
         const again = h('button', { class: 'btn', type: 'button' }, t('route.retry'));
-        again.addEventListener('click', () => { departures.retry(stop, paintFerries); paintFerries(); ferryBox.focus(); });
+        again.addEventListener('click', () => { departures.retry(stop, waitsChanged); paintFerries(); ferryBox.focus(); });
         line.append(' ', again);
       }
       row.append(line);
@@ -801,7 +833,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
       ferryBox.append(row);
     }
     if (ferryBox.querySelector('[data-state="ok"]')) {
-      ferryBox.append(h('p', { class: 'rf-note' }, t('ferry.notCounted')));
+      ferryBox.append(h('p', { class: 'rf-note' }, t('ferry.counted')));
       ferryBox.append(h('p', { class: 'rf-credit' }, t('ferry.credit'))); // whose times these are (D-158)
     }
   }
@@ -854,6 +886,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
         ...tagSpans(it.tags),
       );
       if (it.note) li.append(h('span', { class: 'rc-note' }, t(`route.note.${it.note}`)));
+      if (it.waitMin > 0) li.append(h('span', { class: 'rc-note' }, t('route.note.wait', { wait: duration(it.waitMin * 60) })));
       li.append(h('span', { class: 'lead' }), h('span', { class: 'rc-iprice' }, it.price != null && it.kind !== 'warning' ? money(it.price) : ''));
       ol.append(li);
     }
@@ -890,7 +923,7 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
       const meta = h('div', { class: 'rc-meta' });
       const kmText = m.sailedKm >= 0.05 // sailing is not driving (D-145): the road km, then the sea km
         ? t('route.km.split', { road: `${num(m.km)} km`, ferry: `${num(m.sailedKm)} km` }) : `${num(m.km)} km`;
-      meta.append(h('span', { class: 'rc-km' }, kmText), h('span', { class: 'rc-dur' }, duration(m.durationS)));
+      meta.append(h('span', { class: 'rc-km' }, kmText), h('span', { class: 'rc-dur' }, cardTime(m)));
       const sums = h('dl', { class: 'rc-sums' });
       const sum = (label, amount, tags) => {
         const d = h('div');

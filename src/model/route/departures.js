@@ -1,6 +1,6 @@
 // Ferry departures (Tursum T12, D-158): what the timetable's answer means for a car that reaches the
-// quay at an estimated time. Pure: no fetch, no DOM, no text. The lookup is src/route/departures.js.
-// Nothing here changes a price or a travel time (the wait moves the timeline in T13).
+// quay at an estimated time, and (T13, D-159) the route's clock with those waits in it. Pure: no fetch,
+// no DOM, no text. The lookup is src/route/departures.js.
 
 /** Entur submodes that take cars. A passenger boat between the same quays is never a departure. */
 export const CAR_FERRY_SUBMODES = ['localCarFerry', 'regionalCarFerry', 'nationalCarFerry', 'internationalCarFerry', 'highSpeedVehicleService'];
@@ -41,11 +41,55 @@ export function parseDepartures(body, { from, to }) {
 }
 
 const minutes = (ms) => Math.floor(ms / 60e3);
+// Whole minutes, as the timetable: arriving at 14:15:40 still counts for 14:15 (flagged as tight).
+const minuteOf = (date) => Math.floor(date.getTime() / 60e3) * 60e3;
+
+/** The departures of an answer that a car reaching the quay at `arrival` can take, in order. */
+export const departuresFrom = (answer, arrival) => (answer?.departures ?? []).filter((d) => d.time.getTime() >= minuteOf(arrival));
+
+/** Whole minutes from the arrival at the quay to a departure. */
+export const waitMinutes = (departure, arrival) => Math.max(0, minutes(departure.time.getTime() - minuteOf(arrival)));
+
+/**
+ * The route's clock with its ferries sailing by the timetable (T13, D-159).
+ * sailingAt(i, arrival) -> { time, arrive } | null: the sailing the car takes at ferry i when it reaches the
+ * quay at `arrival` (a Date that already holds the earlier ferries' waits); null = not known, and then
+ * the router's own crossing time stays and nothing is added.
+ * -> a copy of the route with cumS and durationS moved (the line itself is shared, so the toll matching does
+ * not change) and waits[i] = { waitS, waitMin } | null. At a ferry's first vertex cumS is the arrival at
+ * the quay; after it, the sailing's own times.
+ */
+export function withWaits(route, departure, sailingAt) {
+  const { cumM, ferries = [] } = route;
+  const cumS = route.cumS.slice();
+  const waits = [];
+  let shift = 0; // seconds everything from `next` on is later than the router says
+  let next = 0; // first vertex not yet moved
+  const moveTo = (idx) => { for (; next <= idx; next++) cumS[next] = route.cumS[next] + shift; };
+  for (const [i, { fromIdx, toIdx }] of ferries.entries()) {
+    if (fromIdx < next - 1) { waits.push(null); continue; } // overlaps the ferry before it: one sailing, already counted
+    if (fromIdx >= next) moveTo(fromIdx);
+    const arrival = new Date(departure.getTime() + cumS[fromIdx] * 1000);
+    const sailing = sailingAt(i, arrival);
+    if (!sailing) { waits.push(null); continue; }
+    const waitS = Math.max(0, (sailing.time - arrival) / 1000);
+    const crossingS = Math.max(0, (sailing.arrive - sailing.time) / 1000);
+    const len = cumM[toIdx] - cumM[fromIdx];
+    for (let k = fromIdx + 1; k <= toIdx; k++) {
+      cumS[k] = cumS[fromIdx] + waitS + crossingS * (len > 0 ? (cumM[k] - cumM[fromIdx]) / len : 1);
+    }
+    shift = cumS[toIdx] - route.cumS[toIdx];
+    next = toIdx + 1;
+    waits.push({ waitS, waitMin: waitMinutes(sailing, arrival) });
+  }
+  moveTo(cumS.length - 1);
+  return { ...route, cumS, durationS: route.durationS + shift, waits };
+}
 
 /**
  * What to show for one crossing.
  * answer: parseDepartures' result; arrival: Date the car reaches the quay (estimate); now: Date;
- * afterFerry: an earlier ferry's wait is not in `arrival`; stale: the answer is an old one that could
+ * afterFerry: an earlier ferry's wait is not known, so it is not in `arrival`; stale: the answer is an old one that could
  * not be refreshed.
  * -> { state, departures (≤ SHOWN, at or after arrival), waitMin, missedWaitMin, notes }
  *   missedWaitMin: the wait for the second departure, set only when the first is tight.
@@ -54,11 +98,9 @@ const minutes = (ms) => Math.floor(ms / 60e3);
 export function departureView(answer, { arrival, now, afterFerry = false, stale = false }) {
   const none = (state) => ({ state, departures: [], waitMin: null, missedWaitMin: null, notes: [] });
   if (answer.state !== 'ok') return none(answer.state);
-  // Whole minutes, as the timetable: arriving at 14:15:40 still counts for 14:15 (flagged as tight).
-  const from = Math.floor(arrival.getTime() / 60e3) * 60e3;
-  const departures = answer.departures.filter((d) => d.time.getTime() >= from).slice(0, SHOWN);
+  const departures = departuresFrom(answer, arrival).slice(0, SHOWN);
   if (!departures.length) return none('none');
-  const wait = (d) => Math.max(0, minutes(d.time.getTime() - from));
+  const wait = (d) => waitMinutes(d, arrival);
   const waitMin = wait(departures[0]);
   const notes = [];
   if (stale) notes.push('stale');

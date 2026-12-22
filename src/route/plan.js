@@ -10,6 +10,11 @@
 //
 // Changing departure, fuel, tag or ferry discount does not need the network: reprice().
 //
+// Ferry waits (Tursum T13, D-159): planTrip times every route by the router alone. reprice() with a
+// `sailingFor` puts the known waits in each route's clock (model/route/departures.js withWaits), so
+// later tolls, the next ferry, the arrival and a way back that leaves on arrival all move with them.
+// alt.route is then the moved copy and alt.base the router's own; a later reprice starts from the base.
+//
 // One toll clock across both legs (Tursum T4, D-146): every way out × way back pair is also priced
 // together (model/route/index.js pricePair) into plan.pairs['i:j'] = { out, back }; the page reads the
 // selected pair for the receipt and pairs each card with the selected other leg (ui/routeview.js).
@@ -30,6 +35,8 @@ import { fromValhalla, stitchTrips } from '../model/route/normalize.js';
 import { parseTrace, applyTrace, tracePieces } from '../model/route/trace.js';
 import { priceRoute, pricePair } from '../model/route/index.js';
 import { haversineM } from '../model/route/geo.js';
+import { timeAt } from '../model/route/normalize.js';
+import { withWaits } from '../model/route/departures.js';
 import { LONG_ROUTE_M, cutSketch } from './osrm.js';
 import { RouteError } from './http.js';
 import { routeKey } from './valhalla.js';
@@ -53,6 +60,17 @@ function backDeparture(priceOpts, out) {
   return { date: new Date(priceOpts.departure.getTime() + (first ? first.route.durationS * 1000 : 0)), assumed: true };
 }
 
+/**
+ * An alternative on the clock of `departure`, with the waits `sailingFor` knows; without it, on the
+ * router's own clock again. The quays come from its priced crossings, which do not depend on the time.
+ */
+function timed(alt, departure, sailingFor) {
+  const base = alt.base ?? alt.route;
+  if (!sailingFor || !base.ferries?.length) return { ...alt, base, route: base };
+  const quays = alt.priced.ferriesResult.crossings.map((c) => c.quays);
+  return { ...alt, base, route: withWaits(base, departure, (i, arrival) => (quays[i] ? sailingFor(quays[i], arrival) : null)) };
+}
+
 function price(alt, data, priceOpts, backDate) {
   const departure = alt.dir === 'back' ? backDate : priceOpts.departure;
   return priceRoute(alt.route, data, { ...priceOpts, departure });
@@ -60,9 +78,10 @@ function price(alt, data, priceOpts, backDate) {
 
 /**
  * plan.pairs: each way out × way back priced on one toll clock (D-146), keyed 'outIdx:backIdx';
- * null without a way back. backDate: the departure the way back was priced with.
+ * null without a way back. backDate: the departure the way back was priced with. With `sailingFor`, a way
+ * back with ferries that leaves at another time meets other sailings, so its passings are timed anew.
  */
-function pairAll(plan, data, priceOpts, backDate) {
+function pairAll(plan, data, priceOpts, backDate, sailingFor = null) {
   if (!plan.back.length || !plan.out.length) {
     plan.pairs = null;
     return;
@@ -72,7 +91,12 @@ function pairAll(plan, data, priceOpts, backDate) {
   plan.out.forEach((o, i) => {
     const shift = onArrival ? priceOpts.departure.getTime() + o.route.durationS * 1000 - backDate.getTime() : 0;
     plan.back.forEach((b, j) => {
-      pairs[`${i}:${j}`] = pricePair(o.priced, b.priced, data.tables, priceOpts, { backShiftMs: shift });
+      if (shift && sailingFor && b.route.ferries.length) {
+        const leaves = new Date(backDate.getTime() + shift);
+        const { route } = timed(b, leaves, sailingFor);
+        const tollPassings = b.priced.tollPassings.map((p) => ({ ...p, time: new Date(leaves.getTime() + Math.round(timeAt(route, p.alongM) * 1000)) }));
+        pairs[`${i}:${j}`] = pricePair(o.priced, { ...b.priced, tollPassings }, data.tables, priceOpts);
+      } else pairs[`${i}:${j}`] = pricePair(o.priced, b.priced, data.tables, priceOpts, { backShiftMs: shift });
     });
   });
   plan.pairs = pairs;
@@ -218,12 +242,23 @@ export async function planTrip({
   return snapshot(plan);
 }
 
-/** Reprices a plan for new price options (departure, fuel, tag, ferry discount): no network. */
-export function reprice(plan, data, priceOpts) {
+/**
+ * Reprices a plan for new price options (departure, fuel, tag, ferry discount): no network.
+ * sailingFor({ from, to }, arrival: Date) -> { time, arrive } | null: the ferry a car reaching the quay at
+ * `arrival` takes, when its timetable is known (D-159); without it no wait is counted.
+ * outIdx: the selected way out. When the way back leaves on arrival, it then leaves when that way out
+ * arrives with its waits, whatever returnDeparture says.
+ */
+export function reprice(plan, data, priceOpts, { sailingFor = null, outIdx = null } = {}) {
   const next = snapshot(plan);
-  const b = backDeparture(priceOpts, next.out);
+  next.out = next.out.map((alt) => timed(alt, priceOpts.departure, sailingFor));
+  const chosen = priceOpts.returnOnArrival && outIdx != null ? next.out[outIdx] : null;
+  const b = chosen
+    ? { date: new Date(priceOpts.departure.getTime() + chosen.route.durationS * 1000), assumed: false }
+    : backDeparture(priceOpts, next.out);
   next.returnDepartureAssumed = next.back.length > 0 && b.assumed;
+  next.back = next.back.map((alt) => timed(alt, b.date, sailingFor));
   for (const alt of [...next.out, ...next.back]) alt.priced = price(alt, data, priceOpts, b.date);
-  pairAll(next, data, priceOpts, b.date);
+  pairAll(next, data, priceOpts, b.date, sailingFor);
   return next;
 }
