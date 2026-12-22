@@ -53,6 +53,14 @@ test('A14: language, currency and theme sit in one settings menu', () => {
   assert.doesNotMatch(css, /\.brand span\s*\{\s*display:\s*none/, 'the name stays beside the mark under 480 px');
 });
 
+test('the name links to the repo, and the trip is in the address before it leaves', () => {
+  for (const [file, lang] of [['index.html', 'nb'], ['en/index.html', 'en'], ['es/index.html', 'es']]) {
+    const title = JSON.parse(read(`src/i18n/${lang}.json`))['app.repo'];
+    assert.ok(read(file).includes(`<a class="brand" id="brand" href="https://github.com/Ssangulo/tripcost" title="${title}">`), file);
+  }
+  assert.match(app, /\$\('#brand'\)\.addEventListener\('click', commitUrl\)/);
+});
+
 test('D-161: start over is a link to the clean page, and the trip is in the address before it leaves', () => {
   for (const [file, lang] of [['index.html', 'nb'], ['en/index.html', 'en'], ['es/index.html', 'es']]) {
     const label = JSON.parse(read(`src/i18n/${lang}.json`))['startOver.label'];

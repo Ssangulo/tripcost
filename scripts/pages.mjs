@@ -89,6 +89,7 @@ export function renderPage(lang, template = read('scripts/page.template.html')) 
     canonical: pageUrl(lang),
     alternates,
     brand: esc(s['app.name']),
+    brandTitle: esc(s['app.repo']),
     ogLocale: OG_LOCALE[lang],
     ogAlternates,
     ogImage: `${SITE}${OG_IMAGE[lang]}`,

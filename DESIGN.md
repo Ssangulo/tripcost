@@ -46,6 +46,8 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
   labelled segmented rows: language by its own name, Bokmål first; currency; theme as Auto / Light /
   Dark with their glyphs. Escape, a click or focus outside close it; a pick keeps focus on the new
   choice.
+- **Name and mark:** a link to the GitHub repo, same tab, underlined on hover only; on guide pages it goes to the
+  calculator. Back brings the trip back.
 - **Start over** (D-161): a labelled button left of the settings (circular arrow, then "Start over"), same
   40 px sunken shape but in ink, so it is found at once. No confirm step: Back brings the trip back. On
   phones the words stay while they fit; the glyph alone when the language link shows or under 380 px.

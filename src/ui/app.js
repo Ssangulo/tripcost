@@ -234,6 +234,7 @@ async function init() {
   wireSettings();
   // Start over (D-161) leaves for the clean page; the trip is in the address first, so Back brings it back.
   $('#start-over').addEventListener('click', commitUrl);
+  $('#brand').addEventListener('click', commitUrl); // to the source code on GitHub
   await setLang(state.lang);
   $('#controls').removeAttribute('aria-busy');
   countPage(); // off until T11 (count.js); the path only, never the query
