@@ -105,6 +105,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Car picker:** make/model/year with autocomplete gives sourced fuel, wear and tyre figures; the sliders sit in a collapsible "Use my own numbers" box, except the fuel price, which is always visible and editable under the car (consumption stays in the box). Plan: `docs/CAR_PLAN.md`. [D-066] [D-095]
 - **No season switch:** one consumption figure; the reference car's is 5.7/6.5 weighted by the legal studded-tyre season; old `season=winter` links open at 6.5. [D-067] Exception: electric driving gets a Summer/Winter switch, defaulting from the trip date; petrol/diesel follow later with tyre types. [D-105] [D-106]
 - **First visit:** no car; every car figure empty and the result asks for a car (or own numbers) until the user enters something; country prices and the base map stay; old links without a car keep the reference car. [D-135]
+- **Start over:** a labelled header button opens the clean page (no route, car or own numbers); settings and AutoPASS choices stay; no confirm question, Back restores the trip. [D-161]
 - **Picker scope:** petrol + diesel (hybrids count as their fuel); EVs, PHEVs and tyre types later. [D-070]
 - **Other cars:** archetype component tables (fuel × size class) + a sourced age/km curve, labelled "typical". [D-071]
 - **Age/km inputs:** year from the picker; odometer optional (blank = SSB average for that age). [D-072]

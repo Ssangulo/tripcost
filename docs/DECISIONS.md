@@ -2068,7 +2068,8 @@ Format of an entry:
 
 ### D-161 "Start over" in the header: back to a first visit
 - Date: 2026-12-22
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22, in chat, as described.
 - Decision: a labelled button in the header, left of the settings, on every calculator page. It is a link to the
   page's own address without a query, so it opens as a first visit (D-135): no route, no car, no own numbers.
   Language, currency, theme and the remembered AutoPASS choices (D-051) stay: they are settings, not the trip.
