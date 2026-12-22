@@ -31,13 +31,13 @@ button { font: inherit; color: inherit; }
 /* ---------- The article ---------- */
 .g-main { max-width: 1200px; margin: 0 auto; padding: var(--s-6) var(--s-8) var(--s-12); }
 .g { max-width: 680px; }
-.g-kicker { margin: 0 0 var(--s-2); color: var(--muted); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.g .g-kicker { margin: 0 0 var(--s-2); color: var(--muted); font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .g h1 {
   margin: 0; font: 600 var(--fs-h1)/1.04 var(--display); letter-spacing: -0.01em;
   text-wrap: balance; max-width: 20ch;
 }
-.g-lede { margin: var(--s-5) 0 0; font-size: var(--fs-xl); line-height: 1.4; text-wrap: pretty; }
-.g-dated { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--fs-sm); }
+.g .g-lede { margin: var(--s-5) 0 0; font-size: var(--fs-xl); line-height: 1.4; text-wrap: pretty; }
+.g .g-dated { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--fs-sm); }
 .g section { padding-top: var(--s-8); }
 .g h2 { margin: 0 0 var(--s-3); font: 600 var(--fs-2xl)/1.15 var(--display); letter-spacing: -0.005em; text-wrap: balance; }
 .g p { margin: 0 0 var(--s-4); max-width: 64ch; text-wrap: pretty; }
@@ -116,7 +116,7 @@ button { font: inherit; color: inherit; }
   .brand .logo { height: 24px; }
   .g-main { padding: var(--s-4) var(--s-4) var(--s-10); }
   .g-foot { padding: 0 var(--s-4) var(--s-10); }
-  .g-lede { font-size: var(--fs-lg); }
+  .g .g-lede { font-size: var(--fs-lg); }
   .g-panel { padding: var(--s-5) var(--s-5) var(--s-4); }
 }
 
