@@ -19,7 +19,7 @@ Ideas that came up in conversation and are **not decided**:
 - Show an uncertainty range instead of a single number.
 
 ## B-01 Exchange rates: daily automatic update (from A-11)
-See also B-09: the fuel-price update can run in the same scheduled job.
+**Planned 2026-12-22, weekly, together with B-09: `docs/PRICES_PLAN.md` (D-160); it replaces the route below.**
 **Now:** EUR rate fixed in `data/countries/no.json` (Norges Bank, 3 Dec 2026).
 **Want:** the rate updates itself every business day.
 **Recommended route:** a scheduled GitHub Action (cron, weekdays ~17:00 Oslo time, after Norges Bank
@@ -83,6 +83,7 @@ Norway only; one Norwegian fuel price covers the whole trip (A-25).
 - Routes that leave Norway keep maneuver timing; apply the partial trace's edge times (A-19).
 
 ## B-09 Fuel price: automatic update (Daniel's wish, 2026-12-11; future task)
+**Planned 2026-12-22, together with B-01: `docs/PRICES_PLAN.md` (D-160).**
 **Now:** fixed values in `data/countries/no.json` (SSB table 09654, monthly national average,
 updated by hand). Phase E2 of `docs/_archive/europe-E1-E5.md` makes the price a visible, editable field.
 **Want:** the default updates itself, daily if possible.

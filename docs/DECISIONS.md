@@ -2054,3 +2054,14 @@ Format of an entry:
   opened; saying "+ ferry wait" keeps the comparison honest without them.
 - Amends: D-158 (the wait is now counted), D-047 and D-056 (the arrival holds the waits).
 - Tests: `tests/route-ferry-wait.test.js` (recorded route and Entur answers).
+
+### D-160 Fuel prices and the NOK/EUR rate update themselves weekly (amends D-026)
+- Date: 2026-12-22
+- Status: proposed
+- Decision: a weekly GitHub Action of its own (Mondays, after Norges Bank's afternoon rate) fetches SSB table 09654
+  (diesel, petrol 95) and Norges Bank's EUR/NOK, and commits only when the values pass fixed limits and the tests are
+  green; otherwise the last good values stay and an issue opens. SSB publishes monthly, so the check is weekly and
+  the fuel price moves once a month. The rate is weekly, not daily as D-026 and B-01 foresaw. Tests that pin kroner use
+  frozen October 2026 prices.
+- Why: Daniel asked for a weekly update (2026-12-22). No usable weekly pump-price source for Norway was found: the open
+  crowd-sourced one had no price newer than May 2026. Findings, limits and phases: `docs/PRICES_PLAN.md`.

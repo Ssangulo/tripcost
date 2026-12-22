@@ -43,6 +43,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 |---|---|
 | What's next, status | `docs/TURSUM_PLAN.md` (launch, phases T1–T14), `docs/ROUTE_PLAN.md` and `docs/CAR_PLAN.md` (Status/Next at the top), `docs/BACKLOG.md` |
 | Tursum launch (name, domain, audit fixes, ferries, group receipt), phases T1–T14 | `docs/TURSUM_PLAN.md`: Context, Decisions, Inputs and your phase only; backlog B-11 |
+| Automatic fuel prices and NOK/EUR rate, phases 1–2 | `docs/PRICES_PLAN.md`; backlog B-01, B-09 |
 | Electric cars, hybrids, make/model selector (V0–V9, done) | `docs/BACKLOG.md` B-10; finished plan `docs/_archive/ev-V0-V9.md` (read only the section needed) |
 | Route planner (tolls, ferries, map), phase R4 | `docs/ROUTE_PLAN.md`; code `src/route/`, `src/model/route/` |
 | Routes across Europe, base map by default, visible fuel price (E1–E5, done) | `docs/BACKLOG.md` B-08; finished plan `docs/_archive/europe-E1-E5.md` (read only the section needed) |
