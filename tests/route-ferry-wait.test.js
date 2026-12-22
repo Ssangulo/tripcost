@@ -11,7 +11,7 @@ import { reprice } from '../src/route/plan.js';
 import { createDepartures } from '../src/route/departures.js';
 import { loadRouteData } from '../src/route/data.js';
 import {
-  priceOptsFor, osloWallToDate, dateToOsloWall, ferryStops, fillValues, items, cardModel, cardTime, waitEffect, waitLine, waitsOf, pairFor,
+  priceOptsFor, osloWallToDate, dateToOsloWall, ferryStops, ferryLines, fillValues, items, cardModel, cardTime, waitEffect, waitLine, waitsOf, pairFor,
 } from '../src/ui/routeview.js';
 import { defaultsFrom, serviceInputs, powertrainOf } from '../src/model/defaults.js';
 import { useStrings, setLocale } from '../src/ui/format.js';
@@ -151,6 +151,10 @@ test('the receipt explains it, in three languages; the passings list and the car
     assert.match(cardTime(unknown), want[l][2]);
   }
   assert.equal(waitLine(null), '');
+  // A ferry whose wait is not known says it is left out; not while it is still being looked up.
+  const [stop] = ferryStops(plan.out[0], dep);
+  for (const state of ['none', 'no-timetable', 'error']) assert.equal(ferryLines(stop, { state }).notes.length, 1);
+  assert.deepEqual(ferryLines(stop, { state: 'loading' }).notes, []);
 });
 
 test('a way back on arrival leaves later by the waits, and its tolls move with it', () => {

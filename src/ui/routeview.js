@@ -445,7 +445,10 @@ export function waitsOf(alt, n = alt.route.ferries?.length ?? 0) {
 export function ferryLines(stop, view) {
   const day = (d) => dateToOsloWall(d).slice(0, 10);
   const lines = { at: t('ferry.at', { time: clock(stop.arrival) }), times: [], wait: '', notes: [] };
-  if (view.state !== 'ok') return { ...lines, wait: t(`ferry.${view.state}`) };
+  if (view.state !== 'ok') {
+    // Looked up and still unknown: the travel time and the tolls leave this wait out, and it says so (T13).
+    return { ...lines, wait: t(`ferry.${view.state}`), notes: view.state === 'loading' ? [] : [t('ferry.notCounted')] };
+  }
   const wait = duration(view.waitMin * 60);
   return {
     ...lines,

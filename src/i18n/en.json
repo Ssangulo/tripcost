@@ -166,6 +166,7 @@
   "ferry.note.far": "Timetables can change before you travel.",
   "ferry.note.after-ferry": "The wait at the ferry before this one is not included, so you may get here later.",
   "ferry.counted": "The wait is an estimate. The travel time and the tolls after the ferry count it.",
+  "ferry.notCounted": "This wait is not in the travel time or the tolls.",
   "ferry.credit": "Entur",
   "route.retry": "Try again",
   "route.oneWay": "One way only",

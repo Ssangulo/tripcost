@@ -2032,3 +2032,24 @@ Format of an entry:
   has real waits longer than that, so ours are shown, with the weekday when it is another day.
 - Amends: D-025 (the footnote is another exception, after D-034, D-100 and D-140).
 - Tests: `tests/route-departures.test.js` (recorded answers in `tests/fixtures/entur/`).
+
+### D-159 The ferry wait moves the timeline: tolls after it, the next ferry, arrival and a return on arrival
+- Date: 2026-12-22
+- Status: proposed
+- Decision: (1) When the timetable is known, the car takes the first departure at or after its arrival at the
+  quay. The wait and the timetable's own crossing time replace the router's crossing, and everything after that
+  ferry moves: toll times (rush prices, hour rule), the next ferry's quay time, the arrival and a way back that
+  leaves on arrival (D-047). A way back at a picked time stays put. A ferry is priced on the day it sails.
+  (2) An unknown wait (no timetable, no departures, failed) adds nothing, and the block says so at that ferry.
+  (3) Lookups stay with the selected way out and way back (D-158), now both whichever tab shows, one after the
+  other because each wait moves the next arrival. A card whose waits are not all known reads
+  "4 h 11 min + ferry wait"; one that knows them "4 h 24 min incl. about 19 min ferry wait". Its tolls count
+  only the waits known. (4) The receipt explains a changed toll under the Tolls line: "kr 32 more in tolls because
+  of the ferry times (about 19 min waiting, an estimate)."; nothing when the tolls do not change or were typed
+  over. The passings list shows each wait. Share text, card and links do not mention it.
+- Why: the plan's T13. Stavanger–Bergen left at 10:24 on 2026-12-29 passes Bergen's stations from 14:20 to 14:29 by the
+  router's times and from 14:33 to 14:42 with waits of 13 and 6 min, after the rush price starts at 14:30:
+  tolls 134 kr, not 102. Looking up every alternative would multiply the requests to Entur for routes nobody
+  opened; saying "+ ferry wait" keeps the comparison honest without them.
+- Amends: D-158 (the wait is now counted), D-047 and D-056 (the arrival holds the waits).
+- Tests: `tests/route-ferry-wait.test.js` (recorded route and Entur answers).

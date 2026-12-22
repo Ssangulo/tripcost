@@ -397,8 +397,20 @@ shown               = the first 3 direct car-ferry departures at or after that m
 wait                = first departure − arrival at the quay (whole minutes)
 ```
 
-Live from Entur (`src/route/departures.js`), searched 24 h ahead. The wait is not yet in the travel time,
-the toll times or any price (T13). Limits: A-56.
+Live from Entur (`src/route/departures.js`), searched 24 h ahead. Limits: A-56.
+
+**The wait moves the timeline** (T13, D-159, `withWaits`): at each ferry, in route order,
+
+```
+wait      = first departure − arrival at the quay (which holds the earlier ferries' waits)
+landing   = arrival at the quay + wait + the timetable's crossing time
+shift     = landing − the router's landing time          (added to every time after the ferry)
+```
+
+So toll passings, the next ferry, the arrival and a way back that leaves on arrival move by the shift; a
+ferry is priced on the day it sails. An unknown wait adds nothing. The line itself does not change, so km and
+energy do not either. The receipt's explanation = tolls with the waits − tolls of the same legs by the router's
+times alone (`waitEffect`).
 
 ## Assumptions and limitations
 

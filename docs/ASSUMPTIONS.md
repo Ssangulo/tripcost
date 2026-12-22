@@ -805,7 +805,10 @@ a link) when it is no longer a guess, set the status here to `resolved` with the
 - **Why assumed:** the arrival at the quay is the departure plus the router's driving time, without
   traffic, breaks or the queue on the quay, and Entur does not say whether a ferry is full. The two limits
   are judgement, not sourced: they only decide when a note is shown.
-- **Limits:** a full ferry or a queue makes the wait longer. After an earlier ferry the arrival leaves out
-  that ferry's wait (said in the block) until T13. A timetable change under 14 days ahead gets no note.
-- **Impact:** none on any price or travel time.
-- **How to fix:** T13 carries the wait forward; queue data has no open source we know of.
+- **Limits:** a full ferry or a queue makes the wait longer. The car takes any departure in or after the
+  minute it arrives, with no margin for boarding. A wait that is not known is left out (said at that ferry).
+  A timetable change under 14 days ahead gets no note.
+- **Impact (since T13, D-159):** the wait moves the toll times after the ferry, so near the edge of a rush hour or an
+  hour-rule window a missed ferry can change the tolls (Stavanger–Bergen left at 10:24: 134 kr with the waits, 102
+  without). It also moves the next ferry, the arrival and a way back on arrival. No effect on km or energy.
+- **How to fix:** queue data has no open source we know of; a boarding margin would need a source.
