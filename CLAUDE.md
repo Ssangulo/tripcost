@@ -80,7 +80,7 @@ every session needs. Detail lives in the files below and in folder `CLAUDE.md` f
 - **Languages:** English, Norwegian (bokmål) and Spanish from day one. [D-009]
 - **Car defaults:** Daniel's own figures where he has them; anything else is a labelled, sourced estimate. [D-010]
 - **No method/sources text in the UI:** formulas, sources and assumptions live in `docs/`; example inputs (distance) show no source. [D-025] Separate guide pages may explain the method in plain words, dated, linking to `docs/METHODS.md`. [D-140]
-- **Currency:** NOK/EUR display switch at a fixed official rate; the model always computes in NOK; daily auto-update pending (B-01). [D-026]
+- **Currency:** NOK/EUR display switch at a dated official rate; the model always computes in NOK. [D-026] Weekly automatic update of the rate and the fuel prices (SSB, monthly figures) planned: `docs/PRICES_PLAN.md`. [D-160]
 - **Share card:** Share button → card image + text + link (native share / copy / download). [D-027]
 - **Car names:** the UI and share card may show the car the user picked; the reference car is never named ("Reference car (diesel estate, 2006)"). [D-068]
 - **Hosting:** public GitHub repo `tripcost`, served by GitHub Pages from `main`. [D-023]

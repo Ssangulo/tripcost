@@ -2057,7 +2057,8 @@ Format of an entry:
 
 ### D-160 Fuel prices and the NOK/EUR rate update themselves weekly (amends D-026)
 - Date: 2026-12-22
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22, in chat ("yes, I confirm D-160").
 - Decision: a weekly GitHub Action of its own (Mondays, after Norges Bank's afternoon rate) fetches SSB table 09654
   (diesel, petrol 95) and Norges Bank's EUR/NOK, and commits only when the values pass fixed limits and the tests are
   green; otherwise the last good values stay and an issue opens. SSB publishes monthly, so the check is weekly and

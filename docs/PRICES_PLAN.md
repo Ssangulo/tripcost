@@ -1,6 +1,6 @@
 # Automatic fuel prices and NOK/EUR rate: plan
 
-Planned 2026-12-22. Decision: D-160 (proposed). Backlog: B-01 and B-09. Two phases, one session each
+Planned 2026-12-22. Decision: D-160 (confirmed 2026-12-22). Backlog: B-01 and B-09. Two phases, one session each
 (D-093); `/clear` between them; never start the next phase by yourself.
 
 Status (2026-12-22): planned, nothing built.
@@ -81,8 +81,8 @@ Read: this file, `.github/workflows/refresh-data.yml`.
    ask Pages to rebuild. Reuse the issue code (one open issue per failed source, later failures as comments). Red tests or
    a refused push: nothing is published and an issue opens. Commit text: `Refresh prices: diesel 26.46, petrol 23.40, EUR 10.6535`.
 2. `compare-data.mjs` stays as it is (tolls and ferries); the price limits live in `build-prices.mjs`.
-3. Docs: B-01 and B-09 closed, METHODS if it mentions a fixed rate, D-026's "daily auto-update pending" line in `CLAUDE.md`
-   once D-160 is confirmed.
+3. Docs: B-01 and B-09 closed, METHODS if it mentions a fixed rate, and "planned" out of the Currency line in
+   `CLAUDE.md` ("Decided by Daniel").
 4. **Daniel pushes, then runs "Refresh prices" by hand** in GitHub Actions. Check the run, the commit, and the price and rate on
    https://tursum.no/. No refresh workflow has yet made a commit in this repo, so this is the first real test of the
    bot's push and the Pages rebuild.
