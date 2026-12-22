@@ -165,6 +165,7 @@
   "ferry.note.far": "Los horarios pueden cambiar antes de tu viaje.",
   "ferry.note.after-ferry": "La espera del ferri anterior no está incluida, así que puedes llegar aquí más tarde.",
   "ferry.notCounted": "La espera no está incluida en el tiempo de viaje ni en el precio.",
+  "ferry.credit": "Entur",
   "route.retry": "Reintentar",
   "route.oneWay": "Solo ida",
   "route.altChanged": "La ruta compartida ha cambiado, así que se muestra la ruta 1.",

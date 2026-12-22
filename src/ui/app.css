@@ -888,6 +888,7 @@ html:has(.map-wrap.full) { overflow: hidden; }
 .rf-times { list-style: none; display: flex; flex-wrap: wrap; gap: 2px var(--s-4); margin: 2px 0; padding: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .rf-times li + li { font-weight: 500; color: var(--muted); }
 .rf-note { font-size: var(--fs-xs); }
+.rf-credit { font-size: 10px; line-height: 1.6; color: var(--muted); } /* tiny on purpose, at full muted contrast (D-158) */
 
 /* Itemised list of the selected route: the receipt, on the page surface, folded under the cards (T7) */
 .rc-passings { margin-top: calc(var(--s-2) * -1); }

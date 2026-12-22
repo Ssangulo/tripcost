@@ -2010,7 +2010,8 @@ Format of an entry:
 
 ### D-158 Ferry departures: Entur's next car ferries under the route cards, shown but not counted yet
 - Date: 2026-12-22
-- Status: proposed
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-22, in chat, as written, plus a tiny "Entur" footnote where ferry times show (his addition).
 - Decision: (1) Under the route cards a "Ferry departures" block gives, for each ferry of the selected route,
   the estimated time at the quay, the next 3 departures (Entur's journey planner, live, from the browser)
   and the wait. Prices, travel time, receipt, share text and links do not change; the block says so (the
@@ -2022,10 +2023,12 @@ Format of an entry:
   refreshed, a time already passed, travel more than 14 days ahead, and an earlier ferry whose wait is not
   counted (A-56). (5) One lookup per ferry of the selected route, after the route's times are final; kept
   5 min. Entur gets two quay ids and a time, never the places. (6) Entur (NLOD) is credited in the README
-  and `docs/SOURCES.md`, like NVDB, not in the UI (D-025).
+  and `docs/SOURCES.md`, like NVDB, and by a tiny "Entur" footnote in the block whenever departures are
+  shown (Daniel's addition: it makes the times more credible).
 - Why: the plan's T12. In a sample of 125 ferry routes (2026-12-22) 104 had a direct car sailing; others came
   back as passenger boats, walks to another quay or changes of boat, which a car cannot use. With the
   submode filter Onøy–Selvær's car ferry appears, hidden before behind passenger boats. Rutepris
   (MIT, read, no code reused) takes the first water leg of any kind and drops waits over 6 h; Bodø–Moskenes
   has real waits longer than that, so ours are shown, with the weekday when it is another day.
+- Amends: D-025 (the footnote is another exception, after D-034, D-100 and D-140).
 - Tests: `tests/route-departures.test.js` (recorded answers in `tests/fixtures/entur/`).

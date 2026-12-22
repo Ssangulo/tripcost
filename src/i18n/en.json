@@ -165,6 +165,7 @@
   "ferry.note.far": "Timetables can change before you travel.",
   "ferry.note.after-ferry": "The wait at the ferry before this one is not included, so you may get here later.",
   "ferry.notCounted": "The wait is not in the travel time or the price.",
+  "ferry.credit": "Entur",
   "route.retry": "Try again",
   "route.oneWay": "One way only",
   "route.altChanged": "The shared route has changed, so route 1 is shown.",

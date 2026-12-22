@@ -6,7 +6,7 @@ and the probes `tripcost-checks.mjs`. Pending work: `docs/BACKLOG.md` B-11 (adde
 Each phase is its own session (D-093); `/clear` between them; never start the next phase by yourself.
 
 Status (2026-12-22): T12 done, not pushed (next ferry departures and the wait, from Entur, under the route cards; no
-price changes; D-158 proposed). T1 to T11 done and live at https://tursum.no/ (ferry prices from AutoPASS's JSON; a refresh that
+price changes; D-158 confirmed). T1 to T11 done and live at https://tursum.no/ (ferry prices from AutoPASS's JSON; a refresh that
 keeps the last good data; sailing is not driving; one toll clock across both legs; one receipt for every output;
 failures, loading and private sharing; phone-first layout; the group receipt; the Tursum name and the three language
 pages; three guide pages with English versions; the domain cutover with HTTPS, redirects, counter, sitemap submitted,
@@ -15,7 +15,7 @@ the only live copy (the Plan Mode draft in `~/.claude/plans/` is history). Input
 Between phases (2026-12-21, Daniel's request): solo trips now get the "Expenses only / With tyres and wear" switch,
 starting on with wear (D-156 confirmed, D-157 proposed; 769f87a, not pushed).
 Next: T13 (Ferry departures, part 2). Still open from earlier: push and look at the departures on tursum.no (T12
-Result); confirm D-136, D-142 to D-155, D-157 and D-158, read the guides'
+Result); confirm D-136, D-142 to D-155 and D-157, read the guides'
 Bokmål, run `Refresh route data` by hand and close issues #1–#3 (T2 Result).
 AutoPASS's window still ends 2026-12-31: the weekly refresh records 2027 ferry prices once it opens.
 
@@ -854,7 +854,7 @@ Result (2026-12-22): done, not pushed.
   and 1280 px, one dark run, way-back tab, retry; no overflow, axe clean on the block. Real lookups from a page
   served locally under the origin `https://tursum.no` worked (CORS and client name). **Not yet checked:** the
   deployed site, which needs Daniel's push.
-- **Decisions.** D-158 proposed; A-56.
+- **Decisions.** D-158 confirmed by Daniel 2026-12-22, with a tiny "Entur" footnote under the departures; A-56.
 - **For T13.** Each departure already carries `arrive`, so the real crossing time can replace the router's. Take
   out `ferry.notCounted` and the `after-ferry` note once the wait is counted. Lookups run after the trace, for the selected
   route only; prices of the other cards need a rule (their waits are unknown until looked up).

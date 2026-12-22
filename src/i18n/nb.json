@@ -165,6 +165,7 @@
   "ferry.note.far": "Rutetidene kan bli endret før du reiser.",
   "ferry.note.after-ferry": "Ventetiden på ferja før denne er ikke regnet med, så du kan komme hit senere.",
   "ferry.notCounted": "Ventetiden er ikke med i kjøretiden eller prisen.",
+  "ferry.credit": "Entur",
   "route.retry": "Prøv igjen",
   "route.oneWay": "Bare én vei",
   "route.altChanged": "Den delte ruten har endret seg, så rute 1 vises.",

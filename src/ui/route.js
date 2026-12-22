@@ -800,7 +800,10 @@ export function createRoute({ car, getCar = () => car, getValues, getContext = (
       for (const n of text.notes) row.append(h('p', { class: 'rf-note' }, n));
       ferryBox.append(row);
     }
-    if (ferryBox.querySelector('[data-state="ok"]')) ferryBox.append(h('p', { class: 'rf-note' }, t('ferry.notCounted')));
+    if (ferryBox.querySelector('[data-state="ok"]')) {
+      ferryBox.append(h('p', { class: 'rf-note' }, t('ferry.notCounted')));
+      ferryBox.append(h('p', { class: 'rf-credit' }, t('ferry.credit'))); // whose times these are (D-158)
+    }
   }
   // A page left open and looked at again: old answers are asked for once more.
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !ferryBox.hidden) paintFerries(); });
