@@ -63,7 +63,7 @@ test('each page loads the app from the project root; only the root page sends ol
     // T8's contract (group.test.js reads index.html): the same in every page.
     assert.match(html, /<button type="button" class="mini" id="mini" inert><\/button>/);
     assert.match(html, /<section class="result" id="result" aria-live="polite" tabindex="-1">/);
-    assert.match(html, /<a class="lang-hint" id="lang-hint" hidden><\/a>/);
+    assert.doesNotMatch(html, /lang-hint/, `${l}: no language link outside the settings box (D-170)`);
     assert.equal(/location\.replace/.test(html), l === 'nb', `${l}: the ?lang= redirect only at the root`);
   }
 });

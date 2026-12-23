@@ -89,18 +89,6 @@ function pickLang() {
   return PAGE_LANGS.includes(page) ? page : 'nb';
 }
 
-/**
- * The language the visitor prefers: the one they last picked here, else the browser's. When it is not
- * the page's, the header offers that page in one small link instead of redirecting (renderLangHint).
- */
-function preferredLang() {
-  try { const s = localStorage.getItem('tripcost.lang'); if (PAGE_LANGS.includes(s)) return s; } catch {}
-  const nav = (navigator.language || 'en').toLowerCase();
-  if (/^(nb|nn|no)\b/.test(nav)) return 'nb';
-  if (nav.startsWith('es')) return 'es';
-  return 'en';
-}
-
 /** Display currencies: the country's own plus any with a stored exchange rate (D-026). */
 const currencies = () => [country.currency, ...Object.keys(country.exchangeRates || {})];
 
@@ -181,7 +169,6 @@ function writeUrl() {
 function commitUrl() {
   clearTimeout(urlTimer);
   history.replaceState(null, '', `${pagePath(state.lang)}?${stateQuery()}`);
-  renderLangHint(); // its link carries the trip too
 }
 
 /** A JSON file of the page's own data; a missing file is an error, not an HTML page parsed as JSON. */
@@ -283,10 +270,8 @@ function bootSkeleton() {
   return sk;
 }
 
-/** chosen: the visitor picked it (menu or hint), so it is remembered as their language. */
-async function setLang(lang, { chosen = false } = {}) {
+async function setLang(lang) {
   state.lang = lang;
-  if (chosen) try { localStorage.setItem('tripcost.lang', lang); } catch {}
   await loadStrings(lang);
   applyCurrency();
   document.documentElement.lang = lang === 'nb' ? 'nb' : lang;
@@ -420,8 +405,7 @@ function renderHeader() {
   const refocus = document.activeElement?.closest?.('.settings-panel .seg')?.id ?? null;
 
   $('#lang-l').textContent = t('lang.label');
-  menuSeg($('#lang'), MENU_LANGS.map((l) => ({ value: l, label: t(`lang.name.${l}`), lang: l })), state.lang, (l) => setLang(l, { chosen: true }));
-  renderLangHint();
+  menuSeg($('#lang'), MENU_LANGS.map((l) => ({ value: l, label: t(`lang.name.${l}`), lang: l })), state.lang, setLang);
   $('#cur-l').textContent = t('currency.label');
   menuSeg($('#cur'), currencies().map((c) => {
     const fx = country.exchangeRates?.[c];
@@ -447,29 +431,6 @@ function renderHeader() {
   btn.innerHTML = `${SETTINGS_ICON}<span class="sr-only">${t('settings.label')}: </span><span class="settings-now" lang="${state.lang}">${state.lang.toUpperCase()}</span> <span class="settings-now">${state.currency}</span>`;
   btn.title = t('settings.label');
   if (refocus) $(`#${refocus} [aria-pressed="true"]`)?.focus();
-}
-
-/**
- * The page in the visitor's own language, as one small link in the header, never a redirect (T9):
- * a real link to that page with the trip's query; a plain click switches in place.
- */
-function renderLangHint() {
-  const a = $('#lang-hint');
-  if (!a) return;
-  const want = preferredLang();
-  a.hidden = want === state.lang;
-  if (a.hidden) return;
-  a.textContent = t(`lang.name.${want}`);
-  a.lang = want;
-  a.hreflang = want;
-  const q = stateQuery();
-  q.set('lang', want);
-  a.href = `${pagePath(want)}?${q}`;
-  a.onclick = (e) => {
-    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab follows the link
-    e.preventDefault();
-    setLang(want, { chosen: true });
-  };
 }
 
 /** Open and close the settings menu: the button, Escape, a click or focus outside (wired once). */

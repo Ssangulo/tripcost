@@ -44,7 +44,7 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
   button (sliders glyph, then the language code and currency, e.g. "NB | NOK", so it says what is set).
   It opens a panel under it (page surface, 10 px radius, hairline ring and a soft shadow) with three
   labelled segmented rows: language by its own name, Bokmål first; currency; theme as Auto / Light /
-  Dark with their glyphs. Escape, a click or focus outside close it; a pick keeps focus on the new
+  Dark with their glyphs. Languages show only in this box, never as a link beside it (D-170). Escape, a click or focus outside close it; a pick keeps focus on the new
   choice.
 - **Logo** (D-168): a T with a winding road cut into it, and the name drawn as artwork, never set in Barlow. One source,
   `src/ui/logo.js`; always whole and in its own 378:100 shape, 30 px high, 24 px up to 640 px wide. Ink on the page, light on
@@ -52,8 +52,7 @@ Claude Code has Anthropic's `frontend-design` plugin installed; use it for desig
   pages it goes to the calculator. Back brings the trip back. The link's name is hidden text, the artwork is silent.
 - **Start over** (D-161): a labelled button left of the settings (circular arrow, then "Start over"), same
   40 px sunken shape but in ink, so it is found at once. No confirm step: Back brings the trip back. On
-  phones the words stay while they fit; the glyph alone when the language link shows or under 380 px.
-  Under 360 px with that link the settings button drops the currency, so the header stays on one line.
+  phones the words stay while they fit; the glyph alone under 380 px.
 - **Share** (T7): the panel's one light fill, a 40 px pill top right ("Share", glyph first), so it is
   the one action that reads at once; it stays at the top because the sticky panel's foot can sit
   below a laptop screen.
@@ -202,7 +201,7 @@ Page chrome, like the route block: the pump panel stays the one bold element.
   an outlined "Copy" pill under it. The method note is muted with ink links; the footer lists the
   calculator and the guides (44 px rows), the current one muted. No settings menu: the theme follows the
   one saved by the calculator.
-- **Calculator footer** (T10): under the layout, in the controls' column (the footer uses the layout's
+- **Calculator footer** (T10; hidden since D-169, `SHOW_GUIDES` in `scripts/pages.mjs`): under the layout, in the controls' column (the footer uses the layout's
   grid), a hairline, a small uppercase "Guides" label and the three guide titles as underlined 44 px
   links. On the Spanish page the English guides, the label "Guías (en inglés)" and `lang`/`hreflang` en.
   On phones it keeps clear of the mini bar.
@@ -287,7 +286,7 @@ and 768 × 1024, first visit and old link alike (was 976 px at 390 on an old lin
   read as a second, competing headline, so a group drops it (solo keeps it). At 320 px in Spanish the
   total row broke "A / repartir"; its name is now on one line. The card's meta capitalised the basis
   after a comma; mid-line it now starts in lower case.
-- T9 (2026-12-21, D-151, A17/A18): the language hint. Redirecting by browser language was ruled out
+- T9 (2026-12-21, D-151, A17/A18): the language hint (removed 2026-12-23, D-170). Redirecting by browser language was ruled out
   (the plan: an explicit path wins), so a visitor whose language is not the page's sees that language's
   own name ("English", "Norsk", "Español") as one small muted underlined link left of the settings button,
   40 px tall like the button; a plain click switches in place. Tried "English?" with a question mark:

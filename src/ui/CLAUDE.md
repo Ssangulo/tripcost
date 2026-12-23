@@ -17,7 +17,7 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
   Fetch project files through `asset()` (`paths.js`), never a path relative to the page.
 - Guide pages (T10, D-140, D-153): `guide/<slug>/` and `en/guide/<slug>/`, also written by `pages.mjs`
   (`scripts/guide.template.html`, words and figures in `scripts/guides/`); styles `guide.css`, script
-  `guide.js` (copy button, counter). Their method text is allowed there (D-140), never in the app.
+  `guide.js` (copy button, counter). The calculator does not link to them while `SHOW_GUIDES` is off (D-169). Their method text is allowed there (D-140), never in the app.
 
 ## Browser checks
 - Plain pages: playwright-core (not in the repo) driving `~/.cache/ms-playwright/chromium-1134`
@@ -31,7 +31,7 @@ One job: show the model's result; no maths and no numbers here (defaults come fr
 - Blocking outside services with `context.route`: anchor the pattern to the host
   (`/^https:\/\/[^/]*photon\.komoot/`); a bare `photon` or `kartverket` also matches our own
   `src/route/*.js` modules and the page never boots (T7). First visit = no query (the path sets the
-  language; a browser `locale` only shows the language hint); any `?lang=` link opens the reference car (`carOfQuery`).
+  language, a browser `locale` changes nothing); any `?lang=` link opens the reference car (`carOfQuery`).
 - Pages: `/`, `/en/`, `/es/`; an old `?lang=en|es` link at `/` is sent to its page. The old project path:
   serve a scratch folder holding a symlink `tripcost` → the repo and open `/tripcost/en/` (T9).
 - Check en/nb/es, light/dark and a phone width. Phone shots: `isMobile: true, hasTouch: true` (headed

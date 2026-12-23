@@ -2164,3 +2164,22 @@ Format of an entry:
   (https://developers.google.com/search/docs/appearance/favicon-in-search); the ICO already holds the small sizes.
 - The kit stays outside the repo, which GitHub Pages publishes whole: `/home/daniel/scratch/tursum-inputs/brand/`.
 - Tests: `tests/pages.test.js`, `tests/layout.test.js`.
+
+### D-169 The guides are hidden from the calculator until Daniel has rewritten them (pauses the footer of D-153)
+- Date: 2026-12-23
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-23, in chat (the request itself).
+- Decision: the "Guides" footer is off on the three calculator pages (`SHOW_GUIDES = false` in `scripts/pages.mjs`; set it
+  to `true` and run the script to bring it back). The guide pages stay at their addresses and in the sitemap.
+- Why: the texts read as machine-written; Daniel wants to go over them first.
+- Tests: `tests/guides.test.js`.
+
+### D-170 Languages show only inside the settings box (amends D-151)
+- Date: 2026-12-23
+- Status: confirmed
+- Confirmed: Daniel, 2026-12-23, in chat (the request itself).
+- Decision: the header link with the visitor's own language ("Español") beside the settings button is removed. The button
+  shows the page's language as a code ("NB | NOK") and the menu under it changes it. The last picked language is no longer
+  stored, since only that link read it; the page's path still sets the language.
+- Why: it appeared for some visitors only and looked like a stray word outside the box.
+- Tests: `tests/pages.test.js`.

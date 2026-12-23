@@ -6,7 +6,7 @@
 // T10 (D-140) adds the guide pages: three Norwegian guides with English versions, at guide/<slug>/ and
 // en/guide/<slug>/, from scripts/guide.template.html and scripts/guides/ (their figures are computed from
 // the recorded routes and the model each run), in the sitemap with their own hreflang pairs, and linked
-// from a footer on the calculator pages.
+// from a footer on the calculator pages while SHOW_GUIDES is on (off since D-169).
 // tests/pages.test.js and tests/guides.test.js check that the files on disk are what this writes.
 // Run: node scripts/pages.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -67,6 +67,9 @@ export const guideUrl = (g, lang) => `${SITE}${guidePath(g, lang)}`;
 /** A guide's file, e.g. 'guide/stavanger-bergen/index.html'. */
 export const guideFile = (g, lang) => `${guidePath(g, lang)}index.html`;
 
+/** Whether the calculator pages link to the guides. Off while Daniel rewrites them (D-169); the pages stay at their addresses. */
+export const SHOW_GUIDES = false;
+
 /** The calculator page's footer: its guides (English ones on the Spanish page, marked as such). */
 function guidesFooter(lang, s) {
   const gl = guideLangFor(lang);
@@ -111,7 +114,7 @@ export function renderPage(lang, template = read('scripts/page.template.html')) 
     noscript: esc(s['page.noscript']),
     settings: esc(s['settings.label']), // the menu button's name before the app fills it in
     startOver: esc(s['startOver.label']),
-    footer: guidesFooter(lang, s),
+    footer: SHOW_GUIDES ? guidesFooter(lang, s) : '',
   };
   return template.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (!(k in values)) throw new Error(`page template: unknown placeholder ${m}`);

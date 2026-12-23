@@ -7,7 +7,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 import { guideFigures, GUIDE_DEP, PLACES } from '../scripts/guides/figures.mjs';
 import { GUIDES, GUIDE_LANGS, guidePath, useLang, METHODS_URL } from '../scripts/guides/content.mjs';
-import { guideFile, guideUrl, guideOf, pageFile, SITE, LANGS } from '../scripts/pages.mjs';
+import { guideFile, guideUrl, guideOf, pageFile, SHOW_GUIDES, SITE, LANGS } from '../scripts/pages.mjs';
 import { money } from '../src/ui/format.js';
 import { shareText } from '../src/ui/receiptview.js';
 import { readRouteQuery } from '../src/ui/routeview.js';
@@ -135,7 +135,7 @@ test('every link inside the site resolves to a file, from the guides and from th
   }
 });
 
-test('guides open the calculator in their language with public places only; the calculator links back', () => {
+test('guides open the calculator in their language with public places only; the calculator links back only while SHOW_GUIDES is on (D-169)', () => {
   for (const g of GUIDES) {
     for (const l of GUIDE_LANGS) {
       const calc = localRefs(guideFile(g, l)).filter((u) => u.search);
@@ -157,6 +157,10 @@ test('guides open the calculator in their language with public places only; the 
   }
   for (const l of LANGS) {
     const page = read(pageFile(l));
+    if (!SHOW_GUIDES) {
+      assert.doesNotMatch(page, /site-foot|href="[^"]*guide\//, `${l}: no guide shown on the calculator`);
+      continue;
+    }
     const gl = l === 'es' ? 'en' : l;
     for (const g of GUIDES) {
       const href = `${l === 'nb' ? '' : '../'}${guidePath(g, gl)}`;

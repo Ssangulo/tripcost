@@ -27,12 +27,6 @@ button { font: inherit; color: inherit; }
 .brand .logo { display: block; width: auto; height: 30px; }
 @media (max-width: 640px) { .brand .logo { height: 24px; } }
 .top .spacer { flex: 1; }
-/* The page in the visitor's own language (Tursum T9): one small link, never a redirect. */
-.lang-hint {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px;
-  color: var(--muted); font-size: var(--fs-sm); font-weight: 500; text-underline-offset: 3px;
-}
-.lang-hint:hover { color: var(--ink); }
 
 /* Start over (D-161): a labelled button beside the settings, in ink so it is found at once. */
 .start-over {
@@ -600,17 +594,9 @@ dialog.share[open] { animation: share-in 180ms var(--ease-out); }
   .top { gap: var(--s-2); }
   .start-over { padding: 0 10px; }
 }
-/* Start over keeps its words while they fit; the glyph alone (its name kept for screen readers) when the
-   language link needs the room, or under 380 px. */
-@media (max-width: 480px) {
-  .lang-hint:not([hidden]) ~ .start-over .start-over-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
+/* Under 380 px start over is the glyph alone, its name kept for screen readers. */
 @media (max-width: 379px) {
   .start-over-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
-/* The narrowest phones with the language link: the settings button shows the language only. */
-@media (max-width: 359px) {
-  .lang-hint:not([hidden]) ~ .settings .settings-now + .settings-now { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* =====================================================================
